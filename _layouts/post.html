@@ -12,5 +12,33 @@ layout: default
     <p class="intro" lang="{{ page.lang | default: site.lang | escape }}">{{ page.summary | escape }}</p>
   </header>
   <div class="prose" lang="{{ page.lang | default: site.lang | escape }}">{{ content }}</div>
-  <p class="article-end"><a href="{{ '/writing/' | relative_url }}">All articles</a></p>
+  {% assign primary_topic = page.topics | first %}
+  {% if primary_topic %}
+    {% assign posts = site.posts | where_exp: "post", "post.topics contains primary_topic" %}
+    {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
+    {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
+    {% assign posts = ordered_posts | concat: unordered_posts %}
+    {% for post in posts %}
+      {% if post.url == page.url %}
+        {% unless forloop.first %}
+          {% assign previous_index = forloop.index0 | minus: 1 %}
+          {% assign previous_post = posts[previous_index] %}
+        {% endunless %}
+        {% unless forloop.last %}
+          {% assign next_post = posts[forloop.index] %}
+        {% endunless %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if previous_post or next_post %}
+    <nav class="article-end article-pagination" aria-label="Post navigation">
+      {% if previous_post %}
+        <a class="previous-post" rel="prev" href="{{ previous_post.url | relative_url }}"><span aria-hidden="true">←</span> Previous post<span class="pagination-title">{{ previous_post.title | escape }}</span></a>
+      {% endif %}
+      {% if next_post %}
+        <a class="next-post" rel="next" href="{{ next_post.url | relative_url }}">Next post <span aria-hidden="true">→</span><span class="pagination-title">{{ next_post.title | escape }}</span></a>
+      {% endif %}
+    </nav>
+  {% endif %}
 </article>

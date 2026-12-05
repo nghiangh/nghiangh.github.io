@@ -158,6 +158,12 @@ p { margin: .6rem 0 0; }
 .article-figure img { display: block; width: 100%; }
 
 .article-end, .site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-block: 1rem; }
+.article-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.article-pagination a { align-self: start; overflow-wrap: anywhere; }
+.article-pagination .previous-post { grid-column: 1; }
+.article-pagination .next-post { grid-column: 2; text-align: end; }
+.pagination-title { display: block; color: var(--ink); font-weight: 650; }
+
 .site-footer { color: var(--muted); font-size: .875rem; }
 
 @media (max-width: 38rem) {

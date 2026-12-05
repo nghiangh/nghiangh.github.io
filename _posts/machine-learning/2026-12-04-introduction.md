@@ -1,0 +1,15 @@
+---
+title: Introduction
+slug: introduction
+order: 0
+topics: [machine-learning]
+lang: en
+math: true
+---
+
+<figure class="article-figure">
+  <img src="{{ '/assets/statistical-machine-learning.png' | relative_url }}" alt="Three panels show observed data, a model fitted to the training points, and prediction errors on held-out observations.">
+  <figcaption>A statistical learning workflow illustrated with regression. Fit a model to the training data, then compare its predictions with held-out observations. Dashed segments show prediction errors.</figcaption>
+</figure>
+
+This series collects my lecture notes and implementations I prepared for the Statistical Machine Learning class. This class is open every 3rd semester of Data Science major at the University of Information Technology, Vietnam National University, Ho Chi Minh city, Viet Nam.

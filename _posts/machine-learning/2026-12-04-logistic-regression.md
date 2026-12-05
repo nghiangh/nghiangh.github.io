@@ -114,7 +114,6 @@ $$
 \end{aligned}
 $$
 
-
 Let assume that $$\Sigma_1 = \Sigma_2 = \Sigma$$, then we have:
 
 $$
@@ -218,6 +217,8 @@ $$
     \frac{\delta \hat{y}}{\delta z} = \sigma(z)(1 - \sigma(z)) = \hat{y}(1 - \hat{y})
 $$
 
+<div class="math-statement" markdown="block">
+
 Putting all together, we have:
 
 $$
@@ -228,6 +229,8 @@ $$
     & = (\hat{y} - y) x
 \end{aligned}
 $$
+
+</div>
 
 ### Partial derivative with respect to the intercept
 
@@ -293,6 +296,8 @@ $$
 \end{aligned}
 $$
 
+<div class="math-statement" markdown="block">
+
 The same intercept $$b$$ appears in every score. Since the full loss is the average $$L=\frac{1}{N}\sum_{n=1}^N\ell_n$$, its partial derivative is the average of the sample derivatives:
 
 $$
@@ -302,5 +307,7 @@ $$
 &=\frac{1}{N}\sum_{n=1}^N(\hat{y}_n-y_n).
 \end{aligned}
 $$
+
+</div>
 
 A positive derivative means that the average predicted probability exceeds the average label. A gradient descent step then decreases $$b$$, which decreases every score and therefore every predicted probability.
