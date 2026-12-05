@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="article">
+  <header class="page-heading">
+    <div class="meta">
+      {% include topics.html topics=page.topics %}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %b %Y' }}</time>
+      {% if page.sample %}<span>Sample article</span>{% endif %}
+    </div>
+    <h1 lang="{{ page.lang | default: site.lang | escape }}">{{ page.title | escape }}</h1>
+    <p class="intro" lang="{{ page.lang | default: site.lang | escape }}">{{ page.summary | escape }}</p>
+  </header>
+  <div class="prose" lang="{{ page.lang | default: site.lang | escape }}">{{ content }}</div>
+  <p class="article-end"><a href="{{ '/writing/' | relative_url }}">All articles</a></p>
+</article>

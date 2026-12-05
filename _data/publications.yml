@@ -1,0 +1,88 @@
+# Add one entry per publication. Keep year as a number.
+# - title: "Paper title"
+#   authors: "First Author, Second Author"
+#   venue: "Journal or Conference"
+#   year: 2026
+#   url: "https://doi.org/10.xxxx/xxxx"
+
+- title: "Vietnamese Words Are Not Constructed from Syllables: Rethinking the Role of Word Segmentation in Natural Language Processing for Vietnamese Texts"
+  author: Nghia Hieu Nguyen, Dat Tien Nguyen, Ngan Luu-Thuy Nguyen
+  venue: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence
+  year: 2025
+  url: https://ojs.aaai.org/index.php/AAAI/article/view/34581
+
+- title: "ViSpeechFormer: A phonemic approach for Vietnamese automatic speech recognition"
+  author: Khoa Anh Nguyen, Long Minh Hoang, Nghia Hieu Nguyen, Luan Thanh Nguyen,  Ngan Luu-Thuy Nguyen
+  venue: Speech Communication
+  year: 2026
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0167639326001378
+
+- title: "Beyond Atomic Tokens: Factorizing Syllables for Language Model Pretraining"
+  author: Nghia Hieu Nguyen, Thai Bao Huynh, Binh-An Dinh-Le, Phu Gia Hoang, Dat Tien Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2609.21362
+
+- title: "Beyond Phones: Structured Phonemic Modeling for Vietnamese Automatic Speech Recognition"
+  author: Nghia Hieu Nguyen, Quan Ngoc Hoang, Long Hoang Huu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2605.27874
+
+- title: "Phonetic Modeling of Dialectal Variation in Vietnamese Speech"
+  author: Quan Ngoc Hoang, Long Hoang Huu Nguyen, Nghia Hieu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2605.24451
+  
+- title: "ViPhoVQA: Toward a Phonemic-Based Method for Mitigating Rare and Out-of-Vocab Words in Vietnamese Text-Based Visual Question Answering"
+  author: Nghia Hieu Nguyen, Duc-Vu Nguyen, Huy Quoc To, Dien Dinh, Tho Thanh Quan, Ngan Luu-Thuy Nguyen
+  venue: Computational Collective Intelligence. ICCCI 2025. Lecture Notes in Computer Science. Springer.
+  year: 2025
+  url: https://link.springer.com/chapter/10.1007/978-3-032-09318-9_16
+
+- title: "ViConsFormer: Constituting Meaningful Phrases of Scene Texts using Transformer-based Method in Vietnamese Text-based Visual Question Answering"
+  author: Nghia Nguyen, Tho Quan, Ngan Luu-Thuy Nguyen
+  venue: Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation (PACLIC)
+  year: 2024
+  url: https://aclanthology.org/2024.paclic-1.75
+
+- title: "ViTextVQA: A large-scale visual question answering dataset and a novel multimodal feature fusion method for Vietnamese text comprehension in images"
+  author: Quan Van Nguyen, Dan Quang Tran, Huy Quang Pham, Thang Kien-Bao Nguyen, Nghia Hieu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: Expert Systems with Applications
+  year: 2026
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0957417425044549
+
+- title: "ViOCRVQA: novel benchmark dataset and VisionReader for visual question answering by understanding Vietnamese text in images"
+  author: Huy Quang Pham, Thang Kien-Bao Nguyen, Quan Van Nguyen, Dan Quang Tran, Nghia Hieu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: Multimedia Systems
+  year: 2025
+  url: https://link.springer.com/article/10.1007/s00530-025-01696-7
+
+- title: "LiGT: layout-infused generative transformer for visual question answering on Vietnamese receipts"
+  author: Thanh-Phong Le, Trung Le Chi Phan, Nghia Hieu Nguyen, Kiet Van Nguyen
+  venue: International Journal on Document Analysis and Recognition
+  year: 2025
+  url: https://link.springer.com/article/10.1007/s10032-025-00515-z
+
+- title: "In Defense of Character-Level Answer Generation Methods for Text-based Visual Question Answering"
+  author: Nghia Hieu Nguyen, Phong Thanh Le, Tho Thanh Quan, Ngan Luu-Thuy Nguyen
+  venue: 2025 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)
+  year: 2025
+  url: https://ieeexplore.ieee.org/document/11133907
+
+- title: "OpenViVQA: Task, dataset, and multimodal fusion models for visual question answering in Vietnamese"
+  author: Nghia Hieu Nguyen, Duong T.D. Vo, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: Information Fusion
+  year: 2023
+  url: https://www.sciencedirect.com/science/article/abs/pii/S1566253523001847
+
+- title: "ViInfoSum: A Novel Dataset for Multimodal Summarization in Vietnamese"
+  author: Nguyen Khoi Tran, Binh Xuan Le, Nghia Hieu Nguyen, Khiem Vinh Tran, Ngan Luu-Thuy Nguyen
+  venue: Proceeding of the 2026 International Conference on Natural Language Generation
+  year: 2026
+  url: https://2026.inlgmeeting.org/static/proceedings/long/watermarked_pdfs/18.pdf
+
+
+
+

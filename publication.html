@@ -1,0 +1,13 @@
+---
+layout: default
+title: Publication
+section: publication
+permalink: /publication/
+---
+<header class="page-heading"><h1>{{ page.title | escape }}</h1></header>
+{% if site.data.publications.size > 0 %}
+  {% assign publications = site.data.publications | sort: 'year' | reverse %}
+  {% include publication-list.html publications=publications heading="h2" %}
+{% else %}
+  <p>No publications listed yet.</p>
+{% endif %}

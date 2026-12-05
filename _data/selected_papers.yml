@@ -1,0 +1,49 @@
+# Add one entry per selected paper in the order you want on Home.
+# - title: "Paper title"
+#   authors: "First Author, Second Author"
+#   venue: "Journal or Conference"
+#   year: 2026
+#   url: "https://doi.org/10.xxxx/xxxx"
+
+- title: "Vietnamese Words Are Not Constructed from Syllables: Rethinking the Role of Word Segmentation in Natural Language Processing for Vietnamese Texts"
+  author: Nghia Hieu Nguyen, Dat Tien Nguyen, Ngan Luu-Thuy Nguyen
+  venue: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence
+  year: 2025
+  url: https://ojs.aaai.org/index.php/AAAI/article/view/34581
+
+- title: "ViSpeechFormer: A phonemic approach for Vietnamese automatic speech recognition"
+  author: Khoa Anh Nguyen, Long Minh Hoang, Nghia Hieu Nguyen, Luan Thanh Nguyen,  Ngan Luu-Thuy Nguyen
+  venue: Speech Communication
+  year: 2026
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0167639326001378
+
+- title: "Beyond Atomic Tokens: Factorizing Syllables for Language Model Pretraining"
+  author: Nghia Hieu Nguyen, Thai Bao Huynh, Binh-An Dinh-Le, Phu Gia Hoang, Dat Tien Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2609.21362
+
+- title: "Beyond Phones: Structured Phonemic Modeling for Vietnamese Automatic Speech Recognition"
+  author: Nghia Hieu Nguyen, Quan Ngoc Hoang, Long Hoang Huu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2605.27874
+
+- title: "Phonetic Modeling of Dialectal Variation in Vietnamese Speech"
+  author: Quan Ngoc Hoang, Long Hoang Huu Nguyen, Nghia Hieu Nguyen, Kiet Van Nguyen, Ngan Luu-Thuy Nguyen
+  venue: ArXiv
+  year: 2026
+  url: https://arxiv.org/abs/2605.24451
+  
+- title: "ViPhoVQA: Toward a Phonemic-Based Method for Mitigating Rare and Out-of-Vocab Words in Vietnamese Text-Based Visual Question Answering"
+  author: Nghia Hieu Nguyen, Duc-Vu Nguyen, Huy Quoc To, Dien Dinh, Tho Thanh Quan, Ngan Luu-Thuy Nguyen
+  venue: Computational Collective Intelligence. ICCCI 2025. Lecture Notes in Computer Science. Springer.
+  year: 2025
+  url: https://link.springer.com/chapter/10.1007/978-3-032-09318-9_16
+
+- title: "ViConsFormer: Constituting Meaningful Phrases of Scene Texts using Transformer-based Method in Vietnamese Text-based Visual Question Answering"
+  author: Nghia Nguyen, Tho Quan, Ngan Luu-Thuy Nguyen
+  venue: Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation (PACLIC)
+  year: 2024
+  url: https://aclanthology.org/2024.paclic-1.75
+

@@ -1,0 +1,20 @@
+{% if include.posts.size > 0 %}
+  {% assign post_limit = include.limit | default: include.posts.size %}
+  {% assign title_tag = 'h2' %}
+  {% if page.section == 'home' %}{% assign title_tag = 'h3' %}{% endif %}
+  <ul class="post-list">
+    {% for post in include.posts limit:post_limit %}
+      <li>
+        <div class="meta">
+          {% include topics.html topics=post.topics %}
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+          {% if post.sample %}<span>Sample article</span>{% endif %}
+        </div>
+        <{{ title_tag }} lang="{{ post.lang | default: site.lang | escape }}"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ title_tag }}>
+        <p lang="{{ post.lang | default: site.lang | escape }}">{{ post.summary | escape }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>There are no articles in this topic yet.</p>
+{% endif %}

@@ -1,0 +1,37 @@
+---
+layout: default
+section: home
+---
+{% assign profile = site.data.profile %}
+<section class="hero">
+  <div class="hero-profile">
+    <h1>{{ profile.name | default: site.title | escape }}</h1>
+    {% if profile.role != empty or profile.affiliation != empty %}
+      <p class="affiliation">{{ profile.role | escape }}{% if profile.role != empty and profile.affiliation != empty %} · {% endif %}{{ profile.affiliation | escape }}</p>
+    {% endif %}
+    {% if profile.email != empty or profile.linkedin != empty or profile.google_scholar != empty or profile.orcid != empty %}
+      <ul class="contacts" aria-label="Contact and academic profiles">
+        {% if profile.email != empty %}<li><a href="mailto:{{ profile.email | escape }}">Email</a></li>{% endif %}
+        {% if profile.linkedin != empty %}<li><a href="{{ profile.linkedin | escape }}">LinkedIn</a></li>{% endif %}
+        {% if profile.google_scholar != empty %}<li><a href="{{ profile.google_scholar | escape }}">Google Scholar</a></li>{% endif %}
+        {% if profile.orcid != empty %}<li><a href="{{ profile.orcid | escape }}">ORCID</a></li>{% endif %}
+      </ul>
+    {% endif %}
+    <p class="intro">{{ profile.bio | escape }}</p>
+  </div>
+  {% if profile.portrait and profile.portrait != empty %}
+    <img class="portrait" src="{{ profile.portrait | relative_url | escape }}" alt="{{ profile.name | default: 'Profile portrait' | escape }}">
+  {% endif %}
+</section>
+<section class="home-section">
+  <div class="section-heading">
+    <h2>Selected Papers</h2>
+    <a href="{{ '/publication/' | relative_url }}">All publications</a>
+  </div>
+  {% assign selected_papers = site.data.selected_papers %}
+  {% if selected_papers.size > 0 %}
+    {% include publication-list.html publications=selected_papers heading="h3" %}
+  {% else %}
+    <p>No selected papers yet.</p>
+  {% endif %}
+</section>

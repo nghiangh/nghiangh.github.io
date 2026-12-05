@@ -1,1 +1,58 @@
-# nghiangh.uit.github.io
+# Portfolio nghiên cứu
+
+Website Jekyll cho GitHub Pages với hồ sơ, hướng nghiên cứu và các chuyên mục bài viết.
+
+## Cập nhật nội dung
+
+- Điền họ tên, chức danh, đơn vị, email và URL hồ sơ học thuật trong `_data/profile.yml`. Các liên kết chỉ hiện khi có giá trị. Tiểu sử và hai hướng nghiên cứu hiện là nội dung minh họa.
+- Ảnh đại diện lấy từ trường `portrait` trong `_data/profile.yml`. Đổi đường dẫn này khi thay ảnh.
+- Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Các thư mục hiện có là `probability`, `statistics`, `machine-learning` và `computational-linguistics`. Điền `title`, `slug` duy nhất, `summary` và `topics` trong front matter. Danh sách chuyên mục lấy từ `_data/topics.yml`. Nếu một bài thuộc nhiều chuyên mục, lưu tệp trong thư mục của chủ đề chính và liệt kê các topic trong `topics`. Giữ `slug` để URL của bài giữ nguyên.
+- Giao diện dùng tiếng Anh. Đặt `lang: vi` cho bài tiếng Việt.
+
+## Công thức LaTeX
+
+Đặt `math: true` trong front matter của bài. Dùng `$$x_i \in E$$` cho công thức trong dòng. Với công thức riêng một dòng, đặt hai dấu phân cách `$$` trên hai dòng riêng và chừa một dòng trống trước và sau khối.
+
+## Thêm công bố
+
+Mở `_data/publications.yml` và thêm một mục cho mỗi công bố.
+
+```yaml
+- title: "Paper title"
+  authors: "First Author, Second Author"
+  venue: "Journal or Conference"
+  year: 2026
+  url: "https://doi.org/10.xxxx/xxxx"
+```
+
+Điền `title` và `year` cho mỗi mục. Có thể bỏ `authors`, `venue` hoặc `url` nếu chưa có dữ liệu. Trang **Publication** sắp xếp theo năm mới nhất. Dùng URL DOI hoặc trang chính thức của bài.
+
+## Thêm bài tuyển chọn
+
+Thêm vài bài nổi bật vào `_data/selected_papers.yml` theo cùng mẫu YAML ở trên. Mục **Selected Papers** trên Home hiển thị theo thứ tự bạn nhập. Nếu muốn một bài xuất hiện trên cả Home và Publication, thêm bài đó vào cả hai tệp.
+
+## Xem trên máy
+
+Dùng Ruby 3.2 trở lên và Bundler, sau đó chạy các lệnh dưới đây.
+
+```sh
+ruby -v
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll serve
+```
+
+Nếu `ruby -v` hiện Ruby 2.6 của macOS và rbenv đã có Ruby 3.2.4, chạy các lệnh sau từ thư mục repository.
+
+```sh
+export RBENV_VERSION=3.2.4
+rbenv exec bundle config set --local path vendor/bundle
+rbenv exec bundle install
+rbenv exec bundle exec jekyll serve
+```
+
+Mở `http://localhost:4000/nghiangh.uit.github.io/`.
+
+## GitHub Pages
+
+Sau khi đưa các tệp lên `main`, vào **Settings → Pages → Build and deployment**, chọn **Deploy from a branch**, rồi chọn **main** và **/(root)**. Với remote hiện tại, URL dự kiến là `https://nghiangh.github.io/nghiangh.uit.github.io/`. Nếu chuyển sang repository `nghiangh.github.io`, đặt `baseurl: ""` trong `_config.yml`.

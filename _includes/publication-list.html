@@ -1,0 +1,14 @@
+<ul class="post-list">
+  {% for publication in include.publications %}
+    <li>
+      <{{ include.heading }}>{{ publication.title | escape }}</{{ include.heading }}>
+      {% if publication.authors and publication.authors != empty %}
+        <p>{{ publication.authors | escape }}</p>
+      {% endif %}
+      <p>{% if publication.venue and publication.venue != empty %}<cite>{{ publication.venue | escape }}</cite> · {% endif %}{{ publication.year | escape }}</p>
+      {% if publication.url and publication.url != empty %}
+        <p><a href="{{ publication.url | escape }}" aria-label="View publication: {{ publication.title | escape }}">View publication</a></p>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

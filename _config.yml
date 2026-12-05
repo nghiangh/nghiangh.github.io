@@ -1,0 +1,15 @@
+title: Research Portfolio
+description: Writing on machine learning and computational linguistics.
+lang: en
+url: https://nghiangh.github.io
+baseurl: /nghiangh.uit.github.io
+timezone: Asia/Ho_Chi_Minh
+permalink: /writing/:title/
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      section: writing

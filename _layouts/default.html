@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | default: site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.math %}
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.profile.name | default: site.title | escape }}</a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/publication/' | relative_url }}"{% if page.section == 'publication' %} aria-current="page"{% endif %}>Publication</a>
+        <a href="{{ '/writing/' | relative_url }}"{% if page.section == 'writing' %} aria-current="{% if page.url == '/writing/' %}page{% else %}location{% endif %}"{% endif %}>Posts</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap{% if page.layout == 'post' %} post-wrap{% endif %}" tabindex="-1">
+    {{ content }}
+  </main>
+  <footer class="wrap site-footer">{{ site.data.profile.name | default: site.title | escape }}</footer>
+</body>
+</html>
