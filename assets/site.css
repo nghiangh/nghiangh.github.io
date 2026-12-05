@@ -130,7 +130,27 @@ p { margin: .6rem 0 0; }
 .prose p, .prose li { text-align: justify; }
 .prose h2 { margin-top: 1.8rem; }
 .prose li + li { margin-top: .4rem; }
-.prose pre { overflow-x: auto; padding: 1rem; background: var(--wash); border: 1px solid var(--line); }
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: #202020;
+  line-height: 1.55;
+}
+
+.prose pre code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .9rem;
+}
+
+.prose .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nb, .ow) { color: #0000ff; }
+.prose .highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss) { color: #a31515; }
+.prose .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) { color: #098658; }
+.prose .highlight :is(.c, .c1, .cm, .cp, .cpf, .cs) { color: #008000; }
+.prose .highlight :is(.nf, .fm) { color: #795e26; }
+.prose .highlight .nc { color: #267f99; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { padding: .5rem; border: 1px solid var(--line); }
 .prose img { max-width: 100%; height: auto; }

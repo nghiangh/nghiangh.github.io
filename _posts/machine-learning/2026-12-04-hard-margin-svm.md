@@ -1,6 +1,7 @@
 ---
 title: Support Vector Machine
 slug: svm
+order: 40
 topics: [machine-learning]
 lang: en
 math: true

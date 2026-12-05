@@ -9,6 +9,10 @@ Website Jekyll cho GitHub Pages với hồ sơ, hướng nghiên cứu và các 
 - Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Các thư mục hiện có là `probability`, `statistics`, `machine-learning` và `computational-linguistics`. Điền `title`, `slug` duy nhất, `summary` và `topics` trong front matter. Danh sách chuyên mục lấy từ `_data/topics.yml`. Nếu một bài thuộc nhiều chuyên mục, lưu tệp trong thư mục của chủ đề chính và liệt kê các topic trong `topics`. Giữ `slug` để URL của bài giữ nguyên.
 - Giao diện dùng tiếng Anh. Đặt `lang: vi` cho bài tiếng Việt.
 
+## Thứ tự bài viết
+
+Thêm `order: 10` vào front matter để đặt vị trí của bài trong chuyên mục. Số nhỏ hơn hiện trước. Có thể dùng `10`, `20`, `30` để dễ chèn bài ở giữa. Các bài không có `order` xuất hiện sau, theo ngày đăng mới nhất trước.
+
 ## Công thức LaTeX
 
 Đặt `math: true` trong front matter của bài. Dùng `$$x_i \in E$$` cho công thức trong dòng. Với công thức riêng một dòng, đặt hai dấu phân cách `$$` trên hai dòng riêng và chừa một dòng trống trước và sau khối.

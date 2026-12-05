@@ -1,6 +1,7 @@
 ---
 title: Soft-Margin SVM
 slug: soft-margin-svm
+order: 50
 topics: [machine-learning]
 lang: en
 math: true

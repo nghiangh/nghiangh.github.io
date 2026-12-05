@@ -8,6 +8,9 @@ layout: default
   {% endfor %}
 </nav>
 {% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
+{% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
+{% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
+{% assign posts = ordered_posts | concat: unordered_posts %}
 <section aria-label="Articles">
   {% include post-list.html posts=posts %}
 </section>

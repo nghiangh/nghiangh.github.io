@@ -1,6 +1,7 @@
 ---
 title: Softmax Regression
 slug: softmax-regression
+order: 30
 topics: [machine-learning]
 lang: en
 math: true

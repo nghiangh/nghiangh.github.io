@@ -1,6 +1,7 @@
 ---
 title: Linear Regression
 slug: linear-regression
+order: 10
 topics: [machine-learning]
 lang: en
 math: true

@@ -1,6 +1,7 @@
 ---
 title: Logistic Regression
 slug: logistic-regression
+order: 20
 topics: [machine-learning]
 lang: en
 math: true
