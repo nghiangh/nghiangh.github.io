@@ -42,7 +42,7 @@
   url: https://link.springer.com/chapter/10.1007/978-3-032-09318-9_16
 
 - title: "ViConsFormer: Constituting Meaningful Phrases of Scene Texts using Transformer-based Method in Vietnamese Text-based Visual Question Answering"
-  author: Nghia Nguyen, Tho Quan, Ngan Luu-Thuy Nguyen
+  author: Nghia Hieu Nguyen, Tho Thanh Quan, Ngan Luu-Thuy Nguyen
   venue: Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation (PACLIC)
   year: 2024
   url: https://aclanthology.org/2024.paclic-1.75
@@ -82,6 +82,54 @@
   venue: Proceeding of the 2026 International Conference on Natural Language Generation
   year: 2026
   url: https://2026.inlgmeeting.org/static/proceedings/long/watermarked_pdfs/18.pdf
+
+- title: "UIT-OpenViIC: An open-domain benchmark for evaluating image captioning in Vietnamese"
+  author: Doanh Cao Bui, Nghia Hieu Nguyen, Khang Nguyen
+  venue: "Signal Processing: Image Communication"
+  year: 2026
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0923596525001766
+
+- title: "PAT: Parallel Attention Transformer for Visual Question Answering in Vietnamese"
+  author: Nghia Hieu Nguyen, Kiet Van Nguyen
+  venue: 2023 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)
+  year: 2023
+  url: https://ieeexplore.ieee.org/abstract/document/10288833
+
+- title: "UIT-HWDB: Using Transferring Method to Construct A Novel Benchmark for Evaluating Unconstrained Handwriting Image Recognition in Vietnamese"
+  author: Nghia Hieu Nguyen, Duong T.D. Vo, Kiet Van Nguyen
+  venue: 2022 RIVF International Conference on Computing and Communication Technologies (RIVF)
+  year: 2022
+  url: https://ieeexplore.ieee.org/abstract/document/10013898
+
+- title: "MAT: Effective Link Prediction via Mutual Attention Transformer"
+  author: Quan Van Nguyen, Huy Quang Pham, Dan Quang Tran, Thang Kien-Bao Nguyen, Nghia Hieu Nguyen
+  venue: 2023 IEEE 10th International Conference on Data Science and Advanced Analytics (DSAA)
+  year: 2023
+  url: https://ieeexplore.ieee.org/abstract/document/10302519
+
+- title: "A Benchmark Dataset and Evaluation Framework for Vietnamese Large Language Models in Customer Support"
+  author: Long S. T. Nguyen, Truong P. Hua, Thanh M. Nguyen, Toan Q. Pham, Nam K. Ngo, An X. Nguyen, Nghi D. M. Pham, Nghia Hieu Nguyen, Tho T. Quan
+  venue: Advances in Computational Collective Intelligence. ICCCI 2025. Communications in Computer and Information Science.
+  year: 2025
+  url: https://link.springer.com/chapter/10.1007/978-3-032-10202-7_33
+
+- title: "ViASR: A novel benchmark dataset and methods for Vietnamese automatic speech recognition"
+  author: Binh Nguyen, Son Huynh, Quoc Khanh Tran, An Le Tran-Hoai, Trong An Nguyen, Nguyen Tung Doan Tran, Thuy An Phan Thi, Le Thanh Nguyen, Hieu Nghia Nguyen, Dang Huynh
+  venue: Proceedings of the 37th Pacific Asia Conference on Language, Information and Computation (PACLIC)
+  year: 2023
+  url: https://aclanthology.org/2023.paclic-1.38/
+
+- title: "Vi-DRSNet: A Novel Hybrid Model for Vietnamese Image Captioning in Healthcare Domain"
+  author: Doanh C. Bui, Nghia Hieu Nguyen, Nguyen D. Vo, Uyen Han Thuy Thai, Khang Nguyen
+  venue: 2022 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)
+  year: 2022
+  url: https://ieeexplore.ieee.org/abstract/document/9924781
+
+- title: "Direct Image-to-Modern Vietnamese Translation of Han-Nom Manuscripts via Multimodal RLHF Preference Alignment"
+  author: Thi Kim Trang Vo, Nghia Hieu Nguyen, Ha Minh Tan
+  venue: 2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)
+  year: 2026
+  url: https://arxiv.org/abs/2607.11434
 
 
 

@@ -100,6 +100,7 @@ p { margin: .6rem 0 0; }
 }
 
 .research-list p, .post-list p { color: var(--muted); }
+.publication-profile-author { text-decoration: underline; text-underline-offset: .18em; }
 .research-list li > a { display: inline-block; margin-top: .5rem; }
 .post-list li { padding-block: 1rem; }
 .post-list li:first-child { padding-top: 0; }

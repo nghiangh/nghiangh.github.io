@@ -34,16 +34,5 @@
   venue: ArXiv
   year: 2026
   url: https://arxiv.org/abs/2605.24451
-  
-- title: "ViPhoVQA: Toward a Phonemic-Based Method for Mitigating Rare and Out-of-Vocab Words in Vietnamese Text-Based Visual Question Answering"
-  author: Nghia Hieu Nguyen, Duc-Vu Nguyen, Huy Quoc To, Dien Dinh, Tho Thanh Quan, Ngan Luu-Thuy Nguyen
-  venue: Computational Collective Intelligence. ICCCI 2025. Lecture Notes in Computer Science. Springer.
-  year: 2025
-  url: https://link.springer.com/chapter/10.1007/978-3-032-09318-9_16
 
-- title: "ViConsFormer: Constituting Meaningful Phrases of Scene Texts using Transformer-based Method in Vietnamese Text-based Visual Question Answering"
-  author: Nghia Nguyen, Tho Quan, Ngan Luu-Thuy Nguyen
-  venue: Proceedings of the 38th Pacific Asia Conference on Language, Information and Computation (PACLIC)
-  year: 2024
-  url: https://aclanthology.org/2024.paclic-1.75
 

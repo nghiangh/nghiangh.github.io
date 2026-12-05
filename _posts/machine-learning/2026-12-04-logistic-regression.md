@@ -155,3 +155,151 @@ The above formula is called the **Logistic Regression** model.
 </div>
 
 In conclusion, with the assumption of Gaussian distribution of the likelihood probability $$P(x \mid C_i)$$ of the class $$C_i$$, then we have the Logistic Regression for the posterior distribution of that class.
+
+## Training the Logistic Regression model using the Gradient Descent method
+
+We first determine the partial derivative w.r.t. $$w$$ of the Logistic Regression. Recall that the Cross-Entropy is given as follow:
+
+$$
+    L(X, Y, \hat{Y}, w) = -\frac{1}{N}\sum_{n=1}^N \left[ (1-y_n) \ln(1-\hat{y}_n) + y_n \ln(\hat{y}_n) \right]
+$$
+
+For the ease of computation, we rewrite the Logistic Regression model as:
+
+$$
+    y = \frac{1}{1 + \exp(-z)}
+$$
+
+$$
+    z = w^T x + b
+$$
+
+Applying the chain rule, we have:
+
+$$
+    \frac{\delta L}{\delta w} = \frac{\delta L}{\delta \hat{y}} \frac{\delta \hat{y}}{\delta z} \frac{\delta z }{\delta w}
+$$
+
+For each term, we have:
+
+$$
+    \frac{\delta L}{\delta \hat{y}} = \frac{1-y}{1-\hat{y}} - \frac{y}{\hat{y}}
+$$
+
+$$
+\begin{aligned}
+\frac{\delta \hat{y}}{\delta z}
+&= \frac{\delta}{\delta z} \frac{1}{1 + \exp(-z)}\\
+&= -\frac{\nabla_z (1 + \exp(-z))}{(1 + \exp(-z))^2}\\
+&= \frac{\exp(-z)}{(1 + \exp(-z))^2}
+\end{aligned}
+$$
+
+$$
+    \frac{\delta z}{\delta w} = x
+$$
+
+Notice that the form of
+
+$$
+    \frac{\delta \hat{y}}{\delta w} = \frac{1}{(1+\exp(-z))^2} = \frac{1}{1 + \exp(-z)}\frac{\exp(-z)}{1 + \exp(-z)}
+$$
+
+We can see that
+
+$$
+    \sigma(z) = \frac{1}{1 + \exp(-z)} \Rightarrow 1 - \sigma(z) = \frac{\exp(-z)}{1 + \exp(-z)}
+$$
+
+then
+
+$$
+    \frac{\delta \hat{y}}{\delta z} = \sigma(z)(1 - \sigma(z)) = \hat{y}(1 - \hat{y})
+$$
+
+Putting all together, we have:
+
+$$
+\begin{aligned}
+    \frac{\delta L}{\delta w} & = \left(\frac{1 - y}{1 - \hat{y}} - \frac{y}{\hat{y}}\right) \hat{y}(1 - \hat{y}) x \\
+    & = \frac{(1-y)\hat{y} - y(1 - \hat{y})}{\hat{y}(1 - \hat{y})} \hat{y}(1 - \hat{y}) x \\
+    & = \left[(1-y)\hat{y} - y(1 - \hat{y})\right] x \\
+    & = (\hat{y} - y) x
+\end{aligned}
+$$
+
+### Partial derivative with respect to the intercept
+
+For the $$n$$-th observation, write the score as $$z_n=w^\top x_n+b$$ and the predicted probability as $$\hat{y}_n=\sigma(z_n)$$. Its binary cross-entropy loss is
+
+$$
+\ell_n=-\left[y_n\ln(\hat{y}_n)
+              +(1-y_n)\ln(1-\hat{y}_n)\right].
+$$
+
+When differentiating with respect to $$b$$, hold $$w$$, $$x_n$$, and $$y_n$$ fixed. The intercept changes the loss through $$z_n$$ and then $$\hat{y}_n$$. The chain rule gives
+
+$$
+\frac{\partial\ell_n}{\partial b}
+=\frac{\partial\ell_n}{\partial\hat{y}_n}
+ \frac{\partial\hat{y}_n}{\partial z_n}
+ \frac{\partial z_n}{\partial b}.
+$$
+
+**1. Differentiate the loss with respect to the predicted probability.** In the second logarithm, differentiating $$1-\hat{y}_n$$ introduces a factor of $$-1$$:
+
+$$
+\begin{aligned}
+\frac{\partial\ell_n}{\partial\hat{y}_n}
+&=-y_n\frac{1}{\hat{y}_n}
+  -(1-y_n)\frac{-1}{1-\hat{y}_n}\\
+&=\frac{1-y_n}{1-\hat{y}_n}
+  -\frac{y_n}{\hat{y}_n}.
+\end{aligned}
+$$
+
+**2. Differentiate the sigmoid with respect to the score.** Since $$\hat{y}_n=(1+\exp(-z_n))^{-1}$$,
+
+$$
+\begin{aligned}
+\frac{\partial\hat{y}_n}{\partial z_n}
+&=-(1+\exp(-z_n))^{-2}\bigl(-\exp(-z_n)\bigr)\\
+&=\frac{1}{1+\exp(-z_n)}
+  \cdot\frac{\exp(-z_n)}{1+\exp(-z_n)}\\
+&=\hat{y}_n(1-\hat{y}_n).
+\end{aligned}
+$$
+
+**3. Differentiate the score with respect to the intercept.** The feature term $$w^\top x_n$$ is constant in $$b$$, so
+
+$$
+\frac{\partial z_n}{\partial b}
+=\frac{\partial}{\partial b}(w^\top x_n+b)=0+1=1.
+$$
+
+Substituting these three derivatives and simplifying gives
+
+$$
+\begin{aligned}
+\frac{\partial\ell_n}{\partial b}
+&=\left(
+  \frac{1-y_n}{1-\hat{y}_n}
+  -\frac{y_n}{\hat{y}_n}
+  \right)\hat{y}_n(1-\hat{y}_n)\cdot 1\\
+&=(1-y_n)\hat{y}_n-y_n(1-\hat{y}_n)\\
+&=\hat{y}_n-y_n\hat{y}_n-y_n+y_n\hat{y}_n\\
+&=\hat{y}_n-y_n.
+\end{aligned}
+$$
+
+The same intercept $$b$$ appears in every score. Since the full loss is the average $$L=\frac{1}{N}\sum_{n=1}^N\ell_n$$, its partial derivative is the average of the sample derivatives:
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial b}
+&=\frac{1}{N}\sum_{n=1}^N\frac{\partial\ell_n}{\partial b}\\
+&=\frac{1}{N}\sum_{n=1}^N(\hat{y}_n-y_n).
+\end{aligned}
+$$
+
+A positive derivative means that the average predicted probability exceeds the average label. A gradient descent step then decreases $$b$$, which decreases every score and therefore every predicted probability.

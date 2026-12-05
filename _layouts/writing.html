@@ -3,15 +3,11 @@ layout: default
 ---
 <header class="page-heading"><h1>{{ page.title | escape }}</h1></header>
 <nav class="filters" aria-label="Filter by topic">
-  <a href="{{ '/writing/' | relative_url }}"{% unless page.topic %} aria-current="page"{% endunless %}>All topics</a>
   {% for topic in site.data.topics %}
     <a href="{{ '/writing/' | append: topic[0] | append: '/' | relative_url }}"{% if page.topic == topic[0] %} aria-current="page"{% endif %}>{{ topic[1] | escape }}</a>
   {% endfor %}
 </nav>
-{% assign posts = site.posts %}
-{% if page.topic %}
-  {% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
-{% endif %}
+{% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
 <section aria-label="Articles">
   {% include post-list.html posts=posts %}
 </section>
