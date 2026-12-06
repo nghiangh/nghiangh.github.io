@@ -12,4 +12,4 @@ math: true
   <figcaption>A statistical learning workflow illustrated with regression. Fit a model to the training data, then compare its predictions with held-out observations. Dashed segments show prediction errors.</figcaption>
 </figure>
 
-This series collects my lecture notes and implementations I prepared for the Statistical Machine Learning class. This class is open every 3rd semester of Data Science major at the University of Information Technology, Vietnam National University, Ho Chi Minh city, Viet Nam.
+This series collects my lecture notes and implementations I prepared for the Statistical Machine Learning (DS102) class. This class is opened every 3rd semester of Data Science major at the University of Information Technology, Vietnam National University, Ho Chi Minh city, Viet Nam.
