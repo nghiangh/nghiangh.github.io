@@ -5,6 +5,7 @@ order: 35
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 This section is provided for the fundamental theories of finding the optimal points in Support Vector Machine and Principle Components Analysis, which will be given in the following posts. However, this is just a brief introduction. Please refer to posts in Convex Optimization for in-depth discussion and analysis.

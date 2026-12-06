@@ -5,6 +5,7 @@ topics: [probability]
 order: 10
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 A metric assigns a distance to each pair of points. The points can be real numbers, vectors, functions, or vertices of a graph. We start with the distance axioms and use them to define open sets, convergence, and compactness. Throughout, $$\mathbb N=\{1,2,\ldots\}$$.
@@ -1202,4 +1203,4 @@ The **discrete metric** on $$E$$ is $$d(x,y)=0$$ when $$x=y$$ and $$d(x,y)=1$$ o
 
 More generally, suppose a metric satisfies $$d(x,y)\ge c>0$$ for all distinct $$x,y$$. Then $$B(x,c)=\{x\}$$ because the inequality defining an open ball is strict. Each singleton is open, and every subset is a union of singletons and hence open. Its complement is open too, so every subset is also closed. This is the **discrete topology**. In particular, on a countable sample space with the discrete metric every subset is Borel measurable because the Borel sigma-algebra contains every open set. -->
 
-</details>
+<!-- </details> -->

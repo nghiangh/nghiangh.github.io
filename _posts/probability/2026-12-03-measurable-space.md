@@ -5,6 +5,7 @@ topics: [probability]
 order: 30
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 A sample space $$\Omega$$ describes the possible outcomes of an experiment. To assign probabilities, we also specify which questions about an outcome count as events. For two coin tosses, we might record the entire ordered outcome, or record only the number of heads. In the second case, the outcomes $$HT$$ and $$TH$$ must be treated alike, since they give the same observation. A $$\sigma$$-algebra formalizes the events that can be distinguished at a given level of information.

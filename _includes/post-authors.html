@@ -1,0 +1,14 @@
+{%- if include.authors and include.authors != empty -%}
+  <span class="byline">By {% for author_id in include.authors -%}
+    {%- assign author = site.data.contributors[author_id] -%}
+    {%- if author.use_site_profile -%}
+      {%- assign author = site.data.profile -%}
+    {%- endif -%}
+    {%- if author.name and author.name != empty -%}
+      <a rel="author" href="{{ '/contributors/' | relative_url }}#{{ author_id | escape }}">{{ author.name | escape }}</a>
+    {%- else -%}
+      {{ author_id | escape }}
+    {%- endif -%}
+    {%- unless forloop.last %}, {% endunless -%}
+  {%- endfor %}</span>
+{%- endif -%}

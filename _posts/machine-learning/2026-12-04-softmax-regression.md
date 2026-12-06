@@ -5,6 +5,7 @@ order: 30
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 Given a dataset $$D = (X, C)$$ where $$C = \{C_1, C_2, ..., C_k\}$$ is the set of all classes, the classification task requires us to classify correctly any input $$x_i \in \mathbb{R}^K$$ to its respective class $$c \in C$$.

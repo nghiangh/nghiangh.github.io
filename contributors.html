@@ -1,0 +1,56 @@
+---
+layout: default
+title: Contributors
+section: contributors
+permalink: /contributors/
+---
+<header class="page-heading"><h1>{{ page.title | escape }}</h1></header>
+<ul class="contributor-list">
+  {% for entry in site.data.contributors %}
+    {% assign contributor = entry[1] %}
+    {% if contributor.use_site_profile %}{% assign contributor = site.data.profile %}{% endif %}
+    {% assign scholar = contributor.google_scholar | default: '' | strip %}
+    {% assign portrait = contributor.portrait | default: '' | strip %}
+    {% assign avatar_url = '' %}
+    {% if portrait != empty %}
+      {% assign avatar_url = portrait | relative_url %}
+    {% else %}
+      {% assign scholar_url = scholar | split: '?' %}
+      {% if scholar_url[0] == 'https://scholar.google.com/citations' %}
+        {% assign scholar_params = scholar_url[1] | split: '#' | first | split: '&' %}
+        {% for param in scholar_params %}
+          {% assign pair = param | split: '=' %}
+          {% if pair[0] == 'user' and pair[1] and pair[1] != empty %}
+            {% assign scholar_id = pair[1] | url_encode %}
+            {% assign avatar_url = 'https://scholar.googleusercontent.com/citations?view_op=view_photo&user=' | append: scholar_id %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endif %}
+    <li id="{{ entry[0] | escape }}">
+      <div class="contributor-avatar" aria-hidden="true">
+        {{ contributor.name | strip | slice: 0, 1 | upcase | escape }}
+        {% if avatar_url != empty %}
+          <img class="contributor-portrait" src="{{ avatar_url | escape }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+        {% endif %}
+      </div>
+      <div>
+        <h2>{{ contributor.name | escape }}</h2>
+        {% assign details = contributor.role | append: '' %}
+        {% if contributor.affiliation and contributor.affiliation != empty %}
+          {% if details != empty %}{% assign details = details | append: ' · ' %}{% endif %}
+          {% assign details = details | append: contributor.affiliation %}
+        {% endif %}
+        {% if details != empty %}<p class="affiliation">{{ details | escape }}</p>{% endif %}
+        {% assign website = contributor.website | default: '' | strip %}
+        {% if website != empty or scholar != empty %}
+          <ul class="contacts" aria-label="Profile links">
+            {% if website != empty %}<li><a href="{{ website | escape }}">Website</a></li>{% endif %}
+            {% if scholar != empty %}<li><a href="{{ scholar | escape }}">Google Scholar</a></li>{% endif %}
+          </ul>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

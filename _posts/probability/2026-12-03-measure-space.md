@@ -5,6 +5,7 @@ topics: [probability]
 order: 40
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 In [Measurable Space]({{ '/writing/measurable-space/' | relative_url }}), a pair $$(E,\mathcal F)$$ specifies the sets we can treat as events. A **measure** adds a numerical size to each of those sets. Depending on the model, the size may describe a count, a length, or a probability. The defining requirement is that sizes add when a set is split into countably many disjoint pieces.

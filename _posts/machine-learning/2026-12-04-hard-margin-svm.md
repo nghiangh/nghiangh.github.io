@@ -5,6 +5,7 @@ order: 40
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 ## Formation

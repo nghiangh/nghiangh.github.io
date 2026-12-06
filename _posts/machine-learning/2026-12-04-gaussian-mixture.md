@@ -5,6 +5,7 @@ order: 70
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 Previous methods mainly inspired by a single Gaussian distribution which is not comprehensive to describe the characteristics of real data. For instance, let consider the following example where the distribution of data is given by the combination of multiple Gaussian distributions (the read line is the data distribution while the blue ones are single Gaussian distribution).

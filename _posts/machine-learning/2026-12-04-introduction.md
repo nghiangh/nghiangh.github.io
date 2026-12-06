@@ -5,6 +5,7 @@ order: 0
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 <figure class="article-figure">

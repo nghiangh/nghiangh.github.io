@@ -5,6 +5,7 @@ topics: [probability]
 order: 20
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 In [Metric Space]({{ '/writing/metric-space/' | relative_url }}), open balls tell us which sets are open. Once those sets are known, we can describe closures, limits, and continuity without the need of defining a metric. Therefore resulting definitions apply to metric spaces and to spaces whose open sets cannot be obtained from any metric.

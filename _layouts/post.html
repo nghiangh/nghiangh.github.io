@@ -6,6 +6,7 @@ layout: default
     <div class="meta">
       {% include topics.html topics=page.topics %}
       <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %b %Y' }}</time>
+      {% include post-authors.html authors=page.authors %}
       {% if page.sample %}<span>Sample article</span>{% endif %}
     </div>
     <h1 lang="{{ page.lang | default: site.lang | escape }}">{{ page.title | escape }}</h1>

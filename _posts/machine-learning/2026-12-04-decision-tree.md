@@ -5,6 +5,7 @@ order: 80
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 A decision tree predicts by routing an input through a series of tests. At each internal node, a binary split checks one feature. At a leaf, the tree returns a class or a numerical prediction. We will build a tree using the greedy splitting procedure of **classification and regression trees (CART)**.

@@ -13,3 +13,4 @@ defaults:
     values:
       layout: post
       section: writing
+      authors: [nghia-hieu-nguyen]

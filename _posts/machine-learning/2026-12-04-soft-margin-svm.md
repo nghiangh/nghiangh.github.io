@@ -5,6 +5,7 @@ order: 50
 topics: [machine-learning]
 lang: en
 math: true
+authors: [nghia-hieu-nguyen]
 ---
 
 ## Overlapping class distribution

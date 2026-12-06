@@ -9,6 +9,14 @@ Website Jekyll cho GitHub Pages với hồ sơ, hướng nghiên cứu và các 
 - Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Các thư mục hiện có là `probability`, `statistics`, `machine-learning` và `computational-linguistics`. Điền `title`, `slug` duy nhất, `summary` và `topics` trong front matter. Danh sách chuyên mục lấy từ `_data/topics.yml`. Nếu một bài thuộc nhiều chuyên mục, lưu tệp trong thư mục của chủ đề chính và liệt kê các topic trong `topics`. Giữ `slug` để URL của bài giữ nguyên.
 - Giao diện dùng tiếng Anh. Đặt `lang: vi` cho bài tiếng Việt.
 
+## Tác giả bài viết
+
+Thêm hồ sơ vào `_data/contributors.yml`. Mỗi hồ sơ dùng một mã dạng `ten-tac-gia` và có trường `name`. Có thể thêm `role`, `affiliation`, `portrait` (đường dẫn trong `assets`), `website` và `google_scholar` (URL đầy đủ đến hồ sơ Google Scholar).
+
+Nếu thiếu `portrait`, trang Contributors thử tải ảnh từ hồ sơ công khai có URL `https://scholar.google.com/citations?user=...`. Khi ảnh không tải được hoặc chưa có hồ sơ Google Scholar, trang hiển thị chữ cái đầu của tên.
+
+Trong front matter của bài, điền `authors: [ten-tac-gia]` hoặc `authors: [ten-tac-gia, dong-tac-gia]` theo thứ tự muốn hiển thị. Bài không khai báo `authors` dùng hồ sơ mặc định của Nghia Hieu Nguyen từ `_data/profile.yml`.
+
 ## Thứ tự bài viết
 
 Thêm `order: 10` vào front matter để đặt vị trí của bài trong chuyên mục. Số nhỏ hơn hiện trước. Có thể dùng `10`, `20`, `30` để dễ chèn bài ở giữa. Các bài không có `order` xuất hiện sau, theo ngày đăng mới nhất trước.
