@@ -55,8 +55,12 @@ rbenv exec bundle install
 rbenv exec bundle exec jekyll serve
 ```
 
-Mở `http://localhost:4000/nghiangh.uit.github.io/`.
+Mở `http://localhost:4000/`.
 
 ## GitHub Pages
 
 Sau khi đưa các tệp lên `main`, vào **Settings → Pages → Build and deployment**, chọn **Deploy from a branch**, rồi chọn **main** và **/(root)**. Với remote hiện tại, URL dự kiến là `https://nghiangh.github.io/nghiangh.uit.github.io/`. Nếu chuyển sang repository `nghiangh.github.io`, đặt `baseurl: ""` trong `_config.yml`.
+
+## AI Ethical Statement
+
+Most of this blog was built with the help of Codex, except for the writing itself. All the articles are written by me - AI is only used to tidy up the formatting or check code and formula syntax.

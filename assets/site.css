@@ -83,7 +83,7 @@ p { margin: .6rem 0 0; }
 
 .affiliation { max-width: 52ch; color: var(--muted); }
 .intro { max-width: 62ch; color: var(--muted); font-size: 1.125rem; }
-.hero .intro { color: var(--ink); }
+.hero .intro { color: var(--ink); text-align: justify; }
 .contacts { list-style: none; padding: 0; margin: 1.1rem 0 0; }
 
 .home-section {
