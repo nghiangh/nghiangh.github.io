@@ -205,6 +205,11 @@ In the usual real topology, $$A=(0,1]$$ has $$\operatorname{int}(A)=(0,1)$$, $$\
 
 Let $$A\subseteq E$$, and let $$\mathcal N(x)$$ denote the family of neighborhoods of $$x$$ in $$E$$.
 
+<figure class="article-figure">
+  <img src="{{ '/assets/topo-space-isolated-point.png' | relative_url }}" alt="An open blue unit disk is separated from the point p. A small orange open disk around p intersects the set only at p." width="1440" height="630">
+  <figcaption>The orange neighborhood of \(p\) meets \(A\) only at \(p\), so \(p\) is isolated.</figcaption>
+</figure>
+
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Isolated point)</p>
@@ -218,6 +223,11 @@ x\in A\ \land\ \exists N\in\mathcal N(x),\ N\cap A=\{x\}.
 $$
 
 </div>
+
+<figure class="article-figure">
+  <img src="{{ '/assets/topo-space-accumulation-point.png' | relative_url }}" alt="Three nested circular neighborhoods are centered at x on the boundary of the open blue disk. Each neighborhood includes an orange point inside the disk distinct from x." width="1440" height="630">
+  <figcaption>Every neighborhood of \(x=(1,0)\) meets the interior of the disk. The orange points illustrate how a smaller neighborhood still contains a point of \(A\) distinct from \(x\).</figcaption>
+</figure>
 
 <div class="math-statement" markdown="block">
 
@@ -238,6 +248,11 @@ x\in A'\quad\Longleftrightarrow\quad x\in\overline{A\setminus\{x\}}.
 $$
 
 </div>
+
+<figure class="article-figure">
+  <img src="{{ '/assets/topo-space-adherent-points.png' | relative_url }}" alt="The left panel shows the open disk and p. The right panel shows the closed disk and p, adding the circular boundary to the set of adherent points." width="1440" height="630">
+  <figcaption>The adherent points form the closure \(\overline{A}=\bar B(0,1)\cup\{p\}\). The solid outline includes the boundary, and the isolated point \(p\) remains in the closure.</figcaption>
+</figure>
 
 <div class="math-statement" markdown="block">
 
