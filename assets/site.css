@@ -163,6 +163,7 @@ p { margin: .6rem 0 0; }
 .article .page-heading .meta { margin-bottom: 1rem; }
 .prose p, .prose li { text-align: justify; }
 .prose h2 { margin-top: 1.8rem; }
+.prose h3 { margin-block: 1.5rem .85rem; }
 .prose li + li { margin-top: .4rem; }
 .prose pre {
   overflow-x: auto;
