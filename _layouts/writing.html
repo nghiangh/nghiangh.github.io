@@ -2,15 +2,17 @@
 layout: default
 ---
 <header class="page-heading"><h1>{{ page.title | escape }}</h1></header>
-<nav class="filters" aria-label="Filter by topic">
+<nav class="filters" aria-label="Post topics">
   {% for topic in site.data.topics %}
     <a href="{{ '/writing/' | append: topic[0] | append: '/' | relative_url }}"{% if page.topic == topic[0] %} aria-current="page"{% endif %}>{{ topic[1] | escape }}</a>
   {% endfor %}
 </nav>
-{% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
-{% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
-{% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
-{% assign posts = ordered_posts | concat: unordered_posts %}
-<section aria-label="Articles">
-  {% include post-list.html posts=posts %}
-</section>
+{% if page.topic %}
+  {% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
+  {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
+  {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
+  {% assign posts = ordered_posts | concat: unordered_posts %}
+  <section aria-label="Articles">
+    {% include post-list.html posts=posts %}
+  </section>
+{% endif %}
