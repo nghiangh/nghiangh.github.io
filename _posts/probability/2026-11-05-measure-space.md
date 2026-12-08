@@ -1,5 +1,5 @@
 ---
-title: Measure Space
+title: Foundation - Measure Space
 slug: measure-space
 topics: [probability]
 order: 40

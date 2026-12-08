@@ -1,5 +1,5 @@
 ---
-title: Positive Measure
+title: Foundation - Positive Measure
 slug: positive-measure
 topics: [probability]
 order: 50

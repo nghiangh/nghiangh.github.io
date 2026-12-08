@@ -1,5 +1,5 @@
 ---
-title: Metric Space
+title: Foundation - Metric Space
 slug: metric-space
 topics: [probability]
 order: 10

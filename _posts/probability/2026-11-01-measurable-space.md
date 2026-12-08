@@ -1,5 +1,5 @@
 ---
-title: Measurable Space
+title: Foundation - Measurable Space
 slug: measurable-space
 topics: [probability]
 order: 30

@@ -1,5 +1,5 @@
 ---
-title: Topological Space
+title: Foundation - Topological Space
 slug: topo-space
 topics: [probability]
 order: 20
