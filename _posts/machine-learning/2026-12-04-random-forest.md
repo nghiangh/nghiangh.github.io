@@ -136,3 +136,12 @@ $$
 $$
 
 For classification, use the same restricted set of trees to vote, then average the misclassification indicators over $$I$$. If no point has an OOB prediction, an OOB score is undefined. [Breiman, Random Forests (2001), Section 3.1](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=8)
+
+## References
+
+- Breiman, L. (2001). [Random Forests](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf).
+
+### Further reading in machine learning
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

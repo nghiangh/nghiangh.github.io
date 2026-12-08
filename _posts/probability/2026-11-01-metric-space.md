@@ -1204,3 +1204,8 @@ The **discrete metric** on $$E$$ is $$d(x,y)=0$$ when $$x=y$$ and $$d(x,y)=1$$ o
 More generally, suppose a metric satisfies $$d(x,y)\ge c>0$$ for all distinct $$x,y$$. Then $$B(x,c)=\{x\}$$ because the inequality defining an open ball is strict. Each singleton is open, and every subset is a union of singletons and hence open. Its complement is open too, so every subset is also closed. This is the **discrete topology**. In particular, on a countable sample space with the discrete metric every subset is Borel measurable because the Borel sigma-algebra contains every open set. -->
 
 <!-- </details> -->
+
+## References
+
+- Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
+- Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.

@@ -291,3 +291,8 @@ $$
 $$
 
 The probabilities and loss are therefore independent of the shared scalar, giving $$\partial L/\partial b=0$$.
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

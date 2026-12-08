@@ -776,3 +776,8 @@ $$
 </details>
 
 An algebra is a $$\pi$$-system. Applying this theorem with $$\mathcal P=\mathcal A$$ proves the uniqueness clause in the extension theorem. The finite-mass cover is the condition of **$$\sigma$$-finiteness on the original algebra**. It lets us localize the proof where differences of masses are defined.
+
+## References
+
+- Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
+- Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.

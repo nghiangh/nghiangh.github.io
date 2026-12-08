@@ -687,3 +687,8 @@ $$
 in agreement with continuity from below, which gives $$\mu(\mathbb Z)=\lim_n(2n+1)=\infty$$.
 
 </details>
+
+## References
+
+- Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
+- Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.

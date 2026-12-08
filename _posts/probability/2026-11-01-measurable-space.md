@@ -743,3 +743,8 @@ If $$f(x)<a$$, choose a rational $$q$$ with $$f(x)<q<a$$. Convergence guarantees
 Every set on the right is constructed by countable operations from measurable threshold sets. Therefore $$\{f<a\}$$ is measurable. Since the open left rays generate $$\mathcal B(\mathbb R)$$, the generator test gives measurability of $$f$$.
 
 </details>
+
+## References
+
+- Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
+- Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.

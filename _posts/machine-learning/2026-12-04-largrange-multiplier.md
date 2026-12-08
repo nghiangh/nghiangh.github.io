@@ -78,3 +78,8 @@ L(x, \lambda) = f(x) - \lambda g(x)
 $$
 
 with respect to $$x$$, and again $$\lambda \ge 0$$.
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

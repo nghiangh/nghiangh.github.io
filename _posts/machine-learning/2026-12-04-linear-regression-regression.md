@@ -276,3 +276,8 @@ $$
 where $$\text{const}$$ indicates terms that are not relevant to the $$\beta$$ parameter.
 
 **This implies that minimizing objective function $$E(X, T, \beta)$$ using the regularization term $$\beta^T\beta$$ is equavalent to Maximizing a Posterion with the assumption of Gaussian distribution of the likelihood and prior distribution.**
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

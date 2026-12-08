@@ -301,3 +301,8 @@ b^{new} = b_2
 $$
 
 Otherwise, $$b^{new} = \frac{1}{2}(b_1 + b_2)$$.
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

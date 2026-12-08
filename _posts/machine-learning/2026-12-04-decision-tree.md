@@ -177,3 +177,8 @@ For feature values $$(1,2,3,4)$$ and responses $$(1,3,7,9)$$, the threshold $$2.
 4. To predict for a new input, apply the tests from the root to a leaf and return the leaf's prediction.
 
 Each split is chosen using the data at one node. This local optimization gives a greedy tree and does not establish that the resulting tree minimizes the training objective over all possible tree structures.
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.

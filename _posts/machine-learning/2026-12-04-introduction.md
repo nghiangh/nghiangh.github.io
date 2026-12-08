@@ -14,3 +14,8 @@ authors: [nghia-hieu-nguyen]
 </figure>
 
 This series collects my lecture notes and implementations I prepared for the Statistical Machine Learning (DS102) class. This class is opened every 3rd semester of Data Science major at the University of Information Technology, Vietnam National University, Ho Chi Minh city, Viet Nam.
+
+## References
+
+- Bishop, C. M. (2006). [*Pattern Recognition and Machine Learning*](https://link.springer.com/book/9780387310732). Springer.
+- Murphy, K. P. (2023). [*Probabilistic Machine Learning: Advanced Topics*](https://probml.github.io/pml-book/book2.html). MIT Press.
