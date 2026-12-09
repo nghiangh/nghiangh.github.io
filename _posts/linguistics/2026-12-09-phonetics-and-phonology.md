@@ -9,7 +9,7 @@ authors: [nghia-hieu-nguyen]
 
 A written letter can represent several sounds. The English letter ⟨a⟩, for example, represents different vowels in *cat* and *cake*. To describe speech, we distinguish the spelling from the sound a speaker produces and from the category that the sound represents in the language.
 
-## What phonetics and phonology study
+## Phonetics and phonology
 
 **Phonetics** studies the physical aspects of speech sounds. Its three main branches follow speech from the speaker to the listener.
 
@@ -21,13 +21,15 @@ A written letter can represent several sounds. The English letter ⟨a⟩, for e
 | Acoustic phonetics | What do the waveform and spectrum reveal about [s]? |
 | Auditory phonetics | Which cues help a listener distinguish [s] from [ʃ]? |
 
+Within phonology, **segmental phonology** examines vowels and consonants and the contrasts they make. **Phonotactics and syllable phonology** examine how segments can combine. **Prosodic phonology** examines patterns such as stress, lexical tone, and intonation. These areas can overlap. For instance, a language may restrict which tones occur with certain final consonants.
+
 ## How speech is produced
 
 ### The organs of articulation
 
 <figure class="article-figure">
   <img src="{{ '/assets/phonetics-articulators.jpeg' | relative_url }}" width="472" height="500" alt="Side view of the vocal tract labeling the lips, teeth, tongue, alveolar ridge, hard palate, velum, uvula, oral and nasal cavities, pharynx, epiglottis, larynx, vocal folds, and glottis.">
-  <figcaption>Side view of the vocal tract, reproduced from the course slides (slides 3–5). The face is on the left. The nasal cavity lies above the oral cavity, and both connect to the pharynx behind the tongue.</figcaption>
+  <figcaption>Side view of the vocal tract. The face is on the left. The nasal cavity lies above the oral cavity, and both connect to the pharynx behind the tongue.</figcaption>
 </figure>
 
 1. **Larynx and glottis.** Locate the larynx at the bottom of the diagram. It houses the vocal folds, and the gap between them is the glottis. Bringing the folds together allows them to vibrate under suitable airflow, as in [z]. Briefly closing the glottis gives the closure for [ʔ]. The **epiglottis** sits above the entrance to the larynx and helps protect the airway during swallowing.
@@ -58,41 +60,209 @@ Above the larynx, the **pharynx**, **oral cavity**, and **nasal cavity** shape t
 | Uvula | Can serve as a target for uvular articulation |
 | Teeth and lips | Form dental, labiodental, and bilabial constrictions |
 
-## IPA, sounds, and spelling
+## Phones
 
-The **International Phonetic Alphabet** (IPA) provides symbols for describing pronunciations. Brackets indicate which level is being represented.
+<div class="math-statement" markdown="block">
 
-| Notation | What it represents | Example |
-|---|---|---|
-| ⟨…⟩ | Spelling | ⟨ph⟩ in Vietnamese *pha* |
-| […] | Phonetic realization, or **phone** | [pʰ] with aspiration |
-| /…/ | Phonological category, or **phoneme** when referring to one contrastive segment | /p/ in an analysis of English |
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Phone)</p>
 
-A **phone** is a speech sound identified in phonetic analysis. A **phoneme** is a contrastive category in the sound system. Two letters can represent a single segment, as ⟨ph⟩ does in *pha*. Conversely, a single letter may correspond to different sounds in different words. Whether a nucleus is a diphthong depends on its pronunciation and phonological analysis. Counting vowel letters alone cannot establish it.
+A **phone** is an identifiable speech segment described by its phonetic properties. Square brackets enclose phonetic transcriptions, such as [pʰ], [ɪ], and [n].
+
+</div>
+
+The transcription [pʰɪn] describes one pronunciation of *pin*. In this analysis, the superscript [ʰ] records aspiration on the stop. It does not add a separate [h] segment to the word. The boxes show the order of the phones. Adjacent articulatory gestures can overlap in actual speech.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-phone-sequence.png' | relative_url }}" alt="Three phones in one pronunciation of pin, shown in order: aspirated p, the vowel ɪ, and nasal n.">
+  <figcaption>A segment-by-segment reading of [pʰɪn]. The boxes show segment order and do not represent measured duration.</figcaption>
+</figure>
+
+## Phonemes
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Phoneme and allophone)</p>
+
+A **phoneme** is an abstract segmental category that can distinguish words or morphemes in a language variety. An **allophone** is a phonetic realization of that category. Slashes enclose phonemic transcriptions, such as /p/, while brackets enclose realizations such as [pʰ].
+
+</div>
+
+1. **Hold the environment constant.** Vietnamese *vang* and *văng* differ in the vowel nucleus while sharing onset, coda, and tone. Their different meanings provide evidence for a vowel contrast. The two words *nhà* and *trà* also illustrate an onset contrast that distinguishes those onsets.
+2. **Look for predictable variation.** In English, [pʰ] commonly occurs at the start of a stressed syllable, as in *pin*, while [p] commonly occurs after [s], as in *spin*. These are context-dependent realizations, or **allophones**, of /p/ in the standard analysis.
+3. **Check how the evidence fits together.** A minimal pair demonstrates contrast in a shared environment. Complementary distribution can support an allophonic analysis when the sounds are phonetically related and the conditioning environment accounts for their alternation. To compare speakers across regions, establish the contrasts within each variety before comparing the systems.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-phoneme-contrast.png' | relative_url }}" alt="The left panel contrasts p in pin with b in bin. The right panel shows English p realized as aspirated p in pin and unaspirated p after s in spin.">
+  <figcaption>Pin and bin differ in one sound in the same environment, providing evidence for /p/ versus /b/. In pin and spin, the illustrated difference in aspiration accompanies a change in environment. The right panel traces both pronunciations back to /p/.</figcaption>
+</figure>
+
+## Syllables and glides
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Syllable)</p>
+
+A **syllable** is a unit of phonological organization centered on a nucleus. The nucleus often contains a vowel and can be flanked by an onset and a coda.
+
+</div>
+
+In the basic model, an optional **onset** precedes the nucleus and an optional **coda** follows it. The nucleus and coda form the **rhyme**. A syllable without a coda is open. For example, English *see* /siː/ has an onset and nucleus, while *seat* /siːt/ also has a coda. Vietnamese *chúng tôi là sinh viên* has five syllables. Each can still be analyzed into smaller segments and a tone.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-syllable-tree.png' | relative_url }}" alt="Tree for cat. The syllable branches into onset k and rhyme at. The rhyme branches into nucleus a and coda t.">
+  <figcaption>Start with the nucleus /æ/. The consonant before it belongs to the onset /k/, while the consonant after it forms the coda /t/. Together, the nucleus and coda make up the rhyme /æt/. This grouping explains why cat and bat rhyme even though their onsets differ.</figcaption>
+</figure>
+
+Syllable shape can be introduced as a rise–peak–fall account. **Sonority** gives a useful structural interpretation: the nucleus is often the most sonorous part, with consonants toward its margins. Languages have different phonotactic restrictions and can allow exceptions to a simple rising or falling profile. A nucleus can also be a syllabic consonant, such as [n̩] in one pronunciation of English *button*.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-sonority-profile.png' | relative_url }}" alt="A schematic sonority curve rises through the onset, peaks at the nucleus, then falls through the coda.">
+  <figcaption>A schematic rise–peak–fall profile. Sonority rises toward the nucleus, which forms the peak, and falls toward the coda. The vertical axis represents relative sonority rather than pitch or measured amplitude.</figcaption>
+</figure>
+
+The **glides** [j] and [w] are vowel-like approximants. They commonly occur at a syllable margin, as [j] does in English *yes*. In the IPA transcription [ai̯], the mark under [i] indicates that it is **non-syllabic**. The [i̯] functions as an offglide within the same syllable. Whether an offglide belongs inside a diphthong or in a coda depends on the analysis and the language's sound patterns.
 
 ## Vowels
 
-Vowels are typically produced without an oral closure or a constriction narrow enough to create the friction characteristic of a fricative. To read the IPA vowel chart, use three dimensions: **height**, **backness**, and **rounding**. Height ranges from close to open. Backness locates the tongue body from front to back. When two symbols share a position on the official chart, the left symbol is unrounded and the right symbol is rounded.
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Vowel)</p>
+
+A **vowel** is a speech sound typically produced with a relatively open oral tract. It often forms the nucleus of a syllable.
+
+</div>
+
+### 1. Identify the properties of a vowel
+
+A vowel is typically produced without an oral closure or a constriction narrow enough to generate the friction of a fricative. While the airway stays open, the tongue, jaw, and lips can change the shape of the oral cavity. The **vowel quadrilateral** maps the resulting vowel quality using three properties: tongue height, tongue backness, and lip rounding.
 
 <figure class="article-figure">
-  <img src="{{ '/assets/phonetics-vowel-space.png' | relative_url }}" alt="Simplified vowel chart. From top to bottom, vowel height runs from close to open. From left to right, tongue backness runs from front to back. Rounded vowels are blue.">
-  <figcaption>Read vertically for vowel height, horizontally for backness, and by color for rounding. Compare [i] and [y], which are both close front vowels. Rounding distinguishes them. Compare [e] with [ɛ] to see how vowel height can change while the front and unrounded settings remain the same. This is a schematic selection from the IPA chart.</figcaption>
+  <img src="{{ '/assets/phonetics-vowel-space.png' | relative_url }}" alt="Selected IPA vowels in a quadrilateral, with height rows from close to open and backness columns from front to back. Green indicates unrounded vowels and blue indicates rounded vowels.">
+  <figcaption>A vowel quadrilateral showing selected IPA vowels. The rows show height, the columns show backness, and the colors show lip rounding.</figcaption>
 </figure>
 
-| Vowel | Height | Backness | Lip rounding |
-|---|---|---|---|
-| [i] | Close | Front | Unrounded |
-| [y] | Close | Front | Rounded |
-| [e] | Close-mid | Front | Unrounded |
-| [ɛ] | Open-mid | Front | Unrounded |
-| [ɑ] | Open | Back | Unrounded |
-| [u] | Close | Back | Rounded |
+1. **Height.** How close is the tongue body to the roof of the mouth? In [i], the tongue body is high and the oral passage is relatively narrow. In [a], the tongue body is lower and the mouth is more open. The jaw can contribute to this change, but the classification concerns the overall configuration.
+2. **Backness.** Where is the tongue body positioned along the front-to-back dimension? In [i] it is forward, while in [ɯ] it is farther back. These are both close unrounded vowels, so they illustrate how backness can change while height and rounding stay in the same categories.
+3. **Lip rounding.** Are the lips rounded or unrounded? Compare [i] and [y]. Both are close front vowels, but the lips are unrounded for [i] and rounded for [y].
 
-**Duration** and **vowel quality** are separate properties. The IPA mark [ː] indicates length. The slides use English *bit* and *beat* to introduce lax and tense vowels. In descriptions that transcribe these as /bɪt/ and /biːt/, the vowels differ in quality and may also differ in duration. Their distinction illustrates why it is useful to record both properties independently.
+Other properties can refine the description. For example, **nasalization** occurs when the velum permits nasal airflow during the vowel and can be marked with a tilde, as in [ã].
 
-A **monophthong** has a relatively stable quality within its nucleus. A **diphthong** changes quality within a single nucleus, as in /eɪ/ in English *cake*. A sequence of vowels can also form two separate nuclei. The difference is a matter of syllable structure.
+### 2. Group vowels into height rows
+
+Read height from top to bottom on the quadrilateral. The top row is **close**, with the tongue body relatively high. The bottom row is **open**, with the tongue body relatively low. The complete IPA chart distinguishes seven height levels. The table below gives an example for each level.
+
+The three side views isolate tongue height. In each diagram, the front of the mouth is on the left. The blue arrow shows the gap between the tongue body and palate. The drawings are schematic and use the same scale.
+
+<div class="vowel-height-figures">
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-height-close.png' | relative_url }}" alt="Close vowel: the tongue body is high and leaves a narrow gap beneath the palate." loading="lazy">
+    <figcaption><strong>Close.</strong> The tongue body is high, leaving a narrow passage without closing it.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-height-mid.png' | relative_url }}" alt="Mid vowel: the tongue body sits at an intermediate height beneath the palate." loading="lazy">
+    <figcaption><strong>Mid.</strong> The tongue body is lower than for a close vowel, leaving a wider passage.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-height-open.png' | relative_url }}" alt="Open vowel: the tongue body sits low and leaves a wide gap below the palate." loading="lazy">
+    <figcaption><strong>Open.</strong> The tongue body is low, leaving the widest passage of the three.</figcaption>
+  </figure>
+</div>
+
+| From top to bottom | Example |
+|---|---|
+| Close | [i] |
+| Near-close | [ɪ] |
+| Close-mid | [e] |
+| Mid | [ə] |
+| Open-mid | [ɛ] |
+| Near-open | [æ] |
+| Open | [a] |
+
+To move down the front unrounded series, compare **[i] → [e] → [ɛ] → [a]**. These vowels occupy progressively more open rows while staying in the front and unrounded categories.
+
+### 3. Group vowels into backness columns
+
+Read backness from left to right on the quadrilateral through the **front**, **central**, and **back** columns. To determine a vowel's **backness** in the mouth, locate the highest point of the tongue body along the front-to-back axis. The tongue leaves an opening for airflow without narrowing the passage enough to create audible friction.
+
+- **Front vowel.** The highest part of the tongue body is toward the front of the mouth, beneath the forward part of the hard palate. In [i], as in English *beat*, the tongue body is both high and forward.
+- **Central vowel.** The highest part of the tongue body lies between the front and back positions. In [ɨ], the tongue body stays high and its highest point is farther back than in [i] and farther forward than in [ɯ]. Central vowels can occur at several heights.
+- **Back vowel.** The highest part of the tongue body is toward the back of the mouth, near the soft palate for a close vowel. In [ɯ], the tongue body is high and pulled back, with the lips unrounded.
+
+The blue dot marks the highest point of the tongue body. In all three figures, the lips are on the left and the throat is on the right. Follow the dot from [i] to [ɨ] to [ɯ]. These vowels are all close and unrounded, so the comparison isolates backness.
+
+<div class="vowel-height-figures">
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-backness-front.png' | relative_url }}" alt="Front vowel [i]. The highest point of the tongue body is beneath the forward part of the hard palate." loading="lazy">
+    <figcaption><strong>Front [i].</strong> The tongue body rises toward the front of the mouth.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-backness-central.png' | relative_url }}" alt="Central vowel [ɨ]. The highest point of the tongue body sits between the front and back positions." loading="lazy">
+    <figcaption><strong>Central [ɨ].</strong> The tongue body rises in an intermediate position.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/phonetics-tongue-backness-back.png' | relative_url }}" alt="Back vowel [ɯ]. The highest point of the tongue body is toward the back of the mouth, near the soft palate." loading="lazy">
+    <figcaption><strong>Back [ɯ].</strong> The tongue body rises toward the rear of the mouth.</figcaption>
+  </figure>
+</div>
+
+### 4. Distinguish rounded and unrounded vowels at a position
+
+At the close-front point in the quadrilateral, green [i] is unrounded and blue [y] is rounded. Both vowels share the same height and backness. When the official IPA chart places two symbols around one point, the unrounded symbol is on the left of the point and the rounded symbol is on the right.
+
+| Shared position | Unrounded | Rounded |
+|---|---|---|
+| Close front | [i] | [y] |
+| Close back | [ɯ] | [u] |
+| Close-mid front | [e] | [ø] |
+| Close-mid back | [ɤ] | [o] |
+
+### 5. Read a vowel's full description
+
+To classify a symbol in the quadrilateral, read its row for height, its column for backness, and its color for lip rounding.
+
+For **[e]**, the row is close-mid, the position is front, and the color is green. These three observations give **close-mid front unrounded vowel**. For **[u]**, the row is close, the position is back, and the color is blue, giving **close back rounded vowel**.
+
+### 6. Classify vowels by tenseness and length
+
+#### Tenseness: tense and lax vowels
+
+**Tenseness** describes differences in how the articulators are held during vowel production.
+
+- **Tense vowel.** The articulators are held in a firmer position. For the English vowel [i] in *beat*, *easy*, *green*, and *brief*, the tongue body is raised high toward the front of the mouth and the lips are typically more spread than for [ɪ].
+- **Lax vowel.** The articulators are held in a more relaxed position. For the English vowel [ɪ] in *bit*, *if*, *his*, and *kid*, the tongue body is slightly lower and less front than for [i], and the lips are typically less spread.
+
+Say *beat* and *bit* in succession. Both vowels are unrounded. On the full IPA vowel chart, [i] is close front, while [ɪ] is near-close near-front. Tongue-root position is another possible articulatory cue. Which cues distinguish a tense vowel from a lax one depends on the language.
+
+#### Length: short and long vowels
+
+**Duration** is the amount of time an individual vowel lasts. **Length** groups vowels into categories based on their relative duration.
+
+- **Short vowel.** A vowel articulated for a relatively brief interval under comparable conditions. The vowel [ɪ] in *bit*, *if*, *his*, and *kid* illustrates the shorter member of the English pair.
+- **Long vowel.** A vowel articulated for a relatively longer interval under comparable conditions. The first vowel of *easy* and the vowel in *beat*, *green*, and *brief* illustrate the longer member of the pair. The IPA length mark **ː** follows the vowel symbol, as in [iː]. In a broad transcription that marks vowel length, *beat* is /biːt/ and *bit* is /bɪt/.
+
+The length labels are relative to the vowel system and speaking context. In *beat* and *bit*, vowel quality differs as well as typical duration.
+
+| Comparison | What changes | How to classify it |
+|---|---|---|
+| English *beat* and *bit* | Vowel quality and often duration | A tense–lax contrast in many descriptions |
+| English *beat* and *bead* | The following consonant changes from voiceless /t/ to voiced /d/. The same vowel category is typically longer before /d/. | Context-conditioned duration |
+| Japanese *i* ‘stomach’ and *ii* ‘good’ | A short /i/ contrasts with a long /iː/ at the same vowel quality | Contrastive vowel length |
+
+To classify a new example, first compare **vowel quality**, then check whether a difference in **duration** follows from the surrounding sounds. If a short and long vowel of the same quality can distinguish words in the same environment, that is evidence for a phonological length contrast.
+
+### 7. Describe changes within the nucleus
+
+A **monophthong** has a relatively stable quality within its nucleus. A **diphthong** changes quality within a single nucleus, as in /eɪ/ in English *cake*. On a vowel chart, a diphthong can be represented as a path from the first quality toward the second. If two neighboring vowels form separate nuclei, they belong to separate syllables.
 
 ## Consonants
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Consonant)</p>
+
+A **consonant** is a speech sound produced with a constriction in the vocal tract. Consonants often occur at syllable margins, although some can serve as nuclei.
+
+</div>
 
 Describe a consonant by identifying **where** the constriction is made, **how** it affects airflow, and **whether** the vocal folds vibrate. For instance, [t] is a voiceless alveolar stop: the tongue constricts near the alveolar ridge, briefly blocks oral airflow, and the sound is voiceless.
 
@@ -124,35 +294,25 @@ Describe a consonant by identifying **where** the constriction is made, **how** 
 
 Most consonants use a **pulmonic egressive** airstream, driven outward from the lungs. In a **glottalic** mechanism, movement of the larynx changes the pressure in a trapped column of air. Raising the larynx is associated with **ejectives** such as [kʼ]. Lowering it is associated with **implosives** such as [ɓ]. A **lingual ingressive** mechanism uses two closures in the mouth and lowers the pressure between them. Releasing the front closure produces a click such as [ǀ].
 
-## Syllables and glides
+## The International Phonetic Alphabet (IPA)
 
-A **syllable** organizes segments around a nucleus. In the basic model, an optional **onset** precedes the nucleus and an optional **coda** follows it. The nucleus and coda form the **rhyme**. A syllable without a coda is open. For example, English *see* /siː/ has an onset and nucleus, while *seat* /siːt/ also has a coda. Vietnamese *chúng tôi là sinh viên* has five syllables. Each can still be analyzed into smaller segments and a tone.
+The **International Phonetic Alphabet** (IPA) provides symbols for describing pronunciations. Brackets indicate which level is being represented.
 
-<figure class="article-figure">
-  <img src="{{ '/assets/phonetics-syllable-tree.png' | relative_url }}" alt="Tree for cat. The syllable branches into onset k and rhyme at. The rhyme branches into nucleus a and coda t.">
-  <figcaption>Start with the nucleus /æ/. The consonant before it belongs to the onset /k/, while the consonant after it forms the coda /t/. Together, the nucleus and coda make up the rhyme /æt/. This grouping explains why cat and bat rhyme even though their onsets differ.</figcaption>
-</figure>
+| Notation | What it represents | Example |
+|---|---|---|
+| ⟨…⟩ | Spelling | ⟨ph⟩ in Vietnamese *pha* |
+| […] | Phonetic realization, or **phone** | [pʰ] with aspiration |
+| /…/ | Phonological category, or **phoneme** when referring to one contrastive segment | /p/ in an analysis of English |
 
-The slides introduce a rise–peak–fall account of syllable shape. **Sonority** gives a useful structural interpretation: the nucleus is often the most sonorous part, with consonants toward its margins. Languages have different phonotactic restrictions and can allow exceptions to a simple rising or falling profile. A nucleus can also be a syllabic consonant, such as [n̩] in one pronunciation of English *button*.
+Two letters can represent a single segment, as ⟨ph⟩ does in *pha*. Conversely, a single letter may correspond to different sounds in different words. Whether a nucleus is a diphthong depends on its pronunciation and phonological analysis. Counting vowel letters alone cannot establish it.
 
-The **glides** [j] and [w] are vowel-like approximants. They commonly occur at a syllable margin, as [j] does in English *yes*. The IPA subscript [◌̯] can mark a vowel-like element as **non-syllabic**, for example [i̯] in a phonetic transcription. Whether an offglide belongs inside a diphthong or in a coda depends on the analysis and the language's sound patterns.
-
-## From phones to phonemes
-
-1. **Hold the environment constant.** Vietnamese *vang* and *văng* differ in the vowel nucleus while sharing onset, coda, and tone. Their different meanings provide evidence for a vowel contrast. The slides also use *nhà* and *trà* to illustrate an onset contrast in an analysis that distinguishes those onsets.
-2. **Look for predictable variation.** In English, [pʰ] commonly occurs at the start of a stressed syllable, as in *pin*, while [p] commonly occurs after [s], as in *spin*. These are context-dependent realizations, or **allophones**, of /p/ in the standard analysis.
-3. **Check how the evidence fits together.** A minimal pair demonstrates contrast in a shared environment. Complementary distribution can support an allophonic analysis when the sounds are phonetically related and the conditioning environment accounts for their alternation. To compare speakers across regions, establish the contrasts within each variety before comparing the systems.
-
-<figure class="article-figure">
-  <img src="{{ '/assets/phonetics-phoneme-contrast.png' | relative_url }}" alt="The left panel contrasts p in pin with b in bin. The right panel shows English p realized as aspirated p in pin and unaspirated p after s in spin.">
-  <figcaption>Pin and bin differ in one sound in the same environment, providing evidence for /p/ versus /b/. In pin and spin, the illustrated difference in aspiration accompanies a change in environment. The right panel traces both pronunciations back to /p/.</figcaption>
-</figure>
+The chart organizes pulmonic consonants by place and manner, with separate entries for non-pulmonic consonants. Its vowel chart uses height, backness, and rounding. Diacritics add details such as aspiration [ʰ], and suprasegmental symbols can mark features such as primary stress [ˈ] and length [ː]. Read a transcription as a sequence of symbols and modifiers. For example, [pʰ] pairs the base symbol [p] with an aspiration mark.
 
 The next article applies this method to the [Vietnamese syllable and its phoneme inventory]({{ '/writing/phonemics/' | relative_url }}). Regional comparisons are covered in [Vietnamese Dialect Phonology]({{ '/writing/vi-dialect-phonology/' | relative_url }}).
 
 ## References
 
-- Đoàn Thiện Thuật (1980). *Giáo trình Ngữ âm Tiếng Việt*. Reference listed in the course slides.
-- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). *Cơ sở Ngôn ngữ học và Tiếng Việt*. Nhà Xuất bản Giáo dục Việt Nam. Reference listed in the course slides.
+- Đoàn Thiện Thuật (1980). *Giáo trình Ngữ âm Tiếng Việt*.
+- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). *Cơ sở Ngôn ngữ học và Tiếng Việt*. Nhà Xuất bản Giáo dục Việt Nam.
 - Anderson, C., Bjorkman, B., Denis, D., Doner, J., Grant, M., Sanders, N., & Taniguchi, A. (2022). *Essentials of Linguistics* (2nd ed.). eCampusOntario. [Read online](https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/)
 - International Phonetic Association. *International Phonetic Alphabet chart*. [View the chart](https://www.internationalphoneticassociation.org/content/ipa-chart)

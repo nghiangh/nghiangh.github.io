@@ -186,11 +186,27 @@ p { margin: .6rem 0 0; }
 .prose .highlight :is(.c, .c1, .cm, .cp, .cpf, .cs) { color: #008000; }
 .prose .highlight :is(.nf, .fm) { color: #795e26; }
 .prose .highlight .nc { color: #267f99; }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
 .prose th, .prose td { padding: .5rem; border: 1px solid var(--line); }
 .prose img { max-width: 100%; height: auto; }
 .article-figure { width: min(100%, 38rem); margin: 1.5rem auto; }
 .article-figure img { display: block; width: 100%; }
+.vowel-height-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+.vowel-height-figures figure { margin: 0; }
+.vowel-height-figures img { display: block; width: 100%; }
+.vowel-height-figures figcaption { color: var(--muted); font-size: .9rem; }
 
 .article-end, .site-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-block: 1rem; }
 .article-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
