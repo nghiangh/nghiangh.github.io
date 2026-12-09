@@ -1,14 +1,16 @@
 ---
 layout: default
 ---
+{% assign first_topic = site.data.topics | first %}
+{% assign current_topic = page.topic | default: first_topic[0] %}
 <header class="page-heading"><h1>{{ page.title | escape }}</h1></header>
 <nav class="filters" aria-label="Post topics">
   {% for topic in site.data.topics %}
-    <a href="{{ '/writing/' | append: topic[0] | append: '/' | relative_url }}"{% if page.topic == topic[0] %} aria-current="page"{% endif %}>{{ topic[1] | escape }}</a>
+    <a href="{{ '/writing/' | append: topic[0] | append: '/' | relative_url }}"{% if current_topic == topic[0] %} aria-current="page"{% endif %}>{{ topic[1] | escape }}</a>
   {% endfor %}
 </nav>
-{% if page.topic %}
-  {% assign posts = site.posts | where_exp: "post", "post.topics contains page.topic" %}
+{% if current_topic %}
+  {% assign posts = site.posts | where_exp: "post", "post.topics contains current_topic" %}
   {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
   {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
   {% assign posts = ordered_posts | concat: unordered_posts %}
