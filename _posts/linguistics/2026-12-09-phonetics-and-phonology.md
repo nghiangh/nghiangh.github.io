@@ -41,7 +41,7 @@ An **active articulator** moves toward another surface. A **passive articulator*
 
 ### Airflow and voicing
 
-For most speech sounds, air from the lungs passes through the larynx and into the vocal tract. The **vocal folds** are inside the larynx. The **glottis** is the opening between them. When the vocal folds vibrate, they provide the periodic source associated with voicing. A voiceless consonant can still be audible: [s] produces turbulent noise at an oral constriction even without vocal-fold vibration.
+For most speech sounds, pressure from the lungs drives air upward through the larynx. At the glottis, the vocal folds can vibrate and turn a steady flow into a series of pulses. The vocal tract above the larynx shapes the resulting sound. Constrictions elsewhere in the tract can also generate sound. For example, [s] gets its hiss from turbulence near the alveolar ridge.
 
 Above the larynx, the **pharynx**, **oral cavity**, and **nasal cavity** shape the sound. When the **velum** (soft palate) is lowered, air can pass through the nose. For [m], the lips close the oral passage while the nasal passage is open. For [b], the lips also close, but the velum normally blocks the nasal passage. The same place of oral closure can therefore produce different manners.
 
@@ -120,8 +120,6 @@ Syllable shape can be introduced as a rise–peak–fall account. **Sonority** g
   <figcaption>A schematic rise–peak–fall profile. Sonority rises toward the nucleus, which forms the peak, and falls toward the coda. The vertical axis represents relative sonority rather than pitch or measured amplitude.</figcaption>
 </figure>
 
-The **glides** [j] and [w] are vowel-like approximants. They commonly occur at a syllable margin, as [j] does in English *yes*. In the IPA transcription [ai̯], the mark under [i] indicates that it is **non-syllabic**. The [i̯] functions as an offglide within the same syllable. Whether an offglide belongs inside a diphthong or in a coda depends on the analysis and the language's sound patterns.
-
 ## Vowels
 
 <div class="math-statement" markdown="block">
@@ -153,7 +151,7 @@ Read height from top to bottom on the quadrilateral. The top row is **close**, w
 
 The three side views isolate tongue height. In each diagram, the front of the mouth is on the left. The blue arrow shows the gap between the tongue body and palate. The drawings are schematic and use the same scale.
 
-<div class="vowel-height-figures">
+<div class="vowel-figures">
   <figure>
     <img src="{{ '/assets/phonetics-tongue-height-close.png' | relative_url }}" alt="Close vowel: the tongue body is high and leaves a narrow gap beneath the palate." loading="lazy">
     <figcaption><strong>Close.</strong> The tongue body is high, leaving a narrow passage without closing it.</figcaption>
@@ -190,7 +188,7 @@ Read backness from left to right on the quadrilateral through the **front**, **c
 
 The blue dot marks the highest point of the tongue body. In all three figures, the lips are on the left and the throat is on the right. Follow the dot from [i] to [ɨ] to [ɯ]. These vowels are all close and unrounded, so the comparison isolates backness.
 
-<div class="vowel-height-figures">
+<div class="vowel-figures">
   <figure>
     <img src="{{ '/assets/phonetics-tongue-backness-front.png' | relative_url }}" alt="Front vowel [i]. The highest point of the tongue body is beneath the forward part of the hard palate." loading="lazy">
     <figcaption><strong>Front [i].</strong> The tongue body rises toward the front of the mouth.</figcaption>
@@ -208,6 +206,17 @@ The blue dot marks the highest point of the tongue body. In all three figures, t
 ### 4. Distinguish rounded and unrounded vowels at a position
 
 At the close-front point in the quadrilateral, green [i] is unrounded and blue [y] is rounded. Both vowels share the same height and backness. When the official IPA chart places two symbols around one point, the unrounded symbol is on the left of the point and the rounded symbol is on the right.
+
+<div class="vowel-figures">
+  <figure>
+    <img src="{{ '/assets/phonetics-vowel-unrounded.webp' | relative_url }}" width="900" height="600" alt="Front view of unrounded lips with the corners drawn slightly outward and a narrow horizontal opening." loading="lazy">
+    <figcaption><strong>Unrounded [i].</strong> The lip corners spread slightly, leaving a wide, shallow opening.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/phonetics-vowel-rounded.webp' | relative_url }}" width="900" height="600" alt="Front view of rounded lips drawn together around a small, nearly circular opening." loading="lazy">
+    <figcaption><strong>Rounded [y].</strong> The lip corners draw inward, leaving a small, rounded opening.</figcaption>
+  </figure>
+</div>
 
 | Shared position | Unrounded | Rounded |
 |---|---|---|
@@ -264,7 +273,9 @@ A **consonant** is a speech sound produced with a constriction in the vocal trac
 
 </div>
 
-Describe a consonant by identifying **where** the constriction is made, **how** it affects airflow, and **whether** the vocal folds vibrate. For instance, [t] is a voiceless alveolar stop: the tongue constricts near the alveolar ridge, briefly blocks oral airflow, and the sound is voiceless.
+To describe a consonant, identify **where** the constriction is made (place), **how** it shapes airflow (manner), **what** the vocal folds are doing (phonation), and **what drives** the airflow or pressure change (airstream mechanism). For example, a typical English [t] is a voiceless alveolar stop powered by air from the lungs.
+
+### Place of articulation
 
 | Place | Constriction | Examples |
 |---|---|---|
@@ -277,22 +288,70 @@ Describe a consonant by identifying **where** the constriction is made, **how** 
 | Velar | Tongue dorsum at the soft palate | [k], [ɡ], [ŋ] |
 | Glottal | Constriction at the glottis | [ʔ], [h] |
 
+### Manner of articulation
+
+**Manner of articulation** describes how the constriction changes airflow. Ask whether it seals the oral passage, whether air can escape through the nose or around the tongue, and how the constriction changes over time.
+
 | Manner | Airflow or gesture | Examples |
 |---|---|---|
-| Oral stop or plosive | Complete oral closure followed by release in a released stop | [p], [t], [k] |
-| Nasal | Oral closure with airflow through the nose | [m], [n], [ŋ] |
-| Fricative | Narrow constriction produces turbulent airflow | [f], [s], [ʃ] |
-| Affricate | A stop closure releases into a fricative phase | [t͡ʃ], [d͡ʒ] |
-| Trill | Repeated contacts caused by an articulator vibrating | [r] |
-| Tap | A single brief contact | [ɾ] |
-| Approximant | Articulators approach without sustained turbulent friction | [j], [w], [ɹ] |
-| Lateral approximant | Air flows around one or both sides of the tongue | [l] |
+| Oral stop or plosive | A complete closure blocks oral airflow. With the velum raised, pressure can build behind the closure. On release, the air can produce a brief burst. A stop can also have no audible release, as in [t̚]. | [p], [b], [t], [d], [k], [ɡ] |
+| Nasal stop | The articulators close the oral passage while the lowered velum keeps the route to the nose open. Air continues through the nose during the closure. | [m], [n], [ɲ], [ŋ] |
+| Fricative | Air speeds through a narrow gap and becomes turbulent, producing sustained noise. For [s], the tongue forms a narrow channel that directs a jet toward the teeth. | [f], [v], [s], [z], [ʃ] |
+| Affricate | A complete stop closure opens into a narrow gap, producing a sustained period of friction as part of the same consonant. The tie bar in [t͡ʃ] joins the two phases. | [t͡ʃ], [d͡ʒ] |
+| Trill | Airflow sets an articulator in motion, producing repeated brief contacts. For [r], the tongue tip vibrates against the alveolar ridge. | Spanish [r] in *perro* |
+| Tap | A quick movement makes a single brief contact. For [ɾ], the tongue tip strikes the alveolar ridge once. | Spanish [ɾ] in *pero* |
+| Central approximant | Air passes through a central gap that is wide enough to avoid sustained turbulent noise. The glides [j] and [w] are vowel-like members of this group. | [j], [w], [ɹ] |
+| Lateral approximant | The tongue blocks the central route and leaves a passage along one or both sides. | [l] |
 
-**Voicing** distinguishes pairs such as [s] and [z], which share place and manner. **Aspiration** is a separate property. The [ʰ] in [pʰ] marks a period of airflow after the release. **Phonation** is the broader term for how the vocal folds behave during speech.
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-consonant-manner.png' | relative_url }}" width="1200" height="1180" alt="Eight constriction patterns over time. An oral stop and a nasal both have an oral closure. A fricative maintains a narrow opening. An affricate passes from closure to a narrow opening. A trill shows repeated contacts and a tap shows one. A central approximant leaves a wider gap, and a lateral approximant closes the center while the sides remain open." loading="lazy">
+  <figcaption>Each trace shows the size of the central opening at the oral constriction over time. The dashed line marks a complete closure along that route. During [m], air passes through the nose. During [l], it passes around the tongue.</figcaption>
+</figure>
+
+Compare [t] with [s]. Both can be alveolar, but [t] seals the oral passage and [s] leaves a small gap. Now compare [b] with [m]. Both start with the lips closed, and the raised or lowered velum determines whether air has a route through the nose. The airflow figure above shows this second contrast.
+
+### Phonation and voicing
+
+**Phonation** describes how the vocal folds are configured and how they vibrate. During **modal voicing**, the folds are brought close together. Pressure from below separates them briefly, and the interaction of airflow with the elastic tissue lets them move back together. A sustained pressure difference keeps this cycle going, sending pulses of air into the vocal tract. During a typical **voiceless** [s], the glottis stays open enough for air to pass without regular vocal-fold vibration. The hiss comes from the oral constriction. Breathier and creakier kinds of phonation use other patterns of vocal-fold vibration.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-glottis-voicing.png' | relative_url }}" width="1200" height="510" alt="Top-view schematics of the glottis. For voiceless s the vocal folds remain apart. During voiced z the folds repeatedly move together and separate, shown as a cycle between two positions." loading="lazy">
+  <figcaption>The glottis is the opening between the two vocal folds. The two views for [z] show moments in a single repeating cycle. Air from the lungs passes up through the opening toward the viewer.</figcaption>
+</figure>
+
+Hold [s] and then [z] with your fingertips lightly against the front of your throat. Both have an alveolar constriction and a hiss. With [z], you can also feel the vibration from the larynx. **Aspiration** concerns the timing of voicing around a release. In [pʰ], the glottis remains open for a short interval after the lips separate, producing an audible puff before a following vowel begins to voice. Compare [pʰ] in English *pin* with [p] in *spin*.
 
 ### Airstream mechanisms
 
-Most consonants use a **pulmonic egressive** airstream, driven outward from the lungs. In a **glottalic** mechanism, movement of the larynx changes the pressure in a trapped column of air. Raising the larynx is associated with **ejectives** such as [kʼ]. Lowering it is associated with **implosives** such as [ɓ]. A **lingual ingressive** mechanism uses two closures in the mouth and lowers the pressure between them. Releasing the front closure produces a click such as [ǀ].
+An **airstream mechanism** describes how the pressure that drives airflow is created. **Egressive** airflow moves outward. **Ingressive** airflow moves inward. Respiratory movement, vertical movement of the larynx, and movement of the tongue can each produce a pressure change.
+
+- **Pulmonic egressive [p].** During controlled exhalation, respiratory muscles regulate the pressure in the lungs. Air can pass up through the glottis. With the lips closed and the nasal route blocked, oral pressure rises. When the lips part, air flows out. This is the usual mechanism in speech and also powers sounds with continuous flow, such as [s] and [m].
+- **Glottalic egressive [pʼ].** For this ejective, the lips and glottis both close, trapping air above the larynx. The larynx rises, reducing the space and raising the pressure. When the lips part, the compressed air escapes outward. The apostrophe-like mark [ʼ] indicates an ejective.
+- **Glottalic ingressive [ɓ].** For this implosive, the lips close and the larynx lowers, enlarging the space above the glottis and reducing its pressure. Many implosives are voiced, with air from the lungs still passing through the vibrating glottis. At oral release, air can flow inward if the pressure inside is below atmospheric pressure. The amount and direction of the net airflow at release can vary.
+- **Lingual ingressive [ǀ].** For this dental click, the front of the tongue seals against the upper teeth and the back of the tongue makes a second seal farther back. The tongue body lowers between the two closures, enlarging the pocket and lowering its pressure. When the front seal opens, outside air rushes into the pocket while the rear closure is still in place. This mechanism is also called **velaric ingressive**.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/phonetics-airstream-mechanisms.png' | relative_url }}" width="1200" height="950" alt="Four simplified views of air pressure and airflow. Lung pressure powers p. The larynx rises to compress air in ejective p and lowers to reduce pressure in implosive b. The tongue lowers between two oral closures to reduce pressure in a click. Air exits p and the ejective, can enter the implosive, and enters the click." loading="lazy">
+  <figcaption>The mouth is at the left of each schematic. Purple arrows show movement during the closure. Blue arrows show airflow, including its direction when the front closure opens. The dashed inward arrow for [ɓ] shows a possible release.</figcaption>
+</figure>
+
+The three bilabial examples [p], [pʼ], and [ɓ] share a lip closure. Their pressure changes come from different actions. Compare them with [ǀ], where the pressure change takes place in a pocket between two tongue closures.
+
+## Semivowels and glides
+
+A **semivowel**, also called a **glide**, is a vowel-like sound that does not form the nucleus of a syllable. The approximant [j] has a tongue position similar to that of [i]. The approximant [w] combines a raised tongue back with rounded lips, as [u] does. In English *yes* [jɛs] and *wet* [wɛt], the glides occupy the onset and [ɛ] supplies the nucleus.
+
+A glide before the nucleus is an **onglide**, and one after the nucleus is an **offglide**. In Vietnamese *hoa*, /w/ is a medial glide before /aː/. In *sao*, /w/ follows /aː/ and fills the coda in the syllable analysis used in the next article.
+
+| Transcription | Syllable structure |
+|---|---|
+| [u̯i] | The mark under [u] identifies a non-syllabic onglide. [i] is the syllable peak. |
+| [ui̯] | The mark under [i] identifies a non-syllabic offglide. [u] is the syllable peak. |
+| [u.i] | The period marks a syllable boundary. Each vowel has its own nucleus. |
+
+The IPA diacritic for a **non-syllabic** vowel is the inverted breve below [◌̯]. When a descender or another mark occupies the space below a symbol, the inverted breve can go above [◌̑]. Some transcriptions use a superscript for the glide, as in [ᵘi] or [uⁱ]. Some use a tie bar, as in [u͜i], to group two vowel qualities in one diphthong while leaving the more prominent element unspecified. The ordinary breve [◌̆] marked non-syllabicity in older IPA usage and marks extra-short duration in current IPA.
+
+In a phonological transcription, /aːj/ represents a long vowel followed by the glide consonant /j/. A transcription such as /aːi̯/ treats the [i]-like portion as the non-syllabic part of a diphthong. The language's syllable patterns help determine which analysis fits, even when the two transcriptions describe similar pronunciations.
 
 ## The International Phonetic Alphabet (IPA)
 
@@ -312,7 +371,11 @@ The next article applies this method to the [Vietnamese syllable and its phoneme
 
 ## References
 
-- Đoàn Thiện Thuật (1980). *Giáo trình Ngữ âm Tiếng Việt*.
-- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). *Cơ sở Ngôn ngữ học và Tiếng Việt*. Nhà Xuất bản Giáo dục Việt Nam.
+- Đoàn Thiện Thuật (1980). Giáo trình Ngữ âm Tiếng Việt.
+- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). Cơ sở Ngôn ngữ học và Tiếng Việt. Nhà Xuất bản Giáo dục Việt Nam.
 - Anderson, C., Bjorkman, B., Denis, D., Doner, J., Grant, M., Sanders, N., & Taniguchi, A. (2022). *Essentials of Linguistics* (2nd ed.). eCampusOntario. [Read online](https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/)
 - International Phonetic Association. *International Phonetic Alphabet chart*. [View the chart](https://www.internationalphoneticassociation.org/content/ipa-chart)
+- International Phonetic Association. *IPA historical charts*. [View the 1979 and 1989 charts](https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_H/IPA_charts_H.html)
+- MacKay, I. R. A. (2023). *Phonetics and Speech Science*. Cambridge University Press. [DOI 10.1017/9781108604642](https://www.cambridge.org/highereducation/books/phonetics-and-speech-science/6D58417A84B7526A1637245CC3C7E7B5)
+- *Phonetics overview*. Supplement to *Introducing Phonology*. Cambridge University Press. [Read the overview](https://www.cambridge.org/gb/files/1413/8018/5069/PhoneticsOverview.pdf#page=6)
+- Zhang, Z. (2016). Mechanics of human voice production and control. *The Journal of the Acoustical Society of America*, 140(4), 2614–2635. [DOI 10.1121/1.4964509](https://pubs.aip.org/asa/jasa/article/140/4/2614/920673/Mechanics-of-human-voice-production-and-control)
