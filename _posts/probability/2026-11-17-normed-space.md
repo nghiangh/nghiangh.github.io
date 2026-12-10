@@ -231,6 +231,182 @@ If $$V=\{0\}$$ there is only the constant zero sequence. Otherwise use the coord
 
 A vector can be viewed as a function on the finite set $$\{1,\ldots,n\}$$. Summing over its coordinates is integration against counting measure. Replacing counting measure by an arbitrary positive measure leads to function norms, and replacing pointwise equality by equality almost everywhere accounts for the sets the integral ignores.
 
+### Pointwise and uniform convergence
+
+Let $$E$$ be a nonempty set, and let $$f_n:E\to\mathbb R$$ for each $$n\ge1$$ and $$f:E\to\mathbb R$$.
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Pointwise convergence)</p>
+
+The sequence $$(f_n)$$ **converges pointwise** to $$f$$ on $$E$$ if the numerical sequence $$(f_n(x))$$ converges to $$f(x)$$ for each fixed $$x\in E$$. In quantifiers,
+
+$$
+\forall x\in E,\quad \forall\varepsilon>0,\quad
+\exists N=N(x,\varepsilon)\in\mathbb N,\quad
+\forall n\ge N,\qquad
+\lvert f_n(x)-f(x)\rvert<\varepsilon.
+$$
+
+</div>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Uniform convergence)</p>
+
+The sequence $$(f_n)$$ **converges uniformly** to $$f$$ on $$E$$ if one index works for every point of $$E$$ at a given tolerance. In quantifiers,
+
+$$
+\forall\varepsilon>0,\quad
+\exists N=N(\varepsilon)\in\mathbb N,\quad
+\forall n\ge N,\quad \forall x\in E,\qquad
+\lvert f_n(x)-f(x)\rvert<\varepsilon.
+$$
+
+</div>
+
+Uniform convergence implies pointwise convergence because the uniform index works at each fixed $$x$$. On the space of bounded functions on $$E$$, uniform convergence is exactly convergence in the **supremum norm** $$\lVert g\rVert_{\mathrm{sup}}=\sup_{x\in E}\lvert g(x)\rvert$$.
+
+$$
+f_n\to f\ \text{uniformly on }E
+\quad\Longleftrightarrow\quad
+\lVert f_n-f\rVert_{\mathrm{sup}}\to0.
+$$
+
+Indeed, a supremum error below $$\varepsilon$$ bounds the error at every point. Conversely, applying the uniform definition with tolerance $$\varepsilon/2$$ gives a supremum error at most $$\varepsilon/2<\varepsilon$$ for all sufficiently large $$n$$.
+
+**Example.** On $$[0,1]$$, consider $$f_n(x)=x^n$$. At each fixed $$x<1$$, $$x^n\to0$$, while $$f_n(1)=1$$ for every $$n$$. The pointwise limit is
+
+$$
+f(x)=
+\begin{cases}
+0, & 0\le x<1,\\
+1, & x=1.
+\end{cases}
+$$
+
+For every fixed $$n$$, the error on $$[0,1)$$ is $$x^n$$, which approaches $$1$$ as $$x\uparrow1$$. The error at $$1$$ itself is zero. Hence $$\sup_{x\in[0,1]}\lvert f_n(x)-f(x)\rvert=1$$ for every $$n$$, so convergence is only pointwise. For an example of uniform convergence on the same domain, take $$g_n(x)=x/n$$. Its supremum distance from the zero function is $$1/n\to0$$.
+
+### Properties of pointwise and uniform convergence
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Proposition</span> (Uniqueness and linear combinations)</p>
+
+A pointwise limit is unique, so a uniform limit is also unique. If $$f_n\to f$$ and $$g_n\to g$$ pointwise, then $$af_n+bg_n\to af+bg$$ pointwise for every $$a,b\in\mathbb R$$. If both sequences converge uniformly, the linear combination converges uniformly.
+
+</div>
+
+<details class="math-proof" markdown="block">
+<summary>Proof</summary>
+
+At each fixed $$x$$, the real sequence $$(f_n(x))$$ has at most one limit. For linear combinations, the triangle inequality gives
+
+$$
+\lvert (af_n+bg_n)(x)-(af+bg)(x)\rvert
+\le \lvert a\rvert\,\lvert f_n(x)-f(x)\rvert
+   +\lvert b\rvert\,\lvert g_n(x)-g(x)\rvert.
+$$
+
+For pointwise convergence, the right-hand side tends to zero at each fixed $$x$$. For uniform convergence, each error on the right has a bound independent of $$x$$ that tends to zero. Their weighted sum gives the uniform bound for the left-hand side.
+
+</details>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Proposition</span> (Convergence on a finite domain)</p>
+
+If $$E$$ is finite, then $$f_n\to f$$ pointwise on $$E$$ if and only if $$f_n\to f$$ uniformly on $$E$$.
+
+</div>
+
+<details class="math-proof" markdown="block">
+<summary>Proof</summary>
+
+Uniform convergence implies pointwise convergence. For the converse, fix $$\varepsilon>0$$. For each $$x\in E$$, pointwise convergence gives an index $$N_x$$ beyond which the error at $$x$$ is below $$\varepsilon$$. The maximum $$N=\max_{x\in E}N_x$$ exists because $$E$$ is finite. For every $$n\ge N$$ and every $$x\in E$$, we have $$n\ge N_x$$, so the error is below $$\varepsilon$$ simultaneously at all points.
+
+</details>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Uniform Cauchy criterion)</p>
+
+A sequence of real-valued functions $$(f_n)$$ converges uniformly to a function on $$E$$ if and only if
+
+$$
+\forall\varepsilon>0,\quad
+\exists N\in\mathbb N,\quad
+\forall m,n\ge N,\quad
+\forall x\in E,\qquad
+\lvert f_n(x)-f_m(x)\rvert<\varepsilon.
+$$
+
+</div>
+
+<details class="math-proof" markdown="block">
+<summary>Proof</summary>
+
+If $$f_n\to f$$ uniformly, choose $$N$$ so that each error $$\lvert f_n(x)-f(x)\rvert$$ is below $$\varepsilon/2$$ for every $$n\ge N$$ and $$x\in E$$. The triangle inequality then bounds $$\lvert f_n(x)-f_m(x)\rvert$$ by the sum of the two errors.
+
+Conversely, the criterion makes $$(f_n(x))$$ a Cauchy sequence for each $$x$$. Completeness of $$\mathbb R$$ gives $$f(x)=\lim_{m\to\infty}f_m(x)$$. Choose $$N$$ using the criterion with tolerance $$\varepsilon/2$$. For every $$n\ge N$$ and every $$x\in E$$, taking $$m\to\infty$$ in the bound gives $$\lvert f_n(x)-f(x)\rvert\le\varepsilon/2<\varepsilon$$. This proves uniform convergence.
+
+</details>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Continuity of uniform limits)</p>
+
+Let $$(E,d)$$ be a metric space. If every $$f_n$$ is continuous at $$x_0\in E$$ and $$f_n\to f$$ uniformly on $$E$$, then $$f$$ is continuous at $$x_0$$.
+
+</div>
+
+<details class="math-proof" markdown="block">
+<summary>Proof</summary>
+
+Given $$\varepsilon>0$$, fix an index $$N$$ for which $$\lvert f_N(x)-f(x)\rvert<\varepsilon/3$$ for every $$x\in E$$. Continuity of this fixed function $$f_N$$ gives $$\delta>0$$ such that $$d(x,x_0)<\delta$$ implies $$\lvert f_N(x)-f_N(x_0)\rvert<\varepsilon/3$$. For such $$x$$,
+
+$$
+\begin{aligned}
+\lvert f(x)-f(x_0)\rvert
+&\le \lvert f(x)-f_N(x)\rvert
+    +\lvert f_N(x)-f_N(x_0)\rvert
+    +\lvert f_N(x_0)-f(x_0)\rvert\\
+&<\varepsilon.
+\end{aligned}
+$$
+
+</details>
+
+The sequence $$f_n(x)=x^n$$ above gives a counterexample for pointwise convergence. Each $$f_n$$ is continuous on $$[0,1]$$, and the pointwise limit is discontinuous at $$1$$.
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Proposition</span> (Uniform convergence and integration on a finite measure space)</p>
+
+Let $$(E,\mathcal F,\mu)$$ satisfy $$\mu(E)<\infty$$. If every $$f_n$$ is integrable and $$f_n\to f$$ uniformly on $$E$$, then $$f$$ is integrable and
+
+$$
+\lim_{n\to\infty}\int_E f_n\,d\mu=\int_E f\,d\mu.
+$$
+
+</div>
+
+<details class="math-proof" markdown="block">
+<summary>Proof</summary>
+
+The limit $$f$$ is measurable as a pointwise limit of measurable functions. By uniform convergence, there is an index $$N$$ for which $$\lvert f-f_N\rvert\le1$$ on $$E$$. Therefore $$\lvert f\rvert\le\lvert f_N\rvert+1$$, whose integral is finite because $$f_N$$ is integrable and $$\mu(E)<\infty$$. For every sufficiently large $$n$$,
+
+$$
+\left\lvert\int_E f_n\,d\mu-\int_E f\,d\mu\right\rvert
+\le \int_E\lvert f_n-f\rvert\,d\mu
+\le \mu(E)\sup_{x\in E}\lvert f_n(x)-f(x)\rvert
+\longrightarrow 0.
+$$
+
+</details>
+
+Pointwise convergence alone allows the error to stay large on a shrinking interval. The [shrinking-interval example]({{ '/writing/lebesgue-integral/#pointwise-convergence-alone-cannot-justify-an-interchange' | relative_url }}) converges pointwise to zero on $$[0,1]$$ and has integral $$1$$ for every $$n$$.
+
 ### Almost-everywhere classes and candidate norms
 
 Fix a [measure space]({{ '/writing/measure-space/' | relative_url }}) $$(E,\mathcal F,\mu)$$. We work with real-valued measurable functions here. Write $$f\sim g$$ if $$\mu(\{x:f(x)\ne g(x)\})=0$$. This is an equivalence relation. Reflexivity and symmetry follow from equality, and transitivity follows because $$\{f\ne h\}\subseteq\{f\ne g\}\cup\{g\ne h\}$$. Write $$[f]$$ for the class of $$f$$. If $$f,f'$$ and $$g,g'$$ agree almost everywhere in their respective pairs, then $$af+bg=af'+bg'$$ outside the union of their two exceptional sets. Thus addition and scalar multiplication can be defined using representatives.
@@ -255,7 +431,7 @@ For $$p=\infty$$ this is the **essential supremum of $$\lvert f\rvert$$**, with 
 
 Equal representatives almost everywhere give the same integral of $$\lvert f\rvert^p$$ and the same essential bounds. If $$b=\lVert f\rVert_\infty<\infty$$, choose an essential bound below $$b+1/k$$ for each positive integer $$k$$. Outside the union of the exceptional null sets we have $$\lvert f\rvert\le b+1/k$$ for every $$k$$, and therefore $$\lvert f\rvert\le b$$. This justifies using the infimum itself as an almost-everywhere bound.
 
-For example, on $$[0,1]$$ with Lebesgue measure, $$f=\mathbf 1_{\{0\}}$$ has pointwise supremum $$1$$ and $$\lVert f\rVert_p=0$$ for every $$p$$ above. Its class is the zero element of each $$L^p$$.
+For example, on $$[0,1]$$ with Lebesgue measure, $$f=\mathbf 1_{\{0\}}$$ has $$\lVert f\rVert_{\mathrm{sup}}=1$$ and $$\lVert f\rVert_p=0$$ for every $$p$$ above. Its class is the zero element of each $$L^p$$. In particular, the supremum norm used for ordinary uniform convergence sees the value at $$0$$, while the essential supremum used for $$L^\infty$$ ignores this null set.
 
 ### Young's inequality
 

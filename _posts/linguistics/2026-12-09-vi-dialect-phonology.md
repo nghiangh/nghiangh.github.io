@@ -176,11 +176,10 @@ Variation can also occur within one region. In a small study of Nghệ Tĩnh spe
 
 ## References
 
-- Nguyễn Hiếu Nghĩa. *Ngữ âm học và âm vị học trong tiếng Việt*. University of Information Technology, VNU-HCM.
 - Cao Xuân Hạo (1998). *Mấy vấn đề ngữ âm, ngữ pháp, ngữ nghĩa*. Nhà Xuất bản Giáo dục.
 - Hoàng Thị Châu (2002). *Phương ngữ học tiếng Việt*. Nhà Xuất bản Đại học Quốc gia Hà Nội.
-- Pham, A. H. (2019). Vietnamese dialects: A case of sound change through contact. In *Interdisciplinary Perspectives on Vietnamese Linguistics* (pp. 31–66). John Benjamins. [Chapter](https://benjamins.com/catalog/slcs.211.03pha)
-- Honda, K. (2006). F0 and phonation types in Nghệ Tĩnh Vietnamese tones. *Proceedings of the 11th Australian International Conference on Speech Science & Technology*. [Paper](https://assta.org/proceedings/sst/2006/sst2006-119.pdf)
-- Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association*, 41(3), 381–392. [Article](https://doi.org/10.1017/S0025100311000181)
-- Kirby, J. P. (2010). Dialect experience in Vietnamese tone perception. *The Journal of the Acoustical Society of America*, 127(6), 3749–3757. [Article](https://doi.org/10.1121/1.3327793)
-- Brunelle, M. (2009). Tone perception in Northern and Southern Vietnamese. *Journal of Phonetics*, 37(1), 79–96. [Article](https://doi.org/10.1016/j.wocn.2008.09.003)
+- Pham, A. H. (2019). Vietnamese dialects: A case of sound change through contact. In *Interdisciplinary Perspectives on Vietnamese Linguistics* (pp. 31–66). John Benjamins.
+- Honda, K. (2006). F0 and phonation types in Nghệ Tĩnh Vietnamese tones. *Proceedings of the 11th Australian International Conference on Speech Science & Technology*.
+- Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association*, 41(3), 381–392.
+- Kirby, J. P. (2010). Dialect experience in Vietnamese tone perception. *The Journal of the Acoustical Society of America*, 127(6), 3749–3757.
+- Brunelle, M. (2009). Tone perception in Northern and Southern Vietnamese. *Journal of Phonetics*, 37(1), 79–96.
