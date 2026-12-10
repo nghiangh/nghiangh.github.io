@@ -198,8 +198,8 @@ To put the pieces together, parse *khoét*. The onset is ⟨kh⟩ /x/ and the rh
 
 ## References
 
-- Cao Xuân Hạo (1998). Tiếng Việt: Mấy vấn đề ngữ âm, ngữ pháp, ngữ nghĩa. Nhà Xuất bản Giáo dục. [Library record](https://lib.qnu.edu.vn/TraCuuTaiLieuTruyenThong2Xem.aspx?intItemID=3954)
+- Cao Xuân Hạo (1998). Tiếng Việt: Mấy vấn đề ngữ âm, ngữ pháp, ngữ nghĩa. Nhà Xuất bản Giáo dục.
 - Hoàng Thị Châu (2002). Phương ngữ học tiếng Việt. NXB Đại học Quốc gia Hà Nội.
-- VNU University of Social Sciences and Humanities. *Vietnamese phonetics by Professor Doan Thien Thuat*. [Read the overview](https://ussh.vnu.edu.vn/eng/news/tin-hoat-dong/ngu-am-tieng-viet-cua-gs-doan-thien-thuat-80.html)
+- VNU University of Social Sciences and Humanities. *Vietnamese phonetics by Professor Doan Thien Thuat*.
 - Tran, T. T. H., Vallée, N., & Granjon, L. (2019). Effects of word position on the acoustic realization of Vietnamese final consonants. *Phonetica*, 76(1), 1–30. [DOI 10.1159/000485103](https://doi.org/10.1159/000485103)
 - Verdonschot, R. G., Phương, H. T. L., & Tamaoka, K. (2022). Phonological encoding in Vietnamese: An experimental investigation. *Quarterly Journal of Experimental Psychology*, 75(7), 1355–1366. [DOI 10.1177/17470218211053244](https://doi.org/10.1177/17470218211053244)

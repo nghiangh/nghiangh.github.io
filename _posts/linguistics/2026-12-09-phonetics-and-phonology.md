@@ -371,9 +371,9 @@ The next article applies this method to the [Vietnamese syllable and its phoneme
 
 ## References
 
-- Đoàn Thiện Thuật (1980). Giáo trình Ngữ âm Tiếng Việt.
-- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). Cơ sở Ngôn ngữ học và Tiếng Việt. Nhà Xuất bản Giáo dục Việt Nam.
-- Anderson, C., Bjorkman, B., Denis, D., Doner, J., Grant, M., Sanders, N., & Taniguchi, A. (2022). *Essentials of Linguistics* (2nd ed.). eCampusOntario. [Read online](https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/)
+- Đoàn Thiện Thuật (1980). *Giáo trình Ngữ âm Tiếng Việt*.
+- Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). *Cơ sở Ngôn ngữ học và Tiếng Việt*. Nhà Xuất bản Giáo dục Việt Nam.
+- John Lyons (1968), Introduction to Theoretical Linguistics, Cambridge University Press.
 - International Phonetic Association. *International Phonetic Alphabet chart*. [View the chart](https://www.internationalphoneticassociation.org/content/ipa-chart)
 - International Phonetic Association. *IPA historical charts*. [View the 1979 and 1989 charts](https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_H/IPA_charts_H.html)
 - MacKay, I. R. A. (2023). *Phonetics and Speech Science*. Cambridge University Press. [DOI 10.1017/9781108604642](https://www.cambridge.org/highereducation/books/phonetics-and-speech-science/6D58417A84B7526A1637245CC3C7E7B5)
