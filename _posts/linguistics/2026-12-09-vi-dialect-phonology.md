@@ -5,111 +5,182 @@ order: 20
 topics: [linguistics]
 lang: en
 authors: [nghia-hieu-nguyen]
+math: true
 ---
 
-A spelling such as ⟨inh⟩ identifies a written rhyme. To describe how it is pronounced, we also need to know the speaker's variety and which part of the rhyme carries a contrast. The examples here build on [Phonology in Vietnamese]({{ '/writing/phonemics/' | relative_url }}) and follow slides 19–45 of the course deck. The slides use broad Northern, Central, and Southern groupings and discuss some South Central coastal examples under the Southern heading. The tables below name the localities instead of treating each heading as a uniform system.
+Vietnamese is conventionally grouped into **three major dialect regions**: Northern, Central, and Southern. This article compares their sound systems. It builds on [Phonology in Vietnamese]({{ '/writing/phonemics/' | relative_url }}), which introduces the onset, medial, nucleus, coda, and tone.
 
-## How to read the patterns
+## The three dialect regions
 
-Angle brackets indicate spelling, square brackets indicate pronunciation, and slashes indicate a phonemic analysis. The IPA in the tables is broad and omits tone where the comparison concerns only the rhyme. In a formula such as `[k] → [c] / front vowel __`, the blank marks the position of the changing sound. The arrow describes a correspondence in the stated environment. Establishing its historical direction requires separate evidence.
+One classification groups varieties by the structure of the **rhyme**, especially how a rounding gesture, a vowel nucleus, and a coda combine. Onsets and tones provide additional evidence. Each feature has its own geographical distribution, so different contrasts can draw different boundaries.
 
-Three distinctions are useful throughout the article:
-
-1. **Coarticulation.** Adjacent speech gestures overlap. For instance, lip rounding from a vowel can extend into the following consonant.
-2. **A shift in the phonetic cue.** A contrast can remain audible even when the original coda distinction is absent, provided that vowel quality or duration distinguishes the rhymes.
-3. **Merger.** Two previously distinct categories can share a pronunciation. A match in one feature, such as coda place, establishes a merger only if the relevant contrast is also absent from the rest of the form.
-
-## Northern Vietnamese · Hanoi examples
-
-### Onsets
-
-The slides describe the following correspondences in Hanoi. Each row groups spellings that may share one pronunciation in the variety described. IPA conventions vary for the palatal onset. (Slides 19–20.) [Kirby, Vietnamese (Hanoi Vietnamese)](https://doi.org/10.1017/S0025100311000181)
-
-| Written onset | Broad realization in the description | What the comparison shows |
+| Major group | Approximate coverage in this classification | Local examples in this article |
 |---|---|---|
-| ⟨s, x⟩ | [s] | Two spellings share a sibilant |
-| ⟨tr, ch⟩ | Palatal onset, written [cɕ] in the slides | Two spellings share an onset in this description |
-| ⟨r, d, gi⟩ | [z] | Three spellings share a voiced fricative |
-| ⟨ph⟩ | [f] | The digraph represents one fricative |
+| **Northern** | From Thanh Hóa northward | Hanoi and the Red River Delta, including examples from Thái Bình and Nam Định |
+| **Central** | North Central varieties south of Thanh Hóa | Nghệ An and Hà Tĩnh (Nghệ Tĩnh), and Quảng Bình, Quảng Trị, and Huế (Bình–Trị–Thiên) |
+| **Southern** | From the Đà Nẵng area southward in this classification | Đà Nẵng, Quảng Nam, and Quảng Ngãi on the South Central Coast, and Nam Bộ farther south |
 
-The slides contrast the Hanoi pronunciation of ⟨r⟩ with trilled [r] in examples attributed to Thái Bình and Nam Định. A shared initial pronunciation is evidence about the current sound system. It does not by itself tell us when the distinction disappeared or how the merger spread. (Slide 20.)
+The South Central Coast is included in the Southern group for this particular comparison. It has a separate subsection because its rhyme patterns can differ substantially from those of Nam Bộ. Thanh Hóa lies at the northern–north-central transition, where different features can align with different regions. The examples below describe particular local varieties or speaker groups.
 
-### Rhymes after front vowels
+## How to read a pronunciation rule
 
-In the slide analysis, an underlying velar coda /ŋ/ or /k/ can have a more forward closure after a front vowel. The tongue body is forward during the vowel and begins moving toward the coda before the vowel is complete. The resulting rhyme can show both coda fronting and changes in the vowel, including a more central vowel and a brief [j]-like transition. Slide examples include ⟨inh⟩ [ɨjɲ] and ⟨ich⟩ [ɨjc]. These are schematic transcriptions. The amount of fronting and the choice of IPA symbol depend on the speaker and the analysis. (Slides 21–23.) [Kirby, discussion of final velars](https://doi.org/10.1017/S0025100311000181)
+Angle brackets mark spelling, as in ⟨inh⟩. Square brackets mark pronunciation, as in [iɲ]. Slashes mark phonemic categories when an analysis is specified. Rhyme transcriptions are broad and omit the onset and tone. In the rules, **V** stands for a vowel, **C** for a consonant, and **∅** for the absence of a segment. The notation $$X \rightarrow Y / A$$ means that X is realized as Y after A in the environment being discussed. The arrow expresses a correspondence between forms.
 
-### Rhymes after rounded vowels
+Three types of change recur:
 
-In another environment, a rounded back vowel can carry its lip gesture into a velar coda. The velar closure is made with the tongue dorsum, while the lips may also close. This accounts for a labial–velar realization such as [ŋ͡m] or [k͡p̚]. For comparison, the slides show ⟨ung⟩ with [ɯʊŋ͡m] and ⟨uc⟩ with [ɯʊk͡p]. The vowel can also change its quality across the rhyme as the timing of rounding changes. The two places of closure can be described within a single coda rather than transcribed as two independently timed consonants. (Slides 24–25.) [Kirby, Vietnamese (Hanoi Vietnamese)](https://doi.org/10.1017/S0025100311000181)
+1. **Assimilation.** One sound takes on an articulatory property of a nearby sound. For example, the forward tongue posture of a front vowel can carry over into the following closure.
+2. **Redistribution of cues.** Two rhymes can end in the same consonant and still differ in vowel quality or duration.
+3. **Merger.** A spoken distinction disappears in the variety and environment under discussion. To establish a rhyme merger, compare the entire vowel–coda sequence under the same tone.
 
-<figure class="article-figure">
-  <img src="{{ '/assets/vietnamese-coda-gestures.png' | relative_url }}" alt="Two articulatory schematics. After a front vowel, a coda closure can move forward. After a rounded vowel, the lip gesture can overlap the following velar closure.">
-  <figcaption>Two kinds of vowel-to-coda interaction. The diagram shows the direction of the articulatory changes schematically.</figcaption>
-</figure>
+## Northern Vietnamese
 
-The slides also describe changes in some rhymes with a final rounded glide. In words such as *cứu*, *mưu*, *hươu*, and *rượu*, the vowel and the offglide can be jointly affected. These examples are useful for comparing an isolated vowel with the same vowel category inside a particular rhyme. (Slide 21.)
+### Hanoi onsets and variation in the Red River Delta
 
-## Central Vietnamese · local contrasts
-
-### Onsets and the treatment of front-vowel rhymes
-
-The slides give examples that distinguish ⟨s⟩ from ⟨x⟩ and ⟨tr⟩ from ⟨ch⟩, and note that ⟨d, gi⟩ may share [j] in Bình–Trị–Thiên. For final consonants, their comparisons show that local varieties can respond differently to similar front-vowel environments. (Slides 27–36.)
-
-| Locality in the slides | ⟨inh⟩ | ⟨ich⟩ | How to interpret the example |
-|---|---|---|---|
-| Nghệ An and Hà Tĩnh | [iɲ] | [ic] | Coda closure shifts forward after the front vowel |
-| Quảng Trị | [iŋ] | [ik] | The examples retain velar closure |
-| Huế | [ɨn] | [ɨt] | The nucleus is centralized and the surface coda is coronal |
-| Quảng Bình | [in] | [it] | The surface coda is coronal and the contrast with ⟨in, it⟩ may remain in vowel duration |
-
-### Huế · vowel quality conditions the coda
-
-The Huế examples pair ⟨inh⟩ [ɨn] with ⟨in⟩ [iːn]. Both terminate in [n], while the vowel differs in quality and length in these transcriptions. The stop pair ⟨ich⟩ [ɨt] and ⟨it⟩ [iːt] illustrates the same logic with [t]. A separate pattern in the slides concerns some non-front vowels. For instance, their ⟨an⟩ and ⟨on⟩-type examples show that a written coronal coda may have velar closure after certain nuclei. The environment therefore needs to specify which vowel precedes the coda. The distinction between [n] and [t] is one of manner, nasal versus oral stop, even though they share a coronal place of articulation. (Slides 31–34.)
-
-### Quảng Bình · vowel duration can preserve a difference
-
-For the front-vowel rhymes illustrated, the slides describe vowel duration as a contrastive cue even when the codas share one surface place. Thus ⟨in⟩ [iːn] and ⟨inh⟩ [in] can remain distinct through [iː] versus [i]. They give a parallel pattern for ⟨it⟩ and ⟨ich⟩. They also report labial–velar coda realizations after [u], while examples with [o] and [ɔ] retain a velar coda without the additional lip closure described for [u]. Treat the vowel-length contrast and the back-vowel interaction as two different observations. (Slides 35–36.)
-
-## Southern and South Central examples
-
-### Onsets and the coastal examples
-
-The slides describe [j] for ⟨d, gi⟩ and for ⟨v⟩ in some Southern speech, and [w] in forms written with ⟨qu⟩. They also distinguish coastal examples in which ⟨tr⟩ and ⟨s⟩ have retroflex pronunciations. In the Quảng Nam–Quảng Ngãi–Đà Nẵng material, vowel realization is sensitive to syllable structure. An open rhyme can acquire an audible glide after a high vowel, and some diphthongs become long monophthongs before particular endings. The reported [iə] → [iː], [uə] → [uː], and [ɯə] → [ɯː] patterns illustrate **monophthongization**: the vowel remains long in these examples, while movement between two vowel qualities is reduced. The slides also describe front-vowel environments in which final consonant place can converge. Each rule is tied to the rhyme types and speaker varieties described. (Slides 37–41.)
-
-### Nam Bộ · changes in coda place and rhyme contrasts
-
-The Nam Bộ examples show why a rule for final consonants must include the preceding vowel. After front vowels, the ⟨n, nh⟩ and ⟨t, ch⟩ spelling pairs can converge on coronal codas. After certain other vowels, written coronal and velar endings can converge on velar codas. (Slides 42–45.)
-
-| Written rhymes | Broad realization in the slides | Result in the example |
+| Written onsets | Broad Hanoi realization | Examples with the same written rhyme and tone |
 |---|---|---|
-| ⟨in, inh⟩ | [in] | The two rhymes share a coronal nasal |
-| ⟨it, ich⟩ | [it] | The two rhymes share a coronal stop |
-| ⟨an, ang⟩ | [aŋ] | The two rhymes share a velar nasal |
-| ⟨at, ac⟩ | [ak] | The two rhymes share a velar stop |
+| ⟨s, x⟩ | [s] | *sâu* ‘deep’ and *xâu* ‘string together’ |
+| ⟨tr, ch⟩ | A palatal onset, represented here as [cɕ] | *tre* ‘bamboo’ and *che* ‘cover’ |
+| ⟨r, d, gi⟩ | [z] | *ra* ‘go out’, *da* ‘skin’, and *gia* ‘family’ |
+| ⟨ph⟩ | [f] | *phở* |
 
-The slides also report differences in vowel quality conditioned by the ending, additional lip closure in some rounded-vowel rhymes, and long single-vowel realizations of some diphthongs in closed rhymes. These patterns can coexist with the mergers in the table because they concern different rhyme environments. Lip closure after a rounded nucleus has a plausible explanation in overlapping gestures. For the mergers, the table establishes an environment-dependent pronunciation correspondence. Their origin would require historical or comparative evidence. (Slides 44–45.)
+The first three rows show **onset mergers** in the Hanoi comparison. The last row maps a digraph to a single consonant. A trill [r] is also reported for ⟨r⟩ in some speech from Thái Bình and Nam Định. This keeps ⟨r⟩ distinct from ⟨d, gi⟩ for speakers who use those realizations.
 
-<figure class="article-figure">
-  <img src="{{ '/assets/vietnamese-rhyme-cues.png' | relative_url }}" alt="A schematic comparison of in and inh. In the Quang Binh examples, a longer vowel in in contrasts with a shorter vowel in inh, with n in both. In the Nam Bo examples, both vowels and codas match.">
-  <figcaption>Two outcomes for ⟨in⟩ and ⟨inh⟩ in the slide examples. Blue shows the vowel and green the coda. Bar lengths illustrate relative duration and are not measured data.</figcaption>
-</figure>
+### Front vowels before a dorsal coda
 
-## Tone systems across the examples
+A front vowel draws the tongue body toward the hard palate. A velar coda requires closure farther back. In this analysis of Northern rhymes, the two gestures overlap: the vowel may become more central, and the coda closure moves forward. Some transcriptions include a brief [j]-like transition between them.
 
-Vietnamese spelling distinguishes six tone categories. The slides report different mergers in different places. A tone merger concerns the spoken contrast even though the spelling continues to mark the traditional categories. (Slides 7–9, 26 and 37.)
-
-| Description | Contrast reported in the slides |
+| Written rhymes | Reference sequence → broad Northern example |
 |---|---|
-| Hanoi | Hỏi, ngã, and nặng remain distinct |
-| Nghệ Tĩnh examples | Ngã and nặng share a category |
-| Bình–Trị–Thiên examples | Hỏi and ngã share a category |
-| Many Southern varieties | Hỏi and ngã share a category |
+| ⟨inh, ich⟩ | [iŋ] → [ɨjɲ], [ik] → [ɨjc] |
+| ⟨ênh, êch⟩ | [eŋ] → [ɘjɲ], [ek] → [ɘjc] |
+| ⟨anh, ach⟩ | [ɛŋ] → [ɜjɲ], [ɛk] → [ɜjc] |
 
-When comparing two recorded tones, examine both the pitch track and the voice quality, such as a period of creak or glottal constriction. For example, phonetic descriptions of Hanoi use these properties to characterize contrasts involving ngã and nặng. Perception experiments indicate that Northern and Southern listeners can weight pitch and voice-quality cues differently. This helps explain why pitch contours alone can miss relevant information in a dialect comparison. The perceptual result by itself does not establish the historical cause of a particular merger. [Kirby (2010), Dialect experience in Vietnamese tone perception](https://doi.org/10.1121/1.3327793) · [Brunelle (2009), Tone perception in Northern and Southern Vietnamese](https://www.sciencedirect.com/science/article/abs/pii/S0095447008000454)
+The rule affects **place**. [ŋ] and [ɲ] are both nasals, and [k] and [c] are both oral stops. An alternative analysis of Hanoi places these closures just in front of the usual velar position and transcribes them [ŋ̟] and [k̟̚]. The [j]-like transition can be treated as part of the movement from the nucleus into the coda.
+
+### Rounded back vowels before a velar coda
+
+After a rounded nucleus, the lips can stay engaged into [ŋ] or [k] and form an additional closure. The resulting [ŋ͡m] or [k͡p̚] has both a velar and a labial closure. The vowel may also show a less rounded beginning followed by rounding nearer the coda.
+
+| Written rhymes | Illustrative Northern output |
+|---|---|
+| ⟨ung, uc⟩ | [ɯʊŋ͡m], [ɯʊk͡p̚] |
+| ⟨ông, ôc⟩ | [ɤwŋ͡m], [ɤwk͡p̚] |
+| ⟨ong, oc⟩ | [ɑwŋ͡m], [ɑwk͡p̚] |
+
+<figure class="article-figure">
+  <img src="{{ '/assets/vietnamese-coda-gestures.png' | relative_url }}" alt="Two schematics compare the forward shift of a coda after a front vowel and lip closure overlapping a velar coda after a rounded vowel." loading="lazy">
+  <figcaption>Two ways in which the vowel gesture can carry over into the coda. A front vowel favors a more forward closure, while a rounded vowel can carry a lip gesture into the closure.</figcaption>
+</figure>
+
+### Vowels before an offglide
+
+In the Northern rhyme inventory used here, rounded back vowels [u, o, ɔ] generally lack a following [w] offglide, and front nuclei such as [i, e, ɛ, iə] generally lack a following [j]. These restrictions concern which nucleus–offglide sequences occur. In a separate pattern, a nucleus based on [ɯ] or [ɯə] may centralize before a rounded offglide, as in *cứu*, *mưu*, *hươu*, and *rượu*. The rounding near the end of the rhyme can coexist with a centralized beginning.
+
+## Central Vietnamese
+
+### Onset contrasts
+
+Some North Central varieties retain a distinction between ⟨s⟩ [ʂ] and ⟨x⟩ [s], and between ⟨tr⟩ [ʈ] and ⟨ch⟩ [c]. A trill [r] and stop-like [pʰ] or [kʰ] for ⟨ph⟩ and ⟨kh⟩ are also reported in local descriptions. Realizations of ⟨d, gi⟩ vary: descriptions include [z] in some North Central speech and [j] in Bình–Trị–Thiên examples.
+
+### Four outcomes for the same front-vowel rhymes
+
+| Local variety | ⟨inh⟩ | ⟨ich⟩ | ⟨ênh⟩ | ⟨êch⟩ | Main property |
+|---|---|---|---|---|---|
+| Nghệ An and Hà Tĩnh | [iɲ] | [ic] | [eɲ] | [ec] | Coda closure moves forward to the palate |
+| Quảng Trị | [iŋ] | [ik] | [eŋ] | [ek] | The velar closure is retained |
+| Huế | [ɨn] | [ɨt] | [ɘn] | [ɘt] | The nucleus centralizes and the coda is coronal |
+| Quảng Bình | [in] | [it] | [en] | [et] | The coda is coronal and vowel duration can distinguish rhyme pairs |
+
+In the **Nghệ Tĩnh** examples, the rule can be written `[ŋ, k] → [ɲ, c] / front V __`. The front nucleus remains [i] or [e] in the table. **Quảng Trị** illustrates a system that permits front vowels next to a velar closure in the same written rhymes.
+
+### Huế — two vowel-conditioned coda patterns
+
+In pairs such as ⟨inh, in⟩, both forms can end in the coronal nasal [n]. The vowel distinguishes the rhymes in this analysis: ⟨inh⟩ [ɨn] has a central vowel, while ⟨in⟩ [iːn] has a longer front vowel. Two parallel comparisons are ⟨ich, it⟩ [ɨt, iːt], with the coronal stop [t], and ⟨ênh, ên⟩ [ɘn, eːn], with [n]. The ⟨anh, ach⟩ class is represented with the central nucleus [ɜ], as in [ɜn, ɜt].
+
+Other vowel classes can favor a closure farther back. After [a] and in certain central- or back-vowel rhymes, written ⟨n, t⟩ can be realized as [ŋ, k]. For example, the reported pronunciations of ⟨an, at⟩ are [aŋ, ak], and those of ⟨un, ut⟩ are [uŋ, uk]. A further pattern has a nucleus that moves from [ɛ] toward [ə] before a velar ending, as in [ɛəŋ] or [ɛək]. The rule therefore needs both the rhyme class and the preceding vowel.
+
+### Quảng Bình — duration distinguishes some rhymes
+
+For the front-vowel pairs below, both members have the same coda and broadly the same vowel quality. The difference reported in this comparison is **vowel duration**.
+
+| Shorter nucleus | Longer nucleus |
+|---|---|
+| ⟨inh⟩ [in] | ⟨in⟩ [iːn] |
+| ⟨ich⟩ [it] | ⟨it⟩ [iːt] |
+| ⟨ênh⟩ [en] | ⟨ên⟩ [eːn] |
+| ⟨êch⟩ [et] | ⟨êt⟩ [eːt] |
+
+A separate pattern affects rounded vowels. In these Quảng Bình examples, [u] can trigger a labial–velar coda in ⟨ung, uc⟩, giving [ɯʊŋ͡m, ɯʊk͡p̚]. The mid rounded vowels [o, ɔ] retain a velar coda in the examples ⟨ông, ôc, ong, oc⟩. The labialization rule has a narrower vowel environment here than in the Northern comparison.
+
+## Southern Vietnamese
+
+### Onsets in Southern and South Central speech
+
+Many Southern speakers use [j] for ⟨d, gi⟩. Some also use [j] for ⟨v⟩. A trill [r] is reported for ⟨r⟩ in some varieties, and the onset–medial sequence written ⟨qu⟩ can be realized as [w]. Coastal examples from Quảng Nam toward Bình Thuận include retroflex [ʈ] for ⟨tr⟩ and [ʂ] for ⟨s⟩. Some Southern speakers merge ⟨tr, ch⟩ or ⟨s, x⟩. Compare each pair separately because speakers can retain different sets of onset contrasts.
+
+### South Central Coast — Quảng Nam, Quảng Ngãi, and Đà Nẵng
+
+The coda helps predict vowel quality in these coastal examples. Compare three rhyme shapes.
+
+| Rhyme shape or environment | Reported patterns | What changes |
+|---|---|---|
+| Open rhyme, with no coda (V + ∅) | [i] → [ij], [u] → [ʊw], [ɯ] → [ɤɯ] | A high vowel has an audible change in quality or a glide near its end |
+| Rhyme with a final glide | [iə] → [iː], [uə] → [uː], [ɯə] → [ɯː] in selected rhymes; ⟨ay⟩ may have [æː] | The nucleus can become a long single vowel through **monophthongization** |
+| Rhyme with a labial ending [m, p] or a rounded glide [w] | Reported changes include [a] → [ɔ], [ɔ] → [o], [o] → [ɤ], [u] → [ʊ], and [uə] → [ʊ] before [m] | The vowel can change height, backness, or rounding according to the rhyme class |
+| Rhyme with a velar closure [ŋ, k] | Reported changes include a longer, lower [aː], [o] → [ʌ], and [ă] → [ɛə]; the three high-onset diphthongs can simplify to [iː, uː, ɯː] | Vowel duration or quality depends on the closing consonant |
+
+In some coastal examples, a front nucleus such as [i, e, ɛ] favors palatal closure. Both coda series, [n, t] and [ŋ, k], can converge on [ɲ, c] in the relevant rhyme classes. This preserves the nasal–stop distinction while reducing differences in the place of closure. The vowel adjustments above include several directions of change. Lip-gesture overlap can account for some local rounding effects, while the whole set is best described by separate rules tied to particular rhyme classes.
+
+A historical account of Quảng Nam connects some of its rhyme features with dialect contact. It proposes that the speech of migrants from Thanh Hóa formed a base and that contact with migrants from Hà Tĩnh contributed further features. The comparison is based on shared rhyme correspondences across the three areas. This hypothesis concerns how the Quảng Nam system developed.
+
+### Nam Bộ — coda mergers depend on the nucleus
+
+Two complementary patterns illustrate why the vowel must be included in the rule. After certain front nuclei, different written codas can converge on coronal [n, t]. After [a] and certain central or back nuclei, they can converge on velar [ŋ, k].
+
+| Conditioning environment | Written rhymes | Shared output in this comparison |
+|---|---|---|
+| High front vowel | ⟨in, inh⟩ | [in] |
+| High front vowel | ⟨it, ich⟩ | [it] |
+| Low vowel [a] | ⟨an, ang⟩ | [aŋ] |
+| Low vowel [a] | ⟨at, ac⟩ | [ak] |
+
+Try the same-onset, same-tone pairs *tin* ‘believe’ and *tinh* ‘essence’, or *tan* ‘dissolve’ and *tang* ‘mourning’. In the Nam Bộ pattern, the two words in each pair share a nucleus and coda. In the Quảng Bình comparison, *tin* and *tinh* can still differ in vowel duration.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/vietnamese-rhyme-cues.png' | relative_url }}" alt="Quảng Bình examples distinguish in and inh by vowel duration with n in both. In Nam Bộ examples both the vowels and the codas match." loading="lazy">
+  <figcaption>Two outcomes for ⟨in⟩ and ⟨inh⟩. The blue portion represents the vowel and the green portion represents the coda. Bar lengths show relative duration schematically.</figcaption>
+</figure>
+
+### Nam Bộ — other nucleus–coda interactions
+
+- **The vowel written ⟨ê⟩.** In one description, [e] occurs before labial [m, p] and rounded [w], while a long central [əː] occurs in certain rhymes whose dorsal ending corresponds to surface [n] or [t]. The central nucleus can help distinguish the rhyme even with the shifted coda.
+- **Rounded back nuclei.** Selected rhymes with written ⟨n, t⟩ show longer rounded vowels, as in [oː] or [ɔː]. In the high rounded vowel series, ⟨un, ung⟩ can converge on [ɯʊŋ͡m], and ⟨ut, uc⟩ on [ɯʊk͡p̚]. The rounded gesture can continue into the lip closure of the coda.
+- **Diphthongs in selected closed rhymes.** A complex nucleus can simplify to a long monophthong, with [iə, uə, ɯə] realized as [iː, uː, ɯː] in the relevant environments. The resulting vowel is held on a single quality.
+
+## Tone across the regions
+
+Vietnamese spelling distinguishes six tone categories: **ngang, huyền, sắc, hỏi, ngã, and nặng**. Ngang has no written tone mark. The number of spoken tonal contrasts varies across dialects.
+
+| Comparison | Spoken categories in the varieties described | Correspondence |
+|---|---|---|
+| Hanoi | Six | Hỏi, ngã, and nặng are distinct |
+| Some Nghệ Tĩnh varieties | Five | Ngã and nặng share a category |
+| Some Bình–Trị–Thiên varieties | Five | Hỏi and ngã share a category |
+| Many Southern varieties | Five | Hỏi and ngã share a category |
+
+For a same-segment comparison, use *mả*, *mã*, and *mạ*. In Hanoi these represent three distinct tone categories. In a variety with a hỏi–ngã merger the first two share a tone, while in one with an ngã–nặng merger the last two share a tone. To describe the pronunciation, compare pitch movement, voice quality such as creak or glottal constriction, and duration. A shared set of phonetic cues in recordings can support a merger analysis. Historical explanations require comparative evidence across speakers, places, or periods.
+
+In Hanoi, **ngã** can have an interruption from glottal constriction within a rising contour, while **nặng** on syllables like *mạ* typically falls low and can end abruptly. In Southern varieties with five tones, pitch height and movement carry much of the contrast, with voice quality playing a smaller role than in Hanoi. A label such as **hỏi** identifies a spelling category, so its contour can differ across regions even when the spelling is the same.
+
+Variation can also occur within one region. In a small study of Nghệ Tĩnh speech, five of six speakers distinguished five tones on syllables without a final stop. One speaker also produced the local reflexes of **nặng** and **hỏi** with very similar pitch contours and durations. The result illustrates why a count for one speaker or locality should be kept separate from the regional pattern.
 
 ## References
 
-- Nguyễn Hiếu Nghĩa. *Ngữ âm học và âm vị học trong tiếng Việt*. Course slides, University of Information Technology, VNU-HCM, slides 19–45.
+- Nguyễn Hiếu Nghĩa. *Ngữ âm học và âm vị học trong tiếng Việt*. University of Information Technology, VNU-HCM.
 - Cao Xuân Hạo (1998). *Mấy vấn đề ngữ âm, ngữ pháp, ngữ nghĩa*. Nhà Xuất bản Giáo dục.
 - Hoàng Thị Châu (2002). *Phương ngữ học tiếng Việt*. Nhà Xuất bản Đại học Quốc gia Hà Nội.
+- Pham, A. H. (2019). Vietnamese dialects: A case of sound change through contact. In *Interdisciplinary Perspectives on Vietnamese Linguistics* (pp. 31–66). John Benjamins. [Chapter](https://benjamins.com/catalog/slcs.211.03pha)
+- Honda, K. (2006). F0 and phonation types in Nghệ Tĩnh Vietnamese tones. *Proceedings of the 11th Australian International Conference on Speech Science & Technology*. [Paper](https://assta.org/proceedings/sst/2006/sst2006-119.pdf)
 - Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association*, 41(3), 381–392. [Article](https://doi.org/10.1017/S0025100311000181)
+- Kirby, J. P. (2010). Dialect experience in Vietnamese tone perception. *The Journal of the Acoustical Society of America*, 127(6), 3749–3757. [Article](https://doi.org/10.1121/1.3327793)
+- Brunelle, M. (2009). Tone perception in Northern and Southern Vietnamese. *Journal of Phonetics*, 37(1), 79–96. [Article](https://doi.org/10.1016/j.wocn.2008.09.003)

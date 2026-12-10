@@ -314,5 +314,5 @@ The next article applies this method to the [Vietnamese syllable and its phoneme
 
 - Đoàn Thiện Thuật (1980). *Giáo trình Ngữ âm Tiếng Việt*.
 - Mai Ngọc Chừ, Vũ Đức Nghiệu, & Hoàng Trọng Phiến (2022). *Cơ sở Ngôn ngữ học và Tiếng Việt*. Nhà Xuất bản Giáo dục Việt Nam.
-- Anderson, C., Bjorkman, B., Denis, D., Doner, J., Grant, M., Sanders, N., & Taniguchi, A. (2022). *Essentials of Linguistics* (2nd ed.). eCampusOntario. [Read online](https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/)
+- John Lyons (1968), Introduction to Theoretical Linguistics, Cambridge University Press.
 - International Phonetic Association. *International Phonetic Alphabet chart*. [View the chart](https://www.internationalphoneticassociation.org/content/ipa-chart)

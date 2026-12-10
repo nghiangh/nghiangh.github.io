@@ -174,6 +174,6 @@ The table shows the six tone categories distinguished in Vietnamese orthography.
 
 ## References
 
-- Anderson, C., Bjorkman, B., Denis, D., Doner, J., Grant, M., Sanders, N., & Taniguchi, A. (2022). *Essentials of Linguistics* (2nd ed.). eCampusOntario.
+- John Lyons (1968), Introduction to Theoretical Linguistics, Cambridge University Press.
 - Cao Xuân Hạo (1998). *Mấy vấn đề ngữ âm, ngữ pháp, ngữ nghĩa. Nhà Xuất bản Giáo dục*. NXB Giáo Dục Việt Nam.
 - Hoàng Thị Châu (2002). *Phương ngữ học tiếng Việt*. NXB Đại học Quốc gia Hà Nội.
