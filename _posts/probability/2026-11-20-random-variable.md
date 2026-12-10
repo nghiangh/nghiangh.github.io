@@ -456,6 +456,10 @@ $$
 
 The CDF is $$0$$ for $$y<0$$, $$(1+y)/2$$ for $$0\le y<1$$, and $$1$$ for $$y\ge1$$. The derivative on $$(0,1)$$ recovers the continuous part, while the jump at zero accounts for the remaining mass. The general pushforward formula captures both contributions. The full law has no PDF with respect to Lebesgue measure because it assigns positive mass to a singleton.
 
+## Further reading
+
+[Expectation]({{ '/writing/expectation/' | relative_url }}) develops the integral properties of the mean, covariance, correlation, and generating functions. Its [Probability inequalities]({{ '/writing/expectation/#probability-inequalities' | relative_url }}) section proves the Markov, Chebyshev, and Hoeffding bounds and connects them to convergence of random variables.
+
 ## References
 
 - Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
