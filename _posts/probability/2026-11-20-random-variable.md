@@ -81,10 +81,13 @@ for $$a<b$$ and $$x\in\mathbb R$$. The CDF determines the law $$\mu_X$$ uniquely
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For $$a<b$$, the event $$\{X\le a\}$$ is contained in $$\{X\le b\}$$. This gives monotonicity and, by subtracting the probability of the smaller event, the formula for $$\{a<X\le b\}$$.
-2. If $$x_n\downarrow x$$, the events $$\{X\le x_n\}$$ decrease to $$\{X\le x\}$$. Continuity from above gives right continuity. If $$t_n\uparrow x$$ with $$t_n<x$$, the events $$\{X\le t_n\}$$ increase to $$\{X<x\}$$. Thus $$F_X(x^-)=\mathbb P(X<x)$$, and subtracting this from $$F_X(x)$$ gives the point mass.
-3. The events $$\{X\le n\}$$ increase to $$\Omega$$ and the events $$\{X\le -n\}$$ decrease to the empty set because $$X$$ is real valued. Continuity of probability and monotonicity of $$F_X$$ yield the two limits.
-4. If two laws have the same CDF, they agree on every half-line $$(-\infty,x]$$. These half-lines are closed under finite intersections and generate the Borel $$\sigma$$-algebra. The uniqueness theorem for finite measures on a generating $$\pi$$-system gives equality on every Borel set.
+For $$a<b$$, the event $$\{X\le a\}$$ is contained in $$\{X\le b\}$$. This gives monotonicity and, by subtracting the probability of the smaller event, the formula for $$\{a<X\le b\}$$.
+
+If $$x_n\downarrow x$$, the events $$\{X\le x_n\}$$ decrease to $$\{X\le x\}$$. Continuity from above gives right continuity. If $$t_n\uparrow x$$ with $$t_n<x$$, the events $$\{X\le t_n\}$$ increase to $$\{X<x\}$$. Thus $$F_X(x^-)=\mathbb P(X<x)$$, and subtracting this from $$F_X(x)$$ gives the point mass.
+
+The events $$\{X\le n\}$$ increase to $$\Omega$$ and the events $$\{X\le -n\}$$ decrease to the empty set because $$X$$ is real valued. Continuity of probability and monotonicity of $$F_X$$ yield the two limits.
+
+If two laws have the same CDF, they agree on every half-line $$(-\infty,x]$$. These half-lines are closed under finite intersections and generate the Borel $$\sigma$$-algebra. The uniqueness theorem for finite measures on a generating $$\pi$$-system gives equality on every Borel set.
 
 </details>
 
@@ -141,9 +144,11 @@ If $$\nu$$ is a probability measure and $$m$$ is a $$\sigma$$-finite reference m
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$f$$ represents $$\nu$$ and $$m(A)=0$$, then $$\nu(A)=\int_A f\,dm=0$$ by the null set property of integration.
-2. If $$\nu\ll m$$, the Radon–Nikodym theorem gives a nonnegative measurable derivative $$d\nu/dm$$ representing $$\nu$$. Its hypotheses apply because $$m$$ is $$\sigma$$-finite and $$\nu$$ is finite. See [Random Services · Absolute Continuity and Density Functions](https://randomservices.org/random/foundations/Density.html).
-3. If $$f,g$$ are two densities, both are integrable since each has integral $$1$$. For $$A=\{f>g\}$$ we have $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. The integrand is positive on $$A$$, so the zero-integral criterion gives $$m(A)=0$$. Exchanging $$f$$ and $$g$$ gives $$m(\{g>f\})=0$$. Thus $$f=g$$ almost everywhere.
+If $$f$$ represents $$\nu$$ and $$m(A)=0$$, then $$\nu(A)=\int_A f\,dm=0$$ by the null set property of integration.
+
+If $$\nu\ll m$$, the Radon–Nikodym theorem gives a nonnegative measurable derivative $$d\nu/dm$$ representing $$\nu$$. Its hypotheses apply because $$m$$ is $$\sigma$$-finite and $$\nu$$ is finite. See [Random Services · Absolute Continuity and Density Functions](https://randomservices.org/random/foundations/Density.html).
+
+If $$f,g$$ are two densities, both are integrable since each has integral $$1$$. For $$A=\{f>g\}$$ we have $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. The integrand is positive on $$A$$, so the zero-integral criterion gives $$m(A)=0$$. Exchanging $$f$$ and $$g$$ gives $$m(\{g>f\})=0$$. Thus $$f=g$$ almost everywhere.
 
 </details>
 
@@ -165,9 +170,11 @@ for $$a<b$$. The function $$F_X$$ is absolutely continuous on every bounded inte
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Apply the density representation to $$(-\infty,x]$$ and $$(a,b]$$. Endpoints have Lebesgue measure zero, so their inclusion does not affect the integrals.
-2. On any bounded interval, $$F_X$$ is a constant plus an indefinite Lebesgue integral of the integrable function $$f_X$$. The fundamental theorem for the Lebesgue integral gives absolute continuity and equality of the derivative with $$f_X$$ almost everywhere.
-3. If $$f_X$$ is continuous at $$x$$, then for $$h\ne0$$ the quotient $$(F_X(x+h)-F_X(x))/h$$ is the average of $$f_X$$ over the interval between $$x$$ and $$x+h$$. The absolute difference between this average and $$f_X(x)$$ is bounded by the supremum of $$\lvert f_X(t)-f_X(x)\rvert$$ on that interval, which tends to zero as $$h\to0$$.
+Apply the density representation to $$(-\infty,x]$$ and $$(a,b]$$. Endpoints have Lebesgue measure zero, so their inclusion does not affect the integrals.
+
+On any bounded interval, $$F_X$$ is a constant plus an indefinite Lebesgue integral of the integrable function $$f_X$$. The fundamental theorem for the Lebesgue integral gives absolute continuity and equality of the derivative with $$f_X$$ almost everywhere.
+
+If $$f_X$$ is continuous at $$x$$, then for $$h\ne0$$ the quotient $$(F_X(x+h)-F_X(x))/h$$ is the average of $$f_X$$ over the interval between $$x$$ and $$x+h$$. The absolute difference between this average and $$f_X(x)$$ is bounded by the supremum of $$\lvert f_X(t)-f_X(x)\rvert$$ on that interval, which tends to zero as $$h\to0$$.
 
 </details>
 
@@ -218,9 +225,11 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. By definition, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. The law is the pushforward $$X_*\mathbb P$$, so the [pushforward formula for the Lebesgue integral]({{ '/writing/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}) gives the integral against $$\mu_X$$.
-2. For an indicator $$h=\mathbf 1_B$$, the discrete sum and the PDF integral reduce to the corresponding formula for $$\mu_X(B)$$. Finite linearity extends each formula to nonnegative simple functions. Approximating a nonnegative measurable function from below by simple functions and applying monotone convergence gives the nonnegative case.
-3. If $$h(X)\ge0$$ almost surely, its negative part contributes zero. For integrable $$h(X)$$, apply the nonnegative identities to $$h^+$$ and $$h^-$$ and subtract their finite values. Taking $$h(t)=t$$ gives the formula for the mean when $$X$$ is integrable.
+By definition, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. The law is the pushforward $$X_*\mathbb P$$, so the [pushforward formula for the Lebesgue integral]({{ '/writing/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}) gives the integral against $$\mu_X$$.
+
+For an indicator $$h=\mathbf 1_B$$, the discrete sum and the PDF integral reduce to the corresponding formula for $$\mu_X(B)$$. Finite linearity extends each formula to nonnegative simple functions. Approximating a nonnegative measurable function from below by simple functions and applying monotone convergence gives the nonnegative case.
+
+If $$h(X)\ge0$$ almost surely, its negative part contributes zero. For integrable $$h(X)$$, apply the nonnegative identities to $$h^+$$ and $$h^-$$ and subtract their finite values. Taking $$h(t)=t$$ gives the formula for the mean when $$X$$ is integrable.
 
 </details>
 
@@ -273,18 +282,19 @@ for any $$a,b\in\mathbb R$$. Moreover, $$\operatorname{Var}(X)=0$$ if and only i
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. A finite second moment ensures that $$X$$ and $$(X-m_1)^2$$ are integrable by the moment bounds above. Expanding the square and using linearity gives
+A finite second moment ensures that $$X$$ and $$(X-m_1)^2$$ are integrable by the moment bounds above. Expanding the square and using linearity gives
 
-   $$
-   \begin{aligned}
-   \mathbb E[(X-m_1)^2]
-   &=\mathbb E[X^2]-2m_1\mathbb E[X]+m_1^2\\
-   &=\mathbb E[X^2]-m_1^2.
-   \end{aligned}
-   $$
+$$
+\begin{aligned}
+\mathbb E[(X-m_1)^2]
+&=\mathbb E[X^2]-2m_1\mathbb E[X]+m_1^2\\
+&=\mathbb E[X^2]-m_1^2.
+\end{aligned}
+$$
 
-2. For $$Y=aX+b$$, linearity gives $$\mathbb E[Y]=am_1+b$$. Thus $$Y-\mathbb E[Y]=a(X-m_1)$$. Square both sides and take expectations to obtain the scaling formula.
-3. The squared deviation is nonnegative. Its expectation is zero exactly when it vanishes almost surely by the zero-integral criterion. This is equivalent to $$X=m_1$$ almost surely.
+For $$Y=aX+b$$, linearity gives $$\mathbb E[Y]=am_1+b$$. Thus $$Y-\mathbb E[Y]=a(X-m_1)$$. Square both sides and take expectations to obtain the scaling formula.
+
+The squared deviation is nonnegative. Its expectation is zero exactly when it vanishes almost surely by the zero-integral criterion. This is equivalent to $$X=m_1$$ almost surely.
 
 </details>
 
@@ -335,9 +345,11 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The inverse image $$Y^{-1}(B)=X^{-1}(g^{-1}(B))$$ is in $$\mathcal F$$ because both maps are measurable. Its probability is $$\mu_X(g^{-1}(B))$$ by definition of $$\mu_X$$, which proves the pushforward formula.
-2. Let $$B=(-\infty,y]$$. Its inverse image is $$\{x:g(x)\le y\}$$. If $$X$$ has a PDF, use its density representation on that set.
-3. In the countable case, take $$B=\{y\}$$. The event $$\{Y=y\}$$ consists, up to a null event, of the disjoint events $$\{X=x\}$$ over the displayed indices. Add their probabilities to obtain the PMF formula.
+The inverse image $$Y^{-1}(B)=X^{-1}(g^{-1}(B))$$ is in $$\mathcal F$$ because both maps are measurable. Its probability is $$\mu_X(g^{-1}(B))$$ by definition of $$\mu_X$$, which proves the pushforward formula.
+
+Let $$B=(-\infty,y]$$. Its inverse image is $$\{x:g(x)\le y\}$$. If $$X$$ has a PDF, use its density representation on that set.
+
+In the countable case, take $$B=\{y\}$$. The event $$\{Y=y\}$$ consists, up to a null event, of the disjoint events $$\{X=x\}$$ over the displayed indices. Add their probabilities to obtain the PMF formula.
 
 </details>
 
@@ -375,17 +387,20 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The inverse function theorem gives $$h'(y)=1/g'(h(y))$$. The derivative $$g'$$ has constant sign on the interval $$I$$, so $$g$$ and $$h$$ are strictly monotone.
-2. For any Borel set $$B$$, start from $$\mathbb P(Y\in B)=\int_{g^{-1}(B\cap J)} f_X(x)\,dx$$. Substitute $$x=h(y)$$ in this integral. For clarity, the factor $$\lvert h'(y)\rvert$$ comes from interval lengths. If $$c<d$$ are in $$J$$, the image under $$h$$ of $$(c,d]$$ has length $$\lvert h(d)-h(c)\rvert=\int_c^d\lvert h'(y)\rvert\,dy$$. The absolute value accounts for either order of the two endpoints.
-3. The measure $$A\mapsto\lambda(h(A))$$ on $$J$$ and the measure $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ therefore agree on these half-open intervals. Both are finite on compact subintervals of $$J$$ and agree on a countable exhaustion by half-open intervals. Uniqueness of measures on a generating $$\pi$$-system gives equality for every Borel $$A\subseteq J$$.
-4. Use this equality first for indicators of Borel sets and then for nonnegative functions by simple approximation. Applied to $$y\mapsto\mathbf 1_{B\cap J}(y)f_X(h(y))$$, it gives
+The inverse function theorem gives $$h'(y)=1/g'(h(y))$$. The derivative $$g'$$ has constant sign on the interval $$I$$, so $$g$$ and $$h$$ are strictly monotone.
 
-   $$
-   \mathbb P(Y\in B)
-   =\int_{B\cap J} f_X(h(y))\,\lvert h'(y)\rvert\,dy.
-   $$
+For any Borel set $$B$$, start from $$\mathbb P(Y\in B)=\int_{g^{-1}(B\cap J)} f_X(x)\,dx$$. Substitute $$x=h(y)$$ in this integral. For clarity, the factor $$\lvert h'(y)\rvert$$ comes from interval lengths. If $$c<d$$ are in $$J$$, the image under $$h$$ of $$(c,d]$$ has length $$\lvert h(d)-h(c)\rvert=\int_c^d\lvert h'(y)\rvert\,dy$$. The absolute value accounts for either order of the two endpoints.
 
-   This proves the density formula on all Borel sets.
+The measure $$A\mapsto\lambda(h(A))$$ on $$J$$ and the measure $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ therefore agree on these half-open intervals. Both are finite on compact subintervals of $$J$$ and agree on a countable exhaustion by half-open intervals. Uniqueness of measures on a generating $$\pi$$-system gives equality for every Borel $$A\subseteq J$$.
+
+Use this equality first for indicators of Borel sets and then for nonnegative functions by simple approximation. Applied to $$y\mapsto\mathbf 1_{B\cap J}(y)f_X(h(y))$$, it gives
+
+$$
+\mathbb P(Y\in B)
+=\int_{B\cap J} f_X(h(y))\,\lvert h'(y)\rvert\,dy.
+$$
+
+This proves the density formula on all Borel sets.
 
 </details>
 
@@ -424,9 +439,11 @@ with the empty sum equal to zero.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Decompose $$\{Y\in B\}$$ by the disjoint events $$\{X\in I_j\}$$. Since their union has probability one, the probability of $$\{Y\in B\}$$ is the sum of $$\int_{g_j^{-1}(B\cap J_j)} f_X(x)\,dx$$ over the branches.
-2. The substitution argument for a single smooth bijection applies separately to each branch, giving $$\int_{B\cap J_j} f_X(h_j(y))\lvert h_j'(y)\rvert\,dy$$. Each branch contributes its share of probability over $$B$$.
-3. These contributions are nonnegative and can be summed under the integral by monotone convergence. This yields the stated density, even if several branch images overlap.
+Decompose $$\{Y\in B\}$$ by the disjoint events $$\{X\in I_j\}$$. Since their union has probability one, the probability of $$\{Y\in B\}$$ is the sum of $$\int_{g_j^{-1}(B\cap J_j)} f_X(x)\,dx$$ over the branches.
+
+The substitution argument for a single smooth bijection applies separately to each branch, giving $$\int_{B\cap J_j} f_X(h_j(y))\lvert h_j'(y)\rvert\,dy$$. Each branch contributes its share of probability over $$B$$.
+
+These contributions are nonnegative and can be summed under the integral by monotone convergence. This yields the stated density, even if several branch images overlap.
 
 </details>
 

@@ -79,13 +79,13 @@ Under either definition, $$\Omega,\varnothing\in\mathcal L$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-**From the definition above.** Since $$\Omega\in\mathcal L$$, the family is nonempty. Taking the complement gives $$\varnothing=\Omega^c\in\mathcal L$$. The countable disjoint-union axiom also applies to a finite disjoint family $$A_1,\ldots,A_m$$: set $$A_n=\varnothing$$ for $$n>m$$, so
+Assume first that the family satisfies the defining axioms of a Dynkin system. Since $$\Omega\in\mathcal L$$, the family is nonempty. Taking the complement gives $$\varnothing=\Omega^c\in\mathcal L$$. The countable disjoint-union axiom also applies to a finite disjoint family $$A_1,\ldots,A_m$$: set $$A_n=\varnothing$$ for $$n>m$$, so
 
 $$
 \bigcup_{i=1}^m A_i=\bigcup_{n=1}^{\infty} A_n\in\mathcal L.
 $$
 
-**From the three conditions.** Choose $$A\in\mathcal L$$ by nonemptiness. Condition 2 gives $$A^c\in\mathcal L$$. Since $$A\cap A^c=\varnothing$$, condition 3 gives $$\Omega=A\sqcup A^c\in\mathcal L$$. Taking its complement gives $$\varnothing\in\mathcal L$$. Conditions 2 and 3 already supply the complement and countable disjoint-union axioms, so $$\mathcal L$$ is a $$\lambda$$-system.
+Conversely, suppose the three stated conditions hold. Choose $$A\in\mathcal L$$ by nonemptiness. Closure under complements gives $$A^c\in\mathcal L$$. Since $$A\cap A^c=\varnothing$$, closure under countable disjoint unions gives $$\Omega=A\sqcup A^c\in\mathcal L$$. Taking its complement gives $$\varnothing\in\mathcal L$$. The assumed closure properties, together with membership of the whole space, show that $$\mathcal L$$ is a $$\lambda$$-system.
 
 </details>
 
@@ -120,7 +120,7 @@ Let $$\mathcal L\subseteq\mathcal P(\Omega)$$ be a $$\lambda$$-system.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-**1. Nested differences.** The complement axiom gives $$B^c\in\mathcal L$$. Since $$A\subseteq B$$, we have $$A\cap B^c=\varnothing$$. Closure under finite disjoint unions and complements gives
+The complement axiom gives $$B^c\in\mathcal L$$. Since $$A\subseteq B$$, we have $$A\cap B^c=\varnothing$$. Closure under finite disjoint unions and complements gives
 
 $$
 A\sqcup B^c\in\mathcal L
@@ -128,14 +128,14 @@ A\sqcup B^c\in\mathcal L
 B\setminus A=(A\sqcup B^c)^c\in\mathcal L.
 $$
 
-**2. Increasing unions.** Define $$D_1=A_1$$ and $$D_n=A_n\setminus A_{n-1}$$ for $$n\ge2$$. By Part 1, each $$D_n$$ belongs to $$\mathcal L$$. For $$i<j$$, we have $$D_i\subseteq A_i\subseteq A_{j-1}$$, while $$D_j\cap A_{j-1}=\varnothing$$. Hence $$D_i\cap D_j=\varnothing$$. Also, $$A_m=\bigsqcup_{n=1}^m D_n$$ for each $$m\ge1$$, so the countable disjoint-union axiom gives
+Define $$D_1=A_1$$ and $$D_n=A_n\setminus A_{n-1}$$ for $$n\ge2$$. By closure under nested differences, each $$D_n$$ belongs to $$\mathcal L$$. For $$i<j$$, we have $$D_i\subseteq A_i\subseteq A_{j-1}$$, while $$D_j\cap A_{j-1}=\varnothing$$. Hence $$D_i\cap D_j=\varnothing$$. Also, $$A_m=\bigsqcup_{n=1}^m D_n$$ for each $$m\ge1$$, so the countable disjoint-union axiom gives
 
 $$
 \bigcup_{m=1}^{\infty}A_m
 =\bigsqcup_{n=1}^{\infty}D_n\in\mathcal L.
 $$
 
-**3. Decreasing intersections.** Set $$B_n=A_n^c\in\mathcal L$$. The inclusion $$A_{n+1}\subseteq A_n$$ gives $$B_n\subseteq B_{n+1}$$. By Part 2, $$\bigcup_{n=1}^{\infty}B_n\in\mathcal L$$. Taking the complement and applying De Morgan's law gives
+Set $$B_n=A_n^c\in\mathcal L$$. The inclusion $$A_{n+1}\subseteq A_n$$ gives $$B_n\subseteq B_{n+1}$$. By closure under increasing unions, $$\bigcup_{n=1}^{\infty}B_n\in\mathcal L$$. Taking the complement and applying De Morgan's law gives
 
 $$
 \bigcap_{n=1}^{\infty}A_n
@@ -221,7 +221,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-**1. Verify the algebra axioms.** The case $$m=1$$ gives $$\mathcal S\subseteq\mathcal A$$, so $$\Omega\in\mathcal A$$. For arbitrary $$A,B\in\mathcal A$$, choose representations
+The case $$m=1$$ gives $$\mathcal S\subseteq\mathcal A$$, so $$\Omega\in\mathcal A$$. For arbitrary $$A,B\in\mathcal A$$, choose representations
 
 $$
 A=\bigsqcup_{i=1}^m A_i,\qquad B=\bigsqcup_{j=1}^r B_j,
@@ -244,9 +244,9 @@ $$
 
 Finally, $$A\cup B=(A^c\cap B^c)^c\in\mathcal A$$. This establishes the complement and binary union axioms.
 
-**2. Prove minimality.** Let $$\mathcal B$$ be any algebra containing $$\mathcal S$$. If $$A\in\mathcal A$$, each piece in its defining representation belongs to $$\mathcal S\subseteq\mathcal B$$. Closure of $$\mathcal B$$ under finite unions gives $$A\in\mathcal B$$. Hence $$\mathcal A\subseteq\mathcal B$$.
+Let $$\mathcal B$$ be any algebra containing $$\mathcal S$$. If $$A\in\mathcal A$$, each piece in its defining representation belongs to $$\mathcal S\subseteq\mathcal B$$. Closure of $$\mathcal B$$ under finite unions gives $$A\in\mathcal B$$. Hence $$\mathcal A\subseteq\mathcal B$$.
 
-**3. Compare the generated $$\sigma$$-algebras.** Because $$\mathcal S\subseteq\mathcal A$$, we have $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Conversely, $$\sigma(\mathcal S)$$ is an algebra containing $$\mathcal S$$, so Part 2 gives $$\mathcal A\subseteq\sigma(\mathcal S)$$. Since $$\sigma(\mathcal S)$$ is a $$\sigma$$-algebra, this implies $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$.
+Because $$\mathcal S\subseteq\mathcal A$$, we have $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Conversely, $$\sigma(\mathcal S)$$ is an algebra containing $$\mathcal S$$, so minimality gives $$\mathcal A\subseteq\sigma(\mathcal S)$$. Since $$\sigma(\mathcal S)$$ is a $$\sigma$$-algebra, this implies $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$.
 
 </details>
 
@@ -290,7 +290,7 @@ If $$\mathcal P$$ is a $$\pi$$-system and $$\mathcal L$$ is a $$\lambda$$-system
 
 Let $$\mathcal D$$ be the intersection of all $$\lambda$$-systems containing $$\mathcal P$$. The closure rules hold in each family in the intersection, so $$\mathcal D$$ is the smallest such $$\lambda$$-system. Since $$\sigma(\mathcal P)$$ is itself a $$\lambda$$-system, we have $$\mathcal D\subseteq\sigma(\mathcal P)$$. It remains to show that $$\mathcal D$$ is closed under intersections.
 
-**1. Fix a set from the generator.** For $$A\in\mathcal D$$, define
+For $$A\in\mathcal D$$, define
 
 $$
 \mathcal D_A=\{B\in\mathcal D:A\cap B\in\mathcal D\}.
@@ -300,9 +300,9 @@ This is a $$\lambda$$-system. It contains $$\Omega$$ because $$A\cap\Omega=A$$. 
 
 When $$A\in\mathcal P$$, closure of $$\mathcal P$$ under intersections gives $$\mathcal P\subseteq\mathcal D_A$$. Minimality gives $$\mathcal D_A=\mathcal D$$. Thus every intersection of one set from $$\mathcal P$$ with one from $$\mathcal D$$ lies in $$\mathcal D$$.
 
-**2. Fix an arbitrary set in the generated system.** For any $$A\in\mathcal D$$ and $$B\in\mathcal P$$, the first step gives $$B\cap A\in\mathcal D$$. By symmetry of intersection, $$\mathcal P\subseteq\mathcal D_A$$ now holds for every $$A\in\mathcal D$$. Minimality gives $$\mathcal D_A=\mathcal D$$ again, establishing closure under pairwise intersections.
+For any $$A\in\mathcal D$$ and $$B\in\mathcal P$$, the preceding generator argument gives $$B\cap A\in\mathcal D$$. By symmetry of intersection, $$\mathcal P\subseteq\mathcal D_A$$ now holds for every $$A\in\mathcal D$$. Minimality gives $$\mathcal D_A=\mathcal D$$ again, establishing closure under pairwise intersections.
 
-**3. Recover arbitrary countable unions.** Complements and pairwise intersections give finite unions. For any sequence $$B_n\in\mathcal D$$, the finite unions $$\bigcup_{k=1}^n B_k$$ form an increasing sequence in $$\mathcal D$$. Its union therefore belongs to $$\mathcal D$$. This proves that $$\mathcal D$$ is a $$\sigma$$-algebra and hence equals $$\sigma(\mathcal P)$$. By its minimality, $$\mathcal D\subseteq\mathcal L$$.
+Complements and pairwise intersections give finite unions. For any sequence $$B_n\in\mathcal D$$, the finite unions $$\bigcup_{k=1}^n B_k$$ form an increasing sequence in $$\mathcal D$$. Its union therefore belongs to $$\mathcal D$$. This proves that $$\mathcal D$$ is a $$\sigma$$-algebra and hence equals $$\sigma(\mathcal P)$$. By its minimality, $$\mathcal D\subseteq\mathcal L$$.
 
 </details>
 
@@ -366,10 +366,13 @@ Let $$\mu_0$$ be a premeasure on an algebra $$\mathcal A$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Pad the finite disjoint sequence with empty sets and apply countable additivity. The finite union belongs to the algebra, and the extra terms have mass zero.
-2. Write $$B=(A\cap B)\sqcup(B\setminus A)$$. Both pieces are in the algebra. Part 1 gives the claimed equality.
-3. If $$A\subseteq B$$, then $$A\cap B=A$$. Part 2 gives $$\mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A)$$.
-4. If $$\mu_0(B)<\infty$$, both terms on the right in Part 2 are finite by Part 3. Subtracting $$\mu_0(A\cap B)$$ gives the difference rule. Take $$B=\Omega$$ to obtain the complement rule.
+Pad the finite disjoint sequence with empty sets and apply countable additivity. The finite union belongs to the algebra, and the extra terms have mass zero.
+
+Write $$B=(A\cap B)\sqcup(B\setminus A)$$. Both pieces are in the algebra. Finite additivity gives the claimed equality.
+
+If $$A\subseteq B$$, then $$A\cap B=A$$. The disjoint decomposition then gives $$\mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A)$$.
+
+If $$\mu_0(B)<\infty$$, both terms in the disjoint decomposition are finite by monotonicity. Subtracting $$\mu_0(A\cap B)$$ gives the difference rule. Take $$B=\Omega$$ to obtain the complement rule.
 
 </details>
 
@@ -391,14 +394,14 @@ Let $$\mu_0$$ be a premeasure on an algebra $$\mathcal A$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-For Part 1, let $$D_1=A_1$$ and $$D_n=A_n\setminus\bigcup_{i<n}A_i$$ for $$n\ge2$$. Each $$D_n$$ is in the algebra. The pieces are pairwise disjoint, have union $$U$$, and satisfy $$D_n\subseteq A_n$$. Consequently,
+Let $$D_1=A_1$$ and $$D_n=A_n\setminus\bigcup_{i<n}A_i$$ for $$n\ge2$$. Each $$D_n$$ is in the algebra. The pieces are pairwise disjoint, have union $$U$$, and satisfy $$D_n\subseteq A_n$$. Consequently,
 
 $$
 \mu_0(U)=\sum_{n=1}^{\infty}\mu_0(D_n)
 \le\sum_{n=1}^{\infty}\mu_0(A_n).
 $$
 
-For Part 2, partition the union into cells according to membership in $$A_1,\ldots,A_m$$. The cell indexed by a nonempty set $$J$$ is
+For finite inclusion–exclusion, partition the union into cells according to membership in $$A_1,\ldots,A_m$$. The cell indexed by a nonempty set $$J$$ is
 
 $$
 C_J=\left(\bigcap_{j\in J}A_j\right)\setminus\bigcup_{i\notin J}A_i,
@@ -410,7 +413,7 @@ $$
 \sum_{k=1}^r(-1)^{k-1}\binom rk=1-(1-1)^r=1.
 $$
 
-All masses involved are finite by monotonicity and Part 1. The right-hand side is therefore the sum of the masses of the disjoint cells, which is the mass of the union.
+All masses involved are finite by monotonicity and countable subadditivity. The right-hand side is therefore the sum of the masses of the disjoint cells, which is the mass of the union.
 
 </details>
 
@@ -426,7 +429,7 @@ All masses involved are finite by monotonicity and Part 1. The right-hand side i
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-For Part 1, let $$D_1=A_1$$ and $$D_n=A_n\setminus A_{n-1}$$ for $$n\ge2$$. The increments are pairwise disjoint, their union is $$A$$, and $$A_m=\bigsqcup_{n=1}^m D_n$$. Therefore
+Let $$D_1=A_1$$ and $$D_n=A_n\setminus A_{n-1}$$ for $$n\ge2$$. The increments are pairwise disjoint, their union is $$A$$, and $$A_m=\bigsqcup_{n=1}^m D_n$$. Therefore
 
 $$
 \begin{aligned}
@@ -439,7 +442,7 @@ $$
 
 This uses a series of nonnegative terms and also covers the case of an infinite limit.
 
-For Part 2, put $$B_n=A_1\setminus A_n$$. Then $$B_n\uparrow A_1\setminus A$$. Part 1 gives convergence of their masses. Because the mass of $$A_1$$ is finite, the difference rule yields
+For a decreasing sequence, put $$B_n=A_1\setminus A_n$$. Then $$B_n\uparrow A_1\setminus A$$. Continuity from below gives convergence of their masses. Because the mass of $$A_1$$ is finite, the difference rule yields
 
 $$
 \begin{aligned}
@@ -530,11 +533,11 @@ Let $$\mu^\ast$$ be an outer measure on $$\Omega$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-**1.** Pad the finite family with empty sets and apply countable subadditivity. The added terms have outer measure zero.
+Pad the finite family with empty sets and apply countable subadditivity. The added terms have outer measure zero.
 
-**2.** If $$A\subseteq N$$ and $$\mu^\ast(N)=0$$, monotonicity gives $$0\le\mu^\ast(A)\le\mu^\ast(N)=0$$. If each $$N_j$$ is outer-null, countable subadditivity gives $$\mu^\ast(\bigcup_j N_j)\le\sum_j\mu^\ast(N_j)=0$$.
+If $$A\subseteq N$$ and $$\mu^\ast(N)=0$$, monotonicity gives $$0\le\mu^\ast(A)\le\mu^\ast(N)=0$$. If each $$N_j$$ is outer-null, countable subadditivity gives $$\mu^\ast(\bigcup_j N_j)\le\sum_j\mu^\ast(N_j)=0$$.
 
-**3.** The inclusions $$E\setminus N\subseteq E\subseteq E\cup N$$ give one direction of each equality. For the other directions, use the decomposition $$E=(E\setminus N)\cup(E\cap N)$$. Since $$E\cap N\subseteq N$$, Part 2 gives $$\mu^\ast(E\cap N)=0$$. Finite subadditivity now gives
+The inclusions $$E\setminus N\subseteq E\subseteq E\cup N$$ give one direction of each equality. For the other directions, use the decomposition $$E=(E\setminus N)\cup(E\cap N)$$. Since $$E\cap N\subseteq N$$, the null-set argument above gives $$\mu^\ast(E\cap N)=0$$. Finite subadditivity now gives
 
 $$
 \begin{aligned}
@@ -604,9 +607,9 @@ Let $$(\Omega,\mathcal F,\mu)$$ be a measure space.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-**1.** The only measurable subset of $$\varnothing$$ is $$\varnothing$$ itself. If $$E\subseteq F$$, every measurable subset of $$E$$ is also a measurable subset of $$F$$. Taking the two suprema gives the claimed inequality.
+The only measurable subset of $$\varnothing$$ is $$\varnothing$$ itself. If $$E\subseteq F$$, every measurable subset of $$E$$ is also a measurable subset of $$F$$. Taking the two suprema gives the claimed inequality.
 
-**2.** Fix $$m\ge1$$. For $$j=1,\ldots,m$$ choose measurable $$A_j\subseteq E_j$$. The $$A_j$$ are pairwise disjoint, so
+Fix $$m\ge1$$. For $$j=1,\ldots,m$$ choose measurable $$A_j\subseteq E_j$$. The $$A_j$$ are pairwise disjoint, so
 
 $$
 \mu_\ast\!\left(\bigcup_{j=1}^{\infty}E_j\right)
@@ -614,11 +617,11 @@ $$
 =\sum_{j=1}^m\mu(A_j).
 $$
 
-Take the supremum over the independent choices of the $$A_j$$. The supremum of the finite sum is the sum of the individual suprema: finite suprema can each be approximated arbitrarily closely, and if one supremum is infinite its term can be made arbitrarily large. The resulting inequality holds for every $$m$$. Taking the supremum over $$m$$ gives Part 2.
+Take the supremum over the independent choices of the $$A_j$$. The supremum of the finite sum is the sum of the individual suprema: finite suprema can each be approximated arbitrarily closely, and if one supremum is infinite its term can be made arbitrarily large. The resulting inequality holds for every $$m$$. Taking the supremum over $$m$$ gives the bound for the countable union.
 
-**3.** For every measurable $$A\subseteq E\subseteq B$$ with measurable $$B$$, monotonicity of $$\mu$$ gives $$\mu(A)\le\mu(B)$$. Take the supremum over $$A$$ and then the infimum over $$B$$. When $$E$$ is measurable, taking $$A=B=E$$ proves equality.
+For every measurable $$A\subseteq E\subseteq B$$ with measurable $$B$$, monotonicity of $$\mu$$ gives $$\mu(A)\le\mu(B)$$. Take the supremum over $$A$$ and then the infimum over $$B$$. When $$E$$ is measurable, taking $$A=B=E$$ proves equality.
 
-**4.** The map $$A\mapsto A^c$$ is a bijection from measurable subsets of $$E$$ to measurable supersets of $$E^c$$. Since $$\mu(\Omega)$$ is finite, $$\mu(A)=\mu(\Omega)-\mu(A^c)$$. Therefore
+The map $$A\mapsto A^c$$ is a bijection from measurable subsets of $$E$$ to measurable supersets of $$E^c$$. Since $$\mu(\Omega)$$ is finite, $$\mu(A)=\mu(\Omega)-\mu(A^c)$$. Therefore
 
 $$
 \begin{aligned}
@@ -706,7 +709,7 @@ $$
 Taking the infimum proves the reverse inequality in (1). Thus all members of the original algebra satisfy the criterion.
 
 <details class="math-proof" markdown="block">
-<summary>Why the measurable sets form a σ-algebra and carry a measure</summary>
+<summary>Proof</summary>
 
 The criterion holds for $$\Omega$$ and is symmetric under complement. If $$M,N$$ satisfy it, split $$E$$ by $$M$$ and then split $$E\setminus M$$ by $$N$$. This gives
 
@@ -746,9 +749,9 @@ Let $$\mathcal P$$ be a $$\pi$$-system and let $$\mu,\nu$$ be positive measures 
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof · finite case and localization</summary>
+<summary>Proof</summary>
 
-**Finite case.** Assume $$\mu(\Omega)=\nu(\Omega)<\infty$$. Let $$\mathcal E=\{A\in\sigma(\mathcal P):\mu(A)=\nu(A)\}$$. The total mass equality puts $$\Omega$$ in $$\mathcal E$$. For any $$A\in\mathcal E$$, finiteness allows subtraction:
+Assume $$\mu(\Omega)=\nu(\Omega)<\infty$$. Let $$\mathcal E=\{A\in\sigma(\mathcal P):\mu(A)=\nu(A)\}$$. The total mass equality puts $$\Omega$$ in $$\mathcal E$$. For any $$A\in\mathcal E$$, finiteness allows subtraction:
 
 $$
 \mu(A^c)=\mu(\Omega)-\mu(A)
@@ -764,9 +767,9 @@ $$
 
 Thus $$\mathcal E$$ is a $$\lambda$$-system containing $$\mathcal P$$. Dynkin's theorem shows that it contains $$\sigma(\mathcal P)$$.
 
-**Localize to each finite-mass set.** For fixed $$j$$, define finite measures by $$\mu_j(A)=\mu(A\cap P_j)$$ and $$\nu_j(A)=\nu(A\cap P_j)$$. These are measures because intersections with $$P_j$$ preserve disjoint unions. Their total masses agree. For every $$A\in\mathcal P$$, the set $$A\cap P_j$$ is also in $$\mathcal P$$, so $$\mu_j$$ and $$\nu_j$$ agree there. The finite case gives $$\mu_j(A)=\nu_j(A)$$ for every $$A\in\sigma(\mathcal P)$$.
+For fixed $$j$$, define finite measures by $$\mu_j(A)=\mu(A\cap P_j)$$ and $$\nu_j(A)=\nu(A\cap P_j)$$. These are measures because intersections with $$P_j$$ preserve disjoint unions. Their total masses agree. For every $$A\in\mathcal P$$, the set $$A\cap P_j$$ is also in $$\mathcal P$$, so $$\mu_j$$ and $$\nu_j$$ agree there. The finite case gives $$\mu_j(A)=\nu_j(A)$$ for every $$A\in\sigma(\mathcal P)$$.
 
-**Pass from the cover to the whole space.** Disjointify the cover by setting $$D_j=P_j\setminus\bigcup_{k<j}P_k$$. For every measurable $$A$$, the set $$A\cap D_j$$ is contained in $$P_j$$. Applying the localized equality to this set gives $$\mu(A\cap D_j)=\nu(A\cap D_j)$$. Summing the masses of the disjoint pieces of $$A$$ yields
+Disjointify the cover by setting $$D_j=P_j\setminus\bigcup_{k<j}P_k$$. For every measurable $$A$$, the set $$A\cap D_j$$ is contained in $$P_j$$. Applying the localized equality to this set gives $$\mu(A\cap D_j)=\nu(A\cap D_j)$$. Summing the masses of the disjoint pieces of $$A$$ yields
 
 $$
 \mu(A)=\sum_{j=1}^{\infty}\mu(A\cap D_j)

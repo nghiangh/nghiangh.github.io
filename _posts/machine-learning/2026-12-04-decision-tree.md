@@ -36,7 +36,7 @@ Under zero–one loss, an optimal constant prediction in the node is a class wit
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof and interpretation</summary>
+<summary>Proof</summary>
 
 If the node predicts class $$a$$ for every example, it correctly labels the $$n_a$$ examples of that class. Its empirical error is therefore
 

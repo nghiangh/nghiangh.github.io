@@ -46,15 +46,15 @@ If $$A_n\uparrow A$$, so the events increase and $$A=\bigcup_n A_n$$, then $$\ma
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. In the increasing case, let $$C_1=A_1$$ and $$C_j=A_j\setminus A_{j-1}$$ for $$j\ge2$$. The $$C_j$$ are disjoint, $$A_n=\bigcup_{j=1}^n C_j$$, and $$A=\bigcup_{j\ge1}C_j$$. Countable additivity gives
+In the increasing case, let $$C_1=A_1$$ and $$C_j=A_j\setminus A_{j-1}$$ for $$j\ge2$$. The $$C_j$$ are disjoint, $$A_n=\bigcup_{j=1}^n C_j$$, and $$A=\bigcup_{j\ge1}C_j$$. Countable additivity gives
 
-   $$
-   \mathbb P(A)=\sum_{j=1}^{\infty}\mathbb P(C_j)
-   =\lim_{n\to\infty}\sum_{j=1}^n\mathbb P(C_j)
-   =\lim_{n\to\infty}\mathbb P(A_n).
-   $$
+$$
+\mathbb P(A)=\sum_{j=1}^{\infty}\mathbb P(C_j)
+=\lim_{n\to\infty}\sum_{j=1}^n\mathbb P(C_j)
+=\lim_{n\to\infty}\mathbb P(A_n).
+$$
 
-2. In the decreasing case, $$A_n^c\uparrow A^c$$. Apply the first part and use $$\mathbb P(A_n)=1-\mathbb P(A_n^c)$$.
+In the decreasing case, $$A_n^c\uparrow A^c$$. Apply continuity from below to the complements and use $$\mathbb P(A_n)=1-\mathbb P(A_n^c)$$.
 
 </details>
 
@@ -278,8 +278,6 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-<!-- 1. **Work first along square indices.**  -->
-
 For every $$\varepsilon>0$$, Chebyshev's inequality gives
 
 $$
@@ -296,30 +294,30 @@ $$
 
 Outside the countable union of these null events, each threshold $$1/j$$ is exceeded at most finitely often. Given any $$\varepsilon>0$$, choose $$j$$ so that $$1/j<\varepsilon$$. All sufficiently late errors are then below $$\varepsilon$$, so $$M_{k^2}\to\mu$$ almost surely. When $$\sigma^2>0$$ the original Chebyshev bounds at consecutive indices form a divergent multiple of $$\sum_n1/n$$. Square indices give the summable series $$\sum_k1/k^2$$.
 
-<!-- 2. **Fill the gaps for nonnegative observations.** Suppose $$X_1\ge0$$ almost surely. Since the sequence is countable, all $$X_i\ge0$$ simultaneously on an event of probability one. On that event the partial sums are nondecreasing. For $$k=\lfloor\sqrt n\rfloor$$, we have $$k^2\le n<(k+1)^2$$, so
+<!-- Suppose $$X_1\ge0$$ almost surely. Since the sequence is countable, all $$X_i\ge0$$ simultaneously on an event of probability one. On that event the partial sums are nondecreasing. For $$k=\lfloor\sqrt n\rfloor$$, we have $$k^2\le n<(k+1)^2$$, so
 
-   $$
-   S_{k^2}\le S_n\le S_{(k+1)^2}.
-   $$
+$$
+S_{k^2}\le S_n\le S_{(k+1)^2}.
+$$
 
-   Nonnegativity and the bounds on the denominators give
+Nonnegativity and the bounds on the denominators give
 
-   $$
-   \frac{k^2}{(k+1)^2}\,M_{k^2}
-   =\frac{S_{k^2}}{(k+1)^2}
-   \le M_n
-   \le\frac{S_{(k+1)^2}}{k^2}
-   =\frac{(k+1)^2}{k^2}\,M_{(k+1)^2}.
-   $$
+$$
+\frac{k^2}{(k+1)^2}\,M_{k^2}
+=\frac{S_{k^2}}{(k+1)^2}
+\le M_n
+\le\frac{S_{(k+1)^2}}{k^2}
+=\frac{(k+1)^2}{k^2}\,M_{(k+1)^2}.
+$$
 
-   Both factors multiplying the square-index means tend to $$1$$. On the event where the square-index means converge, both outer expressions tend to $$\mu$$. The squeeze theorem gives $$M_n\to\mu$$.
+Both factors multiplying the square-index means tend to $$1$$. On the event where the square-index means converge, both outer expressions tend to $$\mu$$. The squeeze theorem gives $$M_n\to\mu$$.
 
-3. **Handle signed observations.** Write $$X_i=X_i^+-X_i^-$$ with $$X_i^+=\max\{X_i,0\}$$ and $$X_i^-=\max\{-X_i,0\}$$. Each of the two sequences is IID, nonnegative, and has a finite second moment because $$0\le X_i^\pm\le\lvert X_i\rvert$$. Apply step 2 to each sequence. On the intersection of their two probability-one events,
+Write $$X_i=X_i^+-X_i^-$$ with $$X_i^+=\max\{X_i,0\}$$ and $$X_i^-=\max\{-X_i,0\}$$. Each of the two sequences is IID, nonnegative, and has a finite second moment because $$0\le X_i^\pm\le\lvert X_i\rvert$$. Apply the convergence result for nonnegative observations to each sequence. On the intersection of their two probability-one events,
 
-   $$
-   M_n=\frac1n\sum_{i=1}^n X_i^+-\frac1n\sum_{i=1}^n X_i^-
-   \longrightarrow \mathbb E[X_1^+]-\mathbb E[X_1^-]=\mu.
-   $$ -->
+$$
+M_n=\frac1n\sum_{i=1}^n X_i^+-\frac1n\sum_{i=1}^n X_i^-
+\longrightarrow \mathbb E[X_1^+]-\mathbb E[X_1^-]=\mu.
+$$ -->
 
 </details>
 
@@ -332,50 +330,50 @@ If the $$X_i$$ are IID and $$\mathbb E[\lvert X_1\rvert]<\infty$$, then $$M_n\xr
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof using truncation and Borel–Cantelli</summary>
+<summary>Proof</summary>
 
-1. **Truncate at dyadic sample sizes.** For $$k\ge1$$, set $$N_k=2^k$$, $$Y_{i,k}=X_i\mathbf 1_{\{\lvert X_i\rvert\le N_k\}}$$, and $$\mu_k=\mathbb E[Y_{1,k}]$$. Dominated convergence gives $$\mu_k\to\mu$$. For any $$x\ge0$$, $$\sum_{k\ge1}N_k\mathbf 1_{\{x>N_k\}}\le2x$$, by summing the powers of two below $$x$$. With the union bound and Tonelli's theorem this gives
+For $$k\ge1$$, set $$N_k=2^k$$, $$Y_{i,k}=X_i\mathbf 1_{\{\lvert X_i\rvert\le N_k\}}$$, and $$\mu_k=\mathbb E[Y_{1,k}]$$. Dominated convergence gives $$\mu_k\to\mu$$. For any $$x\ge0$$, $$\sum_{k\ge1}N_k\mathbf 1_{\{x>N_k\}}\le2x$$, by summing the powers of two below $$x$$. With the union bound and Tonelli's theorem this gives
 
-   $$
-   \begin{aligned}
-   \sum_{k\ge1}\mathbb P\left(\max_{1\le i\le N_k}\lvert X_i\rvert>N_k\right)
-   &\le\sum_{k\ge1}N_k\,\mathbb P(\lvert X_1\rvert>N_k)\\
-   &\le2\,\mathbb E[\lvert X_1\rvert]<\infty.
-   \end{aligned}
-   $$
+$$
+\begin{aligned}
+\sum_{k\ge1}\mathbb P\left(\max_{1\le i\le N_k}\lvert X_i\rvert>N_k\right)
+&\le\sum_{k\ge1}N_k\,\mathbb P(\lvert X_1\rvert>N_k)\\
+&\le2\,\mathbb E[\lvert X_1\rvert]<\infty.
+\end{aligned}
+$$
 
-   The first Borel–Cantelli lemma ensures that, almost surely, $$Y_{i,k}=X_i$$ for every $$i\le N_k$$ once $$k$$ is large enough.
+The first Borel–Cantelli lemma ensures that, almost surely, $$Y_{i,k}=X_i$$ for every $$i\le N_k$$ once $$k$$ is large enough.
 
-2. **Control all partial sums up to $$N_k$$.** Write $$T_{j,k}=\sum_{i=1}^{j}(Y_{i,k}-\mu_k)$$. For $$t>0$$ let $$E_j$$ be the event that $$\lvert T_{j,k}\rvert\ge t$$ for the first time at $$j$$. The events are disjoint. Since $$E_j$$ and $$T_{j,k}$$ depend only on the first $$j$$ observations and the remaining centered sum has mean zero and is independent of them, expanding the square gives
+Write $$T_{j,k}=\sum_{i=1}^{j}(Y_{i,k}-\mu_k)$$. For $$t>0$$ let $$E_j$$ be the event that $$\lvert T_{j,k}\rvert\ge t$$ for the first time at $$j$$. The events are disjoint. Since $$E_j$$ and $$T_{j,k}$$ depend only on the first $$j$$ observations and the remaining centered sum has mean zero and is independent of them, expanding the square gives
 
-   $$
-   \mathbb E[T_{N_k,k}^2\mathbf 1_{E_j}]
-   \ge\mathbb E[T_{j,k}^2\mathbf 1_{E_j}]
-   \ge t^2\mathbb P(E_j).
-   $$
+$$
+\mathbb E[T_{N_k,k}^2\mathbf 1_{E_j}]
+\ge\mathbb E[T_{j,k}^2\mathbf 1_{E_j}]
+\ge t^2\mathbb P(E_j).
+$$
 
-   Summing over $$j$$ gives Kolmogorov's maximal inequality in this setting. With $$t=\varepsilon N_k$$ and $$\mathbb E[T_{N_k,k}^2]=N_k\operatorname{Var}(Y_{1,k})$$, it yields
+Summing over $$j$$ gives Kolmogorov's maximal inequality in this setting. With $$t=\varepsilon N_k$$ and $$\mathbb E[T_{N_k,k}^2]=N_k\operatorname{Var}(Y_{1,k})$$, it yields
 
-   $$
-   \mathbb P\left(\max_{1\le j\le N_k}\lvert T_{j,k}\rvert\ge\varepsilon N_k\right)
-   \le \frac{\mathbb E[X_1^2\mathbf 1_{\{\lvert X_1\rvert\le N_k\}}]}{\varepsilon^2N_k}.
-   $$
+$$
+\mathbb P\left(\max_{1\le j\le N_k}\lvert T_{j,k}\rvert\ge\varepsilon N_k\right)
+\le \frac{\mathbb E[X_1^2\mathbf 1_{\{\lvert X_1\rvert\le N_k\}}]}{\varepsilon^2N_k}.
+$$
 
-3. **Sum the probability bounds.** For $$x>0$$, the geometric series gives $$\sum_{k\ge1}N_k^{-1}\mathbf 1_{\{x\le N_k\}}\le2/x$$. Multiplying by $$x^2$$ and using Tonelli's theorem shows that the sum of the bounds in step 2 is at most $$2\,\mathbb E[\lvert X_1\rvert]/\varepsilon^2$$. Apply the first Borel–Cantelli lemma for each $$\varepsilon=1/j$$. On an event of probability one,
+For $$x>0$$, the geometric series gives $$\sum_{k\ge1}N_k^{-1}\mathbf 1_{\{x\le N_k\}}\le2/x$$. Multiplying by $$x^2$$ and using Tonelli's theorem shows that the sum of the maximal-probability bounds above is at most $$2\,\mathbb E[\lvert X_1\rvert]/\varepsilon^2$$. Apply the first Borel–Cantelli lemma for each $$\varepsilon=1/j$$. On an event of probability one,
 
-   $$
-   \frac{1}{N_k}\max_{1\le j\le N_k}\lvert T_{j,k}\rvert\longrightarrow0.
-   $$
+$$
+\frac{1}{N_k}\max_{1\le j\le N_k}\lvert T_{j,k}\rvert\longrightarrow0.
+$$
 
-4. **Recover the original averages.** For every sufficiently large $$n$$ choose $$k$$ so that $$N_k/2<n\le N_k$$. On the intersection of the probability-one events from steps 1 and 3,
+For every sufficiently large $$n$$ choose $$k$$ so that $$N_k/2<n\le N_k$$. On the intersection of the probability-one events for eventual agreement with the truncated observations and convergence of the normalized maximal sums,
 
-   $$
-   \lvert M_n-\mu\rvert
-   \le \frac{1}{n}\lvert T_{n,k}\rvert+\lvert\mu_k-\mu\rvert
-   \le\frac{2}{N_k}\max_{1\le j\le N_k}\lvert T_{j,k}\rvert+\lvert\mu_k-\mu\rvert.
-   $$
+$$
+\lvert M_n-\mu\rvert
+\le \frac{1}{n}\lvert T_{n,k}\rvert+\lvert\mu_k-\mu\rvert
+\le\frac{2}{N_k}\max_{1\le j\le N_k}\lvert T_{j,k}\rvert+\lvert\mu_k-\mu\rvert.
+$$
 
-   Both terms tend to zero as $$n\to\infty$$ because $$k\to\infty$$.
+Both terms tend to zero as $$n\to\infty$$ because $$k\to\infty$$.
 
 </details> -->
 

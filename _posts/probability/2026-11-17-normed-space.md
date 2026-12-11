@@ -72,14 +72,15 @@ When both properties hold, $$N$$ is the unique norm that induces $$d$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$N$$ is a norm and $$d(x,y)=N(x-y)$$. Since $$(x+z)-(y+z)=x-y$$, translating both arguments preserves the distance. Since $$ax-ay=a(x-y)$$, homogeneity of $$N$$ gives $$d(ax,ay)=\lvert a\rvert d(x,y)$$.
-2. Conversely, assume both metric properties. Metric definiteness gives $$N(x)=0\iff x=0$$, and absolute homogeneity of $$d$$ gives $$N(ax)=d(ax,a0)=\lvert a\rvert N(x)$$. By the metric triangle inequality and translation by $$-y$$,
+Suppose $$N$$ is a norm and $$d(x,y)=N(x-y)$$. Since $$(x+z)-(y+z)=x-y$$, translating both arguments preserves the distance. Since $$ax-ay=a(x-y)$$, homogeneity of $$N$$ gives $$d(ax,ay)=\lvert a\rvert d(x,y)$$.
 
-   $$
-   N(x+y)=d(x+y,0)\le d(x+y,y)+d(y,0)=N(x)+N(y).
-   $$
+Conversely, assume both metric properties. Metric definiteness gives $$N(x)=0\iff x=0$$, and absolute homogeneity of $$d$$ gives $$N(ax)=d(ax,a0)=\lvert a\rvert N(x)$$. By the metric triangle inequality and translation by $$-y$$,
 
-3. Translation by $$-y$$ gives $$d(x,y)=d(x-y,0)=N(x-y)$$. Any norm inducing $$d$$ must have value $$d(x,0)$$ at $$x$$, which proves uniqueness.
+$$
+N(x+y)=d(x+y,0)\le d(x+y,y)+d(y,0)=N(x)+N(y).
+$$
+
+Translation by $$-y$$ gives $$d(x,y)=d(x-y,0)=N(x-y)$$. Any norm inducing $$d$$ must have value $$d(x,0)$$ at $$x$$, which proves uniqueness.
 
 </details>
 
@@ -108,9 +109,11 @@ Every nonempty metric space $$(X,d)$$ admits an isometric embedding $$J:X\to\ell
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Bounded functions are closed under pointwise linear combinations. Their supremum norm is zero exactly for the zero function, scales by the absolute value of the scalar, and satisfies the triangle inequality by taking the supremum of the pointwise bound $$\lvert f(z)+g(z)\rvert\le\lVert f\rVert_\infty+\lVert g\rVert_\infty$$.
-2. Fix a base point $$o\in X$$ and set $$J(x)(z)=d(x,z)-d(o,z)$$. The two triangle inequalities $$d(x,z)\le d(x,o)+d(o,z)$$ and $$d(o,z)\le d(o,x)+d(x,z)$$ give $$\lvert J(x)(z)\rvert\le d(x,o)$$ for every $$z$$. Hence each $$J(x)$$ belongs to $$\ell^\infty(X)$$, even if $$X$$ is unbounded.
-3. For $$x,y\in X$$, the base-point term cancels in $$J(x)(z)-J(y)(z)$$. The same triangle inequality argument gives $$\lvert d(x,z)-d(y,z)\rvert\le d(x,y)$$ for all $$z$$. At $$z=y$$, this absolute difference equals $$d(x,y)$$. Taking the supremum therefore gives $$\lVert J(x)-J(y)\rVert_\infty=d(x,y)$$. In particular, distinct points have distinct images.
+Bounded functions are closed under pointwise linear combinations. Their supremum norm is zero exactly for the zero function, scales by the absolute value of the scalar, and satisfies the triangle inequality by taking the supremum of the pointwise bound $$\lvert f(z)+g(z)\rvert\le\lVert f\rVert_\infty+\lVert g\rVert_\infty$$.
+
+Fix a base point $$o\in X$$ and set $$J(x)(z)=d(x,z)-d(o,z)$$. The two triangle inequalities $$d(x,z)\le d(x,o)+d(o,z)$$ and $$d(o,z)\le d(o,x)+d(x,z)$$ give $$\lvert J(x)(z)\rvert\le d(x,o)$$ for every $$z$$. Hence each $$J(x)$$ belongs to $$\ell^\infty(X)$$, even if $$X$$ is unbounded.
+
+For $$x,y\in X$$, the base-point term cancels in $$J(x)(z)-J(y)(z)$$. The same triangle inequality argument gives $$\lvert d(x,z)-d(y,z)\rvert\le d(x,y)$$ for all $$z$$. At $$z=y$$, this absolute difference equals $$d(x,y)$$. Taking the supremum therefore gives $$\lVert J(x)-J(y)\rVert_\infty=d(x,y)$$. In particular, distinct points have distinct images.
 
 </details>
 
@@ -176,9 +179,11 @@ Two norms are equivalent if and only if they induce the same topology. Equivalen
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$cN_1\le N_2\le CN_1$$, apply both bounds to $$x-y$$. For any center $$x$$ and radius $$r>0$$, $$B_1(x,r/C)\subseteq B_2(x,r)$$ and $$B_2(x,cr)\subseteq B_1(x,r)$$. Thus a ball for either norm contains a ball for the other about the same center, so their open sets coincide.
-2. Apply the same bounds to $$x_n-x$$ for convergence and to $$x_n-x_m$$ for the Cauchy condition. Applying them to distances from the origin also shows that bounded sets coincide. These statements imply that either both norms are complete or neither is.
-3. Conversely, suppose the topologies coincide. The $$N_2$$-unit ball about zero contains an $$N_1$$-ball of some radius $$\delta>0$$. For $$x\ne0$$, the vector $$u=\delta x/(2N_1(x))$$ has $$N_1(u)=\delta/2<\delta$$, hence $$N_2(u)<1$$. By homogeneity, $$N_2(x)\le (2/\delta)N_1(x)$$. Exchanging the norms gives $$N_1(x)\le C' N_2(x)$$ for some $$C'>0$$. Together these bounds yield equivalence, and they also hold at $$x=0$$.
+If $$cN_1\le N_2\le CN_1$$, apply both bounds to $$x-y$$. For any center $$x$$ and radius $$r>0$$, $$B_1(x,r/C)\subseteq B_2(x,r)$$ and $$B_2(x,cr)\subseteq B_1(x,r)$$. Thus a ball for either norm contains a ball for the other about the same center, so their open sets coincide.
+
+Apply the same bounds to $$x_n-x$$ for convergence and to $$x_n-x_m$$ for the Cauchy condition. Applying them to distances from the origin also shows that bounded sets coincide. These statements imply that either both norms are complete or neither is.
+
+Conversely, suppose the topologies coincide. The $$N_2$$-unit ball about zero contains an $$N_1$$-ball of some radius $$\delta>0$$. For $$x\ne0$$, the vector $$u=\delta x/(2N_1(x))$$ has $$N_1(u)=\delta/2<\delta$$, hence $$N_2(u)<1$$. By homogeneity, $$N_2(x)\le (2/\delta)N_1(x)$$. Exchanging the norms gives $$N_1(x)\le C' N_2(x)$$ for some $$C'>0$$. Together these bounds yield equivalence, and they also hold at $$x=0$$.
 
 </details>
 
@@ -193,22 +198,25 @@ On a finite-dimensional real or complex vector space, every pair of norms is equ
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$V=\{0\}$$, the comparison holds with both constants equal to $$1$$. Otherwise choose a basis $$e_1,\ldots,e_n$$. Let $$T:\mathbb K^n\to V$$ send $$a=(a_1,\ldots,a_n)$$ to $$\sum_i a_i e_i$$. Fix any norm $$N$$ on $$V$$ and put $$M=\sum_iN(e_i)>0$$. The triangle inequality and homogeneity give
+If $$V=\{0\}$$, the comparison holds with both constants equal to $$1$$. Otherwise choose a basis $$e_1,\ldots,e_n$$. Let $$T:\mathbb K^n\to V$$ send $$a=(a_1,\ldots,a_n)$$ to $$\sum_i a_i e_i$$. Fix any norm $$N$$ on $$V$$ and put $$M=\sum_iN(e_i)>0$$. The triangle inequality and homogeneity give
 
-   $$
-   N(Ta)\le\sum_{i=1}^n\lvert a_i\rvert N(e_i)\le M\lVert a\rVert_\infty.
-   $$
+$$
+N(Ta)\le\sum_{i=1}^n\lvert a_i\rvert N(e_i)\le M\lVert a\rVert_\infty.
+$$
 
-2. The reverse triangle inequality and step 1 imply
+The reverse triangle inequality and the upper bound above imply
 
-   $$
-   \bigl\lvert N(Ta)-N(Tb)\bigr\rvert\le N(T(a-b))\le M\lVert a-b\rVert_\infty.
-   $$
+$$
+\bigl\lvert N(Ta)-N(Tb)\bigr\rvert\le N(T(a-b))\le M\lVert a-b\rVert_\infty.
+$$
 
-   The function $$a\mapsto N(Ta)$$ is continuous for the usual Euclidean topology, since $$\lVert a-b\rVert_\infty$$ is at most the Euclidean length of $$a-b$$.
-3. The coordinate sphere $$S=\{a:\lVert a\rVert_\infty=1\}$$ is Euclidean closed because the maximum of finitely many continuous coordinate absolute values is continuous. It is Euclidean bounded because every coordinate has absolute value at most $$1$$. By Heine–Borel, $$S$$ is compact. For complex scalars this uses the identification $$\mathbb C^n\simeq\mathbb R^{2n}$$. On $$S$$, the function $$N(Ta)$$ is strictly positive by injectivity of $$T$$. Its minimum $$m$$ is attained on $$S$$ and is therefore positive.
-4. For $$a\ne0$$ apply the lower bound on $$S$$ to $$a/\lVert a\rVert_\infty$$. Homogeneity gives $$N(Ta)\ge m\lVert a\rVert_\infty$$, and the same holds at zero. Thus $$m\lVert a\rVert_\infty\le N(Ta)\le M\lVert a\rVert_\infty$$.
-5. Apply step 4 to the two norms with comparison constants $$m_1,M_1$$ and $$m_2,M_2$$. For $$x=Ta$$, eliminating the coordinate norm gives $$\frac{m_2}{M_1}N_1(x)\le N_2(x)\le\frac{M_2}{m_1}N_1(x)$$.
+The function $$a\mapsto N(Ta)$$ is continuous for the usual Euclidean topology, since $$\lVert a-b\rVert_\infty$$ is at most the Euclidean length of $$a-b$$.
+
+The coordinate sphere $$S=\{a:\lVert a\rVert_\infty=1\}$$ is Euclidean closed because the maximum of finitely many continuous coordinate absolute values is continuous. It is Euclidean bounded because every coordinate has absolute value at most $$1$$. By Heine–Borel, $$S$$ is compact. For complex scalars this uses the identification $$\mathbb C^n\simeq\mathbb R^{2n}$$. On $$S$$, the function $$N(Ta)$$ is strictly positive by injectivity of $$T$$. Its minimum $$m$$ is attained on $$S$$ and is therefore positive.
+
+For $$a\ne0$$ apply the lower bound on $$S$$ to $$a/\lVert a\rVert_\infty$$. Homogeneity gives $$N(Ta)\ge m\lVert a\rVert_\infty$$, and the same holds at zero. Thus $$m\lVert a\rVert_\infty\le N(Ta)\le M\lVert a\rVert_\infty$$.
+
+Apply the two-sided coordinate bound to the two norms with comparison constants $$m_1,M_1$$ and $$m_2,M_2$$. For $$x=Ta$$, eliminating the coordinate norm gives $$\frac{m_2}{M_1}N_1(x)\le N_2(x)\le\frac{M_2}{m_1}N_1(x)$$.
 
 </details>
 
@@ -223,7 +231,7 @@ Every finite-dimensional normed space is a Banach space.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-If $$V=\{0\}$$ there is only the constant zero sequence. Otherwise use the coordinates from the proof above. If $$(Ta_k)$$ is Cauchy in $$N$$, the lower bound in step 4 shows that $$(a_k)$$ is Cauchy in the coordinate maximum norm. Each coordinate sequence is Cauchy in $$\mathbb K$$ and hence converges. Because there are finitely many coordinates, their individual errors tend to zero simultaneously, so $$\lVert a_k-a\rVert_\infty\to0$$ for the vector $$a$$ of coordinate limits. The upper bound $$N(Ta_k-Ta)\le M\lVert a_k-a\rVert_\infty$$ gives convergence in $$V$$.
+If $$V=\{0\}$$ there is only the constant zero sequence. Otherwise use the coordinates from the proof above. If $$(Ta_k)$$ is Cauchy in $$N$$, the lower bound in terms of the coordinate norm shows that $$(a_k)$$ is Cauchy in the coordinate maximum norm. Each coordinate sequence is Cauchy in $$\mathbb K$$ and hence converges. Because there are finitely many coordinates, their individual errors tend to zero simultaneously, so $$\lVert a_k-a\rVert_\infty\to0$$ for the vector $$a$$ of coordinate limits. The upper bound $$N(Ta_k-Ta)\le M\lVert a_k-a\rVert_\infty$$ gives convergence in $$V$$.
 
 </details>
 
@@ -475,16 +483,18 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If either norm is zero, its function is zero almost everywhere. For finite exponents this follows from the zero-integral criterion for nonnegative functions applied to the corresponding power. For exponent $$\infty$$ it follows from the almost-everywhere bound by the essential supremum. In either case the product has integral zero.
-2. If $$p=1$$ and $$q=\infty$$, use $$\lvert fg\rvert\le\lVert g\rVert_\infty\lvert f\rvert$$ almost everywhere and integrate. The case $$p=\infty$$ and $$q=1$$ follows by exchanging the functions.
-3. For finite $$p,q>1$$ and positive norms, apply Young's inequality at each point to $$a=\lvert f\rvert/\lVert f\rVert_p$$ and $$b=\lvert g\rvert/\lVert g\rVert_q$$. Since $$\int_Ea^p\,d\mu=\int_Eb^q\,d\mu=1$$, integrating gives
+If either norm is zero, its function is zero almost everywhere. For finite exponents this follows from the zero-integral criterion for nonnegative functions applied to the corresponding power. For exponent $$\infty$$ it follows from the almost-everywhere bound by the essential supremum. In either case the product has integral zero.
 
-   $$
-   \int_E\frac{\lvert fg\rvert}{\lVert f\rVert_p\lVert g\rVert_q}\,d\mu
-   \le\frac1p+\frac1q=1.
-   $$
+If $$p=1$$ and $$q=\infty$$, use $$\lvert fg\rvert\le\lVert g\rVert_\infty\lvert f\rvert$$ almost everywhere and integrate. The case $$p=\infty$$ and $$q=1$$ follows by exchanging the functions.
 
-   Multiplying by the two finite positive norms gives the result.
+For finite $$p,q>1$$ and positive norms, apply Young's inequality at each point to $$a=\lvert f\rvert/\lVert f\rVert_p$$ and $$b=\lvert g\rvert/\lVert g\rVert_q$$. Since $$\int_Ea^p\,d\mu=\int_Eb^q\,d\mu=1$$, integrating gives
+
+$$
+\int_E\frac{\lvert fg\rvert}{\lVert f\rVert_p\lVert g\rVert_q}\,d\mu
+\le\frac1p+\frac1q=1.
+$$
+
+Multiplying by the two finite positive norms gives the result.
 
 </details>
 
@@ -526,27 +536,29 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For $$p=1$$, integrate $$\lvert f+g\rvert\le\lvert f\rvert+\lvert g\rvert$$. For $$p=\infty$$, bound $$\lvert f+g\rvert$$ almost everywhere by $$\lVert f\rVert_\infty+\lVert g\rVert_\infty$$. Both estimates prove the required finiteness as well as the inequality.
-2. For $$1<p<\infty$$, put $$h=f+g$$. Convexity of $$t\mapsto t^p$$ on $$[0,\infty)$$ gives
+For $$p=1$$, integrate $$\lvert f+g\rvert\le\lvert f\rvert+\lvert g\rvert$$. For $$p=\infty$$, bound $$\lvert f+g\rvert$$ almost everywhere by $$\lVert f\rVert_\infty+\lVert g\rVert_\infty$$. Both estimates prove the required finiteness as well as the inequality.
 
-   $$
-   \lvert h\rvert^p
-   \le (\lvert f\rvert+\lvert g\rvert)^p
-   \le 2^{p-1}(\lvert f\rvert^p+\lvert g\rvert^p).
-   $$
+For $$1<p<\infty$$, put $$h=f+g$$. Convexity of $$t\mapsto t^p$$ on $$[0,\infty)$$ gives
 
-   This proves that $$\lVert h\rVert_p$$ is finite before using it in the following estimates. If it is zero the inequality already holds.
-3. If $$\lVert h\rVert_p>0$$, let $$q=p/(p-1)$$. Since $$(p-1)q=p$$, the function $$\lvert h\rvert^{p-1}$$ belongs to $$L^q$$ with norm $$\lVert h\rVert_p^{p-1}$$. Use the pointwise triangle inequality and apply Hölder separately to each term to get
+$$
+\lvert h\rvert^p
+\le (\lvert f\rvert+\lvert g\rvert)^p
+\le 2^{p-1}(\lvert f\rvert^p+\lvert g\rvert^p).
+$$
 
-   $$
-   \begin{aligned}
-   \lVert h\rVert_p^p
-   &\le\int_E(\lvert f\rvert+\lvert g\rvert)\lvert h\rvert^{p-1}\,d\mu\\
-   &\le(\lVert f\rVert_p+\lVert g\rVert_p)\lVert h\rVert_p^{p-1}.
-   \end{aligned}
-   $$
+This proves that $$\lVert h\rVert_p$$ is finite before using it in the following estimates. If it is zero the inequality already holds.
 
-   Dividing by $$\lVert h\rVert_p^{p-1}$$ proves the result.
+If $$\lVert h\rVert_p>0$$, let $$q=p/(p-1)$$. Since $$(p-1)q=p$$, the function $$\lvert h\rvert^{p-1}$$ belongs to $$L^q$$ with norm $$\lVert h\rVert_p^{p-1}$$. Use the pointwise triangle inequality and apply Hölder separately to each term to get
+
+$$
+\begin{aligned}
+\lVert h\rVert_p^p
+&\le\int_E(\lvert f\rvert+\lvert g\rvert)\lvert h\rvert^{p-1}\,d\mu\\
+&\le(\lVert f\rVert_p+\lVert g\rVert_p)\lVert h\rVert_p^{p-1}.
+\end{aligned}
+$$
+
+Dividing by $$\lVert h\rVert_p^{p-1}$$ proves the result.
 
 </details>
 
@@ -598,24 +610,27 @@ For every $$1\le p\le\infty$$, $$L^p(E,\mathcal F,\mu)$$ is a Banach space.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Let $$(f_n)$$ be Cauchy in $$L^p$$. Choose an increasing sequence of indices $$n_k$$ such that $$\lVert f_{n_{k+1}}-f_{n_k}\rVert_p\le2^{-k}$$ for each $$k\ge1$$. To do so, start with $$n_0=0$$. For each $$k$$ pick a threshold past which every pair of terms has distance at most $$2^{-k}$$, and choose $$n_k$$ beyond that threshold and beyond $$n_{k-1}$$.
-2. Choose measurable representatives and let $$u_k=\lvert f_{n_{k+1}}-f_{n_k}\rvert$$. For $$m\ge k$$ write $$S_{k,m}=\sum_{j=k}^m u_j$$. By repeated use of Minkowski,
+Let $$(f_n)$$ be Cauchy in $$L^p$$. Choose an increasing sequence of indices $$n_k$$ such that $$\lVert f_{n_{k+1}}-f_{n_k}\rVert_p\le2^{-k}$$ for each $$k\ge1$$. To do so, start with $$n_0=0$$. For each $$k$$ pick a threshold past which every pair of terms has distance at most $$2^{-k}$$, and choose $$n_k$$ beyond that threshold and beyond $$n_{k-1}$$.
 
-   $$
-   \lVert S_{k,m}\rVert_p\le\sum_{j=k}^m2^{-j}\le 2^{1-k}.
-   $$
+Choose measurable representatives and let $$u_k=\lvert f_{n_{k+1}}-f_{n_k}\rvert$$. For $$m\ge k$$ write $$S_{k,m}=\sum_{j=k}^m u_j$$. By repeated use of Minkowski,
 
-3. Define $$G_k=\sum_{j=k}^{\infty}u_j$$ as the increasing pointwise limit of $$S_{k,m}$$. For finite $$p$$, monotone convergence applied to $$S_{k,m}^p$$ gives $$\int_E G_k^p\,d\mu\le(2^{1-k})^p$$. In particular, $$G_1$$ is finite almost everywhere. For $$p=\infty$$, each $$S_{k,m}$$ is bounded by $$2^{1-k}$$ almost everywhere. Taking the union of the exceptional sets over the countably many pairs $$(k,m)$$ gives a single null set outside which every bound holds. Taking the limit in $$m$$ gives $$G_k\le2^{1-k}$$ there.
-4. Outside a measurable null set where $$G_1$$ may be infinite, the series of differences $$\sum_{j\ge1}(f_{n_{j+1}}-f_{n_j})$$ converges absolutely. Let $$f$$ be $$f_{n_1}$$ plus this sum there, and define it to be zero on the null set. The partial sums telescope, so $$f$$ is the pointwise limit of the measurable representatives $$f_{n_k}$$ set to zero on that null set. The tail estimate gives $$\lvert f-f_{n_k}\rvert\le G_k$$ almost everywhere, so $$\lVert f-f_{n_k}\rVert_p\le2^{1-k}$$. In particular, $$f-f_{n_1}$$ has finite norm and $$f\in L^p$$.
-5. Given $$\varepsilon>0$$, choose a Cauchy threshold $$N$$ for $$\varepsilon/2$$ and then choose $$k$$ with $$n_k\ge N$$ and $$2^{1-k}<\varepsilon/2$$. For any $$n\ge N$$,
+$$
+\lVert S_{k,m}\rVert_p\le\sum_{j=k}^m2^{-j}\le 2^{1-k}.
+$$
 
-   $$
-   \lVert f_n-f\rVert_p
-   \le\lVert f_n-f_{n_k}\rVert_p+\lVert f_{n_k}-f\rVert_p
-   <\varepsilon.
-   $$
+Define $$G_k=\sum_{j=k}^{\infty}u_j$$ as the increasing pointwise limit of $$S_{k,m}$$. For finite $$p$$, monotone convergence applied to $$S_{k,m}^p$$ gives $$\int_E G_k^p\,d\mu\le(2^{1-k})^p$$. In particular, $$G_1$$ is finite almost everywhere. For $$p=\infty$$, each $$S_{k,m}$$ is bounded by $$2^{1-k}$$ almost everywhere. Taking the union of the exceptional sets over the countably many pairs $$(k,m)$$ gives a single null set outside which every bound holds. Taking the limit in $$m$$ gives $$G_k\le2^{1-k}$$ there.
 
-   Thus the full sequence converges in $$L^p$$.
+Outside a measurable null set where $$G_1$$ may be infinite, the series of differences $$\sum_{j\ge1}(f_{n_{j+1}}-f_{n_j})$$ converges absolutely. Let $$f$$ be $$f_{n_1}$$ plus this sum there, and define it to be zero on the null set. The partial sums telescope, so $$f$$ is the pointwise limit of the measurable representatives $$f_{n_k}$$ set to zero on that null set. The tail estimate gives $$\lvert f-f_{n_k}\rvert\le G_k$$ almost everywhere, so $$\lVert f-f_{n_k}\rVert_p\le2^{1-k}$$. In particular, $$f-f_{n_1}$$ has finite norm and $$f\in L^p$$.
+
+Given $$\varepsilon>0$$, choose a Cauchy threshold $$N$$ for $$\varepsilon/2$$ and then choose $$k$$ with $$n_k\ge N$$ and $$2^{1-k}<\varepsilon/2$$. For any $$n\ge N$$,
+
+$$
+\lVert f_n-f\rVert_p
+\le\lVert f_n-f_{n_k}\rVert_p+\lVert f_{n_k}-f\rVert_p
+<\varepsilon.
+$$
+
+Thus the full sequence converges in $$L^p$$.
 
 </details>
 

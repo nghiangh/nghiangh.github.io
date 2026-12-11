@@ -101,7 +101,7 @@ The source of randomness matters. Conditional on one fixed training set, trees b
 A training observation is **out of bag (OOB)** for a tree if its index never appears in that tree's bootstrap sample.
 
 <details class="math-proof" markdown="block">
-<summary>Derivation · Probability of being out of bag</summary>
+<summary>Proof</summary>
 
 For a fixed training index $$i$$, the probability of missing it on one draw is $$1-1/N$$. There are $$N$$ independent draws per tree, so
 

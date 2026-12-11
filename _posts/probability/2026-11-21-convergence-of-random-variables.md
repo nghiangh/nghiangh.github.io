@@ -49,10 +49,13 @@ Write $$D_N^*=\sup_{n\ge N}D_n$$, allowing the value $$+\infty$$. Then the follo
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For every $$\varepsilon>0$$, $$\{D_N^*>\varepsilon\}=\bigcup_{n\ge N}\{D_n>\varepsilon\}$$. Each $$D_N^*$$ is therefore measurable. The quantities $$D_N^*(\omega)$$ decrease with $$N$$, so $$D^*=\inf_{N\ge1}D_N^*$$ is also measurable.
-2. At each fixed $$\omega$$, if $$D_n(\omega)\to0$$, then for any $$\varepsilon>0$$ every sufficiently late error is at most $$\varepsilon/2$$. Thus $$D_N^*(\omega)\le\varepsilon/2$$ eventually. Conversely, $$0\le D_N(\omega)\le D_N^*(\omega)$$, so $$D_N^*(\omega)\to0$$ implies $$D_N(\omega)\to0$$. The pointwise convergence set is exactly $$\{D^*=0\}$$.
-3. If $$D^*=0$$ almost surely, then for every $$\varepsilon>0$$, the events $$\{D_N^*>\varepsilon\}$$ decrease to a null event, because on $$\{D^*=0\}$$ the tail error eventually drops below $$\varepsilon$$. Continuity from above gives $$\mathbb P(D_N^*>\varepsilon)\to0$$.
-4. Conversely, for every positive integer $$j$$ and every $$N$$, $$\{D^*>1/j\}\subseteq\{D_N^*>1/j\}$$. If the latter probabilities tend to zero, then $$\mathbb P(D^*>1/j)=0$$ for every $$j$$. Since $$\{D^*>0\}=\bigcup_{j\ge1}\{D^*>1/j\}$$, we obtain $$D^*=0$$ almost surely.
+For every $$\varepsilon>0$$, $$\{D_N^*>\varepsilon\}=\bigcup_{n\ge N}\{D_n>\varepsilon\}$$. Each $$D_N^*$$ is therefore measurable. The quantities $$D_N^*(\omega)$$ decrease with $$N$$, so $$D^*=\inf_{N\ge1}D_N^*$$ is also measurable.
+
+At each fixed $$\omega$$, if $$D_n(\omega)\to0$$, then for any $$\varepsilon>0$$ every sufficiently late error is at most $$\varepsilon/2$$. Thus $$D_N^*(\omega)\le\varepsilon/2$$ eventually. Conversely, $$0\le D_N(\omega)\le D_N^*(\omega)$$, so $$D_N^*(\omega)\to0$$ implies $$D_N(\omega)\to0$$. The pointwise convergence set is exactly $$\{D^*=0\}$$.
+
+If $$D^*=0$$ almost surely, then for every $$\varepsilon>0$$, the events $$\{D_N^*>\varepsilon\}$$ decrease to a null event, because on $$\{D^*=0\}$$ the tail error eventually drops below $$\varepsilon$$. Continuity from above gives $$\mathbb P(D_N^*>\varepsilon)\to0$$.
+
+Conversely, for every positive integer $$j$$ and every $$N$$, $$\{D^*>1/j\}\subseteq\{D_N^*>1/j\}$$. If the latter probabilities tend to zero, then $$\mathbb P(D^*>1/j)=0$$ for every $$j$$. Since $$\{D^*>0\}=\bigcup_{j\ge1}\{D^*>1/j\}$$, we obtain $$D^*=0$$ almost surely.
 
 </details>
 
@@ -129,16 +132,17 @@ The sequence $$X_n$$ converges to $$X$$ in probability if and only if every subs
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$X_n\xrightarrow{\mathbb P}X$$ and fix any subsequence $$(X_{m_k})$$. Choose $$k_j>k_{j-1}$$ so that $$\mathbb P(D_{m_{k_j}}>2^{-j})<2^{-j}$$, which is possible because the probabilities at each fixed threshold tend to zero along $$(m_k)$$. For each fixed $$\varepsilon>0$$ choose $$J$$ such that $$2^{-j}\le\varepsilon$$ for $$j\ge J$$. Then
+Suppose $$X_n\xrightarrow{\mathbb P}X$$ and fix any subsequence $$(X_{m_k})$$. Choose $$k_j>k_{j-1}$$ so that $$\mathbb P(D_{m_{k_j}}>2^{-j})<2^{-j}$$, which is possible because the probabilities at each fixed threshold tend to zero along $$(m_k)$$. For each fixed $$\varepsilon>0$$ choose $$J$$ such that $$2^{-j}\le\varepsilon$$ for $$j\ge J$$. Then
 
-   $$
-   \sum_{j\ge J}\mathbb P(D_{m_{k_j}}>\varepsilon)
-   \le \sum_{j\ge J}\mathbb P(D_{m_{k_j}}>2^{-j})
-   \le \sum_{j\ge J}2^{-j}<\infty.
-   $$
+$$
+\sum_{j\ge J}\mathbb P(D_{m_{k_j}}>\varepsilon)
+\le \sum_{j\ge J}\mathbb P(D_{m_{k_j}}>2^{-j})
+\le \sum_{j\ge J}2^{-j}<\infty.
+$$
 
-   The summability condition for almost-sure convergence now applies to $$(X_{m_{k_j}})$$.
-2. If convergence in probability fails, there are $$\varepsilon,\eta>0$$ such that for every $$N$$ there is an $$n\ge N$$ with $$\mathbb P(D_n>\varepsilon)\ge\eta$$. Recursively choose strictly increasing indices satisfying this lower bound. The bound persists along every further subsequence. Almost-sure convergence of any such subsequence to $$X$$ would give convergence in probability, contradicting the bound.
+The summability condition for almost-sure convergence now applies to $$(X_{m_{k_j}})$$.
+
+If convergence in probability fails, there are $$\varepsilon,\eta>0$$ such that for every $$N$$ there is an $$n\ge N$$ with $$\mathbb P(D_n>\varepsilon)\ge\eta$$. Recursively choose strictly increasing indices satisfying this lower bound. The bound persists along every further subsequence. Almost-sure convergence of any such subsequence to $$X$$ would give convergence in probability, contradicting the bound.
 
 </details>
 
@@ -165,8 +169,9 @@ Let $$g:\mathbb R^m\to\mathbb R$$ be Borel measurable and continuous at $$\bolds
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For almost-sure convergence, intersect the finitely many probability-one events of coordinate convergence with the event of continuity at $$\boldsymbol X$$. At each outcome in the intersection, ordinary continuity gives the result.
-2. For convergence in probability, set $$D_n=\max_{1\le i\le m}\lvert X_n^{(i)}-X^{(i)}\rvert$$. By the union bound, $$\mathbb P(D_n>\varepsilon)\le\sum_{i=1}^m\mathbb P(\lvert X_n^{(i)}-X^{(i)}\rvert>\varepsilon)\to0$$. From any subsequence, extract a further subsequence along which $$D_n\to0$$ almost surely. Part 1 then applies along that further subsequence. The subsequence criterion gives convergence in probability of the transformed sequence.
+For almost-sure convergence, intersect the finitely many probability-one events of coordinate convergence with the event of continuity at $$\boldsymbol X$$. At each outcome in the intersection, ordinary continuity gives the result.
+
+For convergence in probability, set $$D_n=\max_{1\le i\le m}\lvert X_n^{(i)}-X^{(i)}\rvert$$. By the union bound, $$\mathbb P(D_n>\varepsilon)\le\sum_{i=1}^m\mathbb P(\lvert X_n^{(i)}-X^{(i)}\rvert>\varepsilon)\to0$$. From any subsequence, extract a further subsequence along which $$D_n\to0$$ almost surely. Continuity gives almost-sure convergence of the transforms along that further subsequence. The subsequence criterion gives convergence in probability of the transformed sequence.
 
 </details>
 
@@ -298,31 +303,32 @@ In particular, uniform integrability of $$(X_n)$$ together with convergence in p
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Sufficiency.** Uniform integrability bounds $$\sup_n\mathbb E[\lvert X_n\rvert^p]$$: take a threshold with uniformly bounded tail expectation, then bound the contribution below the threshold by that threshold. An almost-surely convergent subsequence and Fatou's lemma give $$X\in L^p$$. Define $$T_K(x)=\max(-K,\min(x,K))$$. Minkowski's inequality gives
+Suppose the family is uniformly integrable. Uniform integrability bounds $$\sup_n\mathbb E[\lvert X_n\rvert^p]$$: take a threshold with uniformly bounded tail expectation, then bound the contribution below the threshold by that threshold. An almost-surely convergent subsequence and Fatou's lemma give $$X\in L^p$$. Define $$T_K(x)=\max(-K,\min(x,K))$$. Minkowski's inequality gives
 
-   $$
-   \lVert X_n-X\rVert_p
-   \le \lVert X_n-T_K(X_n)\rVert_p
-   +\lVert T_K(X_n)-T_K(X)\rVert_p
-   +\lVert T_K(X)-X\rVert_p.
-   $$
+$$
+\lVert X_n-X\rVert_p
+\le \lVert X_n-T_K(X_n)\rVert_p
++\lVert T_K(X_n)-T_K(X)\rVert_p
++\lVert T_K(X)-X\rVert_p.
+$$
 
-   The $$p$$th powers of the first and third norms are bounded by the corresponding $$p$$th-moment tails above $$K$$. For fixed $$K$$, write $$W_n=\lvert T_K(X_n)-T_K(X)\rvert$$. Continuity gives $$W_n\to0$$ in probability, and $$0\le W_n\le2K$$. For every $$\delta>0$$,
+The $$p$$th powers of the first and third norms are bounded by the corresponding $$p$$th-moment tails above $$K$$. For fixed $$K$$, write $$W_n=\lvert T_K(X_n)-T_K(X)\rvert$$. Continuity gives $$W_n\to0$$ in probability, and $$0\le W_n\le2K$$. For every $$\delta>0$$,
 
-   $$
-   \mathbb E[W_n^p]\le\delta^p+(2K)^p\mathbb P(W_n>\delta).
-   $$
+$$
+\mathbb E[W_n^p]\le\delta^p+(2K)^p\mathbb P(W_n>\delta).
+$$
 
-   Letting $$n\to\infty$$ and then $$\delta\downarrow0$$ proves that the middle norm tends to zero. Finally send $$K\to\infty$$ using uniform integrability for the first term and $$X\in L^p$$ for the third.
-2. **Necessity.** On $$\{\lvert X_n\rvert>K,\ \lvert X\rvert\le K/2\}$$ the triangle inequality gives $$\lvert X_n\rvert\le2\lvert X_n-X\rvert$$. On $$\{\lvert X\rvert>K/2\}$$ use $$\lvert X_n\rvert^p\le2^{p-1}(\lvert X_n-X\rvert^p+\lvert X\rvert^p)$$. Together,
+Letting $$n\to\infty$$ and then $$\delta\downarrow0$$ proves that the middle norm tends to zero. Finally send $$K\to\infty$$ using uniform integrability for the first term and $$X\in L^p$$ for the third.
 
-   $$
-   \mathbb E[\lvert X_n\rvert^p\mathbf 1_{\{\lvert X_n\rvert>K\}}]
-   \le 2^p\mathbb E[\lvert X_n-X\rvert^p]
-   +2^p\mathbb E[\lvert X\rvert^p\mathbf 1_{\{\lvert X\rvert>K/2\}}].
-   $$
+Conversely, assume $$X_n\to X$$ in $$L^p$$. On $$\{\lvert X_n\rvert>K,\ \lvert X\rvert\le K/2\}$$ the triangle inequality gives $$\lvert X_n\rvert\le2\lvert X_n-X\rvert$$. On $$\{\lvert X\rvert>K/2\}$$ use $$\lvert X_n\rvert^p\le2^{p-1}(\lvert X_n-X\rvert^p+\lvert X\rvert^p)$$. Together,
 
-   The first term is uniformly small for all sufficiently large $$n$$, and the second tends to zero with $$K$$. The finitely many remaining $$X_n$$ have vanishing $$p$$th-moment tails individually. Hence the supremum of the tails tends to zero.
+$$
+\mathbb E[\lvert X_n\rvert^p\mathbf 1_{\{\lvert X_n\rvert>K\}}]
+\le 2^p\mathbb E[\lvert X_n-X\rvert^p]
++2^p\mathbb E[\lvert X\rvert^p\mathbf 1_{\{\lvert X\rvert>K/2\}}].
+$$
+
+The first term is uniformly small for all sufficiently large $$n$$, and the second tends to zero with $$K$$. The finitely many remaining $$X_n$$ have vanishing $$p$$th-moment tails individually. Hence the supremum of the tails tends to zero.
 
 </details>
 
@@ -406,10 +412,13 @@ If $$X_n\xrightarrow{d}X$$, there exist random variables $$Y_n,Y$$ defined on on
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For a CDF $$H$$, define the quantile $$Q_H(u)=\inf\{x:H(x)\ge u\}$$ for $$0<u<1$$. The limits of $$H$$ at infinity make the infimum finite. Monotonicity and right continuity give $$Q_H(u)\le x$$ if and only if $$u\le H(x)$$. Thus for $$U$$ uniform on $$(0,1)$$, the random variable $$Q_H(U)$$ has CDF $$H$$.
-2. Write $$Q=Q_F$$ and $$Q_n=Q_{F_n}$$, where $$F$$ and $$F_n$$ are the CDFs of $$X$$ and $$X_n$$. Fix $$u\in(0,1)$$ and choose a continuity point $$a$$ of $$F$$ just below $$Q(u)$$. Then $$F(a)<u$$, so eventually $$F_n(a)<u$$ and hence $$Q_n(u)>a$$. Letting $$a\uparrow Q(u)$$ through continuity points gives $$\liminf_n Q_n(u)\ge Q(u)$$.
-3. For $$u<v<1$$, choose a continuity point $$b$$ of $$F$$ just above $$Q(v)$$. Then $$F(b)\ge v>u$$, so eventually $$F_n(b)>u$$ and $$Q_n(u)\le b$$. Letting $$b\downarrow Q(v)$$ gives $$\limsup_n Q_n(u)\le Q(v)$$. If $$Q$$ is continuous at $$u$$, send $$v\downarrow u$$ to get $$Q_n(u)\to Q(u)$$.
-4. The monotone function $$Q$$ has at most countably many discontinuities. A uniform $$U$$ avoids them almost surely. Taking $$Y_n=Q_n(U)$$ and $$Y=Q(U)$$ gives the required laws and almost-sure convergence.
+For a CDF $$H$$, define the quantile $$Q_H(u)=\inf\{x:H(x)\ge u\}$$ for $$0<u<1$$. The limits of $$H$$ at infinity make the infimum finite. Monotonicity and right continuity give $$Q_H(u)\le x$$ if and only if $$u\le H(x)$$. Thus for $$U$$ uniform on $$(0,1)$$, the random variable $$Q_H(U)$$ has CDF $$H$$.
+
+Write $$Q=Q_F$$ and $$Q_n=Q_{F_n}$$, where $$F$$ and $$F_n$$ are the CDFs of $$X$$ and $$X_n$$. Fix $$u\in(0,1)$$ and choose a continuity point $$a$$ of $$F$$ just below $$Q(u)$$. Then $$F(a)<u$$, so eventually $$F_n(a)<u$$ and hence $$Q_n(u)>a$$. Letting $$a\uparrow Q(u)$$ through continuity points gives $$\liminf_n Q_n(u)\ge Q(u)$$.
+
+For $$u<v<1$$, choose a continuity point $$b$$ of $$F$$ just above $$Q(v)$$. Then $$F(b)\ge v>u$$, so eventually $$F_n(b)>u$$ and $$Q_n(u)\le b$$. Letting $$b\downarrow Q(v)$$ gives $$\limsup_n Q_n(u)\le Q(v)$$. If $$Q$$ is continuous at $$u$$, send $$v\downarrow u$$ to get $$Q_n(u)\to Q(u)$$.
+
+The monotone function $$Q$$ has at most countably many discontinuities. A uniform $$U$$ avoids them almost surely. Taking $$Y_n=Q_n(U)$$ and $$Y=Q(U)$$ gives the required laws and almost-sure convergence.
 
 </details>
 
@@ -433,16 +442,19 @@ Let $$\mu_n,\mu$$ be the laws of $$X_n,X$$. Each of the following characterizes 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Under distributional convergence, take $$Y_n,Y$$ from the Skorokhod representation. For bounded continuous $$g$$, we have $$g(Y_n)\to g(Y)$$ almost surely, and dominated convergence gives criterion 1 because the corresponding laws match.
-2. For a closed set $$C$$, if $$Y\notin C$$ then $$Y_n\notin C$$ eventually. Hence $$\limsup_n\mathbf 1_{\{Y_n\in C\}}\le\mathbf 1_{\{Y\in C\}}$$ almost surely. Applying Fatou's lemma to the complementary indicators gives criterion 2. Taking complements gives criterion 3. For criterion 4, apply the bounds to $$A^\circ\subseteq A\subseteq\overline A$$. When $$\mu(\partial A)=0$$, the open interior and closed closure both have probability $$\mu(A)$$.
-3. For the converses, write $$F_n,F$$ for the CDFs and fix a continuity point $$x$$ of $$F$$. Criterion 2 gives an upper bound using $$(-\infty,x]$$. Criterion 3 gives a lower bound using $$(-\infty,x)$$. Each of the two criteria implies the other by complementation, and the two bounds are both $$F(x)$$. Criterion 4 gives $$F_n(x)\to F(x)$$ directly because $$\mu(\{x\})=0$$.
-4. To see that criterion 1 also implies CDF convergence, define $$g_{x,\delta}(y)=1$$ for $$y\le x$$, $$0$$ for $$y\ge x+\delta$$, and linear between them. Then
+Under distributional convergence, take $$Y_n,Y$$ from the Skorokhod representation. For bounded continuous $$g$$, we have $$g(Y_n)\to g(Y)$$ almost surely, and dominated convergence gives criterion 1 because the corresponding laws match.
 
-   $$
-   g_{x-\delta,\delta}(y)\le\mathbf 1_{\{y\le x\}}\le g_{x,\delta}(y).
-   $$
+For a closed set $$C$$, if $$Y\notin C$$ then $$Y_n\notin C$$ eventually. Hence $$\limsup_n\mathbf 1_{\{Y_n\in C\}}\le\mathbf 1_{\{Y\in C\}}$$ almost surely. Applying Fatou's lemma to the complementary indicators gives criterion 2. Taking complements gives criterion 3. For criterion 4, apply the bounds to $$A^\circ\subseteq A\subseteq\overline A$$. When $$\mu(\partial A)=0$$, the open interior and closed closure both have probability $$\mu(A)$$.
 
-   Taking expectations under $$\mu_n$$ and applying criterion 1 gives $$F(x-\delta)\le\liminf_n F_n(x)\le\limsup_n F_n(x)\le F(x+\delta)$$. Let $$\delta\downarrow0$$.
+For the converses, write $$F_n,F$$ for the CDFs and fix a continuity point $$x$$ of $$F$$. Criterion 2 gives an upper bound using $$(-\infty,x]$$. Criterion 3 gives a lower bound using $$(-\infty,x)$$. Each of the two criteria implies the other by complementation, and the two bounds are both $$F(x)$$. Criterion 4 gives $$F_n(x)\to F(x)$$ directly because $$\mu(\{x\})=0$$.
+
+To see that criterion 1 also implies CDF convergence, define $$g_{x,\delta}(y)=1$$ for $$y\le x$$, $$0$$ for $$y\ge x+\delta$$, and linear between them. Then
+
+$$
+g_{x-\delta,\delta}(y)\le\mathbf 1_{\{y\le x\}}\le g_{x,\delta}(y).
+$$
+
+Taking expectations under $$\mu_n$$ and applying criterion 1 gives $$F(x-\delta)\le\liminf_n F_n(x)\le\limsup_n F_n(x)\le F(x+\delta)$$. Let $$\delta\downarrow0$$.
 
 </details>
 
@@ -483,23 +495,25 @@ If $$c\ne0$$, then $$X_n/Z_n\xrightarrow{d}X/c$$, with any fixed value used for 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$A_n\xrightarrow{d}A$$ and $$\lvert B_n-A_n\rvert\to0$$ in probability, then $$B_n\xrightarrow{d}A$$. Indeed, for every bounded Lipschitz function $$g$$ with Lipschitz constant $$L$$, split according to $$\lvert B_n-A_n\rvert\le\delta$$ to obtain
+If $$A_n\xrightarrow{d}A$$ and $$\lvert B_n-A_n\rvert\to0$$ in probability, then $$B_n\xrightarrow{d}A$$. Indeed, for every bounded Lipschitz function $$g$$ with Lipschitz constant $$L$$, split according to $$\lvert B_n-A_n\rvert\le\delta$$ to obtain
 
-   $$
-   \bigl\lvert\mathbb E[g(B_n)]-\mathbb E[g(A_n)]\bigr\rvert
-   \le L\delta+2\lVert g\rVert_{\mathrm{sup}}\mathbb P(\lvert B_n-A_n\rvert>\delta).
-   $$
+$$
+\bigl\lvert\mathbb E[g(B_n)]-\mathbb E[g(A_n)]\bigr\rvert
+\le L\delta+2\lVert g\rVert_{\mathrm{sup}}\mathbb P(\lvert B_n-A_n\rvert>\delta).
+$$
 
-   Let $$n\to\infty$$ and then $$\delta\downarrow0$$, and use the bounded Lipschitz test. For sums, apply this observation with $$A_n=X_n+c$$ and $$B_n=X_n+Z_n$$.
-2. For products, choose $$R>0$$ such that both $$-R$$ and $$R$$ are continuity points of the CDF of $$X$$. For $$\varepsilon>0$$,
+Let $$n\to\infty$$ and then $$\delta\downarrow0$$, and use the bounded Lipschitz test. For sums, apply this observation with $$A_n=X_n+c$$ and $$B_n=X_n+Z_n$$.
 
-   $$
-   \mathbb P(\lvert X_n(Z_n-c)\rvert>\varepsilon)
-   \le\mathbb P(\lvert X_n\rvert>R)+\mathbb P(\lvert Z_n-c\rvert>\varepsilon/R).
-   $$
+For products, choose $$R>0$$ such that both $$-R$$ and $$R$$ are continuity points of the CDF of $$X$$. For $$\varepsilon>0$$,
 
-   The second term tends to zero. The upper limit of the first term is bounded by $$F_X(-R)+1-F_X(R)$$, which tends to zero as $$R\to\infty$$ through these continuity points. Thus $$X_nZ_n-cX_n\to0$$ in probability, and $$cX_n\xrightarrow{d}cX$$ by continuous mapping.
-3. For quotients, $$Z_n\xrightarrow{\mathbb P}c\ne0$$ gives $$1/Z_n\xrightarrow{\mathbb P}1/c$$ by the transformation rule in probability, with a value assigned at zero. Apply the product result. Any other fixed choice for the ratio on $$\{Z_n=0\}$$ differs on events with probability tending to zero.
+$$
+\mathbb P(\lvert X_n(Z_n-c)\rvert>\varepsilon)
+\le\mathbb P(\lvert X_n\rvert>R)+\mathbb P(\lvert Z_n-c\rvert>\varepsilon/R).
+$$
+
+The second term tends to zero. The upper limit of the first term is bounded by $$F_X(-R)+1-F_X(R)$$, which tends to zero as $$R\to\infty$$ through these continuity points. Thus $$X_nZ_n-cX_n\to0$$ in probability, and $$cX_n\xrightarrow{d}cX$$ by continuous mapping.
+
+For quotients, $$Z_n\xrightarrow{\mathbb P}c\ne0$$ gives $$1/Z_n\xrightarrow{\mathbb P}1/c$$ by the transformation rule in probability, with a value assigned at zero. Apply the product result. Any other fixed choice for the ratio on $$\{Z_n=0\}$$ differs on events with probability tending to zero.
 
 </details>
 

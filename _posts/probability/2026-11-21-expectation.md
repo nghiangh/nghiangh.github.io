@@ -51,9 +51,11 @@ If $$X\le Y$$ almost surely then $$\mathbb E[X]\le\mathbb E[Y]$$. Under this ord
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Integrability of $$aX+bY$$ follows from $$\lvert aX+bY\rvert\le\lvert a\rvert\lvert X\rvert+\lvert b\rvert\lvert Y\rvert$$. Lebesgue integration gives linearity. Apply monotonicity of the integral to $$-\lvert X\rvert\le X\le\lvert X\rvert$$ to obtain the absolute-value bound.
-2. If $$Z\ge0$$ and $$\mathbb E[Z]=0$$, then $$Z\ge m^{-1}\mathbf 1_{\{Z\ge1/m\}}$$ for each integer $$m\ge1$$. Thus $$\mathbb P(Z\ge1/m)=0$$. Their countable union is $$\{Z>0\}$$, so $$Z=0$$ almost surely.
-3. Apply step 2 to $$Z=Y-X$$ to obtain the equality criterion. Integrals of variables that agree almost surely are equal because modifying an integrand on a null event leaves the integral unchanged.
+Integrability of $$aX+bY$$ follows from $$\lvert aX+bY\rvert\le\lvert a\rvert\lvert X\rvert+\lvert b\rvert\lvert Y\rvert$$. Lebesgue integration gives linearity. Apply monotonicity of the integral to $$-\lvert X\rvert\le X\le\lvert X\rvert$$ to obtain the absolute-value bound.
+
+If $$Z\ge0$$ and $$\mathbb E[Z]=0$$, then $$Z\ge m^{-1}\mathbf 1_{\{Z\ge1/m\}}$$ for each integer $$m\ge1$$. Thus $$\mathbb P(Z\ge1/m)=0$$. Their countable union is $$\{Z>0\}$$, so $$Z=0$$ almost surely.
+
+Apply the zero-expectation criterion for a nonnegative variable to $$Z=Y-X$$ to obtain the equality criterion. Integrals of variables that agree almost surely are equal because modifying an integrand on a null event leaves the integral unchanged.
 
 </details>
 
@@ -116,9 +118,11 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For each $$x\ge0$$, $$x^r=\int_0^\infty r t^{r-1}\mathbf 1_{\{x>t\}}\,dt$$. Substitute $$X$$ for $$x$$ and apply Tonelli to interchange the two nonnegative integrals.
-2. Apply the result with $$r=1$$ to $$X^+$$ and $$X^-$$. For $$t\ge0$$ the corresponding tail events are $$\{X>t\}$$ and $$\{X<-t\}$$.
-3. For an integer $$n\ge0$$, the sum of $$((k+1)^r-k^r)\mathbf 1_{\{n>k\}}$$ over $$k\ge0$$ telescopes to $$n^r$$. Take expectations using monotone convergence of the nonnegative partial sums.
+For each $$x\ge0$$, $$x^r=\int_0^\infty r t^{r-1}\mathbf 1_{\{x>t\}}\,dt$$. Substitute $$X$$ for $$x$$ and apply Tonelli to interchange the two nonnegative integrals.
+
+Apply the result with $$r=1$$ to $$X^+$$ and $$X^-$$. For $$t\ge0$$ the corresponding tail events are $$\{X>t\}$$ and $$\{X<-t\}$$.
+
+For an integer $$n\ge0$$, the sum of $$((k+1)^r-k^r)\mathbf 1_{\{n>k\}}$$ over $$k\ge0$$ telescopes to $$n^r$$. Take expectations using monotone convergence of the nonnegative partial sums.
 
 </details>
 
@@ -193,49 +197,43 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **From two points to a finite average.**
+Let $$\overline x_n=(x_1+\cdots+x_n)/n$$. View it as the average of the first $$n-1$$ points combined with the last point, using weights $$(n-1)/n$$ and $$1/n$$.
 
-   Let $$\overline x_n=(x_1+\cdots+x_n)/n$$. View it as the average of the first $$n-1$$ points combined with the last point, using weights $$(n-1)/n$$ and $$1/n$$.
+$$
+\overline x_n=\frac{n-1}{n}\overline x_{n-1}+\frac1n x_n.
+$$
 
-   $$
-   \overline x_n=\frac{n-1}{n}\overline x_{n-1}+\frac1n x_n.
-   $$
+The two-point definition and induction give
 
-   The two-point definition and induction give
+$$
+\begin{aligned}
+g(\overline x_n)
+&\le \frac{n-1}{n}g(\overline x_{n-1})+\frac1n g(x_n)\\
+&\le \frac1n\sum_{i=1}^{n-1}g(x_i)+\frac1n g(x_n)
+=\frac1n\sum_{i=1}^{n}g(x_i).
+\end{aligned}
+$$
 
-   $$
-   \begin{aligned}
-   g(\overline x_n)
-   &\le \frac{n-1}{n}g(\overline x_{n-1})+\frac1n g(x_n)\\
-   &\le \frac1n\sum_{i=1}^{n-1}g(x_i)+\frac1n g(x_n)
-   =\frac1n\sum_{i=1}^{n}g(x_i).
-   \end{aligned}
-   $$
+If $$X$$ takes values $$x_1,\ldots,x_n$$ with probabilities $$p_1,\ldots,p_n$$, its expectation is a weighted average. The same induction uses weights $$1-p_n$$ and $$p_n$$ at the last step and replaces $$\overline x_{n-1}$$ with $$\sum_{i<n}p_i x_i/(1-p_n)$$. Remove zero weights, and if a single weight equals one the inequality is an equality. Thus
 
-2. **From a finite average to an expectation.**
+$$
+g(\mathbb E[X])
+=g\left(\sum_{i=1}^n p_i x_i\right)
+\le\sum_{i=1}^n p_i g(x_i)
+=\mathbb E[g(X)].
+$$
 
-   If $$X$$ takes values $$x_1,\ldots,x_n$$ with probabilities $$p_1,\ldots,p_n$$, its expectation is a weighted average. The same induction uses weights $$1-p_n$$ and $$p_n$$ at the last step and replaces $$\overline x_{n-1}$$ with $$\sum_{i<n}p_i x_i/(1-p_n)$$. Remove zero weights, and if a single weight equals one the inequality is an equality. Thus
+If $$X$$ is constant almost surely, equality is immediate. Otherwise its mean lies in the interior of $$I$$. Fix an interior point $$c$$. Approximate $$X$$ by finite-valued $$X_n$$ by clipping it at distance $$n$$ from $$c$$ and rounding toward $$c$$ on a grid of spacing $$1/n$$ centered at $$c$$. Keep any included endpoints of $$I$$ unchanged when $$X$$ equals them. Then $$X_n\to X$$ almost surely and $$X_n$$ lies between $$X$$ and $$c$$. Consequently $$\lvert X_n\rvert\le\lvert X\rvert+\lvert c\rvert$$ and, by convexity, $$g(X_n)\le H=\max\{g(X),g(c)\}$$.
 
-   $$
-   g(\mathbb E[X])
-   =g\left(\sum_{i=1}^n p_i x_i\right)
-   \le\sum_{i=1}^n p_i g(x_i)
-   =\mathbb E[g(X)].
-   $$
+Dominated convergence gives $$\mathbb E[X_n]\to\mathbb E[X]$$. A finite convex function is continuous in the interior of its interval, so $$g(\mathbb E[X_n])\to g(\mathbb E[X])$$ and $$g(X_n)\to g(X)$$ almost surely. Applying Fatou's lemma to $$H-g(X_n)\ge0$$ gives $$\limsup_n\mathbb E[g(X_n)]\le\mathbb E[g(X)]$$. The finite-valued inequality now gives
 
-3. **Pass to a general random variable.**
+$$
+g(\mathbb E[X])
+\le \limsup_{n\to\infty}\mathbb E[g(X_n)]
+\le \mathbb E[g(X)].
+$$
 
-   If $$X$$ is constant almost surely, equality is immediate. Otherwise its mean lies in the interior of $$I$$. Fix an interior point $$c$$. Approximate $$X$$ by finite-valued $$X_n$$ by clipping it at distance $$n$$ from $$c$$ and rounding toward $$c$$ on a grid of spacing $$1/n$$ centered at $$c$$. Keep any included endpoints of $$I$$ unchanged when $$X$$ equals them. Then $$X_n\to X$$ almost surely and $$X_n$$ lies between $$X$$ and $$c$$. Consequently $$\lvert X_n\rvert\le\lvert X\rvert+\lvert c\rvert$$ and, by convexity, $$g(X_n)\le H=\max\{g(X),g(c)\}$$.
-
-   Dominated convergence gives $$\mathbb E[X_n]\to\mathbb E[X]$$. A finite convex function is continuous in the interior of its interval, so $$g(\mathbb E[X_n])\to g(\mathbb E[X])$$ and $$g(X_n)\to g(X)$$ almost surely. Applying Fatou's lemma to $$H-g(X_n)\ge0$$ gives $$\limsup_n\mathbb E[g(X_n)]\le\mathbb E[g(X)]$$. The finite-valued inequality from step 2 now gives
-
-   $$
-   g(\mathbb E[X])
-   \le \limsup_{n\to\infty}\mathbb E[g(X_n)]
-   \le \mathbb E[g(X)].
-   $$
-
-   If $$g$$ is strictly convex and $$X$$ is nonconstant, the events $$A=\{X\le\mathbb E[X]\}$$ and $$A^c$$ both have positive probability. The means of $$X$$ under the two restricted probability measures are different, because the mean on $$A^c$$ is strictly larger than $$\mathbb E[X]$$. Apply strict two-point convexity to these two means with weights $$\mathbb P(A)$$ and $$\mathbb P(A^c)$$, then apply Jensen within each event. This makes the overall inequality strict. For concave $$g$$, apply the convex result to $$-g$$.
+If $$g$$ is strictly convex and $$X$$ is nonconstant, the events $$A=\{X\le\mathbb E[X]\}$$ and $$A^c$$ both have positive probability. The means of $$X$$ under the two restricted probability measures are different, because the mean on $$A^c$$ is strictly larger than $$\mathbb E[X]$$. Apply strict two-point convexity to these two means with weights $$\mathbb P(A)$$ and $$\mathbb P(A^c)$$, then apply Jensen within each event. This makes the overall inequality strict. For concave $$g$$, apply the convex result to $$-g$$.
 
 </details>
 
@@ -415,11 +413,11 @@ where $$G_N^{(0)}=G_N$$. In particular, the PGF determines the probability mass 
 
 On the event $$\{N=j\}$$, the variable $$z^N$$ equals $$z^j$$. Taking the expectation weights that value by $$p_j=\mathbb P(N=j)$$. Thus $$p_j$$ is the coefficient of $$z^j$$ in $$G_N(z)$$.
 
-The series converges absolutely for $$\lvert z\rvert\le1$$ since $$\sum_j p_j=1$$, and it can be differentiated term by term for $$\lvert z\rvert<1$$. For $$k=0$$, evaluating directly at zero gives $$G_N(0)=p_0$$. For $$k\ge1$$, after $$k$$ derivatives we have the following contributions.
+The series converges absolutely for $$\lvert z\rvert\le1$$ since $$\sum_j p_j=1$$, and it can be differentiated term by term for $$\lvert z\rvert<1$$. For $$k=0$$, evaluating directly at zero gives $$G_N(0)=p_0$$. For $$k\ge1$$, differentiate the series $$k$$ times. Terms $$p_jz^j$$ with $$j<k$$ vanish because their degree is less than $$k$$.
 
-- Terms $$p_jz^j$$ with $$j<k$$ vanish because their degree is less than $$k$$.
-- The term $$p_kz^k$$ becomes the constant $$k!p_k$$.
-- Each term with $$j>k$$ still has a factor $$z^{j-k}$$, so it vanishes when evaluated at $$z=0$$.
+The term $$p_kz^k$$ becomes the constant $$k!p_k$$.
+
+Each term with $$j>k$$ still has a factor $$z^{j-k}$$, so it vanishes when evaluated at $$z=0$$.
 
 Evaluating at zero therefore gives $$G_N^{(k)}(0)=k!p_k$$. Dividing by $$k!$$ gives the stated probability.
 
@@ -792,7 +790,7 @@ If $$\varphi_X(t)=\varphi_Y(t)$$ for every real $$t$$, then $$X$$ and $$Y$$ have
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof by Gaussian smoothing</summary>
+<summary>Proof</summary>
 
 Take an independent standard normal variable $$Z$$ and $$s>0$$. By conditioning on the value of $$X$$, the law of $$X+sZ$$ has the density $$f_{X,s}(x)=\mathbb E[g_s(x-X)]$$, where $$g_s$$ is the density of $$sZ$$. The Fourier formula for a Gaussian is
 
@@ -977,20 +975,21 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$a=b$$, the centered variable is zero almost surely and both sides equal $$1$$. Otherwise put $$Y=(X-a)/(b-a)$$, $$q=\mathbb E[Y]$$, and $$u=s(b-a)$$. Then $$0\le Y\le1$$ almost surely and $$s(X-\mathbb E[X])=u(Y-q)$$.
-2. Convexity of $$y\mapsto e^{uy}$$ on $$[0,1]$$ gives $$e^{uY}\le(1-Y)+Ye^u$$. After taking expectations and centering, we obtain
+If $$a=b$$, the centered variable is zero almost surely and both sides equal $$1$$. Otherwise put $$Y=(X-a)/(b-a)$$, $$q=\mathbb E[Y]$$, and $$u=s(b-a)$$. Then $$0\le Y\le1$$ almost surely and $$s(X-\mathbb E[X])=u(Y-q)$$.
 
-   $$
-   \mathbb E[e^{u(Y-q)}]\le e^{-uq}(1-q+qe^u).
-   $$
+Convexity of $$y\mapsto e^{uy}$$ on $$[0,1]$$ gives $$e^{uY}\le(1-Y)+Ye^u$$. After taking expectations and centering, we obtain
 
-3. Set $$h(u)=\log(1-q+qe^u)-uq$$ and $$r(u)=qe^u/(1-q+qe^u)$$. We have $$h(0)=h'(0)=0$$ and
+$$
+\mathbb E[e^{u(Y-q)}]\le e^{-uq}(1-q+qe^u).
+$$
 
-   $$
-   h''(u)=r(u)(1-r(u))\le\frac14
-   $$
+Set $$h(u)=\log(1-q+qe^u)-uq$$ and $$r(u)=qe^u/(1-q+qe^u)$$. We have $$h(0)=h'(0)=0$$ and
 
-   because $$r(u)\in[0,1]$$. Taylor's theorem at $$0$$ gives $$h(u)\le u^2/8$$. Exponentiating and substituting $$u=s(b-a)$$ proves the bound.
+$$
+h''(u)=r(u)(1-r(u))\le\frac14
+$$
+
+because $$r(u)\in[0,1]$$. Taylor's theorem at $$0$$ gives $$h(u)\le u^2/8$$. Exponentiating and substituting $$u=s(b-a)$$ proves the bound.
 
 </details>
 
@@ -1016,23 +1015,24 @@ If $$V=0$$, then $$S_n$$ is constant almost surely and both deviation probabilit
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For $$s>0$$, Markov's inequality applied to $$e^{s(S_n-\mathbb E[S_n])}$$ gives
+For $$s>0$$, Markov's inequality applied to $$e^{s(S_n-\mathbb E[S_n])}$$ gives
 
-   $$
-   \mathbb P(S_n-\mathbb E[S_n]\ge t)
-   \le e^{-st}\,\mathbb E[e^{s(S_n-\mathbb E[S_n])}].
-   $$
+$$
+\mathbb P(S_n-\mathbb E[S_n]\ge t)
+\le e^{-st}\,\mathbb E[e^{s(S_n-\mathbb E[S_n])}].
+$$
 
-2. Independence factors the expectation into a product. Applying Hoeffding's lemma to each factor gives
+Independence factors the expectation into a product. Applying Hoeffding's lemma to each factor gives
 
-   $$
-   \mathbb E[e^{s(S_n-\mathbb E[S_n])}]
-   =\prod_{i=1}^n\mathbb E[e^{s(X_i-\mathbb E[X_i])}]
-   \le \exp\left(\frac{s^2V}{8}\right).
-   $$
+$$
+\mathbb E[e^{s(S_n-\mathbb E[S_n])}]
+=\prod_{i=1}^n\mathbb E[e^{s(X_i-\mathbb E[X_i])}]
+\le \exp\left(\frac{s^2V}{8}\right).
+$$
 
-3. The exponent in the resulting bound is $$-st+s^2V/8$$. Its derivative is $$-t+sV/4$$, so its minimum over $$s>0$$ occurs at $$s=4t/V$$. Substituting yields $$-2t^2/V$$.
-4. Apply the same upper-tail bound to $$-X_i$$, whose interval widths are still $$b_i-a_i$$, to bound $$\mathbb P(S_n-\mathbb E[S_n]\le-t)$$ by the same quantity. Adding the upper- and lower-tail bounds proves the two-sided inequality.
+The exponent in the resulting bound is $$-st+s^2V/8$$. Its derivative is $$-t+sV/4$$, so its minimum over $$s>0$$ occurs at $$s=4t/V$$. Substituting yields $$-2t^2/V$$.
+
+Apply the same upper-tail bound to $$-X_i$$, whose interval widths are still $$b_i-a_i$$, to bound $$\mathbb P(S_n-\mathbb E[S_n]\le-t)$$ by the same quantity. Adding the upper- and lower-tail bounds proves the two-sided inequality.
 
 </details>
 

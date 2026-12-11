@@ -90,9 +90,11 @@ Let $$(E,d)$$ be a metric space and let $$(\Omega_i)_{i\in I}$$ be a family of o
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Empty and whole sets.** There are no points to check in $$\varnothing$$. For any $$x\in E$$, the ball $$B(x,1)$$ lies in $$E$$.
-2. **Unions.** Let $$U=\bigcup_{i\in I}\Omega_i$$ and take $$x\in U$$. There is at least one index $$j\in I$$ with $$x\in\Omega_j$$. Since $$\Omega_j$$ is open, choose $$r>0$$ such that $$B(x,r)\subseteq\Omega_j$$. Then $$B(x,r)\subseteq U$$, so $$U$$ is open. This proves the arbitrary union case. The same argument applied to the subfamily $$(\Omega_i)_{i=1}^{N}$$ proves the finite union case. When $$I=\varnothing$$, the union is $$\varnothing$$.
-3. **Finite intersections.** Let $$x\in\bigcap_{i=1}^{N}\Omega_i$$, where $$N\ge1$$. For each $$i$$ choose $$r_i>0$$ with $$B(x,r_i)\subseteq\Omega_i$$. Since the family is finite, $$r=\min_{1\le i\le N}r_i$$ is positive. If $$y\in B(x,r)$$, then $$d(x,y)<r\le r_i$$ for every $$i$$, so $$y\in\Omega_i$$ for every $$i$$. Thus $$B(x,r)\subseteq\bigcap_{i=1}^{N}\Omega_i$$. The intersection of zero sets is $$E$$.
+There are no points to check in $$\varnothing$$. For any $$x\in E$$, the ball $$B(x,1)$$ lies in $$E$$.
+
+Let $$U=\bigcup_{i\in I}\Omega_i$$ and take $$x\in U$$. There is at least one index $$j\in I$$ with $$x\in\Omega_j$$. Since $$\Omega_j$$ is open, choose $$r>0$$ such that $$B(x,r)\subseteq\Omega_j$$. Then $$B(x,r)\subseteq U$$, so $$U$$ is open. This proves the arbitrary union case. The same argument applied to the subfamily $$(\Omega_i)_{i=1}^{N}$$ proves the finite union case. When $$I=\varnothing$$, the union is $$\varnothing$$.
+
+Let $$x\in\bigcap_{i=1}^{N}\Omega_i$$, where $$N\ge1$$. For each $$i$$ choose $$r_i>0$$ with $$B(x,r_i)\subseteq\Omega_i$$. Since the family is finite, $$r=\min_{1\le i\le N}r_i$$ is positive. If $$y\in B(x,r)$$, then $$d(x,y)<r\le r_i$$ for every $$i$$, so $$y\in\Omega_i$$ for every $$i$$. Thus $$B(x,r)\subseteq\bigcap_{i=1}^{N}\Omega_i$$. The intersection of zero sets is $$E$$.
 
 </details>
 
@@ -125,21 +127,23 @@ Let $$(E,d)$$ be a metric space and let $$(\Theta_i)_{i\in I}$$ be a family of c
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Empty and whole sets.** Each is the complement of the other, and both are open by the preceding theorem.
-2. **Finite unions.** Since $$\Theta_1,\ldots,\Theta_N$$ are closed, the sets $$E\setminus\Theta_i$$ are open. By De Morgan's law,
+The sets $$\varnothing$$ and $$E$$ are complements of one another, and both are open by the preceding theorem.
 
-   $$
-   E\setminus\bigcup_{i=1}^{N}\Theta_i=\bigcap_{i=1}^{N}(E\setminus\Theta_i).
-   $$
+Since $$\Theta_1,\ldots,\Theta_N$$ are closed, the sets $$E\setminus\Theta_i$$ are open. By De Morgan's law,
 
-   The right-hand side is a finite intersection of open sets, so it is open. Therefore $$\bigcup_{i=1}^{N}\Theta_i$$ is closed.
-3. **Intersections.** For the full family $$(\Theta_i)_{i\in I}$$, De Morgan's law gives
+$$
+E\setminus\bigcup_{i=1}^{N}\Theta_i=\bigcap_{i=1}^{N}(E\setminus\Theta_i).
+$$
 
-   $$
-   E\setminus\bigcap_{i\in I}\Theta_i=\bigcup_{i\in I}(E\setminus\Theta_i).
-   $$
+The right-hand side is a finite intersection of open sets, so it is open. Therefore $$\bigcup_{i=1}^{N}\Theta_i$$ is closed.
 
-   The right-hand side is an arbitrary union of open sets, so it is open. Therefore $$\bigcap_{i\in I}\Theta_i$$ is closed. Applying this result to the subfamily $$(\Theta_i)_{i=1}^{N}$$ gives closedness of $$\bigcap_{i=1}^{N}\Theta_i$$. When $$I=\varnothing$$, the intersection is $$E$$.
+For the full family $$(\Theta_i)_{i\in I}$$, De Morgan's law gives
+
+$$
+E\setminus\bigcap_{i\in I}\Theta_i=\bigcup_{i\in I}(E\setminus\Theta_i).
+$$
+
+The right-hand side is an arbitrary union of open sets, so it is open. Therefore $$\bigcap_{i\in I}\Theta_i$$ is closed. Applying this result to the subfamily $$(\Theta_i)_{i=1}^{N}$$ gives closedness of $$\bigcap_{i=1}^{N}\Theta_i$$. When $$I=\varnothing$$, the intersection is $$E$$.
 
 </details>
 
@@ -202,10 +206,13 @@ Every open ball is open, and every closed ball is closed. Open balls form a **ba
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Take $$y\in B(x,r)$$ and set $$s=r-d(x,y)>0$$. For $$z\in B(y,s)$$, the triangle inequality gives $$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$$. Thus $$B(y,s)\subseteq B(x,r)$$.
-2. Take $$y\notin \bar B(x,r)$$ and set $$s=d(x,y)-r>0$$. For $$z\in B(y,s)$$, the reverse triangle inequality gives $$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$$. So $$B(y,s)$$ lies in the complement of $$\bar B(x,r)$$, proving that the complement is open.
-3. If $$U$$ is open, the balls contained in $$U$$ cover it because each $$x\in U$$ has such a ball centered at $$x$$. Conversely, every union of open balls is open. It also follows that $$N$$ is a neighborhood of $$x$$ exactly when some open set $$U$$ satisfies $$x\in U\subseteq N$$. A ball works in one direction, and the definition of open supplies a ball in the other.
-4. All metric axioms remain valid when the points are restricted to $$A$$. For $$x\in A$$, the ball of radius $$r$$ in $$A$$ is $$A\cap B_d(x,r)$$. If $$U$$ is open in $$E$$, then a ball about each $$x\in A\cap U$$ contained in $$U$$ gives a restricted ball contained in $$A\cap U$$. Conversely, if $$V$$ is open in $$A$$, for each $$x\in V$$ choose $$r_x>0$$ with $$A\cap B_d(x,r_x)\subseteq V$$. The set $$U=\bigcup_{x\in V}B_d(x,r_x)$$ is open in $$E$$. Each $$x\in V$$ belongs to $$A\cap U$$, and each point of $$A\cap U$$ belongs to one of the restricted balls and hence to $$V$$. Therefore $$V=A\cap U$$.
+Take $$y\in B(x,r)$$ and set $$s=r-d(x,y)>0$$. For $$z\in B(y,s)$$, the triangle inequality gives $$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$$. Thus $$B(y,s)\subseteq B(x,r)$$.
+
+Take $$y\notin \bar B(x,r)$$ and set $$s=d(x,y)-r>0$$. For $$z\in B(y,s)$$, the reverse triangle inequality gives $$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$$. So $$B(y,s)$$ lies in the complement of $$\bar B(x,r)$$, proving that the complement is open.
+
+If $$U$$ is open, the balls contained in $$U$$ cover it because each $$x\in U$$ has such a ball centered at $$x$$. Conversely, every union of open balls is open. It also follows that $$N$$ is a neighborhood of $$x$$ exactly when some open set $$U$$ satisfies $$x\in U\subseteq N$$. A ball works in one direction, and the definition of open supplies a ball in the other.
+
+All metric axioms remain valid when the points are restricted to $$A$$. For $$x\in A$$, the ball of radius $$r$$ in $$A$$ is $$A\cap B_d(x,r)$$. If $$U$$ is open in $$E$$, then a ball about each $$x\in A\cap U$$ contained in $$U$$ gives a restricted ball contained in $$A\cap U$$. Conversely, if $$V$$ is open in $$A$$, for each $$x\in V$$ choose $$r_x>0$$ with $$A\cap B_d(x,r_x)\subseteq V$$. The set $$U=\bigcup_{x\in V}B_d(x,r_x)$$ is open in $$E$$. Each $$x\in V$$ belongs to $$A\cap U$$, and each point of $$A\cap U$$ belongs to one of the restricted balls and hence to $$V$$. Therefore $$V=A\cap U$$.
 
 </details>
 
@@ -281,9 +288,9 @@ A Hausdorff space is metrizable if it is **regular**, meaning a point and a clos
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof by constructing a metric</summary>
+<summary>Proof</summary>
 
-**1. Shrink neighborhoods and obtain normality.** In this proof, closures refer to the given topology. For an open set $$O$$ and $$x\in O$$, use regularity to find disjoint open sets $$W$$ containing $$x$$ and $$V$$ containing $$E\setminus O$$. The closed set $$E\setminus V$$ contains $$W$$, so $$\overline W\subseteq E\setminus V\subseteq O$$. The same conclusion holds for a base element contained in $$W$$ and containing $$x$$.
+In this proof, closures refer to the given topology. For an open set $$O$$ and $$x\in O$$, use regularity to find disjoint open sets $$W$$ containing $$x$$ and $$V$$ containing $$E\setminus O$$. The closed set $$E\setminus V$$ contains $$W$$, so $$\overline W\subseteq E\setminus V\subseteq O$$. The same conclusion holds for a base element contained in $$W$$ and containing $$x$$.
 
 Let $$F,G$$ be disjoint closed sets. By shrinking at every point of $$F$$, we obtain a countable family of base elements $$U_n$$ covering $$F$$ with $$\overline{U_n}\cap G=\varnothing$$. Likewise choose base elements $$V_n$$ covering $$G$$ with $$\overline{V_n}\cap F=\varnothing$$. A finite family can be padded with empty sets. Define
 
@@ -294,7 +301,7 @@ $$
 
 Each term is open because it removes a finite union of closed sets from an open set. The unions contain $$F$$ and $$G$$, respectively, because the removed closures miss the corresponding closed set. If a point lay in the $$n$$-th term of $$U$$ and the $$m$$-th term of $$V$$, then for $$m\le n$$ the first term would exclude it from $$V_m$$, and for $$n\le m$$ the second term would exclude it from $$U_n$$. Thus $$U$$ and $$V$$ are disjoint. This is **normality**. In particular, for any closed $$K$$ contained in an open $$O$$, separate $$K$$ and $$E\setminus O$$ by disjoint open sets. The resulting open neighborhood $$W$$ of $$K$$ satisfies $$K\subseteq W\subseteq\overline W\subseteq O$$ by the same complement argument.
 
-**2. Construct a continuous function separating closed sets.** For disjoint closed $$F,G$$, set $$W_1=E\setminus G$$ and choose an open $$W_0$$ with $$F\subseteq W_0\subseteq\overline{W_0}\subseteq W_1$$. At stage $$j$$ insert an open set at each new dyadic midpoint $$q=(a+b)/2$$ between consecutive indices of the previous stage. Apply the closed-set shrinking property to $$\overline{W_a}\subseteq W_b$$ to get $$\overline{W_a}\subseteq W_q\subseteq\overline{W_q}\subseteq W_b$$. After all stages, $$\overline{W_a}\subseteq W_b$$ whenever $$a<b$$ are dyadic indices in $$[0,1]$$.
+For disjoint closed $$F,G$$, set $$W_1=E\setminus G$$ and choose an open $$W_0$$ with $$F\subseteq W_0\subseteq\overline{W_0}\subseteq W_1$$. At stage $$j$$ insert an open set at each new dyadic midpoint $$q=(a+b)/2$$ between consecutive indices of the previous stage. Apply the closed-set shrinking property to $$\overline{W_a}\subseteq W_b$$ to get $$\overline{W_a}\subseteq W_q\subseteq\overline{W_q}\subseteq W_b$$. After all stages, $$\overline{W_a}\subseteq W_b$$ whenever $$a<b$$ are dyadic indices in $$[0,1]$$.
 
 Write $$D$$ for these indices and define $$f(x)=\inf\bigl(\{q\in D:x\in W_q\}\cup\{1\}\bigr)$$. On $$F$$ the index $$0$$ is available, so $$f=0$$. On $$G$$ no index is available, so $$f=1$$. For $$0<t\le1$$, $$\{f<t\}=\bigcup_{q<t}W_q$$ by the definition of infimum. For $$0\le t<1$$,
 
@@ -304,7 +311,7 @@ $$
 
 If $$f(x)>t$$, choose dyadic indices $$t<q<b<f(x)$$. Then $$x\notin W_b$$, so $$x\notin\overline{W_q}$$. Conversely, if $$x\notin\overline{W_q}$$, it belongs to none of the $$W_a$$ with $$a\le q$$ and hence $$f(x)\ge q>t$$. The other sublevel and superlevel sets are empty or all of $$E$$. Both types of sets are open, so inverse images of real open intervals are open and $$f$$ is continuous.
 
-**3. Encode the base with distance coordinates.** Write the countable base as $$\{O_i\}$$. For each pair with $$\overline{O_i}\subseteq O_j$$, use step 2 to construct a continuous function that is $$1$$ on $$\overline{O_i}$$ and $$0$$ on $$E\setminus O_j$$, taking values in $$[0,1]$$. Enumerate the functions as $$(f_k)_{k\ge1}$$, padding with zero functions if needed. Define
+Write the countable base as $$\{O_i\}$$. For each pair with $$\overline{O_i}\subseteq O_j$$, use the separating-function construction above to obtain a continuous function that is $$1$$ on $$\overline{O_i}$$ and $$0$$ on $$E\setminus O_j$$, taking values in $$[0,1]$$. Enumerate the functions as $$(f_k)_{k\ge1}$$, padding with zero functions if needed. Define
 
 $$
 d(x,y)=\sum_{k=1}^{\infty}2^{-k}\lvert f_k(x)-f_k(y)\rvert.
@@ -312,7 +319,7 @@ $$
 
 The sum is finite since it is bounded by $$\sum_{k\ge1}2^{-k}=1$$. It is symmetric and nonnegative, and summing the real triangle inequalities gives the triangle inequality for $$d$$. For distinct $$x,y$$, choose a base element $$O_j$$ containing $$x$$ and omitting $$y$$ using Hausdorff separation. Then shrink a base element $$O_i$$ about $$x$$ so that $$\overline{O_i}\subseteq O_j$$. The associated coordinate has values $$1$$ at $$x$$ and $$0$$ at $$y$$, so $$d(x,y)>0$$. For $$x=y$$ every term vanishes.
 
-**4. Compare open sets.** For a fixed $$x$$ and radius $$r>0$$, choose $$N$$ with $$\sum_{k>N}2^{-k}<r/2$$. The original open neighborhood of $$x$$ where $$\lvert f_k(y)-f_k(x)\rvert<r/2$$ for each $$k\le N$$ is contained in $$B_d(x,r)$$ because the initial sum is at most $$r/2$$ and the tail is smaller than $$r/2$$. Applying this at every point of a $$d$$-open set shows that it is open in the original topology. Conversely, if $$O$$ is open and $$x\in O$$, choose base elements with $$x\in O_i\subseteq\overline{O_i}\subseteq O_j\subseteq O$$. For their coordinate $$f_k$$, every $$y\notin O_j$$ has $$d(x,y)\ge2^{-k}$$. Thus $$B_d(x,2^{-k})\subseteq O_j\subseteq O$$, and the original open set is $$d$$-open.
+For a fixed $$x$$ and radius $$r>0$$, choose $$N$$ with $$\sum_{k>N}2^{-k}<r/2$$. The original open neighborhood of $$x$$ where $$\lvert f_k(y)-f_k(x)\rvert<r/2$$ for each $$k\le N$$ is contained in $$B_d(x,r)$$ because the initial sum is at most $$r/2$$ and the tail is smaller than $$r/2$$. Applying this at every point of a $$d$$-open set shows that it is open in the original topology. Conversely, if $$O$$ is open and $$x\in O$$, choose base elements with $$x\in O_i\subseteq\overline{O_i}\subseteq O_j\subseteq O$$. For their coordinate $$f_k$$, every $$y\notin O_j$$ has $$d(x,y)\ge2^{-k}$$. Thus $$B_d(x,2^{-k})\subseteq O_j\subseteq O$$, and the original open set is $$d$$-open.
 
 </details> -->
 
@@ -346,9 +353,11 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$x_n\to x$$ in the neighborhood sense, apply the definition to $$B(x,\varepsilon)$$ to obtain $$d(x_n,x)<\varepsilon$$ for all sufficiently large $$n$$. Conversely, if the metric condition holds and $$U$$ is a neighborhood of $$x$$, choose $$\varepsilon>0$$ with $$B(x,\varepsilon)\subseteq U$$. The metric condition gives $$x_n\in B(x,\varepsilon)\subseteq U$$ for all sufficiently large $$n$$. Since $$d(x_n,x)\ge0$$, the same condition is equivalent to the real limit $$d(x_n,x)\to0$$.
-2. Suppose $$x_n\to x$$ and $$x_n\to y$$ with $$x\ne y$$. Set $$\varepsilon=d(x,y)/2>0$$. Choose $$N_1,N_2$$ such that $$d(x_n,x)<\varepsilon$$ for $$n\ge N_1$$ and $$d(x_n,y)<\varepsilon$$ for $$n\ge N_2$$. For $$n\ge\max(N_1,N_2)$$, the triangle inequality gives $$d(x,y)\le d(x,x_n)+d(x_n,y)<2\varepsilon=d(x,y)$$, a contradiction. Hence the limit is unique.
-3. Equivalent metrics have the same open sets and therefore the same neighborhoods. Since convergence depends on eventual membership in these neighborhoods, equivalent metrics give the same convergent sequences with the same limits.
+If $$x_n\to x$$ in the neighborhood sense, apply the definition to $$B(x,\varepsilon)$$ to obtain $$d(x_n,x)<\varepsilon$$ for all sufficiently large $$n$$. Conversely, if the metric condition holds and $$U$$ is a neighborhood of $$x$$, choose $$\varepsilon>0$$ with $$B(x,\varepsilon)\subseteq U$$. The metric condition gives $$x_n\in B(x,\varepsilon)\subseteq U$$ for all sufficiently large $$n$$. Since $$d(x_n,x)\ge0$$, the same condition is equivalent to the real limit $$d(x_n,x)\to0$$.
+
+Suppose $$x_n\to x$$ and $$x_n\to y$$ with $$x\ne y$$. Set $$\varepsilon=d(x,y)/2>0$$. Choose $$N_1,N_2$$ such that $$d(x_n,x)<\varepsilon$$ for $$n\ge N_1$$ and $$d(x_n,y)<\varepsilon$$ for $$n\ge N_2$$. For $$n\ge\max(N_1,N_2)$$, the triangle inequality gives $$d(x,y)\le d(x,x_n)+d(x_n,y)<2\varepsilon=d(x,y)$$, a contradiction. Hence the limit is unique.
+
+Equivalent metrics have the same open sets and therefore the same neighborhoods. Since convergence depends on eventual membership in these neighborhoods, equivalent metrics give the same convergent sequences with the same limits.
 
 </details>
 
@@ -377,8 +386,9 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$x_n\to x$$ and fix $$\varepsilon>0$$. Choose $$N$$ with $$d(x_n,x)<\varepsilon/2$$ for every $$n\ge N$$. For $$m,n\ge N$$, the triangle inequality and symmetry give $$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon$$.
-2. Suppose $$x_{n_k}\to x$$. For a fixed $$\varepsilon>0$$, take $$N$$ from the Cauchy condition with tolerance $$\varepsilon/2$$. The indices $$n_k$$ increase strictly, so we can choose $$k$$ large enough to satisfy both $$n_k\ge N$$ and $$d(x_{n_k},x)<\varepsilon/2$$. For every $$n\ge N$$ we have $$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\varepsilon$$.
+Suppose $$x_n\to x$$ and fix $$\varepsilon>0$$. Choose $$N$$ with $$d(x_n,x)<\varepsilon/2$$ for every $$n\ge N$$. For $$m,n\ge N$$, the triangle inequality and symmetry give $$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon$$.
+
+Suppose $$x_{n_k}\to x$$. For a fixed $$\varepsilon>0$$, take $$N$$ from the Cauchy condition with tolerance $$\varepsilon/2$$. The indices $$n_k$$ increase strictly, so we can choose $$k$$ large enough to satisfy both $$n_k\ge N$$ and $$d(x_{n_k},x)<\varepsilon/2$$. For every $$n\ge N$$ we have $$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\varepsilon$$.
 
 </details>
 
@@ -420,8 +430,9 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$x\in\overline A$$. The ball characterization of closure gives $$B(x,1/n)\cap A\ne\varnothing$$ for each $$n\ge1$$, so choose $$x_n$$ in this intersection. Given $$\varepsilon>0$$, choose $$N>1/\varepsilon$$. For every $$n\ge N$$ we have $$d(x_n,x)<1/n\le1/N<\varepsilon$$. Hence $$x_n\to x$$.
-2. Suppose a sequence $$(x_n)$$ in $$A$$ converges to $$x$$. For any $$r>0$$, convergence gives an index $$N$$ such that $$d(x_n,x)<r$$ for all $$n\ge N$$. In particular, $$x_N\in B(x,r)\cap A$$, so every open ball centered at $$x$$ meets $$A$$. The ball characterization of closure gives $$x\in\overline A$$.
+Suppose $$x\in\overline A$$. The ball characterization of closure gives $$B(x,1/n)\cap A\ne\varnothing$$ for each $$n\ge1$$, so choose $$x_n$$ in this intersection. Given $$\varepsilon>0$$, choose $$N>1/\varepsilon$$. For every $$n\ge N$$ we have $$d(x_n,x)<1/n\le1/N<\varepsilon$$. Hence $$x_n\to x$$.
+
+Suppose a sequence $$(x_n)$$ in $$A$$ converges to $$x$$. For any $$r>0$$, convergence gives an index $$N$$ such that $$d(x_n,x)<r$$ for all $$n\ge N$$. In particular, $$x_N\in B(x,r)\cap A$$, so every open ball centered at $$x$$ meets $$A$$. The ball characterization of closure gives $$x\in\overline A$$.
 
 </details>
 
@@ -452,8 +463,9 @@ Let $$(E,d)$$ be a metric space and let $$A\subseteq E$$ be nonempty. Equip $$A$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$(A,d_A)$$ is complete, and take a sequence $$(x_n)$$ in $$A$$ that converges in $$E$$ to $$x$$. The theorem on Cauchy sequences makes $$(x_n)$$ Cauchy in $$E$$. For all $$m,n$$ we have $$d_A(x_m,x_n)=d(x_m,x_n)$$, so the sequence is also Cauchy in $$A$$. Completeness gives a limit $$a\in A$$. Since $$d(x_n,a)=d_A(x_n,a)$$, the sequence also converges to $$a$$ in $$E$$. Uniqueness of the limit in $$E$$ gives $$x=a\in A$$. Thus $$A$$ contains the limits in $$E$$ of its convergent sequences. By the sequential characterization of closed sets, $$A$$ is closed in $$E$$, so $$\overline A=A$$.
-2. Suppose $$(E,d)$$ is complete. The implication from completeness of $$A$$ to closedness follows from part 1. For the converse, assume $$\overline A=A$$ and let $$(x_n)$$ be a Cauchy sequence in $$A$$. Because $$d$$ and $$d_A$$ agree on $$A\times A$$, the sequence is also Cauchy in $$E$$. Completeness of $$E$$ gives a limit $$x\in E$$. Since $$A$$ is closed in $$E$$ and all terms lie in $$A$$, the sequential characterization gives $$x\in A$$. Then $$d_A(x_n,x)=d(x_n,x)\to0$$, so $$(x_n)$$ converges in $$A$$. This proves that $$(A,d_A)$$ is complete.
+Suppose $$(A,d_A)$$ is complete, and take a sequence $$(x_n)$$ in $$A$$ that converges in $$E$$ to $$x$$. The theorem on Cauchy sequences makes $$(x_n)$$ Cauchy in $$E$$. For all $$m,n$$ we have $$d_A(x_m,x_n)=d(x_m,x_n)$$, so the sequence is also Cauchy in $$A$$. Completeness gives a limit $$a\in A$$. Since $$d(x_n,a)=d_A(x_n,a)$$, the sequence also converges to $$a$$ in $$E$$. Uniqueness of the limit in $$E$$ gives $$x=a\in A$$. Thus $$A$$ contains the limits in $$E$$ of its convergent sequences. By the sequential characterization of closed sets, $$A$$ is closed in $$E$$, so $$\overline A=A$$.
+
+Suppose $$(E,d)$$ is complete. We have already shown that completeness of $$A$$ implies closedness. For the converse, assume $$\overline A=A$$ and let $$(x_n)$$ be a Cauchy sequence in $$A$$. Because $$d$$ and $$d_A$$ agree on $$A\times A$$, the sequence is also Cauchy in $$E$$. Completeness of $$E$$ gives a limit $$x\in E$$. Since $$A$$ is closed in $$E$$ and all terms lie in $$A$$, the sequential characterization gives $$x\in A$$. Then $$d_A(x_n,x)=d(x_n,x)\to0$$, so $$(x_n)$$ converges in $$A$$. This proves that $$(A,d_A)$$ is complete.
 
 </details>
 
@@ -477,9 +489,11 @@ Globally, $$f$$ is continuous exactly when the inverse image of every open subse
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$f$$ is continuous at $$x$$. For a given $$\varepsilon>0$$, $$f^{-1}(B_e(f(x),\varepsilon))$$ is a neighborhood of $$x$$, so it contains $$B_d(x,\delta)$$ for some $$\delta>0$$. This inclusion is the asserted implication. Conversely, if the implication holds and $$V$$ is a neighborhood of $$f(x)$$, choose $$\varepsilon>0$$ with $$B_e(f(x),\varepsilon)\subseteq V$$. The corresponding $$\delta$$ gives $$B_d(x,\delta)\subseteq f^{-1}(V)$$, so $$f^{-1}(V)$$ is a neighborhood of $$x$$.
-2. Assume the $$\varepsilon$$–$$\delta$$ condition and let $$x_n\to x$$. Given $$\varepsilon>0$$, choose the corresponding $$\delta$$. For all sufficiently large $$n$$, $$d(x_n,x)<\delta$$, so $$e(f(x_n),f(x))<\varepsilon$$. Conversely, if the $$\varepsilon$$–$$\delta$$ condition fails, there is an $$\varepsilon_0>0$$ such that for every $$\delta>0$$ some $$y$$ satisfies $$d(x,y)<\delta$$ and $$e(f(x),f(y))\ge\varepsilon_0$$. Taking $$\delta=1/n$$ yields a sequence $$y_n\to x$$ whose images never enter $$B_e(f(x),\varepsilon_0)$$. This contradicts the sequential condition.
-3. If $$f$$ is continuous everywhere and $$V\subseteq F$$ is open, then each $$x\in f^{-1}(V)$$ has a ball inside $$f^{-1}(V)$$ by pointwise continuity. Hence the preimage is open. Conversely, if preimages of open sets are open, any neighborhood $$V$$ of $$f(x)$$ contains an open ball about $$f(x)$$. Its preimage is open and contains $$x$$, so the larger set $$f^{-1}(V)$$ is a neighborhood of $$x$$.
+Suppose $$f$$ is continuous at $$x$$. For a given $$\varepsilon>0$$, $$f^{-1}(B_e(f(x),\varepsilon))$$ is a neighborhood of $$x$$, so it contains $$B_d(x,\delta)$$ for some $$\delta>0$$. This inclusion is the asserted implication. Conversely, if the implication holds and $$V$$ is a neighborhood of $$f(x)$$, choose $$\varepsilon>0$$ with $$B_e(f(x),\varepsilon)\subseteq V$$. The corresponding $$\delta$$ gives $$B_d(x,\delta)\subseteq f^{-1}(V)$$, so $$f^{-1}(V)$$ is a neighborhood of $$x$$.
+
+Assume the $$\varepsilon$$–$$\delta$$ condition and let $$x_n\to x$$. Given $$\varepsilon>0$$, choose the corresponding $$\delta$$. For all sufficiently large $$n$$, $$d(x_n,x)<\delta$$, so $$e(f(x_n),f(x))<\varepsilon$$. Conversely, if the $$\varepsilon$$–$$\delta$$ condition fails, there is an $$\varepsilon_0>0$$ such that for every $$\delta>0$$ some $$y$$ satisfies $$d(x,y)<\delta$$ and $$e(f(x),f(y))\ge\varepsilon_0$$. Taking $$\delta=1/n$$ yields a sequence $$y_n\to x$$ whose images never enter $$B_e(f(x),\varepsilon_0)$$. This contradicts the sequential condition.
+
+If $$f$$ is continuous everywhere and $$V\subseteq F$$ is open, then each $$x\in f^{-1}(V)$$ has a ball inside $$f^{-1}(V)$$ by pointwise continuity. Hence the preimage is open. Conversely, if preimages of open sets are open, any neighborhood $$V$$ of $$f(x)$$ contains an open ball about $$f(x)$$. Its preimage is open and contains $$x$$, so the larger set $$f^{-1}(V)$$ is a neighborhood of $$x$$.
 
 </details>
 
@@ -598,17 +612,18 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Substituting $$\alpha=1$$ in the Hölder inequality gives exactly the Lipschitz inequality. A constant $$L$$ that works for either condition therefore works for the other.
-2. Suppose $$f$$ is Hölder continuous with exponent $$\alpha>0$$ and constant $$L>0$$. Given $$\varepsilon>0$$, choose $$\delta=(\varepsilon/L)^{1/\alpha}>0$$. If $$d(x,y)<\delta$$, then
+Substituting $$\alpha=1$$ in the Hölder inequality gives exactly the Lipschitz inequality. A constant $$L$$ that works for either condition therefore works for the other.
 
-   $$
-   e(f(x),f(y))
-   \le Ld(x,y)^\alpha
-   < L\delta^\alpha
-   =\varepsilon.
-   $$
+Suppose $$f$$ is Hölder continuous with exponent $$\alpha>0$$ and constant $$L>0$$. Given $$\varepsilon>0$$, choose $$\delta=(\varepsilon/L)^{1/\alpha}>0$$. If $$d(x,y)<\delta$$, then
 
-   The same $$\delta$$ works for every pair $$x,y\in E$$. This is uniform continuity. For a Lipschitz map, the choice reduces to $$\delta=\varepsilon/L$$.
+$$
+e(f(x),f(y))
+\le Ld(x,y)^\alpha
+< L\delta^\alpha
+=\varepsilon.
+$$
+
+The same $$\delta$$ works for every pair $$x,y\in E$$. This is uniform continuity. For a Lipschitz map, the choice reduces to $$\delta=\varepsilon/L$$.
 
 </details>
 
@@ -649,34 +664,36 @@ There are Hölder continuous maps that fail to be Lipschitz, and uniformly conti
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The function $$f(x)=\sqrt{x}$$ is Hölder continuous with exponent $$\tfrac12$$ by the estimate above. For $$x>0$$,
+The function $$f(x)=\sqrt{x}$$ is Hölder continuous with exponent $$\tfrac12$$ by the estimate above. For $$x>0$$,
 
-   $$
-   \frac{\lvert f(x)-f(0)\rvert}{\lvert x-0\rvert}
-   =\frac{1}{\sqrt{x}}\longrightarrow\infty
-   \qquad\text{as }x\downarrow0.
-   $$
+$$
+\frac{\lvert f(x)-f(0)\rvert}{\lvert x-0\rvert}
+=\frac{1}{\sqrt{x}}\longrightarrow\infty
+\qquad\text{as }x\downarrow0.
+$$
 
-   A Lipschitz constant would bound this ratio for all $$x>0$$, so $$f$$ fails the Lipschitz condition.
-2. Define $$g(0)=0$$ and $$g(x)=1/(1-\log x)$$ for $$0<x\le1$$. The function is nonnegative and increasing, and $$g(x)\to0$$ as $$x\downarrow0$$. To prove uniform continuity directly, fix $$\varepsilon>0$$. Choose $$0<\eta<1/2$$ with $$g(2\eta)<\varepsilon$$, and set $$\delta=\min\{\eta,\eta\varepsilon\}$$. Suppose $$\lvert x-y\rvert<\delta$$.
+A Lipschitz constant would bound this ratio for all $$x>0$$, so $$f$$ fails the Lipschitz condition.
 
-   - If $$\min\{x,y\}<\eta$$, then $$\max\{x,y\}<2\eta$$. Both function values lie between $$0$$ and $$g(2\eta)$$, so their difference in absolute value is less than $$\varepsilon$$.
-   - If $$\min\{x,y\}\ge\eta$$, then along the interval between the points we have
+Define $$g(0)=0$$ and $$g(x)=1/(1-\log x)$$ for $$0<x\le1$$. The function is nonnegative and increasing, and $$g(x)\to0$$ as $$x\downarrow0$$. To prove uniform continuity directly, fix $$\varepsilon>0$$. Choose $$0<\eta<1/2$$ with $$g(2\eta)<\varepsilon$$, and set $$\delta=\min\{\eta,\eta\varepsilon\}$$. Suppose $$\lvert x-y\rvert<\delta$$.
 
-     $$
-     0<g'(t)=\frac{1}{t(1-\log t)^2}\le\frac{1}{\eta}.
-     $$
+If $$\min\{x,y\}<\eta$$, then $$\max\{x,y\}<2\eta$$. Both function values lie between $$0$$ and $$g(2\eta)$$, so their difference in absolute value is less than $$\varepsilon$$.
 
-     If the points are distinct, the mean-value theorem gives $$\lvert g(x)-g(y)\rvert\le\lvert x-y\rvert/\eta<\varepsilon$$. If the points coincide, the difference is zero.
+If $$\min\{x,y\}\ge\eta$$, then along the interval between the points we have
 
-   Thus one $$\delta$$ works for all $$x,y\in[0,1]$$. To test a Hölder bound, fix any $$\alpha>0$$ and take $$x_n=\exp(-n)$$ and $$y=0$$. Then
+$$
+0<g'(t)=\frac{1}{t(1-\log t)^2}\le\frac{1}{\eta}.
+$$
 
-   $$
-   \frac{\lvert g(x_n)-g(0)\rvert}{\lvert x_n-0\rvert^\alpha}
-   =\frac{\exp(\alpha n)}{1+n}\longrightarrow\infty.
-   $$
+If the points are distinct, the mean-value theorem gives $$\lvert g(x)-g(y)\rvert\le\lvert x-y\rvert/\eta<\varepsilon$$. If the points coincide, the difference is zero.
 
-   For example, $$\exp(\alpha n)\ge(\alpha n)^2/2$$ gives a lower bound that diverges. Therefore no finite constant works for this exponent. Since $$\alpha>0$$ was arbitrary, $$g$$ fails every positive-exponent Hölder condition, including Lipschitz continuity.
+Thus one $$\delta$$ works for all $$x,y\in[0,1]$$. To test a Hölder bound, fix any $$\alpha>0$$ and take $$x_n=\exp(-n)$$ and $$y=0$$. Then
+
+$$
+\frac{\lvert g(x_n)-g(0)\rvert}{\lvert x_n-0\rvert^\alpha}
+=\frac{\exp(\alpha n)}{1+n}\longrightarrow\infty.
+$$
+
+For example, $$\exp(\alpha n)\ge(\alpha n)^2/2$$ gives a lower bound that diverges. Therefore no finite constant works for this exponent. Since $$\alpha>0$$ was arbitrary, $$g$$ fails every positive-exponent Hölder condition, including Lipschitz continuity.
 
 </details>
 
@@ -709,23 +726,25 @@ Two metric spaces are **isometric** if there is a surjective isometry between th
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$f(x)=f(y)$$, then $$d(x,y)=e(f(x),f(y))=0$$, so $$x=y$$. The equality of distances gives $$e(f(x),f(y))\le 1\cdot d(x,y)$$, which is both the Lipschitz bound with constant $$1$$ and the Hölder bound with exponent $$1$$. For every $$\varepsilon>0$$, taking $$\delta=\varepsilon$$ gives $$e(f(x),f(y))=d(x,y)<\varepsilon$$ whenever $$d(x,y)<\delta$$. The result on lower Hölder exponents applies when $$E$$ is bounded.
-2. By injectivity, each $$u\in f(E)$$ comes from exactly one $$x\in E$$. For $$u=f(x)$$ and $$v=f(y)$$,
+If $$f(x)=f(y)$$, then $$d(x,y)=e(f(x),f(y))=0$$, so $$x=y$$. The equality of distances gives $$e(f(x),f(y))\le 1\cdot d(x,y)$$, which is both the Lipschitz bound with constant $$1$$ and the Hölder bound with exponent $$1$$. For every $$\varepsilon>0$$, taking $$\delta=\varepsilon$$ gives $$e(f(x),f(y))=d(x,y)<\varepsilon$$ whenever $$d(x,y)<\delta$$. The result on lower Hölder exponents applies when $$E$$ is bounded.
 
-   $$
-   d(f^{-1}(u),f^{-1}(v))=d(x,y)=e(u,v).
-   $$
+By injectivity, each $$u\in f(E)$$ comes from exactly one $$x\in E$$. For $$u=f(x)$$ and $$v=f(y)$$,
 
-   The inverse therefore preserves distances and is uniformly continuous by part 1. If $$f$$ is surjective, then $$f(E)=F$$, and the continuous maps $$f$$ and $$f^{-1}$$ give the claimed homeomorphism.
-3. If $$f$$ and its inverse on the image satisfy the two Lipschitz bounds, then for all $$x,y\in E$$,
+$$
+d(f^{-1}(u),f^{-1}(v))=d(x,y)=e(u,v).
+$$
 
-   $$
-   d(x,y)=d(f^{-1}(f(x)),f^{-1}(f(y)))
-   \le e(f(x),f(y))
-   \le d(x,y).
-   $$
+The inverse therefore preserves distances and is uniformly continuous because it preserves distances. If $$f$$ is surjective, then $$f(E)=F$$, and the continuous maps $$f$$ and $$f^{-1}$$ give the claimed homeomorphism.
 
-   The lower and upper bounds agree, so $$e(f(x),f(y))=d(x,y)$$.
+If $$f$$ and its inverse on the image satisfy the two Lipschitz bounds, then for all $$x,y\in E$$,
+
+$$
+d(x,y)=d(f^{-1}(f(x)),f^{-1}(f(y)))
+\le e(f(x),f(y))
+\le d(x,y).
+$$
+
+The lower and upper bounds agree, so $$e(f(x),f(y))=d(x,y)$$.
 
 </details>
 
@@ -750,19 +769,23 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For $$n=0$$ the estimate $$d(x_{n+1},x_n)\le q^n d(x_1,x_0)$$ is equality. If it holds for $$n$$, the contraction bound gives $$d(x_{n+2},x_{n+1})\le qd(x_{n+1},x_n)\le q^{n+1}d(x_1,x_0)$$. Induction proves the estimate for every $$n\ge0$$.
-2. For $$m>n$$, repeated application of the triangle inequality and then the estimate give
+For $$n=0$$ the estimate $$d(x_{n+1},x_n)\le q^n d(x_1,x_0)$$ is equality. If it holds for $$n$$, the contraction bound gives $$d(x_{n+2},x_{n+1})\le qd(x_{n+1},x_n)\le q^{n+1}d(x_1,x_0)$$. Induction proves the estimate for every $$n\ge0$$.
 
-   $$
-   d(x_m,x_n)\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)
-   \le d(x_1,x_0)\sum_{j=n}^{m-1}q^j
-   \le \frac{q^n}{1-q}d(x_1,x_0).
-   $$
+For $$m>n$$, repeated application of the triangle inequality and then the estimate give
 
-   As $$n\to\infty$$ the upper bound tends to zero. By symmetry the same reasoning applies when $$m<n$$ with their roles reversed. Thus $$(x_n)$$ is Cauchy, and completeness gives a limit $$x^*\in E$$.
-3. Since the contraction is continuous, $$x_{n+1}=f(x_n)\to f(x^*)$$. Also $$x_{n+1}\to x^*$$ because it is a tail of the convergent sequence. Uniqueness of limits gives $$f(x^*)=x^*$$.
-4. If $$y^*=f(y^*)$$, then $$d(x^*,y^*)=d(f(x^*),f(y^*))\le qd(x^*,y^*)$$. As $$1-q>0$$, this forces $$d(x^*,y^*)=0$$ and hence $$x^*=y^*$$.
-5. For fixed $$n$$, the reverse triangle inequality gives $$\lvert d(x_m,x_n)-d(x^*,x_n)\rvert\le d(x_m,x^*)\to0$$. Taking $$m\to\infty$$ in step 2 proves the error bound.
+$$
+d(x_m,x_n)\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)
+\le d(x_1,x_0)\sum_{j=n}^{m-1}q^j
+\le \frac{q^n}{1-q}d(x_1,x_0).
+$$
+
+As $$n\to\infty$$ the upper bound tends to zero. By symmetry the same reasoning applies when $$m<n$$ with their roles reversed. Thus $$(x_n)$$ is Cauchy, and completeness gives a limit $$x^*\in E$$.
+
+Since the contraction is continuous, $$x_{n+1}=f(x_n)\to f(x^*)$$. Also $$x_{n+1}\to x^*$$ because it is a tail of the convergent sequence. Uniqueness of limits gives $$f(x^*)=x^*$$.
+
+If $$y^*=f(y^*)$$, then $$d(x^*,y^*)=d(f(x^*),f(y^*))\le qd(x^*,y^*)$$. As $$1-q>0$$, this forces $$d(x^*,y^*)=0$$ and hence $$x^*=y^*$$.
+
+For fixed $$n$$, the reverse triangle inequality gives $$\lvert d(x_m,x_n)-d(x^*,x_n)\rvert\le d(x_m,x^*)\to0$$. Taking $$m\to\infty$$ in the distance estimate above proves the error bound.
 
 </details> -->
 
@@ -820,14 +843,15 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For nonempty $$A$$, every distance $$d(x,y)$$ with $$x,y\in A$$ is also a distance between points of $$B$$. Taking suprema gives the inequality. It holds for $$A=\varnothing$$ because its diameter is zero.
-2. Suppose $$A$$ is nonempty and bounded, with diameter $$D<\infty$$. Choose $$a\in A$$. For each $$x\in A$$, $$d(a,x)\le D<D+1$$, so $$A\subseteq B(a,D+1)$$. If $$A=\varnothing$$, any ball in $$E$$ contains it. Conversely, if $$A\subseteq B(a,r)$$, then for all $$x,y\in A$$,
+For nonempty $$A$$, every distance $$d(x,y)$$ with $$x,y\in A$$ is also a distance between points of $$B$$. Taking suprema gives the inequality. It holds for $$A=\varnothing$$ because its diameter is zero.
 
-   $$
-   d(x,y)\le d(x,a)+d(a,y)<2r.
-   $$
+Suppose $$A$$ is nonempty and bounded, with diameter $$D<\infty$$. Choose $$a\in A$$. For each $$x\in A$$, $$d(a,x)\le D<D+1$$, so $$A\subseteq B(a,D+1)$$. If $$A=\varnothing$$, any ball in $$E$$ contains it. Conversely, if $$A\subseteq B(a,r)$$, then for all $$x,y\in A$$,
 
-   Thus $$2r$$ is a finite upper bound on the pairwise distances in $$A$$.
+$$
+d(x,y)\le d(x,a)+d(a,y)<2r.
+$$
+
+Thus $$2r$$ is a finite upper bound on the pairwise distances in $$A$$.
 
 </details>
 
@@ -950,15 +974,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Sequential compactness implies completeness.** Let $$(x_n)$$ be a Cauchy sequence in $$(A,d_A)$$. Sequential compactness supplies a subsequence converging to some $$x\in A$$. Since $$d_A$$ agrees with $$d$$ on $$A\times A$$, this is convergence in the restricted metric. The theorem on Cauchy sequences with a convergent subsequence then gives $$x_n\to x$$ in $$A$$.
-2. **Sequential compactness implies total boundedness.** If total boundedness fails, there is an $$r>0$$ for which no finite family of radius-$$r$$ balls covers $$A$$. Choose $$x_1\in A$$. After choosing $$x_1,\ldots,x_n$$, select
+Let $$(x_n)$$ be a Cauchy sequence in $$(A,d_A)$$. Sequential compactness supplies a subsequence converging to some $$x\in A$$. Since $$d_A$$ agrees with $$d$$ on $$A\times A$$, this is convergence in the restricted metric. The theorem on Cauchy sequences with a convergent subsequence then gives $$x_n\to x$$ in $$A$$.
 
-   $$
-   x_{n+1}\in A\setminus\bigcup_{i=1}^{n}B(x_i,r).
-   $$
+If total boundedness fails, there is an $$r>0$$ for which no finite family of radius-$$r$$ balls covers $$A$$. Choose $$x_1\in A$$. After choosing $$x_1,\ldots,x_n$$, select
 
-   Then $$d(x_i,x_j)\ge r$$ for every $$i\ne j$$. The same separation holds in every subsequence, so none is Cauchy at tolerance $$r$$. Every convergent sequence is Cauchy, contradicting sequential compactness.
-3. **Completeness and total boundedness imply sequential compactness.** Let $$(x_n)$$ be a sequence in $$A$$ and set $$I_0=\mathbb N$$. For each $$k\ge1$$, cover $$A$$ by finitely many balls of radius $$2^{-k}$$. At least one of them contains terms $$x_n$$ for infinitely many indices $$n\in I_{k-1}$$. Let $$I_k\subseteq I_{k-1}$$ be the infinite set of these indices. Choose $$n_k\in I_k$$ recursively with $$n_k>n_{k-1}$$ for $$k\ge2$$. For $$j,\ell\ge k$$, both $$n_j$$ and $$n_\ell$$ belong to $$I_k$$, so $$x_{n_j}$$ and $$x_{n_\ell}$$ lie in the same radius-$$2^{-k}$$ ball. Their distance is less than $$2^{1-k}$$ by the triangle inequality. Since this bound tends to zero, the subsequence is Cauchy. Completeness of $$(A,d_A)$$ gives a limit in $$A$$.
+$$
+x_{n+1}\in A\setminus\bigcup_{i=1}^{n}B(x_i,r).
+$$
+
+Then $$d(x_i,x_j)\ge r$$ for every $$i\ne j$$. The same separation holds in every subsequence, so none is Cauchy at tolerance $$r$$. Every convergent sequence is Cauchy, contradicting sequential compactness.
+
+Conversely, assume $$A$$ is complete and totally bounded. Let $$(x_n)$$ be a sequence in $$A$$ and set $$I_0=\mathbb N$$. For each $$k\ge1$$, cover $$A$$ by finitely many balls of radius $$2^{-k}$$. At least one of them contains terms $$x_n$$ for infinitely many indices $$n\in I_{k-1}$$. Let $$I_k\subseteq I_{k-1}$$ be the infinite set of these indices. Choose $$n_k\in I_k$$ recursively with $$n_k>n_{k-1}$$ for $$k\ge2$$. For $$j,\ell\ge k$$, both $$n_j$$ and $$n_\ell$$ belong to $$I_k$$, so $$x_{n_j}$$ and $$x_{n_\ell}$$ lie in the same radius-$$2^{-k}$$ ball. Their distance is less than $$2^{1-k}$$ by the triangle inequality. Since this bound tends to zero, the subsequence is Cauchy. Completeness of $$(A,d_A)$$ gives a limit in $$A$$.
 
 </details>
 
@@ -979,18 +1005,19 @@ $$
 
 The empty set is compact because the empty subfamily covers it, and it is sequentially compact because it has no sequences. Assume $$A\ne\varnothing$$.
 
-1. **Compactness implies sequential compactness.** Let $$(x_n)$$ be a sequence in $$A$$. Suppose every $$a\in A$$ has a ball containing terms of the sequence for only finitely many indices. These balls cover $$A$$, so compactness supplies a finite subcover. A finite union of finite sets of indices is finite, yet the subcover contains $$x_n$$ for every $$n\in\mathbb N$$. This is a contradiction. Thus some $$a\in A$$ has infinitely many indices with $$x_n\in B(a,r)$$ for every $$r>0$$. For each $$k$$ choose $$n_k>n_{k-1}$$, with $$n_0=0$$, such that $$x_{n_k}\in B(a,1/k)$$. The bound $$d(x_{n_k},a)<1/k$$ gives $$x_{n_k}\to a$$.
-2. **Sequential compactness implies compactness.** Let $$\mathcal U$$ be an open cover of $$A$$.
+Suppose $$A$$ is compact. Let $$(x_n)$$ be a sequence in $$A$$. Suppose every $$a\in A$$ has a ball containing terms of the sequence for only finitely many indices. These balls cover $$A$$, so compactness supplies a finite subcover. A finite union of finite sets of indices is finite, yet the subcover contains $$x_n$$ for every $$n\in\mathbb N$$. This is a contradiction. Thus some $$a\in A$$ has infinitely many indices with $$x_n\in B(a,r)$$ for every $$r>0$$. For each $$k$$ choose $$n_k>n_{k-1}$$, with $$n_0=0$$, such that $$x_{n_k}\in B(a,1/k)$$. The bound $$d(x_{n_k},a)<1/k$$ gives $$x_{n_k}\to a$$.
 
-   First we show that some $$r>0$$ satisfies
+Conversely, assume $$A$$ is sequentially compact. Let $$\mathcal U$$ be an open cover of $$A$$.
 
-   $$
-   \forall a\in A,\ \exists U\in\mathcal U,\qquad A\cap B(a,r)\subseteq U.
-   $$
+First we show that some $$r>0$$ satisfies
 
-   If no such $$r$$ exists, for each $$n\ge1$$ choose $$a_n\in A$$ such that $$A\cap B(a_n,1/n)$$ is contained in no member of $$\mathcal U$$. Sequential compactness gives a subsequence $$a_{n_k}\to a\in A$$. Choose $$U\in\mathcal U$$ containing $$a$$ and take $$s>0$$ with $$B(a,s)\subseteq U$$. For sufficiently large $$k$$, $$d(a_{n_k},a)<s/2$$ and $$1/n_k<s/2$$. For any $$y\in B(a_{n_k},1/n_k)$$, the triangle inequality gives $$d(a,y)<s$$. Thus $$A\cap B(a_{n_k},1/n_k)\subseteq U$$, contradicting the choice of $$a_{n_k}$$.
+$$
+\forall a\in A,\ \exists U\in\mathcal U,\qquad A\cap B(a,r)\subseteq U.
+$$
 
-   The preceding theorem gives total boundedness of $$A$$. Take a finite cover by balls of radius $$r/2$$, discard balls that miss $$A$$, and choose $$a_i\in A\cap B(c_i,r/2)$$ for each remaining ball. If $$y\in A\cap B(c_i,r/2)$$, then $$d(y,a_i)\le d(y,c_i)+d(c_i,a_i)<r$$. Hence $$A\cap B(c_i,r/2)\subseteq A\cap B(a_i,r)$$. By the property of $$r$$, the latter set is contained in a member of $$\mathcal U$$. Choosing one such member for every remaining ball yields a finite subcover of $$A$$.
+If no such $$r$$ exists, for each $$n\ge1$$ choose $$a_n\in A$$ such that $$A\cap B(a_n,1/n)$$ is contained in no member of $$\mathcal U$$. Sequential compactness gives a subsequence $$a_{n_k}\to a\in A$$. Choose $$U\in\mathcal U$$ containing $$a$$ and take $$s>0$$ with $$B(a,s)\subseteq U$$. For sufficiently large $$k$$, $$d(a_{n_k},a)<s/2$$ and $$1/n_k<s/2$$. For any $$y\in B(a_{n_k},1/n_k)$$, the triangle inequality gives $$d(a,y)<s$$. Thus $$A\cap B(a_{n_k},1/n_k)\subseteq U$$, contradicting the choice of $$a_{n_k}$$.
+
+The preceding theorem gives total boundedness of $$A$$. Take a finite cover by balls of radius $$r/2$$, discard balls that miss $$A$$, and choose $$a_i\in A\cap B(c_i,r/2)$$ for each remaining ball. If $$y\in A\cap B(c_i,r/2)$$, then $$d(y,a_i)\le d(y,c_i)+d(c_i,a_i)<r$$. Hence $$A\cap B(c_i,r/2)\subseteq A\cap B(a_i,r)$$. By the property of $$r$$, the latter set is contained in a member of $$\mathcal U$$. Choosing one such member for every remaining ball yields a finite subcover of $$A$$.
 
 </details>
 
@@ -1045,7 +1072,7 @@ $$
 Some conventions multiply $$\mathcal H^s$$ by a positive constant depending on $$s$$. This changes numerical values of the measures and preserves the dimension.
 
 <details class="math-proof" markdown="block">
-<summary>Proof of the limit and outer measure properties</summary>
+<summary>Proof</summary>
 
 If $$0<\delta<\eta$$, every admissible $$\delta$$-cover is also an admissible $$\eta$$-cover. Hence $$\mathcal H^s_\eta(A)\le\mathcal H^s_\delta(A)$$. As $$\delta$$ decreases to zero the values increase, so the limit exists in $$[0,\infty]$$ and equals their supremum over $$\delta>0$$.
 
@@ -1056,7 +1083,7 @@ There is also additivity for positively separated sets. Suppose $$A,B$$ are none
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Proof of the dimension threshold and the counting case</summary>
+<summary>Proof</summary>
 
 For $$0\le s<t$$, each admissible cover satisfies
 
@@ -1072,7 +1099,7 @@ For $$s=0$$ and any $$m$$ distinct points of $$A$$, choose $$\delta>0$$ at most 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Why closed sets are measurable for this outer measure</summary>
+<summary>Proof</summary>
 
 Write $$\mu=\mathcal H^s$$. By the Carathéodory criterion, a set $$F$$ is measurable if $$\mu(A)=\mu(A\cap F)+\mu(A\setminus F)$$ for every $$A\subseteq E$$. We verify this for every closed $$F$$. The cases $$F=\varnothing$$ and $$F=E$$ follow immediately, and we may assume $$\mu(A)<\infty$$ because subadditivity forces the right side to be infinite whenever $$\mu(A)=\infty$$.
 
@@ -1089,7 +1116,7 @@ Now $$A\setminus F=A_n\cup\bigcup_{j\ge n}S_j$$. Subadditivity gives $$\mu(A\set
 ### Scaling, adding, and truncating metrics
 
 <details class="math-proof" markdown="block">
-<summary>Proof that these operations give metrics</summary>
+<summary>Proof</summary>
 
 Let $$d,e$$ be metrics on $$E$$ and $$c>0$$. The function $$cd$$ is nonnegative and symmetric, and $$cd(x,y)=0$$ exactly when $$d(x,y)=0$$. Multiplying the triangle inequality for $$d$$ by $$c$$ proves it for $$cd$$. The topology is the same because $$B_{cd}(x,r)=B_d(x,r/c)$$.
 
@@ -1124,7 +1151,7 @@ The induced distances are $$d_p(x,y)=\lVert x-y\rVert_p$$. The case $$p=2$$ is E
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof, including the finite-p triangle inequality</summary>
+<summary>Proof</summary>
 
 The norm is nonnegative, and $$\lVert x-y\rVert=0$$ exactly when $$x-y=0$$. Homogeneity with scalar $$-1$$ gives $$\lVert x-y\rVert=\lVert y-x\rVert$$. Finally, write $$x-z=(x-y)+(y-z)$$ and apply the norm triangle inequality. These are the metric axioms.
 
@@ -1160,7 +1187,7 @@ d_\infty(f,g)=\sup_{x\in X}\lvert f(x)-g(x)\rvert.
 $$
 
 <details class="math-proof" markdown="block">
-<summary>Proof of the metric and its completeness</summary>
+<summary>Proof</summary>
 
 Boundedness makes $$\lVert f\rVert_\infty=\sup_x\lvert f(x)\rvert$$ finite. It is nonnegative and equals zero exactly when every $$f(x)$$ is zero. Scalar homogeneity follows by taking the constant $$\lvert a\rvert$$ outside the supremum for $$a\ne0$$, and for $$a=0$$ both sides vanish. The bound $$\lvert f(x)+g(x)\rvert\le\lVert f\rVert_\infty+\lVert g\rVert_\infty$$ for every $$x$$ proves the norm triangle inequality after taking a supremum. Hence the norm induces the displayed metric.
 
@@ -1177,7 +1204,7 @@ D(x,y)=N\bigl(d_1(x_1,y_1),\ldots,d_n(x_n,y_n)\bigr).
 $$
 
 <details class="math-proof" markdown="block">
-<summary>Proof and why monotonicity is used</summary>
+<summary>Proof</summary>
 
 Nonnegativity follows from the norm. A zero norm forces every coordinate distance to be zero, which is equivalent to equality of the product points. Symmetry follows from symmetry in each coordinate. For the triangle inequality let $$a_i=d_i(x_i,y_i)$$, $$b_i=d_i(y_i,z_i)$$, and $$c_i=d_i(x_i,z_i)$$. We have $$0\le c_i\le a_i+b_i$$ for each $$i$$. Monotonicity gives $$N(c)\le N(a+b)$$, and the norm triangle inequality gives $$N(a+b)\le N(a)+N(b)$$. Together these are the required bound.
 
@@ -1190,14 +1217,14 @@ For the maximum metric, $$B_D(x,r)=\prod_i B_{d_i}(x_i,r)$$ because the maximum 
 ### Graph distance and the discrete metric
 
 <details class="math-proof" markdown="block">
-<summary>Proof for connected undirected graphs</summary>
+<summary>Proof</summary>
 
 On the vertices of a connected undirected graph, define $$d(x,y)$$ as the least length of a walk joining $$x$$ and $$y$$, where length is the number of edges. Connectivity supplies at least one finite walk, and a nonempty set of nonnegative integers has a least element. A walk of length zero starts and ends at the same vertex. Thus $$d(x,y)=0$$ exactly when $$x=y$$. Reversing a walk gives a walk of equal length in the opposite direction, so the two minima are equal. For the triangle inequality, concatenate a shortest walk from $$x$$ to $$y$$ and a shortest walk from $$y$$ to $$z$$. It has length $$d(x,y)+d(y,z)$$, so the minimum length from $$x$$ to $$z$$ is no larger.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Proof for the discrete metric and topology</summary>
+<summary>Proof</summary>
 
 The **discrete metric** on $$E$$ is $$d(x,y)=0$$ when $$x=y$$ and $$d(x,y)=1$$ otherwise. It is the graph distance of the complete graph, in which each pair of distinct vertices is adjacent. Directly, symmetry and the condition for distance zero follow from equality of points. If $$x=z$$, the triangle inequality holds by nonnegativity. If $$x\ne z$$, at least one of $$x\ne y$$ or $$y\ne z$$ holds, so $$d(x,y)+d(y,z)\ge1=d(x,z)$$.
 

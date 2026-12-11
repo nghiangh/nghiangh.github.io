@@ -59,9 +59,11 @@ Let $$(E,\mathcal F,\mu)$$ be a measure space.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Append empty sets after $$A_m$$. Apply countable additivity to the resulting sequence. The appended terms have measure zero, leaving the finite sum.
-2. Each point of $$B$$ either belongs to $$A$$ or lies outside $$A$$. Hence $$B=(A\cap B)\cup(B\setminus A)$$, and the two sets are disjoint and measurable. Apply finite additivity.
-3. If $$A\subseteq B$$, then $$A\cap B=A$$. Substitute this in part 2 and use $$\mu(B\setminus A)\ge0$$. The argument also works if $$\mu(B)=\infty$$.
+Append empty sets after $$A_m$$. Apply countable additivity to the resulting sequence. The appended terms have measure zero, leaving the finite sum.
+
+Each point of $$B$$ either belongs to $$A$$ or lies outside $$A$$. Hence $$B=(A\cap B)\cup(B\setminus A)$$, and the two sets are disjoint and measurable. Apply finite additivity.
+
+If $$A\subseteq B$$, then $$A\cap B=A$$. Substitute this in the disjoint decomposition formula and use $$\mu(B\setminus A)\ge0$$. The argument also works if $$\mu(B)=\infty$$.
 
 </details>
 
@@ -131,14 +133,15 @@ For two sets this reads $$\mu(A\cup B)=\mu(A)+\mu(B)-\mu(A\cap B)$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The two-set formula follows from the disjoint split $$A\cup B=A\cup(B\setminus A)$$ and the difference rule for $$B\setminus A$$. The finite-measure hypotheses make all terms finite.
-2. Assume the formula holds for $$m$$ sets and define $$U=\bigcup_{i=1}^m A_i$$. Subadditivity gives $$\mu(U)<\infty$$, so the two-set formula gives
+The two-set formula follows from the disjoint split $$A\cup B=A\cup(B\setminus A)$$ and the difference rule for $$B\setminus A$$. The finite-measure hypotheses make all terms finite.
 
-   $$
-   \mu(U\cup A_{m+1})=\mu(U)+\mu(A_{m+1})-\mu(U\cap A_{m+1}).
-   $$
+Assume the formula holds for $$m$$ sets and define $$U=\bigcup_{i=1}^m A_i$$. Subadditivity gives $$\mu(U)<\infty$$, so the two-set formula gives
 
-3. Expand $$\mu(U)$$ by the induction hypothesis. Also, $$U\cap A_{m+1}=\bigcup_{i=1}^{m}(A_i\cap A_{m+1})$$, and all the sets in this union have finite measure. The same expansion applied to this union gives the intersections involving $$A_{m+1}$$ and at least one other set. Since this expansion is subtracted, an intersection of $$k$$ of the old sets together with $$A_{m+1}$$ has coefficient $$-(-1)^{k-1}=(-1)^k$$. The singleton term $$\mu(A_{m+1})$$ has coefficient $$1$$. Thus all the terms have the required coefficients for $$m+1$$ sets.
+$$
+\mu(U\cup A_{m+1})=\mu(U)+\mu(A_{m+1})-\mu(U\cap A_{m+1}).
+$$
+
+Expand $$\mu(U)$$ by the induction hypothesis. Also, $$U\cap A_{m+1}=\bigcup_{i=1}^{m}(A_i\cap A_{m+1})$$, and all the sets in this union have finite measure. The same expansion applied to this union gives the intersections involving $$A_{m+1}$$ and at least one other set. Since this expansion is subtracted, an intersection of $$k$$ of the old sets together with $$A_{m+1}$$ has coefficient $$-(-1)^{k-1}=(-1)^k$$. The singleton term $$\mu(A_{m+1})$$ has coefficient $$1$$. Thus all the terms have the required coefficients for $$m+1$$ sets.
 
 </details>
 
@@ -166,16 +169,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Continuity from below.** Set $$A_0=\varnothing$$ and $$D_n=A_n\setminus A_{n-1}$$. The $$D_n$$ are pairwise disjoint, and their union is $$A$$. The first $$m$$ of them have union $$A_m$$. Thus
+Suppose $$A_n\uparrow A$$. Set $$A_0=\varnothing$$ and $$D_n=A_n\setminus A_{n-1}$$. The $$D_n$$ are pairwise disjoint, and their union is $$A$$. The first $$m$$ of them have union $$A_m$$. Thus
 
-   $$
-   \mu(A)=\sum_{n=1}^\infty\mu(D_n)
-   =\lim_{m\to\infty}\sum_{n=1}^m\mu(D_n)
-   =\lim_{m\to\infty}\mu(A_m).
-   $$
+$$
+\mu(A)=\sum_{n=1}^\infty\mu(D_n)
+=\lim_{m\to\infty}\sum_{n=1}^m\mu(D_n)
+=\lim_{m\to\infty}\mu(A_m).
+$$
 
-   This argument uses no subtraction and remains valid when the limit is infinite.
-2. **Continuity from above.** Let $$B_n=A_1\setminus A_n$$. Then $$B_n\uparrow A_1\setminus A$$. By part 1, $$\mu(B_n)\to\mu(A_1\setminus A)$$. Since $$\mu(A_1)<\infty$$, the difference rule gives $$\mu(A_n)=\mu(A_1)-\mu(B_n)$$ and $$\mu(A)=\mu(A_1)-\mu(A_1\setminus A)$$. Taking limits proves the result. By monotonicity, it suffices that some $$A_k$$ has finite measure, since the sequence from $$A_k$$ onward has the same intersection and the same limit of measures.
+This argument uses no subtraction and remains valid when the limit is infinite.
+
+Now suppose $$A_n\downarrow A$$. Let $$B_n=A_1\setminus A_n$$. Then $$B_n\uparrow A_1\setminus A$$. By continuity from below, $$\mu(B_n)\to\mu(A_1\setminus A)$$. Since $$\mu(A_1)<\infty$$, the difference rule gives $$\mu(A_n)=\mu(A_1)-\mu(B_n)$$ and $$\mu(A)=\mu(A_1)-\mu(A_1\setminus A)$$. Taking limits proves the result. By monotonicity, it suffices that some $$A_k$$ has finite measure, since the sequence from $$A_k$$ onward has the same intersection and the same limit of measures.
 
 </details>
 
@@ -284,8 +288,9 @@ If $$R\in\mathcal F$$, then $$\mu_R(B)=\mu(B)$$ for $$B\in\mathcal F_R$$ defines
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Since $$R$$ is measurable, every trace set is an element of $$\mathcal F$$. Thus $$\mu_R$$ is well defined, and countable additivity follows by applying that of $$\mu$$ to the same disjoint sets in $$R$$. If $$\mu$$ is finite, $$\mu_R(R)\le\mu(E)<\infty$$. If $$E=\bigcup_n E_n$$ with $$\mu(E_n)<\infty$$, then the sets $$R\cap E_n$$ cover $$R$$ and have finite measure by monotonicity.
-2. Scaling gives zero on the empty set and commutes with sums of nonnegative terms. For $$c>0$$, a set has finite $$c\mu$$-measure exactly when it has finite $$\mu$$-measure. This proves both finiteness statements.
+Since $$R$$ is measurable, every trace set is an element of $$\mathcal F$$. Thus $$\mu_R$$ is well defined, and countable additivity follows by applying that of $$\mu$$ to the same disjoint sets in $$R$$. If $$\mu$$ is finite, $$\mu_R(R)\le\mu(E)<\infty$$. If $$E=\bigcup_n E_n$$ with $$\mu(E_n)<\infty$$, then the sets $$R\cap E_n$$ cover $$R$$ and have finite measure by monotonicity.
+
+Scaling gives zero on the empty set and commutes with sums of nonnegative terms. For $$c>0$$, a set has finite $$c\mu$$-measure exactly when it has finite $$\mu$$-measure. This proves both finiteness statements.
 
 </details>
 
@@ -310,18 +315,20 @@ is a measure. A finite sum of finite measures is finite, and a finite sum of $$\
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The sum vanishes at $$\varnothing$$. For pairwise disjoint measurable $$A_j$$,
+The sum vanishes at $$\varnothing$$. For pairwise disjoint measurable $$A_j$$,
 
-   $$
-   \nu\left(\bigcup_j A_j\right)
-   =\sum_k\sum_j\mu_k(A_j)
-   =\sum_j\sum_k\mu_k(A_j)
-   =\sum_j\nu(A_j).
-   $$
+$$
+\nu\left(\bigcup_j A_j\right)
+=\sum_k\sum_j\mu_k(A_j)
+=\sum_j\sum_k\mu_k(A_j)
+=\sum_j\nu(A_j).
+$$
 
-   The two summation orders agree because every term is nonnegative. Both iterated sums are the supremum of the sums over finite rectangles of indices.
-2. If there are finitely many summands and every $$\mu_k(E)$$ is finite, their total sum is finite.
-3. Suppose there are $$m$$ summands and all are $$\sigma$$-finite. For each $$k$$ choose an increasing cover $$E_{k,n}\uparrow E$$ with $$\mu_k(E_{k,n})<\infty$$. Put $$B_n=\bigcap_{k=1}^m E_{k,n}$$. For each $$x\in E$$, take the largest of the finitely many indices at which $$x$$ enters the covers. Then $$x\in B_n$$ at that index and all later ones. Hence $$B_n\uparrow E$$, and $$\nu(B_n)\le\sum_{k=1}^m\mu_k(E_{k,n})<\infty$$.
+The two summation orders agree because every term is nonnegative. Both iterated sums are the supremum of the sums over finite rectangles of indices.
+
+If there are finitely many summands and every $$\mu_k(E)$$ is finite, their total sum is finite.
+
+Suppose there are $$m$$ summands and all are $$\sigma$$-finite. For each $$k$$ choose an increasing cover $$E_{k,n}\uparrow E$$ with $$\mu_k(E_{k,n})<\infty$$. Put $$B_n=\bigcap_{k=1}^m E_{k,n}$$. For each $$x\in E$$, take the largest of the finitely many indices at which $$x$$ enters the covers. Then $$x\in B_n$$ at that index and all later ones. Hence $$B_n\uparrow E$$, and $$\nu(B_n)\le\sum_{k=1}^m\mu_k(E_{k,n})<\infty$$.
 
 </details>
 
@@ -382,9 +389,11 @@ This measure is finite exactly when $$\sum_i w_i<\infty$$, and it is $$\sigma$$-
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Every measurable set has a unique representation as a union of cells, so the formula is well defined. The empty selection has sum zero. Disjoint measurable sets correspond to disjoint selections of cells. The total sum over their union is the sum of the weights of the selections, which proves countable additivity.
-2. Every measure with cell values $$w_i$$ must agree with the formula by countable additivity, giving uniqueness. The total mass is the sum of the weights.
-3. If all cell weights are finite, the cells themselves form a countable finite-measure cover. If some $$w_i$$ is infinite, any measurable set meeting that cell contains the entire cell and has infinite measure. Hence finite-measure sets cannot cover that cell.
+Every measurable set has a unique representation as a union of cells, so the formula is well defined. The empty selection has sum zero. Disjoint measurable sets correspond to disjoint selections of cells. The total sum over their union is the sum of the weights of the selections, which proves countable additivity.
+
+Every measure with cell values $$w_i$$ must agree with the formula by countable additivity, giving uniqueness. The total mass is the sum of the weights.
+
+If all cell weights are finite, the cells themselves form a countable finite-measure cover. If some $$w_i$$ is infinite, any measurable set meeting that cell contains the entire cell and has infinite measure. Hence finite-measure sets cannot cover that cell.
 
 </details>
 
@@ -424,9 +433,11 @@ The support of a Borel measure is closed. If $$E$$ has a countable basis, then $
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For any $$x\notin\operatorname{supp}(\mu)$$, there is an open neighborhood $$U$$ of $$x$$ with $$\mu(U)=0$$. Every point of $$U$$ has the same null neighborhood, so $$U$$ lies outside the support. Thus the complement of the support is open.
-2. If the space has a countable basis, choose within each such null open neighborhood a basic open set containing $$x$$. By monotonicity that basic set is null. Consequently, the complement of the support is a union of members of the countable basis that have measure zero. Countable subadditivity gives measure zero for the union.
-3. If $$F$$ is closed and $$\mu(E\setminus F)=0$$, each point of $$E\setminus F$$ has this open set as a null neighborhood. Hence $$\operatorname{supp}(\mu)\subseteq F$$. Together with part 2 this gives minimality whenever the space has a countable basis.
+For any $$x\notin\operatorname{supp}(\mu)$$, there is an open neighborhood $$U$$ of $$x$$ with $$\mu(U)=0$$. Every point of $$U$$ has the same null neighborhood, so $$U$$ lies outside the support. Thus the complement of the support is open.
+
+If the space has a countable basis, choose within each such null open neighborhood a basic open set containing $$x$$. By monotonicity that basic set is null. Consequently, the complement of the support is a union of members of the countable basis that have measure zero. Countable subadditivity gives measure zero for the union.
+
+If $$F$$ is closed and $$\mu(E\setminus F)=0$$, each point of $$E\setminus F$$ has this open set as a null neighborhood. Hence $$\operatorname{supp}(\mu)\subseteq F$$. When the space has a countable basis, the support itself has full measure by the preceding argument, so this proves minimality.
 
 </details>
 
@@ -522,22 +533,24 @@ The relation $$\sim_\mu$$ is an equivalence relation. It is preserved by complem
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Reflexivity follows from $$A\triangle A=\varnothing$$ and symmetry from $$A\triangle B=B\triangle A$$. For transitivity,
+Reflexivity follows from $$A\triangle A=\varnothing$$ and symmetry from $$A\triangle B=B\triangle A$$. For transitivity,
 
-   $$
-   A\triangle C\subseteq(A\triangle B)\cup(B\triangle C).
-   $$
+$$
+A\triangle C\subseteq(A\triangle B)\cup(B\triangle C).
+$$
 
-   If membership differs between $$A$$ and $$C$$, it must differ between $$A$$ and $$B$$ or between $$B$$ and $$C$$. The right-hand union is null when $$A\sim_\mu B$$ and $$B\sim_\mu C$$, proving transitivity.
-2. The identity $$A^c\triangle B^c=A\triangle B$$ gives preservation by complements. If $$A_n\sim_\mu B_n$$ for each $$n$$, then
+If membership differs between $$A$$ and $$C$$, it must differ between $$A$$ and $$B$$ or between $$B$$ and $$C$$. The right-hand union is null when $$A\sim_\mu B$$ and $$B\sim_\mu C$$, proving transitivity.
 
-   $$
-   \left(\bigcup_n A_n\right)\triangle\left(\bigcup_n B_n\right)
-   \subseteq\bigcup_n(A_n\triangle B_n).
-   $$
+The identity $$A^c\triangle B^c=A\triangle B$$ gives preservation by complements. If $$A_n\sim_\mu B_n$$ for each $$n$$, then
 
-   For example, a point belonging to the left union but not the right belongs to some $$A_n$$ and not to that $$B_n$$. The other direction is symmetric. The right-hand side is null, so the unions are equivalent. De Morgan's law and preservation by complements give the result for intersections.
-3. The two parts $$A\setminus B$$ and $$B\setminus A$$ of the symmetric difference are null by monotonicity. Decomposing $$A$$ and $$B$$ into their intersection and their respective differences gives $$\mu(A)=\mu(A\cap B)=\mu(B)$$. The calculation also holds for infinite measures.
+$$
+\left(\bigcup_n A_n\right)\triangle\left(\bigcup_n B_n\right)
+\subseteq\bigcup_n(A_n\triangle B_n).
+$$
+
+For example, a point belonging to the left union but not the right belongs to some $$A_n$$ and not to that $$B_n$$. The other direction is symmetric. The right-hand side is null, so the unions are equivalent. De Morgan's law and preservation by complements give the result for intersections.
+
+The two parts $$A\setminus B$$ and $$B\setminus A$$ of the symmetric difference are null by monotonicity. Decomposing $$A$$ and $$B$$ into their intersection and their respective differences gives $$\mu(A)=\mu(A\cap B)=\mu(B)$$. The calculation also holds for infinite measures.
 
 </details>
 
@@ -627,27 +640,31 @@ The completion is the smallest complete extension in the sense that every comple
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **The family is a $$\sigma$$-algebra.** Every original measurable set is represented by itself with exceptional set $$\varnothing$$. If $$A\triangle B\subseteq N$$, then $$A^c\triangle B^c=A\triangle B\subseteq N$$, so complements stay in $$\widehat{\mathcal F}$$. If $$A_n\triangle B_n\subseteq N_n$$ for all $$n$$, then
+Every original measurable set is represented by itself with exceptional set $$\varnothing$$. If $$A\triangle B\subseteq N$$, then $$A^c\triangle B^c=A\triangle B\subseteq N$$, so complements stay in $$\widehat{\mathcal F}$$. If $$A_n\triangle B_n\subseteq N_n$$ for all $$n$$, then
 
-   $$
-   \left(\bigcup_n A_n\right)\triangle\left(\bigcup_n B_n\right)
-   \subseteq\bigcup_n N_n.
-   $$
+$$
+\left(\bigcup_n A_n\right)\triangle\left(\bigcup_n B_n\right)
+\subseteq\bigcup_n N_n.
+$$
 
-   The union of the $$B_n$$ is measurable, and the union of the $$N_n$$ is measurable and null. Thus the union of the $$A_n$$ belongs to $$\widehat{\mathcal F}$$.
-2. **The measure is well defined.** If $$A$$ has representatives $$B_1,B_2$$ and exceptional sets $$N_1,N_2$$, then $$B_1\triangle B_2\subseteq N_1\cup N_2$$. Both representatives are in $$\mathcal F$$, so they have the same measure by equivalence modulo null sets. The definition therefore gives one value for $$A$$. It agrees with $$\mu$$ on $$\mathcal F$$ because there we can take $$B=A$$.
-3. **The measure is countably additive.** Let the completed measurable sets $$A_n$$ be pairwise disjoint. Choose original measurable representatives $$B_n$$ and null sets $$N_n$$ for them. Let $$N=\bigcup_n N_n$$ and $$C_n=B_n\setminus N$$. Outside $$N$$, membership in $$B_n$$ agrees with membership in $$A_n$$, so the $$C_n$$ are pairwise disjoint. Each $$C_n$$ differs from $$A_n$$ only inside $$N$$. The union of the $$C_n$$ therefore represents the union of the $$A_n$$, and
+The union of the $$B_n$$ is measurable, and the union of the $$N_n$$ is measurable and null. Thus the union of the $$A_n$$ belongs to $$\widehat{\mathcal F}$$.
 
-   $$
-   \widehat\mu\left(\bigcup_n A_n\right)
-   =\mu\left(\bigcup_n C_n\right)
-   =\sum_n\mu(C_n)
-   =\sum_n\widehat\mu(A_n).
-   $$
+If $$A$$ has representatives $$B_1,B_2$$ and exceptional sets $$N_1,N_2$$, then $$B_1\triangle B_2\subseteq N_1\cup N_2$$. Both representatives are in $$\mathcal F$$, so they have the same measure by equivalence modulo null sets. The definition therefore gives one value for $$A$$. It agrees with $$\mu$$ on $$\mathcal F$$ because there we can take $$B=A$$.
 
-   Also $$\widehat\mu(\varnothing)=0$$ because it agrees with $$\mu$$ on the original $$\sigma$$-algebra. The proof applies to any positive measure, including those that are not $$\sigma$$-finite.
-4. **The extension is complete.** If $$A\in\widehat{\mathcal F}$$ has $$\widehat\mu(A)=0$$, choose a representative $$B$$ and a measurable null set $$N$$ with $$A\triangle B\subseteq N$$. Then $$\mu(B)=0$$ and $$A\subseteq B\cup N$$, which is an original measurable null set. Every subset of $$A$$ differs from $$\varnothing$$ only inside $$B\cup N$$ and hence lies in $$\widehat{\mathcal F}$$ with measure zero.
-5. **Minimality and uniqueness.** If $$A\triangle B\subseteq N$$, then $$A=(B\setminus N)\cup(A\cap N)$$. Any complete extension contains $$B\setminus N$$ and the subset $$A\cap N$$ of the original null set $$N$$. It therefore contains $$A$$. Moreover, the measurable sandwich $$B\setminus N\subseteq A\subseteq B\cup N$$ forces the measure of $$A$$ to be $$\mu(B)$$ because both bounds have that measure. Hence every complete extension agrees with $$\widehat\mu$$ on $$\widehat{\mathcal F}$$.
+Let the completed measurable sets $$A_n$$ be pairwise disjoint. Choose original measurable representatives $$B_n$$ and null sets $$N_n$$ for them. Let $$N=\bigcup_n N_n$$ and $$C_n=B_n\setminus N$$. Outside $$N$$, membership in $$B_n$$ agrees with membership in $$A_n$$, so the $$C_n$$ are pairwise disjoint. Each $$C_n$$ differs from $$A_n$$ only inside $$N$$. The union of the $$C_n$$ therefore represents the union of the $$A_n$$, and
+
+$$
+\widehat\mu\left(\bigcup_n A_n\right)
+=\mu\left(\bigcup_n C_n\right)
+=\sum_n\mu(C_n)
+=\sum_n\widehat\mu(A_n).
+$$
+
+Also $$\widehat\mu(\varnothing)=0$$ because it agrees with $$\mu$$ on the original $$\sigma$$-algebra. The proof applies to any positive measure, including those that are not $$\sigma$$-finite.
+
+If $$A\in\widehat{\mathcal F}$$ has $$\widehat\mu(A)=0$$, choose a representative $$B$$ and a measurable null set $$N$$ with $$A\triangle B\subseteq N$$. Then $$\mu(B)=0$$ and $$A\subseteq B\cup N$$, which is an original measurable null set. Every subset of $$A$$ differs from $$\varnothing$$ only inside $$B\cup N$$ and hence lies in $$\widehat{\mathcal F}$$ with measure zero.
+
+If $$A\triangle B\subseteq N$$, then $$A=(B\setminus N)\cup(A\cap N)$$. Any complete extension contains $$B\setminus N$$ and the subset $$A\cap N$$ of the original null set $$N$$. It therefore contains $$A$$. Moreover, the measurable sandwich $$B\setminus N\subseteq A\subseteq B\cup N$$ forces the measure of $$A$$ to be $$\mu(B)$$ because both bounds have that measure. Hence every complete extension agrees with $$\widehat\mu$$ on $$\widehat{\mathcal F}$$.
 
 </details>
 

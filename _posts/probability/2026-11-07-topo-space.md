@@ -53,20 +53,21 @@ A family $$\mathcal C\subseteq\mathcal P(E)$$ is exactly the family of closed se
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$\mathcal C$$ consists of the closed sets of a topology. The complements of $$E$$ and $$\varnothing$$ are open, so both are closed. For each family of closed sets $$F_i$$, De Morgan's law gives
+Suppose $$\mathcal C$$ consists of the closed sets of a topology. The complements of $$E$$ and $$\varnothing$$ are open, so both are closed. For each family of closed sets $$F_i$$, De Morgan's law gives
 
-   $$
-   E\setminus\bigcap_i F_i=\bigcup_i(E\setminus F_i).
-   $$
+$$
+E\setminus\bigcap_i F_i=\bigcup_i(E\setminus F_i).
+$$
 
-   The right side is an arbitrary union of open sets, so the intersection on the left is closed. For a finite family, De Morgan's law also gives
+The right side is an arbitrary union of open sets, so the intersection on the left is closed. For a finite family, De Morgan's law also gives
 
-   $$
-   E\setminus\bigcup_{i=1}^n F_i=\bigcap_{i=1}^n(E\setminus F_i).
-   $$
+$$
+E\setminus\bigcup_{i=1}^n F_i=\bigcap_{i=1}^n(E\setminus F_i).
+$$
 
-   The right side is open by the finite intersection axiom, so the finite union is closed.
-2. Conversely, suppose $$\mathcal C$$ satisfies the three stated rules and put $$\mathcal T=\{E\setminus F:F\in\mathcal C\}$$. Complementing $$E$$ and $$\varnothing$$ puts both in $$\mathcal T$$. An arbitrary union of members of $$\mathcal T$$ is the complement of an arbitrary intersection of members of $$\mathcal C$$. A finite intersection of members of $$\mathcal T$$ is the complement of a finite union of members of $$\mathcal C$$. The assumptions on $$\mathcal C$$ put both results in $$\mathcal T$$. Thus $$\mathcal T$$ is a topology. Its closed sets are precisely $$\mathcal C$$ because taking the complement twice recovers the original set.
+The right side is open by the finite intersection axiom, so the finite union is closed.
+
+Conversely, suppose $$\mathcal C$$ satisfies the three stated rules and put $$\mathcal T=\{E\setminus F:F\in\mathcal C\}$$. Complementing $$E$$ and $$\varnothing$$ puts both in $$\mathcal T$$. An arbitrary union of members of $$\mathcal T$$ is the complement of an arbitrary intersection of members of $$\mathcal C$$. A finite intersection of members of $$\mathcal T$$ is the complement of a finite union of members of $$\mathcal C$$. The assumptions on $$\mathcal C$$ put both results in $$\mathcal T$$. Thus $$\mathcal T$$ is a topology. Its closed sets are precisely $$\mathcal C$$ because taking the complement twice recovers the original set.
 
 </details>
 
@@ -195,10 +196,13 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The family defining $$\overline A$$ contains $$E$$. Its intersection is closed by the closed-set rules, contains $$A$$, and is a subset of every closed set containing $$A$$. The union defining $$\operatorname{int}(A)$$ contains each open set contained in $$A$$. It is open by the union axiom and lies in $$A$$.
-2. If $$x\notin\overline A$$, the open set $$E\setminus\overline A$$ is a neighborhood of $$x$$ disjoint from $$A$$. Conversely, if some neighborhood of $$x$$ misses $$A$$, choose an open $$U$$ containing $$x$$ inside that neighborhood. Then $$E\setminus U$$ is closed and contains $$A$$, so $$\overline A\subseteq E\setminus U$$ and $$x\notin\overline A$$.
-3. If $$x\in\operatorname{int}(A)$$, there is an open set containing $$x$$ and lying in $$A$$, namely the interior itself. Conversely, any open set contained in $$A$$ and containing $$x$$ contributes to the union in the definition, so $$x\in\operatorname{int}(A)$$.
-4. By part 3, $$x\notin\operatorname{int}(A)$$ exactly when no neighborhood of $$x$$ is contained in $$A$$. Equivalently, every neighborhood meets $$E\setminus A$$. Combining this with part 2 gives the boundary criterion and the intersection formula. Each closure in the formula is closed, so the boundary is closed.
+The family defining $$\overline A$$ contains $$E$$. Its intersection is closed by the closed-set rules, contains $$A$$, and is a subset of every closed set containing $$A$$. The union defining $$\operatorname{int}(A)$$ contains each open set contained in $$A$$. It is open by the union axiom and lies in $$A$$.
+
+If $$x\notin\overline A$$, the open set $$E\setminus\overline A$$ is a neighborhood of $$x$$ disjoint from $$A$$. Conversely, if some neighborhood of $$x$$ misses $$A$$, choose an open $$U$$ containing $$x$$ inside that neighborhood. Then $$E\setminus U$$ is closed and contains $$A$$, so $$\overline A\subseteq E\setminus U$$ and $$x\notin\overline A$$.
+
+If $$x\in\operatorname{int}(A)$$, there is an open set containing $$x$$ and lying in $$A$$, namely the interior itself. Conversely, any open set contained in $$A$$ and containing $$x$$ contributes to the union in the definition, so $$x\in\operatorname{int}(A)$$.
+
+By the neighborhood description of the interior, $$x\notin\operatorname{int}(A)$$ exactly when no neighborhood of $$x$$ is contained in $$A$$. Equivalently, every neighborhood meets $$E\setminus A$$. Combining this with the neighborhood description of the closure gives the boundary criterion and the intersection formula. Each closure in the formula is closed, so the boundary is closed.
 
 </details>
 
@@ -288,8 +292,9 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$x\in A$$, every neighborhood of $$x$$ meets $$A$$ at $$x$$. If $$x\in A'$$, every neighborhood meets $$A\setminus\{x\}$$ and therefore meets $$A$$. Thus $$A\cup A'\subseteq\overline A$$. Conversely, if $$x\in\overline A\setminus A$$, every neighborhood meets $$A=A\setminus\{x\}$$, giving $$x\in A'$$. Hence $$\overline A=A\cup A'$$.
-2. Fix $$x\in A$$. If $$x\notin A'$$, some neighborhood $$N$$ misses $$A\setminus\{x\}$$. Since $$x\in N\cap A$$, it follows that $$N\cap A=\{x\}$$, so $$x$$ is isolated. Conversely, such a neighborhood misses $$A\setminus\{x\}$$, which gives $$x\notin A'$$.
+If $$x\in A$$, every neighborhood of $$x$$ meets $$A$$ at $$x$$. If $$x\in A'$$, every neighborhood meets $$A\setminus\{x\}$$ and therefore meets $$A$$. Thus $$A\cup A'\subseteq\overline A$$. Conversely, if $$x\in\overline A\setminus A$$, every neighborhood meets $$A=A\setminus\{x\}$$, giving $$x\in A'$$. Hence $$\overline A=A\cup A'$$.
+
+Fix $$x\in A$$. If $$x\notin A'$$, some neighborhood $$N$$ misses $$A\setminus\{x\}$$. Since $$x\in N\cap A$$, it follows that $$N\cap A=\{x\}$$, so $$x$$ is isolated. Conversely, such a neighborhood misses $$A\setminus\{x\}$$, which gives $$x\notin A'$$.
 
 </details>
 
@@ -351,10 +356,13 @@ The topology is the family of all unions of sets in $$\mathcal B$$. In particula
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$\mathcal B$$ is a basis for a topology. Since $$E$$ is open, the basic sets cover $$E$$. If $$x\in B_1\cap B_2$$, the intersection is open, so the local basis property supplies $$B_3$$.
-2. Conversely, let $$\mathcal T_{\mathcal B}$$ be the family of all unions of members of $$\mathcal B$$. The empty union gives $$\varnothing$$, and condition 1 gives $$E$$. A union of unions of basic sets is again a union of basic sets.
-3. Suppose $$U,V\in\mathcal T_{\mathcal B}$$ and $$x\in U\cap V$$. Choose basic sets $$B_1,B_2$$ with $$x\in B_1\subseteq U$$ and $$x\in B_2\subseteq V$$. Condition 2 gives a basic set containing $$x$$ inside $$U\cap V$$. Therefore $$U\cap V$$ is the union of all basic sets it contains. Induction gives closure under all finite intersections.
-4. The resulting topology contains $$\mathcal B$$, and every member is a union of basic sets by construction. Any topology with basis $$\mathcal B$$ must have exactly these unions as open sets. If the family is closed under finite intersections, we can use $$B_3=B_1\cap B_2$$ in condition 2.
+Suppose $$\mathcal B$$ is a basis for a topology. Since $$E$$ is open, the basic sets cover $$E$$. If $$x\in B_1\cap B_2$$, the intersection is open, so the local basis property supplies $$B_3$$.
+
+Conversely, let $$\mathcal T_{\mathcal B}$$ be the family of all unions of members of $$\mathcal B$$. The empty union gives $$\varnothing$$, and the covering condition gives $$E$$. A union of unions of basic sets is again a union of basic sets.
+
+Suppose $$U,V\in\mathcal T_{\mathcal B}$$ and $$x\in U\cap V$$. Choose basic sets $$B_1,B_2$$ with $$x\in B_1\subseteq U$$ and $$x\in B_2\subseteq V$$. The local intersection condition gives a basic set containing $$x$$ inside $$U\cap V$$. Therefore $$U\cap V$$ is the union of all basic sets it contains. Induction gives closure under all finite intersections.
+
+The resulting topology contains $$\mathcal B$$, and every member is a union of basic sets by construction. Any topology with basis $$\mathcal B$$ must have exactly these unions as open sets. If the family is closed under finite intersections, we can use $$B_3=B_1\cap B_2$$ to satisfy the local intersection condition.
 
 </details>
 
@@ -479,8 +487,9 @@ Compactness can equivalently be checked using relatively open sets in $$K$$. Rep
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Let $$K$$ be compact and let $$C$$ be closed in the subspace $$K$$. Given an open cover of $$C$$ with ambient open sets, intersect its members with $$K$$ and add the relatively open set $$K\setminus C$$. The resulting family covers $$K$$. A finite subcover exists, and deleting $$K\setminus C$$ leaves a cover of $$C$$ because it contains no point of $$C$$. The ambient sets corresponding to the remaining traces give the desired finite subcover.
-2. Suppose $$K_1,\ldots,K_n$$ are compact and an open family covers $$\bigcup_{i=1}^n K_i$$. This family covers each $$K_i$$, so for every $$i$$ there is a finite subfamily covering $$K_i$$. The union of these finitely many finite families is finite and covers the full union.
+Let $$K$$ be compact and let $$C$$ be closed in the subspace $$K$$. Given an open cover of $$C$$ with ambient open sets, intersect its members with $$K$$ and add the relatively open set $$K\setminus C$$. The resulting family covers $$K$$. A finite subcover exists, and deleting $$K\setminus C$$ leaves a cover of $$C$$ because it contains no point of $$C$$. The ambient sets corresponding to the remaining traces give the desired finite subcover.
+
+Suppose $$K_1,\ldots,K_n$$ are compact and an open family covers $$\bigcup_{i=1}^n K_i$$. This family covers each $$K_i$$, so for every $$i$$ there is a finite subfamily covering $$K_i$$. The union of these finitely many finite families is finite and covers the full union.
 
 </details>
 
@@ -524,8 +533,9 @@ In a Hausdorff space, if a neighborhood $$N$$ of $$x$$ has compact boundary, it 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Since $$x\in\operatorname{int}(N)$$, it lies outside $$\partial N$$. Separate $$x$$ from the compact set $$\partial N$$ by disjoint open sets $$U,V$$, respectively. Every point of $$V$$ has a neighborhood disjoint from $$U$$, so $$V\cap\overline U=\varnothing$$. In particular, $$\overline U$$ misses $$\partial N$$. Put $$F=\overline{U\cap N}$$. This is a closed neighborhood of $$x$$ because it contains the open set $$U\cap\operatorname{int}(N)$$. Also $$F\subseteq\overline U\cap\overline N$$. Since $$\overline N=\operatorname{int}(N)\cup\partial N$$ and $$\overline U$$ misses the boundary, it follows that $$F\subseteq N$$.
-2. In the locally compact case, let $$K$$ be a compact neighborhood of $$x$$. The first theorem on Hausdorff compact subsets gives that $$K$$ is closed, so $$\overline{N\cap K}\subseteq K$$. The boundary $$\partial(N\cap K)$$ is closed and lies in this closure, hence is a closed subset of $$K$$ and is compact. Apply part 1 to $$N\cap K$$. The resulting closed neighborhood lies inside $$K$$, so it is compact by the theorem on closed subsets.
+Since $$x\in\operatorname{int}(N)$$, it lies outside $$\partial N$$. Separate $$x$$ from the compact set $$\partial N$$ by disjoint open sets $$U,V$$, respectively. Every point of $$V$$ has a neighborhood disjoint from $$U$$, so $$V\cap\overline U=\varnothing$$. In particular, $$\overline U$$ misses $$\partial N$$. Put $$F=\overline{U\cap N}$$. This is a closed neighborhood of $$x$$ because it contains the open set $$U\cap\operatorname{int}(N)$$. Also $$F\subseteq\overline U\cap\overline N$$. Since $$\overline N=\operatorname{int}(N)\cup\partial N$$ and $$\overline U$$ misses the boundary, it follows that $$F\subseteq N$$.
+
+In the locally compact case, let $$K$$ be a compact neighborhood of $$x$$. The first theorem on Hausdorff compact subsets gives that $$K$$ is closed, so $$\overline{N\cap K}\subseteq K$$. The boundary $$\partial(N\cap K)$$ is closed and lies in this closure, hence is a closed subset of $$K$$ and is compact. Apply the compact-boundary argument above to $$N\cap K$$. The resulting closed neighborhood lies inside $$K$$, so it is compact by the theorem on closed subsets.
 
 </details>
 
@@ -647,9 +657,11 @@ The following conditions are equivalent for $$f:E\to F$$.
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If $$f$$ is continuous and $$C$$ is closed, then $$F\setminus C$$ is open. Its inverse image is $$E\setminus f^{-1}(C)$$, so $$f^{-1}(C)$$ is closed. Conversely, for open $$V\subseteq F$$, apply the closed-set assumption to $$F\setminus V$$ and take complements to see that $$f^{-1}(V)$$ is open.
-2. If $$f$$ is continuous and $$N$$ is a neighborhood of $$f(x)$$, choose an open $$V$$ with $$f(x)\in V\subseteq N$$. Then $$f^{-1}(V)$$ is an open set containing $$x$$ and contained in $$f^{-1}(N)$$, as required for continuity at $$x$$.
-3. If $$f$$ is continuous at every point and $$V$$ is open, then for any $$x\in f^{-1}(V)$$, the set $$V$$ is a neighborhood of $$f(x)$$. Therefore $$f^{-1}(V)$$ is a neighborhood of each of its points, which makes it open.
+If $$f$$ is continuous and $$C$$ is closed, then $$F\setminus C$$ is open. Its inverse image is $$E\setminus f^{-1}(C)$$, so $$f^{-1}(C)$$ is closed. Conversely, for open $$V\subseteq F$$, apply the closed-set assumption to $$F\setminus V$$ and take complements to see that $$f^{-1}(V)$$ is open.
+
+If $$f$$ is continuous and $$N$$ is a neighborhood of $$f(x)$$, choose an open $$V$$ with $$f(x)\in V\subseteq N$$. Then $$f^{-1}(V)$$ is an open set containing $$x$$ and contained in $$f^{-1}(N)$$, as required for continuity at $$x$$.
+
+If $$f$$ is continuous at every point and $$V$$ is open, then for any $$x\in f^{-1}(V)$$, the set $$V$$ is a neighborhood of $$f(x)$$. Therefore $$f^{-1}(V)$$ is a neighborhood of each of its points, which makes it open.
 
 </details>
 
@@ -670,8 +682,9 @@ If the domain is first countable, a map satisfying this implication for every se
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Suppose $$f$$ is continuous and $$x_n\to x$$. An open neighborhood $$V$$ of $$f(x)$$ has an open inverse image containing $$x$$. The terms $$x_n$$ are eventually in $$f^{-1}(V)$$, so $$f(x_n)$$ is eventually in $$V$$. This works for every such $$V$$.
-2. Suppose $$E$$ is first countable and $$f$$ is not continuous. Some point $$x$$ fails pointwise continuity, so there is an open neighborhood $$V$$ of $$f(x)$$ for which $$f^{-1}(V)$$ is not a neighborhood of $$x$$. To see why we can choose $$V$$ open, start with any neighborhood witnessing failure and take an open neighborhood contained in it. If the smaller inverse image were a neighborhood, the larger one would be too. Choose a countable decreasing local basis $$W_n$$ at $$x$$ by taking successive finite intersections of a countable local basis. Each $$W_n$$ contains a point $$x_n$$ outside $$f^{-1}(V)$$. The basis condition gives $$x_n\to x$$, but no term $$f(x_n)$$ lies in $$V$$. Thus the sequential implication fails.
+Suppose $$f$$ is continuous and $$x_n\to x$$. An open neighborhood $$V$$ of $$f(x)$$ has an open inverse image containing $$x$$. The terms $$x_n$$ are eventually in $$f^{-1}(V)$$, so $$f(x_n)$$ is eventually in $$V$$. This works for every such $$V$$.
+
+Suppose $$E$$ is first countable and $$f$$ is not continuous. Some point $$x$$ fails pointwise continuity, so there is an open neighborhood $$V$$ of $$f(x)$$ for which $$f^{-1}(V)$$ is not a neighborhood of $$x$$. To see why we can choose $$V$$ open, start with any neighborhood witnessing failure and take an open neighborhood contained in it. If the smaller inverse image were a neighborhood, the larger one would be too. Choose a countable decreasing local basis $$W_n$$ at $$x$$ by taking successive finite intersections of a countable local basis. Each $$W_n$$ contains a point $$x_n$$ outside $$f^{-1}(V)$$. The basis condition gives $$x_n\to x$$, but no term $$f(x_n)$$ lies in $$V$$. Thus the sequential implication fails.
 
 </details>
 
@@ -699,9 +712,11 @@ This space is also non-Hausdorff with unique sequential limits. Two nonempty ope
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Let $$f:E\to F$$ and $$g:F\to G$$ be continuous. For open $$W\subseteq G$$, the set $$g^{-1}(W)$$ is open in $$F$$. Thus $$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$$ is open in $$E$$.
-2. For open $$V\subseteq F$$ and $$x\in A\cap f^{-1}(V)$$, continuity at $$x$$ gives an open $$U_x\subseteq E$$ with $$x\in U_x\subseteq f^{-1}(V)$$. Then $$A\cap U_x$$ is relatively open and lies in $$(f\restriction_A)^{-1}(V)$$. Taking the union of the relatively open neighborhoods supplied for these points gives all of $$(f\restriction_A)^{-1}(V)$$. Hence the restriction is continuous.
-3. Let $$(V_i)_{i\in I}$$ be an open cover of $$f(K)$$. The sets $$f^{-1}(V_i)$$ are open in $$E$$ and cover $$K$$. Compactness gives a finite $$J\subseteq I$$ for which the inverse images indexed by $$J$$ still cover $$K$$. For any $$y\in f(K)$$, pick $$x\in K$$ with $$f(x)=y$$. This $$x$$ belongs to some $$f^{-1}(V_j)$$ with $$j\in J$$, so $$y\in V_j$$. Thus the corresponding finite subfamily covers $$f(K)$$.
+Let $$f:E\to F$$ and $$g:F\to G$$ be continuous. For open $$W\subseteq G$$, the set $$g^{-1}(W)$$ is open in $$F$$. Thus $$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$$ is open in $$E$$.
+
+For open $$V\subseteq F$$ and $$x\in A\cap f^{-1}(V)$$, continuity at $$x$$ gives an open $$U_x\subseteq E$$ with $$x\in U_x\subseteq f^{-1}(V)$$. Then $$A\cap U_x$$ is relatively open and lies in $$(f\restriction_A)^{-1}(V)$$. Taking the union of the relatively open neighborhoods supplied for these points gives all of $$(f\restriction_A)^{-1}(V)$$. Hence the restriction is continuous.
+
+Let $$(V_i)_{i\in I}$$ be an open cover of $$f(K)$$. The sets $$f^{-1}(V_i)$$ are open in $$E$$ and cover $$K$$. Compactness gives a finite $$J\subseteq I$$ for which the inverse images indexed by $$J$$ still cover $$K$$. For any $$y\in f(K)$$, pick $$x\in K$$ with $$f(x)=y$$. This $$x$$ belongs to some $$f^{-1}(V_j)$$ with $$j\in J$$, so $$y\in V_j$$. Thus the corresponding finite subfamily covers $$f(K)$$.
 
 </details>
 
@@ -749,8 +764,9 @@ A space is connected exactly when its only clopen sets are $$\varnothing$$ and $
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. In a disconnection $$E=U\cup V$$, the two open sets are each other's complements, so both are closed. Conversely, a nonempty proper clopen set $$U$$ and its complement form a disconnection.
-2. Let $$f:E\to F$$ be continuous, with $$E$$ connected. If $$f(E)$$ had a disconnection into nonempty relatively open sets $$U,V$$, their inverse images would be open in $$E$$. For example, write $$U=f(E)\cap W$$ with $$W$$ open in $$F$$, so $$f^{-1}(U)=f^{-1}(W)$$. The inverse images are both nonempty because each set meets the image. They are disjoint and cover $$E$$, giving a contradiction.
+In a disconnection $$E=U\cup V$$, the two open sets are each other's complements, so both are closed. Conversely, a nonempty proper clopen set $$U$$ and its complement form a disconnection.
+
+Let $$f:E\to F$$ be continuous, with $$E$$ connected. If $$f(E)$$ had a disconnection into nonempty relatively open sets $$U,V$$, their inverse images would be open in $$E$$. For example, write $$U=f(E)\cap W$$ with $$W$$ open in $$F$$, so $$f^{-1}(U)=f^{-1}(W)$$. The inverse images are both nonempty because each set meets the image. They are disjoint and cover $$E$$, giving a contradiction.
 
 </details>
 
@@ -796,9 +812,11 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Taking $$U_i=E_i$$ for all $$i$$ gives the whole product. The intersection of two basic products is the product of the coordinatewise intersections. Those intersections are open, and the coordinates that can be restricted belong to the union of two finite sets. Thus the intersection is basic, and the basis theorem applies.
-2. For open $$U\subseteq E_i$$, the set $$p_i^{-1}(U)$$ restricts only coordinate $$i$$ and is basic. Thus the projections are continuous. In any topology making the projections continuous, all these single-coordinate inverse images must be open. Every basic product is a finite intersection of such sets. All basic products, and hence their unions, must therefore be open in that topology.
-3. If $$f$$ is continuous, each $$p_i\circ f$$ is continuous by composition. Conversely, suppose all the coordinate maps are continuous. For a basic set $$\prod_{i\in I}U_i$$, let $$J\subseteq I$$ be the finite set of restricted coordinates. Its inverse image under $$f$$ is $$\bigcap_{i\in J}(p_i\circ f)^{-1}(U_i)$$, which is open. Any open set is a union of basic sets, and inverse images commute with unions. Thus $$f$$ is continuous.
+Taking $$U_i=E_i$$ for all $$i$$ gives the whole product. The intersection of two basic products is the product of the coordinatewise intersections. Those intersections are open, and the coordinates that can be restricted belong to the union of two finite sets. Thus the intersection is basic, and the basis theorem applies.
+
+For open $$U\subseteq E_i$$, the set $$p_i^{-1}(U)$$ restricts only coordinate $$i$$ and is basic. Thus the projections are continuous. In any topology making the projections continuous, all these single-coordinate inverse images must be open. Every basic product is a finite intersection of such sets. All basic products, and hence their unions, must therefore be open in that topology.
+
+If $$f$$ is continuous, each $$p_i\circ f$$ is continuous by composition. Conversely, suppose all the coordinate maps are continuous. For a basic set $$\prod_{i\in I}U_i$$, let $$J\subseteq I$$ be the finite set of restricted coordinates. Its inverse image under $$f$$ is $$\bigcap_{i\in J}(p_i\circ f)^{-1}(U_i)$$, which is open. Any open set is a union of basic sets, and inverse images commute with unions. Thus $$f$$ is continuous.
 
 </details>
 
@@ -866,10 +884,13 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. A compact subset is closed because the Euclidean space is Hausdorff. The open balls $$B(0,m)$$ for $$m\in\mathbb N$$ cover $$\mathbb R^n$$, so a finite subfamily covers $$K$$. These balls are nested. The largest one in a nonempty finite subcover contains $$K$$ and shows that $$K$$ is bounded. The empty set is bounded as well.
-2. Suppose $$K$$ is closed and bounded. First, $$\mathbb R^n$$ is complete. If $$(x_k)$$ is a Euclidean Cauchy sequence, $$\lvert (x_k)_i-(x_\ell)_i\rvert\le\lVert x_k-x_\ell\rVert_2$$ shows that each coordinate is real Cauchy. Let $$x_i$$ be its real limit. For a given $$\varepsilon>0$$, choose an index after which all $$n$$ coordinate errors are less than $$\varepsilon/\sqrt n$$, taking the maximum of the finitely many thresholds. Then $$\lVert x_k-x\rVert_2<\varepsilon$$. Thus $$x_k\to x$$ in $$\mathbb R^n$$. A Cauchy sequence in the closed set $$K$$ therefore converges to a point of $$K$$, giving completeness in the restricted metric.
-3. Boundedness places $$K$$ inside a box $$[-M,M]^n$$ for some $$M>0$$. For $$r>0$$, subdivide each side of the box into finitely many intervals of length less than $$r/\sqrt n$$. The resulting finitely many subboxes have Euclidean diameter less than $$r$$. A ball of radius $$r$$ around a point in each subbox covers that subbox, so these balls give a finite cover of $$K$$. Thus $$K$$ is totally bounded.
-4. The metric compactness theorem identifies complete, totally bounded subsets with compact subsets. Apply it to $$K$$. The case $$K=\varnothing$$ follows from the empty subcover. [Metric Space · Boundedness and compactness]({{ '/writing/metric-space/#boundedness-and-compactness' | relative_url }})
+A compact subset is closed because the Euclidean space is Hausdorff. The open balls $$B(0,m)$$ for $$m\in\mathbb N$$ cover $$\mathbb R^n$$, so a finite subfamily covers $$K$$. These balls are nested. The largest one in a nonempty finite subcover contains $$K$$ and shows that $$K$$ is bounded. The empty set is bounded as well.
+
+Suppose $$K$$ is closed and bounded. First, $$\mathbb R^n$$ is complete. If $$(x_k)$$ is a Euclidean Cauchy sequence, $$\lvert (x_k)_i-(x_\ell)_i\rvert\le\lVert x_k-x_\ell\rVert_2$$ shows that each coordinate is real Cauchy. Let $$x_i$$ be its real limit. For a given $$\varepsilon>0$$, choose an index after which all $$n$$ coordinate errors are less than $$\varepsilon/\sqrt n$$, taking the maximum of the finitely many thresholds. Then $$\lVert x_k-x\rVert_2<\varepsilon$$. Thus $$x_k\to x$$ in $$\mathbb R^n$$. A Cauchy sequence in the closed set $$K$$ therefore converges to a point of $$K$$, giving completeness in the restricted metric.
+
+Boundedness places $$K$$ inside a box $$[-M,M]^n$$ for some $$M>0$$. For $$r>0$$, subdivide each side of the box into finitely many intervals of length less than $$r/\sqrt n$$. The resulting finitely many subboxes have Euclidean diameter less than $$r$$. A ball of radius $$r$$ around a point in each subbox covers that subbox, so these balls give a finite cover of $$K$$. Thus $$K$$ is totally bounded.
+
+The metric compactness theorem identifies complete, totally bounded subsets with compact subsets. Apply it to $$K$$. The case $$K=\varnothing$$ follows from the empty subcover. [Metric Space · Boundedness and compactness]({{ '/writing/metric-space/#boundedness-and-compactness' | relative_url }})
 
 </details>
 
@@ -884,10 +905,13 @@ With its usual topology, $$\mathbb R^n$$ is Hausdorff, locally compact, connecte
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The Euclidean metric induces the topology, so the Hausdorff result for metric spaces applies.
-2. Each point lies inside a closed, bounded box with nonempty interior, which is a compact neighborhood by Heine–Borel. Given an open neighborhood, choose a small Euclidean ball inside it and then take a smaller closed box about its center.
-3. For any two points $$a,b\in\mathbb R^n$$, the map $$t\mapsto(1-t)a+tb$$ is continuous on $$[0,1]$$ since the distance between its values at $$s,t$$ is $$\lvert s-t\rvert\lVert b-a\rVert_2$$. Its image is connected by the interval example and the continuous-image result. If $$\mathbb R^n$$ were disconnected, choose $$a,b$$ on opposite sides. Intersecting the two open sets of the disconnection with the image would disconnect that image, a contradiction.
-4. Open boxes with rational endpoints form a countable basis. The list is countable because each box is determined by $$2n$$ rational numbers. Given a point in an open set, first choose a basic open box containing the point and contained in the set. In each coordinate choose a rational on either side of the coordinate of the point and inside the corresponding interval. The new box has rational endpoints, contains the point, and stays inside the original open set.
+The Euclidean metric induces the topology, so the Hausdorff result for metric spaces applies.
+
+Each point lies inside a closed, bounded box with nonempty interior, which is a compact neighborhood by Heine–Borel. Given an open neighborhood, choose a small Euclidean ball inside it and then take a smaller closed box about its center.
+
+For any two points $$a,b\in\mathbb R^n$$, the map $$t\mapsto(1-t)a+tb$$ is continuous on $$[0,1]$$ since the distance between its values at $$s,t$$ is $$\lvert s-t\rvert\lVert b-a\rVert_2$$. Its image is connected by the interval example and the continuous-image result. If $$\mathbb R^n$$ were disconnected, choose $$a,b$$ on opposite sides. Intersecting the two open sets of the disconnection with the image would disconnect that image, a contradiction.
+
+Open boxes with rational endpoints form a countable basis. The list is countable because each box is determined by $$2n$$ rational numbers. Given a point in an open set, first choose a basic open box containing the point and contained in the set. In each coordinate choose a rational on either side of the coordinate of the point and inside the corresponding interval. The new box has rational endpoints, contains the point, and stays inside the original open set.
 
 </details>
 
@@ -935,8 +959,9 @@ where the right-hand side is generated by rectangles $$A\times B$$ with $$A\in\m
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The coordinate projections are continuous, hence Borel measurable. Each Borel rectangle is the intersection $$p_1^{-1}(A)\cap p_2^{-1}(B)$$, so it is Borel in the product. This gives $$\mathcal B(E)\otimes\mathcal B(F)\subseteq\mathcal B(E\times F)$$.
-2. Take countable bases in each factor. The rectangles formed from these bases are countable and form a basis of the product. Consequently, each open subset of the product is a union of at most countably many basic rectangles. Each such rectangle is in $$\mathcal B(E)\otimes\mathcal B(F)$$, which is closed under countable unions. Thus the product sigma-algebra contains every product-open set and therefore contains $$\mathcal B(E\times F)$$.
+The coordinate projections are continuous, hence Borel measurable. Each Borel rectangle is the intersection $$p_1^{-1}(A)\cap p_2^{-1}(B)$$, so it is Borel in the product. This gives $$\mathcal B(E)\otimes\mathcal B(F)\subseteq\mathcal B(E\times F)$$.
+
+Take countable bases in each factor. The rectangles formed from these bases are countable and form a basis of the product. Consequently, each open subset of the product is a union of at most countably many basic rectangles. Each such rectangle is in $$\mathcal B(E)\otimes\mathcal B(F)$$, which is closed under countable unions. Thus the product sigma-algebra contains every product-open set and therefore contains $$\mathcal B(E\times F)$$.
 
 </details> -->
 

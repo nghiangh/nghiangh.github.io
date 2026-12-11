@@ -43,7 +43,7 @@ $$
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof <span>(click to expand)</span></summary>
+<summary>Proof</summary>
 
 Expanding the objective gives
 
@@ -102,11 +102,11 @@ If $$X$$ is fixed and has full column rank, and $$\mathbb{E}[\varepsilon]=0$$, t
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof <span>(click to expand)</span></summary>
+<summary>Proof</summary>
 
-**Linearity.** This is obvious.
+The OLS estimator is linear in $$y$$ because $$\hat{\beta}=(X^T X)^{-1}X^T y$$ with $$X$$ fixed.
 
-**Unbiasedness.**
+To compute the expectation of the estimator, substitute the linear model.
 
 $$
 \begin{aligned}
@@ -135,7 +135,7 @@ Under the assumptions above and $$\operatorname{Cov}(\varepsilon)=\sigma^2 I_n$$
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof <span>(click to expand)</span></summary>
+<summary>Proof</summary>
 
 To show that OLS estimator is the best linear unbiased estimator for the linear regression model, let $$\tilde{\beta} = ((X^T X)^{-1} X^T + D)y$$ is another linear estimation where $$D \in \mathbb{R}^{K \times n}$$ is a non-zero matrix, we will show that such estimator can not have smaller variance than those of $$\beta$$.
 

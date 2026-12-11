@@ -48,17 +48,21 @@ Let $$\mathcal A$$ be an algebra on $$E$$. Let $$A,B\in\mathcal A$$ and let $$A_
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. **Empty set and whole space.** Since $$\mathcal A$$ is nonempty, choose $$A\in\mathcal A$$. The complement and binary union axioms give $$A^c\in\mathcal A$$ and $$A\cup A^c=E\in\mathcal A$$. Taking the complement of $$E$$ gives $$\varnothing\in\mathcal A$$. These are also the values of the empty intersection and empty union, respectively.
-2. **Complement.** The complement axiom gives $$E\setminus A=A^c\in\mathcal A$$.
-3. **Finite union.** Set $$U_k=\bigcup_{i=1}^{k}A_i$$. We have $$U_1=A_1\in\mathcal A$$. If $$U_k\in\mathcal A$$ for some $$k<n$$, the binary union axiom gives $$U_{k+1}=U_k\cup A_{k+1}\in\mathcal A$$. Induction gives $$U_n\in\mathcal A$$.
-4. **Finite intersection.** Each $$A_i^c$$ belongs to $$\mathcal A$$, and part 3 gives $$\bigcup_{i=1}^{n}A_i^c\in\mathcal A$$. Taking the complement and applying De Morgan's law yields
+Since $$\mathcal A$$ is nonempty, choose $$A\in\mathcal A$$. The complement and binary union axioms give $$A^c\in\mathcal A$$ and $$A\cup A^c=E\in\mathcal A$$. Taking the complement of $$E$$ gives $$\varnothing\in\mathcal A$$. These are also the values of the empty intersection and empty union, respectively.
 
-   $$
-   \bigcap_{i=1}^{n}A_i=\left(\bigcup_{i=1}^{n}A_i^c\right)^c\in\mathcal A.
-   $$
+The complement axiom gives $$E\setminus A=A^c\in\mathcal A$$.
 
-5. **Set difference.** The set $$B^c$$ belongs to $$\mathcal A$$, and part 4 gives $$A\setminus B=A\cap B^c\in\mathcal A$$.
-6. **Symmetric difference.** Part 5 gives both $$A\setminus B\in\mathcal A$$ and $$B\setminus A\in\mathcal A$$. Their union is $$A\triangle B$$, which belongs to $$\mathcal A$$ by the binary union axiom.
+Set $$U_k=\bigcup_{i=1}^{k}A_i$$. We have $$U_1=A_1\in\mathcal A$$. If $$U_k\in\mathcal A$$ for some $$k<n$$, the binary union axiom gives $$U_{k+1}=U_k\cup A_{k+1}\in\mathcal A$$. Induction gives $$U_n\in\mathcal A$$.
+
+Each $$A_i^c$$ belongs to $$\mathcal A$$, and closure under finite unions gives $$\bigcup_{i=1}^{n}A_i^c\in\mathcal A$$. Taking the complement and applying De Morgan's law yields
+
+$$
+\bigcap_{i=1}^{n}A_i=\left(\bigcup_{i=1}^{n}A_i^c\right)^c\in\mathcal A.
+$$
+
+The set $$B^c$$ belongs to $$\mathcal A$$, and closure under finite intersections gives $$A\setminus B=A\cap B^c\in\mathcal A$$.
+
+Closure under set differences gives both $$A\setminus B\in\mathcal A$$ and $$B\setminus A\in\mathcal A$$. Their union is $$A\triangle B$$, which belongs to $$\mathcal A$$ by the binary union axiom.
 
 </details>
 
@@ -93,15 +97,16 @@ A $$\sigma$$-algebra is an algebra and is closed under countable intersections. 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The empty set belongs to $$\mathcal F$$ as $$E^c$$. A finite union is a countable union padded with empty sets, so $$\mathcal F$$ is an algebra.
-2. For a countable family, each $$A_n^c$$ belongs to $$\mathcal F$$. Taking their countable union and then its complement gives
+The empty set belongs to $$\mathcal F$$ as $$E^c$$. A finite union is a countable union padded with empty sets, so $$\mathcal F$$ is an algebra.
 
-   $$
-   \bigcap_{n=1}^{\infty}A_n
-   =\left(\bigcup_{n=1}^{\infty}A_n^c\right)^c\in\mathcal F.
-   $$
+For a countable family, each $$A_n^c$$ belongs to $$\mathcal F$$. Taking their countable union and then its complement gives
 
-3. Set $$D_1=A_1$$ and $$D_n=A_n\setminus\bigcup_{k<n}A_k$$ for $$n\ge2$$. Each $$D_n$$ is measurable by the algebra rules. For $$m<n$$, $$D_m\subseteq A_m$$ while $$D_n$$ avoids $$A_m$$, so they are disjoint. Every point in the original union belongs to $$D_n$$ at the first index $$n$$ for which it belongs to $$A_n$$. The reverse inclusion follows from $$D_n\subseteq A_n$$.
+$$
+\bigcap_{n=1}^{\infty}A_n
+=\left(\bigcup_{n=1}^{\infty}A_n^c\right)^c\in\mathcal F.
+$$
+
+Set $$D_1=A_1$$ and $$D_n=A_n\setminus\bigcup_{k<n}A_k$$ for $$n\ge2$$. Each $$D_n$$ is measurable by the algebra rules. For $$m<n$$, $$D_m\subseteq A_m$$ while $$D_n$$ avoids $$A_m$$, so they are disjoint. Every point in the original union belongs to $$D_n$$ at the first index $$n$$ for which it belongs to $$A_n$$. The reverse inclusion follows from $$D_n\subseteq A_n$$.
 
 </details>
 
@@ -169,9 +174,11 @@ In particular, a partition with $$n$$ nonempty cells generates exactly $$2^n$$ m
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The family on the right contains $$E$$ using all cells. The complement of a union of selected cells is the union of the remaining cells, since the cells are disjoint and cover $$E$$.
-2. A countable union of members of this family is still a union of cells. Thus the family is a $$\sigma$$-algebra containing every cell, and the generated $$\sigma$$-algebra is contained in it.
-3. Conversely, any subcollection of the partition is countable, so its union belongs to the generated $$\sigma$$-algebra. Distinct selections of cells give distinct unions because each cell is nonempty and disjoint from the other cells. A finite partition with $$n$$ cells has $$2^n$$ selections.
+The family on the right contains $$E$$ using all cells. The complement of a union of selected cells is the union of the remaining cells, since the cells are disjoint and cover $$E$$.
+
+A countable union of members of this family is still a union of cells. Thus the family is a $$\sigma$$-algebra containing every cell, and the generated $$\sigma$$-algebra is contained in it.
+
+Conversely, any subcollection of the partition is countable, so its union belongs to the generated $$\sigma$$-algebra. Distinct selections of cells give distinct unions because each cell is nonempty and disjoint from the other cells. A finite partition with $$n$$ cells has $$2^n$$ selections.
 
 </details>
 
@@ -290,9 +297,11 @@ For a topological space $$(E,\mathcal T)$$, its **Borel $$\sigma$$-algebra** is 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Open sets belong to the generating family, and closed sets are their complements. The countable intersection and union rules give the two stated classes.
-2. Each singleton in a Hausdorff space is closed. A countable subset is a countable union of such singletons. [Topological Space · Separation properties]({{ '/writing/topo-space/#separation-properties' | relative_url }})
-3. Since each basic set is open, $$\sigma(\mathcal U)\subseteq\mathcal B(E)$$. Conversely, each open set is a union of some basic sets. Because $$\mathcal U$$ is countable, this is a countable union, so every open set belongs to $$\sigma(\mathcal U)$$. Minimality gives the reverse inclusion.
+Open sets belong to the generating family, and closed sets are their complements. The countable intersection and union rules give the two stated classes.
+
+Each singleton in a Hausdorff space is closed. A countable subset is a countable union of such singletons. [Topological Space · Separation properties]({{ '/writing/topo-space/#separation-properties' | relative_url }})
+
+Since each basic set is open, $$\sigma(\mathcal U)\subseteq\mathcal B(E)$$. Conversely, each open set is a union of some basic sets. Because $$\mathcal U$$ is countable, this is a countable union, so every open set belongs to $$\sigma(\mathcal U)$$. Minimality gives the reverse inclusion.
 
 </details>
 
@@ -336,15 +345,17 @@ The families still generate $$\mathcal B(\mathbb R)$$ when their finite endpoint
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The open intervals with rational endpoints are a countable basis. Hence they generate $$\mathcal B(\mathbb R)$$ by the countable basis theorem. Allowing real endpoints adds only open sets, so the generated $$\sigma$$-algebra stays the same.
-2. Each half-open interval is Borel because $$(a,b]=(a,\infty)\cap(-\infty,b]$$. For rational $$a<b$$, reconstruct a basic open interval by
+The open intervals with rational endpoints are a countable basis. Hence they generate $$\mathcal B(\mathbb R)$$ by the countable basis theorem. Allowing real endpoints adds only open sets, so the generated $$\sigma$$-algebra stays the same.
 
-   $$
-   (a,b)=\bigcup_{\substack{n\ge1\\b-1/n>a}}(a,b-1/n].
-   $$
+Each half-open interval is Borel because $$(a,b]=(a,\infty)\cap(-\infty,b]$$. For rational $$a<b$$, reconstruct a basic open interval by
 
-   Every interval on the right has rational endpoints. Therefore even the rational half-open intervals generate all Borel sets.
-3. Each left ray $$(-\infty,b]$$ is closed. For rational $$a<b$$, $$(a,b]=(-\infty,b]\setminus(-\infty,a]$$. This puts all rational half-open intervals in the $$\sigma$$-algebra generated by the rational left rays and proves the claim.
+$$
+(a,b)=\bigcup_{\substack{n\ge1\\b-1/n>a}}(a,b-1/n].
+$$
+
+Every interval on the right has rational endpoints. Therefore even the rational half-open intervals generate all Borel sets.
+
+Each left ray $$(-\infty,b]$$ is closed. For rational $$a<b$$, $$(a,b]=(-\infty,b]\setminus(-\infty,a]$$. This puts all rational half-open intervals in the $$\sigma$$-algebra generated by the rational left rays and proves the claim.
 
 </details>
 
@@ -449,9 +460,11 @@ The rational closed left rays form a generating family for $$\mathcal B(\mathbb 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. A continuous map pulls back each open set to an open set, so its inverse image is Borel in the domain. The open sets generate the codomain Borel $$\sigma$$-algebra, and the generator test applies.
-2. For measurable $$f:E\to S$$ and $$g:S\to T$$, the inverse image of a measurable $$B\subseteq T$$ under $$g$$ is measurable in $$S$$. Its inverse image under $$f$$ is measurable in $$E$$ and equals $$(g\circ f)^{-1}(B)$$.
-3. The inverse images required when the codomain family is smaller were already measurable for the larger codomain family. Enlarging the domain $$\sigma$$-algebra retains every previously measurable inverse image.
+A continuous map pulls back each open set to an open set, so its inverse image is Borel in the domain. The open sets generate the codomain Borel $$\sigma$$-algebra, and the generator test applies.
+
+For measurable $$f:E\to S$$ and $$g:S\to T$$, the inverse image of a measurable $$B\subseteq T$$ under $$g$$ is measurable in $$S$$. Its inverse image under $$f$$ is measurable in $$E$$ and equals $$(g\circ f)^{-1}(B)$$.
+
+The inverse images required when the codomain family is smaller were already measurable for the larger codomain family. Enlarging the domain $$\sigma$$-algebra retains every previously measurable inverse image.
 
 </details>
 
@@ -527,9 +540,11 @@ A map $$h=(h_1,h_2)$$ from a measurable space into $$E\times S$$ is measurable f
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The projection inverse images $$p_1^{-1}(A)=A\times S$$ and $$p_2^{-1}(B)=E\times B$$ are measurable rectangles for $$A\in\mathcal F$$ and $$B\in\mathcal G$$. Thus the projections are measurable, so $$\sigma(p_1,p_2)\subseteq\mathcal F\otimes\mathcal G$$.
-2. Every generating rectangle is $$A\times B=p_1^{-1}(A)\cap p_2^{-1}(B)$$. These intersections belong to $$\sigma(p_1,p_2)$$, which proves the reverse inclusion.
-3. If $$h$$ is measurable, so are $$h_1=p_1\circ h$$ and $$h_2=p_2\circ h$$. Conversely, if both coordinates are measurable, then $$h^{-1}(A\times B)=h_1^{-1}(A)\cap h_2^{-1}(B)$$ is measurable for every generating rectangle. The generator test gives measurability of $$h$$.
+The projection inverse images $$p_1^{-1}(A)=A\times S$$ and $$p_2^{-1}(B)=E\times B$$ are measurable rectangles for $$A\in\mathcal F$$ and $$B\in\mathcal G$$. Thus the projections are measurable, so $$\sigma(p_1,p_2)\subseteq\mathcal F\otimes\mathcal G$$.
+
+Every generating rectangle is $$A\times B=p_1^{-1}(A)\cap p_2^{-1}(B)$$. These intersections belong to $$\sigma(p_1,p_2)$$, which proves the reverse inclusion.
+
+If $$h$$ is measurable, so are $$h_1=p_1\circ h$$ and $$h_2=p_2\circ h$$. Conversely, if both coordinates are measurable, then $$h^{-1}(A\times B)=h_1^{-1}(A)\cap h_2^{-1}(B)$$ is measurable for every generating rectangle. The generator test gives measurability of $$h$$.
 
 </details>
 
@@ -615,16 +630,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. If a countable measurable family separates points, then
+If a countable measurable family separates points, then
 
-   $$
-   \Delta_S=\bigcap_n\bigl[(B_n\times B_n)\cup(B_n^c\times B_n^c)\bigr].
-   $$
+$$
+\Delta_S=\bigcap_n\bigl[(B_n\times B_n)\cup(B_n^c\times B_n^c)\bigr].
+$$
 
-   Each diagonal pair has matching membership in all the sets $$B_n$$, and every pair of distinct points disagrees on at least one membership test. Thus the equality holds and the diagonal is measurable.
+Each diagonal pair has matching membership in all the sets $$B_n$$, and every pair of distinct points disagrees on at least one membership test. Thus the equality holds and the diagonal is measurable.
 
-   Conversely, suppose $$\Delta_S\in\mathcal G\otimes\mathcal G$$. By countable dependence on generators, the diagonal belongs to the $$\sigma$$-algebra generated by a countable family of measurable rectangles $$A_n\times B_n$$. If distinct $$x,y$$ had the same membership in every $$B_n$$, then $$(x,x)$$ and $$(x,y)$$ would have the same membership in every rectangle $$A_n\times B_n$$. The family of subsets of $$S\times S$$ on which these two pairs have matching membership is a $$\sigma$$-algebra. It is closed under complement and countable union because those operations preserve agreement. Hence the two pairs would have matching membership in the diagonal itself. That is impossible since only $$(x,x)$$ belongs to the diagonal. Thus the countable family of second-coordinate sets separates points.
-2. The section of $$\Delta_S$$ at $$x$$ is $$\{x\}$$, so it is measurable. For the graph, use $$H:E\times S\to S\times S$$ defined by $$H(x,y)=(f(x),y)$$. Its first coordinate is a composition of the first projection with $$f$$, and its second coordinate is a projection. Both are measurable, so $$H$$ is measurable. Its inverse image of $$\Delta_S$$ is exactly $$\{(x,f(x)):x\in E\}$$, proving graph measurability.
+Conversely, suppose $$\Delta_S\in\mathcal G\otimes\mathcal G$$. By countable dependence on generators, the diagonal belongs to the $$\sigma$$-algebra generated by a countable family of measurable rectangles $$A_n\times B_n$$. If distinct $$x,y$$ had the same membership in every $$B_n$$, then $$(x,x)$$ and $$(x,y)$$ would have the same membership in every rectangle $$A_n\times B_n$$. The family of subsets of $$S\times S$$ on which these two pairs have matching membership is a $$\sigma$$-algebra. It is closed under complement and countable union because those operations preserve agreement. Hence the two pairs would have matching membership in the diagonal itself. That is impossible since only $$(x,x)$$ belongs to the diagonal. Thus the countable family of second-coordinate sets separates points.
+
+The section of $$\Delta_S$$ at $$x$$ is $$\{x\}$$, so it is measurable. For the graph, use $$H:E\times S\to S\times S$$ defined by $$H(x,y)=(f(x),y)$$. Its first coordinate is a composition of the first projection with $$f$$, and its second coordinate is a projection. Both are measurable, so $$H$$ is measurable. Its inverse image of $$\Delta_S$$ is exactly $$\{(x,f(x)):x\in E\}$$, proving graph measurability.
 
 </details>
 
@@ -669,9 +685,11 @@ Equality holds if both factors are second countable. In particular, it holds for
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. The coordinate projections are continuous in the product topology, hence Borel measurable. Each Borel rectangle is the intersection of two projection inverse images, so it is Borel in the product. The generated product $$\sigma$$-algebra is therefore contained in $$\mathcal B(E\times S)$$.
-2. If the two spaces have countable bases, rectangles made from their basic sets form a countable basis for the product topology. Every product-open set is a union of a subfamily of this countable basis and hence is in $$\mathcal B(E)\otimes\mathcal B(S)$$. Taking the generated $$\sigma$$-algebra gives the reverse inclusion.
-3. In a separable metric space, choose a countable dense set $$D$$. Balls with centers in $$D$$ and positive rational radii form a countable basis. Indeed, for $$x\in B(x,r)$$ choose $$a\in D$$ with $$d(a,x)<r/3$$, and then a rational $$s$$ with $$d(a,x)<s<r-d(a,x)$$. We have $$x\in B(a,s)\subseteq B(x,r)$$ by the triangle inequality. This proves the basis property for every neighborhood. Finally, Euclidean topology agrees with the finite product topology from the real line, and finite products of countable bases are countable, giving the stated equality on $$\mathbb R^n$$. [Topological Space · Product topologies]({{ '/writing/topo-space/#product-topologies' | relative_url }})
+The coordinate projections are continuous in the product topology, hence Borel measurable. Each Borel rectangle is the intersection of two projection inverse images, so it is Borel in the product. The generated product $$\sigma$$-algebra is therefore contained in $$\mathcal B(E\times S)$$.
+
+If the two spaces have countable bases, rectangles made from their basic sets form a countable basis for the product topology. Every product-open set is a union of a subfamily of this countable basis and hence is in $$\mathcal B(E)\otimes\mathcal B(S)$$. Taking the generated $$\sigma$$-algebra gives the reverse inclusion.
+
+In a separable metric space, choose a countable dense set $$D$$. Balls with centers in $$D$$ and positive rational radii form a countable basis. Indeed, for $$x\in B(x,r)$$ choose $$a\in D$$ with $$d(a,x)<r/3$$, and then a rational $$s$$ with $$d(a,x)<s<r-d(a,x)$$. We have $$x\in B(a,s)\subseteq B(x,r)$$ by the triangle inequality. This proves the basis property for every neighborhood. Finally, Euclidean topology agrees with the finite product topology from the real line, and finite products of countable bases are countable, giving the stated equality on $$\mathbb R^n$$. [Topological Space · Product topologies]({{ '/writing/topo-space/#product-topologies' | relative_url }})
 
 </details>
 
