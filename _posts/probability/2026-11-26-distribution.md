@@ -9,7 +9,7 @@ authors: [nghia-hieu-nguyen]
 ---
 
 
-This post reviews the concepts of distribution from [Random Variable]({{ '/writing/random-variable/' | relative_url }}) and extends to the characteristics of more flexible forms, such as join distribution and mix distribution. Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space, $$\lambda$$ is Lebesgue measure on $$\mathbb R$$, and $$\lambda_d$$ is Lebesgue measure on $$\mathbb R^d$$.
+This post reviews the concepts of distribution from [Random Variable]({{ '/writing/probability/random-variable/' | relative_url }}) and extends to the characteristics of more flexible forms, such as join distribution and mix distribution. Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space, $$\lambda$$ is Lebesgue measure on $$\mathbb R$$, and $$\lambda_d$$ is Lebesgue measure on $$\mathbb R^d$$.
 
 ## Distribution and cumulative distribution function
 
@@ -371,7 +371,7 @@ Independence says that probabilities on measurable rectangles factor. By uniquen
 
 </details>
 
-The marginal laws can remain the same while the joint law changes. Taking $$X=Y=U$$ gives $$\mathbb P(X=Y)=1$$. Taking independent uniforms gives the same two marginal laws and $$\mathbb P(X=Y)=0$$, since their joint law has density one on the unit square. See [Independence]({{ '/writing/independence/' | relative_url }}) for the general formulation and [Conditional Expectation]({{ '/writing/conditional-expectation/#conditional-distributions' | relative_url }}) for conditional distributions.
+The marginal laws can remain the same while the joint law changes. Taking $$X=Y=U$$ gives $$\mathbb P(X=Y)=1$$. Taking independent uniforms gives the same two marginal laws and $$\mathbb P(X=Y)=0$$, since their joint law has density one on the unit square. See [Independence]({{ '/writing/probability/independence/' | relative_url }}) for the general formulation and [Conditional Expectation]({{ '/writing/probability/conditional-expectation/#conditional-distributions' | relative_url }}) for conditional distributions.
 
 For a vector $$(X_1,\ldots,X_d)$$, the same definitions use lower rectangles in $$\mathbb R^d$$. Marginalization sums or integrates out the omitted coordinates. Mutual independence gives the product of all coordinate laws.
 

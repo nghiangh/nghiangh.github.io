@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-A sequence of [random variables]({{ '/writing/random-variable/' | relative_url }}) can converge in several senses. Almost-sure convergence follows the sequence along individual outcomes. Convergence in probability tracks the chance of an error at index $$n$$. Convergence in mean measures the size of that error, and convergence in distribution compares the laws of the variables. The distinction determines which limit arguments are valid.
+A sequence of [random variables]({{ '/writing/probability/random-variable/' | relative_url }}) can converge in several senses. Almost-sure convergence follows the sequence along individual outcomes. Convergence in probability tracks the chance of an error at index $$n$$. Convergence in mean measures the size of that error, and convergence in distribution compares the laws of the variables. The distinction determines which limit arguments are valid.
 
 Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space and $$X_1,X_2,\ldots,X$$ are real-valued random variables on it unless the discussion concerns only their laws. Write $$\mathbb E[Y]=\int_\Omega Y\,d\mathbb P$$ whenever the expectation is defined. Convergence in distribution also makes sense when the variables live on different probability spaces.
 
@@ -32,7 +32,7 @@ Equivalently, $$\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1$$.
 
 </div>
 
-This is [pointwise convergence]({{ '/writing/normed-space/#pointwise-and-uniform-convergence' | relative_url }}) on a single set of probability one. In particular, $$G$$ works for all tolerances, while the index $$N$$ may depend on both $$\omega$$ and $$\varepsilon$$.
+This is [pointwise convergence]({{ '/writing/probability/normed-space/#pointwise-and-uniform-convergence' | relative_url }}) on a single set of probability one. In particular, $$G$$ works for all tolerances, while the index $$N$$ may depend on both $$\omega$$ and $$\varepsilon$$.
 
 <div class="math-statement" markdown="block">
 
@@ -214,7 +214,7 @@ The case $$p=1$$ is **convergence in mean** or **in mean absolute error**. The c
 
 </div>
 
-Explicitly, for each $$\eta>0$$ there is an $$N$$ such that $$\mathbb E[D_n^p]<\eta^p$$ for all $$n\ge N$$. This is convergence in the [Lebesgue norm]({{ '/writing/normed-space/#function-space' | relative_url }}), with random variables that agree almost surely representing the same element. The reverse triangle inequality gives
+Explicitly, for each $$\eta>0$$ there is an $$N$$ such that $$\mathbb E[D_n^p]<\eta^p$$ for all $$n\ge N$$. This is convergence in the [Lebesgue norm]({{ '/writing/probability/normed-space/#function-space' | relative_url }}), with random variables that agree almost surely representing the same element. The reverse triangle inequality gives
 
 $$
 \bigl\lvert\lVert X_n\rVert_p-\lVert X\rVert_p\bigr\rvert\le\lVert X_n-X\rVert_p.
@@ -251,7 +251,7 @@ $$
 
 </details>
 
-A domination hypothesis gives a useful converse under extra conditions. If $$X_n\to X$$ almost surely and $$\lvert X_n\rvert\le G$$ almost surely for all $$n$$ with $$G\in L^p$$, then $$\lvert X\rvert\le G$$ almost surely and $$\lvert X_n-X\rvert^p\le 2^pG^p$$. Apply the [dominated convergence theorem]({{ '/writing/lebesgue-integral/' | relative_url }}) to obtain $$X_n\xrightarrow{L^p}X$$. Under convergence in probability, first extract an almost-surely convergent subsequence to see that $$\lvert X\rvert\le G$$ almost surely. If the $$L^p$$ errors failed to tend to zero, there would be a subsequence with errors bounded below by a positive constant. The subsequence criterion gives a further almost-surely convergent subsequence, and dominated convergence makes its $$L^p$$ errors tend to zero.
+A domination hypothesis gives a useful converse under extra conditions. If $$X_n\to X$$ almost surely and $$\lvert X_n\rvert\le G$$ almost surely for all $$n$$ with $$G\in L^p$$, then $$\lvert X\rvert\le G$$ almost surely and $$\lvert X_n-X\rvert^p\le 2^pG^p$$. Apply the [dominated convergence theorem]({{ '/writing/probability/lebesgue-integral/' | relative_url }}) to obtain $$X_n\xrightarrow{L^p}X$$. Under convergence in probability, first extract an almost-surely convergent subsequence to see that $$\lvert X\rvert\le G$$ almost surely. If the $$L^p$$ errors failed to tend to zero, there would be a subsequence with errors bounded below by a positive constant. The subsequence criterion gives a further almost-surely convergent subsequence, and dominated convergence makes its $$L^p$$ errors tend to zero.
 
 ### Operations and second moments
 
@@ -338,7 +338,7 @@ The first term is uniformly small for all sufficiently large $$n$$, and the seco
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Convergence in distribution)</p>
 
-Let $$F_n(x)=\mathbb P(X_n\le x)$$ and $$F(x)=\mathbb P(X\le x)$$ denote the [CDFs]({{ '/writing/random-variable/#cumulative-distribution-function' | relative_url }}), using the probability measure of each variable. Write $$X_n\xrightarrow{d}X$$ if
+Let $$F_n(x)=\mathbb P(X_n\le x)$$ and $$F(x)=\mathbb P(X\le x)$$ denote the [CDFs]({{ '/writing/probability/random-variable/#cumulative-distribution-function' | relative_url }}), using the probability measure of each variable. Write $$X_n\xrightarrow{d}X$$ if
 
 $$
 F_n(x)\longrightarrow F(x)\qquad

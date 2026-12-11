@@ -4,7 +4,7 @@ lang: en
 url: https://nghiangh.github.io
 baseurl: ""
 timezone: Asia/Ho_Chi_Minh
-permalink: /writing/:title/
+permalink: /writing/:categories/:title/
 exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]
 defaults:
   - scope:
@@ -14,3 +14,28 @@ defaults:
       layout: post
       section: writing
       authors: [nghia-hieu-nguyen]
+  - scope:
+      path: "_posts/probability"
+      type: posts
+    values:
+      category: probability
+  - scope:
+      path: "_posts/statistics"
+      type: posts
+    values:
+      category: statistics
+  - scope:
+      path: "_posts/machine-learning"
+      type: posts
+    values:
+      category: machine-learning
+  - scope:
+      path: "_posts/linguistics"
+      type: posts
+    values:
+      category: linguistics
+  - scope:
+      path: "_posts/computational-linguistics"
+      type: posts
+    values:
+      category: computational-linguistics

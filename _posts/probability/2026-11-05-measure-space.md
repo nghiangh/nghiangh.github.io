@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-In [Measurable Space]({{ '/writing/measurable-space/' | relative_url }}), a pair $$(E,\mathcal F)$$ specifies the sets we can treat as events. A **measure** adds a numerical size to each of those sets. Depending on the model, the size may describe a count, a length, or a probability. The defining requirement is that sizes add when a set is split into countably many disjoint pieces.
+In [Measurable Space]({{ '/writing/probability/measurable-space/' | relative_url }}), a pair $$(E,\mathcal F)$$ specifies the sets we can treat as events. A **measure** adds a numerical size to each of those sets. Depending on the model, the size may describe a count, a length, or a probability. The defining requirement is that sizes add when a set is split into countably many disjoint pieces.
 
 Throughout, $$\mathbb N=\{1,2,\ldots\}$$. Complements are taken in the ambient space $$E$$, and $$[0,\infty]$$ includes $$+\infty$$. A series of nonnegative terms is the supremum of its finite partial sums and may equal $$+\infty$$.
 
@@ -454,7 +454,7 @@ Suppose $$E$$ is Hausdorff, locally compact, and second countable. If a Borel me
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Let $$\mathcal U$$ be a countable basis. Each point has a compact neighborhood, so it lies in some basic open set contained in a compact set. For each basic set of this type, choose one compact set containing it. This gives countably many compact sets covering $$E$$. They are closed because $$E$$ is Hausdorff, so they are Borel. They each have finite measure by hypothesis, giving the required countable cover. [Topological Space · Compactness and local compactness]({{ '/writing/topo-space/#compactness-and-local-compactness' | relative_url }})
+Let $$\mathcal U$$ be a countable basis. Each point has a compact neighborhood, so it lies in some basic open set contained in a compact set. For each basic set of this type, choose one compact set containing it. This gives countably many compact sets covering $$E$$. They are closed because $$E$$ is Hausdorff, so they are Borel. They each have finite measure by hypothesis, giving the required countable cover. [Topological Space · Compactness and local compactness]({{ '/writing/probability/topo-space/#compactness-and-local-compactness' | relative_url }})
 
 </details>
 
@@ -566,7 +566,7 @@ $$
 \mu(\{x\in E:f(x)\ne g(x)\})=0.
 $$
 
-The set on the left is measurable. The map $$x\mapsto(f(x),g(x))$$ is measurable by the coordinate test, and its inverse image of the diagonal is the equality set. The diagonal hypothesis holds for real-valued functions because the real diagonal is closed in $$\mathbb R^2$$ and the Euclidean Borel $$\sigma$$-algebra equals the product Borel $$\sigma$$-algebra. [Measurable Space · Product measurable spaces]({{ '/writing/measurable-space/#product-measurable-spaces' | relative_url }})
+The set on the left is measurable. The map $$x\mapsto(f(x),g(x))$$ is measurable by the coordinate test, and its inverse image of the diagonal is the equality set. The diagonal hypothesis holds for real-valued functions because the real diagonal is closed in $$\mathbb R^2$$ and the Euclidean Borel $$\sigma$$-algebra equals the product Borel $$\sigma$$-algebra. [Measurable Space · Product measurable spaces]({{ '/writing/probability/measurable-space/#product-measurable-spaces' | relative_url }})
 
 </div>
 

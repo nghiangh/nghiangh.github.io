@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-In [Metric Space]({{ '/writing/metric-space/' | relative_url }}), open balls tell us which sets are open. Once those sets are known, we can describe closures, limits, and continuity without the need of defining a metric. Therefore resulting definitions apply to metric spaces and to spaces whose open sets cannot be obtained from any metric.
+In [Metric Space]({{ '/writing/probability/metric-space/' | relative_url }}), open balls tell us which sets are open. Once those sets are known, we can describe closures, limits, and continuity without the need of defining a metric. Therefore resulting definitions apply to metric spaces and to spaces whose open sets cannot be obtained from any metric.
 
 Throughout, $$\mathbb N=\{1,2,\ldots\}$$, and $$\mathcal P(E)$$ is the family of all subsets of $$E$$. Complements are taken in the ambient space.
 
@@ -890,7 +890,7 @@ Suppose $$K$$ is closed and bounded. First, $$\mathbb R^n$$ is complete. If $$(x
 
 Boundedness places $$K$$ inside a box $$[-M,M]^n$$ for some $$M>0$$. For $$r>0$$, subdivide each side of the box into finitely many intervals of length less than $$r/\sqrt n$$. The resulting finitely many subboxes have Euclidean diameter less than $$r$$. A ball of radius $$r$$ around a point in each subbox covers that subbox, so these balls give a finite cover of $$K$$. Thus $$K$$ is totally bounded.
 
-The metric compactness theorem identifies complete, totally bounded subsets with compact subsets. Apply it to $$K$$. The case $$K=\varnothing$$ follows from the empty subcover. [Metric Space · Boundedness and compactness]({{ '/writing/metric-space/#boundedness-and-compactness' | relative_url }})
+The metric compactness theorem identifies complete, totally bounded subsets with compact subsets. Apply it to $$K$$. The case $$K=\varnothing$$ follows from the empty subcover. [Metric Space · Boundedness and compactness]({{ '/writing/probability/metric-space/#boundedness-and-compactness' | relative_url }})
 
 </details>
 

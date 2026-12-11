@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-In [Expectation]({{ '/writing/expectation/' | relative_url }}), the mean averages a random variable over the whole probability space. Conditional expectation averages it using the information available after an observation. If we roll two dice and learn the first score, the expected sum changes with that score. Before the first score is revealed, that conditional mean is itself a random variable.
+In [Expectation]({{ '/writing/probability/expectation/' | relative_url }}), the mean averages a random variable over the whole probability space. Conditional expectation averages it using the information available after an observation. If we roll two dice and learn the first score, the expected sum changes with that score. Before the first score is revealed, that conditional mean is itself a random variable.
 
 Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space, and $$Y$$ denotes an integrable real-valued random variable unless otherwise stated.
 
@@ -352,7 +352,7 @@ For a fixed countable disjoint family $$(A_j)$$, the conditional probabilities a
 
 ## Conditional expectation as a predictor
 
-When $$Y\in L^2$$, conditional expectation connects to the [space of square-integrable functions]({{ '/writing/normed-space/' | relative_url }}). We measure the error of a prediction $$U$$ by $$\mathbb E[(Y-U)^2]$$, and restrict attention to predictions that can be computed from $$\mathcal G$$.
+When $$Y\in L^2$$, conditional expectation connects to the [space of square-integrable functions]({{ '/writing/probability/normed-space/' | relative_url }}). We measure the error of a prediction $$U$$ by $$\mathbb E[(Y-U)^2]$$, and restrict attention to predictions that can be computed from $$\mathcal G$$.
 
 <div class="math-statement" markdown="block">
 

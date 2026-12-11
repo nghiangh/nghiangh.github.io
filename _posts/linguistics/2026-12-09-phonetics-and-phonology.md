@@ -367,7 +367,7 @@ Two letters can represent a single segment, as ⟨ph⟩ does in *pha*. Conversel
 
 The chart organizes pulmonic consonants by place and manner, with separate entries for non-pulmonic consonants. Its vowel chart uses height, backness, and rounding. Diacritics add details such as aspiration [ʰ], and suprasegmental symbols can mark features such as primary stress [ˈ] and length [ː]. Read a transcription as a sequence of symbols and modifiers. For example, [pʰ] pairs the base symbol [p] with an aspiration mark.
 
-The next article applies this method to the [Vietnamese syllable and its phoneme inventory]({{ '/writing/phonemics/' | relative_url }}). Regional comparisons are covered in [Vietnamese Dialect Phonology]({{ '/writing/vi-dialect-phonology/' | relative_url }}).
+The next article applies this method to the [Vietnamese syllable and its phoneme inventory]({{ '/writing/linguistics/phonemics/' | relative_url }}). Regional comparisons are covered in [Vietnamese Dialect Phonology]({{ '/writing/linguistics/vi-dialect-phonology/' | relative_url }}).
 
 ## References
 

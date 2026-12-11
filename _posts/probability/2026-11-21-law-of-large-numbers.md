@@ -10,7 +10,7 @@ authors: [nghia-hieu-nguyen]
 
 The law of large numbers describes how the average of repeated observations approaches the population mean. The weak law controls the probability of an error at sample size $$n$$. The strong law gives convergence along almost every infinite sample. Limits of events and the Borel–Cantelli lemmas provide a way to pass from probability bounds to statements about those infinite samples.
 
-Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space and $$\mathbf 1_A$$ denotes the indicator of $$A\in\mathcal F$$. For the different modes of convergence used below, see [Convergence of Random Variables]({{ '/writing/convergence-of-random-variables/' | relative_url }}).
+Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space and $$\mathbf 1_A$$ denotes the indicator of $$A\in\mathcal F$$. For the different modes of convergence used below, see [Convergence of Random Variables]({{ '/writing/probability/convergence-of-random-variables/' | relative_url }}).
 
 ## Limits of sequences of events
 
@@ -229,7 +229,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-In the case of finite second moment, since $$\mathbb E[M_n]=\mu$$, the mean-square error computed above is $$\operatorname{Var}(M_n)=\sigma^2/n$$. It tends to zero, giving $$M_n\xrightarrow{L^2}\mu$$. For each fixed $$\varepsilon>0$$, apply [Chebyshev's inequality]({{ '/writing/expectation/#chebyshevs-inequality' | relative_url }}) to $$M_n$$:
+In the case of finite second moment, since $$\mathbb E[M_n]=\mu$$, the mean-square error computed above is $$\operatorname{Var}(M_n)=\sigma^2/n$$. It tends to zero, giving $$M_n\xrightarrow{L^2}\mu$$. For each fixed $$\varepsilon>0$$, apply [Chebyshev's inequality]({{ '/writing/probability/expectation/#chebyshevs-inequality' | relative_url }}) to $$M_n$$:
 
 $$
 0\le\mathbb P(\lvert M_n-\mu\rvert>\varepsilon)

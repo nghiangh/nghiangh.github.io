@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-The [law of large numbers]({{ '/writing/law-of-large-numbers/' | relative_url }}) says that a sample mean approaches the population mean. The central limit theorem describes the fluctuations that remain when we magnify the difference by $$\sqrt n$$. These two laws draw the important concepts and fundamentals for statistics, which has lots of applications in machine learning and modern sciences.
+The [law of large numbers]({{ '/writing/probability/law-of-large-numbers/' | relative_url }}) says that a sample mean approaches the population mean. The central limit theorem describes the fluctuations that remain when we magnify the difference by $$\sqrt n$$. These two laws draw the important concepts and fundamentals for statistics, which has lots of applications in machine learning and modern sciences.
 
 ## Partial sums and the fluctuation scale
 
@@ -51,12 +51,12 @@ $$
 
 </div>
 
-The [CDF formulation of convergence in distribution]({{ '/writing/convergence-of-random-variables/#convergence-in-distribution' | relative_url }}) asks for convergence at each continuity point of the limiting CDF. Here that means every real $$z$$ because $$\Phi$$ is continuous. The input law may be discrete, absolutely continuous, or mixed. When $$\sigma^2=0$$, each $$X_j=\mu$$ almost surely and the centered sums are zero.
+The [CDF formulation of convergence in distribution]({{ '/writing/probability/convergence-of-random-variables/#convergence-in-distribution' | relative_url }}) asks for convergence at each continuity point of the limiting CDF. Here that means every real $$z$$ because $$\Phi$$ is continuous. The input law may be discrete, absolutely continuous, or mixed. When $$\sigma^2=0$$, each $$X_j=\mu$$ almost surely and the centered sums are zero.
 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Put $$Y_j=(X_j-\mu)/\sigma$$ and let $$\varphi(t)=\mathbb E[e^{itY_1}]$$. Then $$\mathbb E[Y_1]=0$$ and $$\mathbb E[Y_1^2]=1$$. By the scaling and independent-sum rules from [Expectation]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}),
+Put $$Y_j=(X_j-\mu)/\sigma$$ and let $$\varphi(t)=\mathbb E[e^{itY_1}]$$. Then $$\mathbb E[Y_1]=0$$ and $$\mathbb E[Y_1^2]=1$$. By the scaling and independent-sum rules from [Expectation]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}),
 
 $$
 Z_n=\frac{Y_1+\cdots+Y_n}{\sqrt n},
@@ -74,7 +74,7 @@ $$
 
 The elementary limit $$(1-t^2/(2n))^n\to e^{-t^2/2}$$ gives the desired limit for $$[\varphi(t/\sqrt n)]^n$$. Indeed, both $$a=\varphi(t/\sqrt n)$$ and $$b=1-t^2/(2n)$$ have modulus at most one for large $$n$$, so factoring $$a^n-b^n$$ gives $$\lvert a^n-b^n\rvert\le n\lvert a-b\rvert\to0$$.
 
-The limit $$e^{-t^2/2}$$ is the characteristic function of $$\mathcal N(0,1)$$. By [Lévy's continuity theorem]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}), $$Z_n\xrightarrow{d}\mathcal N(0,1)$$.
+The limit $$e^{-t^2/2}$$ is the characteristic function of $$\mathcal N(0,1)$$. By [Lévy's continuity theorem]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}), $$Z_n\xrightarrow{d}\mathcal N(0,1)$$.
 
 </details>
 
@@ -179,7 +179,7 @@ $$
 
 The law of large numbers applies to the IID squared deviations because their mean is $$\sigma^2<\infty$$. Their sample mean tends to $$\sigma^2$$ in probability, and $$(\bar X_n-\mu)^2$$ tends to zero in probability. Thus $$s_n^2\xrightarrow{\mathbb P}\sigma^2$$, and continuity of the square root gives $$s_n\xrightarrow{\mathbb P}\sigma$$.
 
-Since $$\sigma>0$$, the ratio $$\sigma/s_n$$ tends to $$1$$ in probability when extended by zero on $$\{s_n=0\}$$. Indeed, the probability that $$s_n$$ falls below $$\sigma/2$$ tends to zero, and on the remaining event the reciprocal is continuous at $$\sigma$$. The statistic is the product of this extended ratio and $$Z_n$$. Apply [Slutsky's theorem]({{ '/writing/convergence-of-random-variables/#continuous-mapping-and-slutskys-theorem' | relative_url }}) to conclude.
+Since $$\sigma>0$$, the ratio $$\sigma/s_n$$ tends to $$1$$ in probability when extended by zero on $$\{s_n=0\}$$. Indeed, the probability that $$s_n$$ falls below $$\sigma/2$$ tends to zero, and on the remaining event the reciprocal is continuous at $$\sigma$$. The statistic is the product of this extended ratio and $$Z_n$$. Apply [Slutsky's theorem]({{ '/writing/probability/convergence-of-random-variables/#continuous-mapping-and-slutskys-theorem' | relative_url }}) to conclude.
 
 </details>
 

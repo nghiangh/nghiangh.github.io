@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-Generallyl, in [Metric Space]({{ '/writing/metric-space/' | relative_url }}), a metric measure distance between two points. However, we also consider a way of assigning a number to each element in a space to quantify it. A norm formalizes that idea. In the space of functions, the [Lebesgue integral]({{ '/writing/lebesgue-integral/' | relative_url }}) was proposed to measure the size of a function, which is the important concept for constructing the definition of **expectation** and **moments** of random variables.
+Generallyl, in [Metric Space]({{ '/writing/probability/metric-space/' | relative_url }}), a metric measure distance between two points. However, we also consider a way of assigning a number to each element in a space to quantify it. A norm formalizes that idea. In the space of functions, the [Lebesgue integral]({{ '/writing/probability/lebesgue-integral/' | relative_url }}) was proposed to measure the size of a function, which is the important concept for constructing the definition of **expectation** and **moments** of random variables.
 
 ## Norms
 
@@ -413,11 +413,11 @@ $$
 
 </details>
 
-Pointwise convergence alone allows the error to stay large on a shrinking interval. The [shrinking-interval example]({{ '/writing/lebesgue-integral/#pointwise-convergence-alone-cannot-justify-an-interchange' | relative_url }}) converges pointwise to zero on $$[0,1]$$ and has integral $$1$$ for every $$n$$.
+Pointwise convergence alone allows the error to stay large on a shrinking interval. The [shrinking-interval example]({{ '/writing/probability/lebesgue-integral/#pointwise-convergence-alone-cannot-justify-an-interchange' | relative_url }}) converges pointwise to zero on $$[0,1]$$ and has integral $$1$$ for every $$n$$.
 
 ### Almost-everywhere classes and candidate norms
 
-Fix a [measure space]({{ '/writing/measure-space/' | relative_url }}) $$(E,\mathcal F,\mu)$$. We work with real-valued measurable functions here. Write $$f\sim g$$ if $$\mu(\{x:f(x)\ne g(x)\})=0$$. This is an equivalence relation. Reflexivity and symmetry follow from equality, and transitivity follows because $$\{f\ne h\}\subseteq\{f\ne g\}\cup\{g\ne h\}$$. Write $$[f]$$ for the class of $$f$$. If $$f,f'$$ and $$g,g'$$ agree almost everywhere in their respective pairs, then $$af+bg=af'+bg'$$ outside the union of their two exceptional sets. Thus addition and scalar multiplication can be defined using representatives.
+Fix a [measure space]({{ '/writing/probability/measure-space/' | relative_url }}) $$(E,\mathcal F,\mu)$$. We work with real-valued measurable functions here. Write $$f\sim g$$ if $$\mu(\{x:f(x)\ne g(x)\})=0$$. This is an equivalence relation. Reflexivity and symmetry follow from equality, and transitivity follows because $$\{f\ne h\}\subseteq\{f\ne g\}\cup\{g\ne h\}$$. Write $$[f]$$ for the class of $$f$$. If $$f,f'$$ and $$g,g'$$ agree almost everywhere in their respective pairs, then $$af+bg=af'+bg'$$ outside the union of their two exceptional sets. Thus addition and scalar multiplication can be defined using representatives.
 
 <div class="math-statement" markdown="block">
 

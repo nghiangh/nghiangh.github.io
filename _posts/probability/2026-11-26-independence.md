@@ -131,7 +131,7 @@ For each $$i\in I$$, let $$\mathcal P_i$$ be a $$\pi$$-system containing $$\Omeg
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Fix finitely many indices. Hold the selected events in all but one coordinate fixed, and let $$D$$ denote their intersection. In the free coordinate, compare the finite measures $$B\mapsto\mathbb P(B\cap D)$$ and $$B\mapsto \mathbb P(B)\prod_{j\ne i}\mathbb P(B_j)$$. On the generating system in that coordinate, equality is precisely the product assumption. This equality holds at $$\Omega$$ as well, so the measures have equal total mass. The [$$\pi$$–$$\lambda$$ uniqueness argument]({{ '/writing/positive-measure/#λ-systems' | relative_url }}) extends equality to the generated $$\sigma$$-algebra.
+Fix finitely many indices. Hold the selected events in all but one coordinate fixed, and let $$D$$ denote their intersection. In the free coordinate, compare the finite measures $$B\mapsto\mathbb P(B\cap D)$$ and $$B\mapsto \mathbb P(B)\prod_{j\ne i}\mathbb P(B_j)$$. On the generating system in that coordinate, equality is precisely the product assumption. This equality holds at $$\Omega$$ as well, so the measures have equal total mass. The [$$\pi$$–$$\lambda$$ uniqueness argument]({{ '/writing/probability/positive-measure/#λ-systems' | relative_url }}) extends equality to the generated $$\sigma$$-algebra.
 
 Now hold the first event fixed at any value in its full $$\sigma$$-algebra while extending the next coordinate. Equality on the next generating system comes from the extension already proved. Repeating this operation over the finitely many coordinates gives the identity for arbitrary choices from their $$\sigma$$-algebras.
 
@@ -199,7 +199,7 @@ For real-valued coordinates, the rectangles $$\prod_j(-\infty,x_j]$$ form a $$\p
 
 </details>
 
-For two real-valued variables, the product law also gives the [conditional-distribution criterion for independence]({{ '/writing/conditional-expectation/#total-probability-bayes-rule-and-independence' | relative_url }}): the law of $$Y$$ given $$X=x$$ is its marginal law for almost every $$x$$ under the law of $$X$$. Indeed, the constant kernel $$K(x,\cdot)=\mu_Y$$ reconstructs the joint law exactly when the probabilities of all rectangles factor.
+For two real-valued variables, the product law also gives the [conditional-distribution criterion for independence]({{ '/writing/probability/conditional-expectation/#total-probability-bayes-rule-and-independence' | relative_url }}): the law of $$Y$$ given $$X=x$$ is its marginal law for almost every $$x$$ under the law of $$X$$. Indeed, the constant kernel $$K(x,\cdot)=\mu_Y$$ reconstructs the joint law exactly when the probabilities of all rectangles factor.
 
 ### Expectations and covariance
 

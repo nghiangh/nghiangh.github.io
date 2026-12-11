@@ -8,7 +8,7 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-A random forest combines many [decision trees]({{ '/writing/decision-tree/' | relative_url }}). In the standard bootstrap construction, each tree receives its own resampled training set. At each split, it considers a freshly sampled subset of the features. The forest combines the resulting predictions by voting for classification or averaging for regression. [Breiman, Random Forests (2001)](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf)
+A random forest combines many [decision trees]({{ '/writing/machine-learning/decision-tree/' | relative_url }}). In the standard bootstrap construction, each tree receives its own resampled training set. At each split, it considers a freshly sampled subset of the features. The forest combines the resulting predictions by voting for classification or averaging for regression. [Breiman, Random Forests (2001)](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf)
 
 ## Training the forest
 

@@ -53,7 +53,7 @@ $$
 
 Because $$b>0$$, the event $$a+bZ\le x$$ is equivalent to $$Z\le(x-a)/b$$. Taking probabilities gives the CDF. The analogous equality of events with $$=$$ in place of $$\le$$ gives the PMF.
 
-If $$Z$$ has a density, start with $$\mathbb P(u<X\le v)=\int_{(u-a)/b}^{(v-a)/b}g(z)\,dz$$. Substituting $$z=(x-a)/b$$ gives the integral of $$f_X$$ over $$(u,v]$$. The same substitution gives total integral one, so the interval probabilities identify the law. See [Random Variable · Transforming a random variable]({{ '/writing/random-variable/#transforming-a-random-variable' | relative_url }}).
+If $$Z$$ has a density, start with $$\mathbb P(u<X\le v)=\int_{(u-a)/b}^{(v-a)/b}g(z)\,dz$$. Substituting $$z=(x-a)/b$$ gives the integral of $$f_X$$ over $$(u,v]$$. The same substitution gives total integral one, so the interval probabilities identify the law. See [Random Variable · Transforming a random variable]({{ '/writing/probability/random-variable/#transforming-a-random-variable' | relative_url }}).
 
 For quantiles, the set $$\{x:F_X(x)\ge p\}$$ consists of the values $$a+bz$$ for which $$G(z)\ge p$$. A positive affine map takes the infimum of this set of $$z$$ values to $$a+bQ_Z(p)$$. This proof also applies to CDFs with jumps.
 
@@ -100,7 +100,7 @@ Linearity of expectation gives the mean. Subtracting that mean gives $$X-\mathbb
 
 </details>
 
-Thus skewness and kurtosis, when finite and defined, stay the same throughout a location–scale family. The affine rule for the characteristic function is $$\varphi_X(t)=e^{ita}\varphi_Z(bt)$$, and the analogous MGF rule is $$M_X(t)=e^{ta}M_Z(bt)$$ wherever $$M_Z(bt)$$ is finite. Both follow by taking the constant exponential factor outside the expectation. See [Expectation · Characteristic functions]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
+Thus skewness and kurtosis, when finite and defined, stay the same throughout a location–scale family. The affine rule for the characteristic function is $$\varphi_X(t)=e^{ita}\varphi_Z(bt)$$, and the analogous MGF rule is $$M_X(t)=e^{ta}M_Z(bt)$$ wherever $$M_Z(bt)$$ is finite. Both follow by taking the constant exponential factor outside the expectation. See [Expectation · Characteristic functions]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
 
 ### Distributions of the same type
 
@@ -211,7 +211,7 @@ These constants are unique. Choose $$0<p<q<1$$ such that $$Q_X(p)<Q_X(q)$$, whic
 
 ### Characteristic function and the stability index
 
-Recall from [Expectation]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}) that $$\varphi_X(t)=\mathbb E[e^{itX}]$$ determines the law of $$X$$, and the characteristic function of a sum of independent variables is the product of their characteristic functions. Thus the defining identity for stability is equivalent to
+Recall from [Expectation]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}) that $$\varphi_X(t)=\mathbb E[e^{itX}]$$ determines the law of $$X$$, and the characteristic function of a sum of independent variables is the product of their characteristic functions. Thus the defining identity for stability is equivalent to
 
 $$
 \varphi_X(t)^n=e^{ita_n}\varphi_X(b_nt)
@@ -291,7 +291,7 @@ If $$X$$ has a nondegenerate stable law with mean $$\mu$$ and finite variance $$
 
 Since $$S_n\stackrel d=a_n+b_nX$$, comparing variances gives $$n\sigma^2=b_n^2\sigma^2$$. Here $$\sigma^2>0$$ by nondegeneracy, so $$b_n=\sqrt n$$. Comparing means then gives $$n\mu=a_n+\sqrt n\,\mu$$, or $$a_n=(n-\sqrt n)\mu$$.
 
-It follows that $$\frac{S_n-n\mu}{\sigma\sqrt n}\stackrel d=\frac{X-\mu}{\sigma}$$ for every $$n$$. The [classical CLT]({{ '/writing/central-limit-theorem/#the-classical-central-limit-theorem' | relative_url }}) says that the law on the left converges to $$\mathcal N(0,1)$$. Since it is the same for every $$n$$, uniqueness of the limit identifies $$(X-\mu)/\sigma$$ as standard normal.
+It follows that $$\frac{S_n-n\mu}{\sigma\sqrt n}\stackrel d=\frac{X-\mu}{\sigma}$$ for every $$n$$. The [classical CLT]({{ '/writing/probability/central-limit-theorem/#the-classical-central-limit-theorem' | relative_url }}) says that the law on the left converges to $$\mathcal N(0,1)$$. Since it is the same for every $$n$$, uniqueness of the limit identifies $$(X-\mu)/\sigma$$ as standard normal.
 
 </details>
 
@@ -330,7 +330,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-If $$\mu=\mu_n^{*n}$$, take $$\psi_n$$ to be the characteristic function of $$\mu_n$$. The product rule for independent sums gives the displayed identity. Conversely, choose $$n$$ independent random variables with the common law represented by $$\psi_n$$. The characteristic function of their sum is $$\psi_n^n=\varphi$$, so uniqueness of characteristic functions identifies that sum with the law $$\mu$$. See [Expectation · Characteristic functions]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
+If $$\mu=\mu_n^{*n}$$, take $$\psi_n$$ to be the characteristic function of $$\mu_n$$. The product rule for independent sums gives the displayed identity. Conversely, choose $$n$$ independent random variables with the common law represented by $$\psi_n$$. The characteristic function of their sum is $$\psi_n^n=\varphi$$, so uniqueness of characteristic functions identifies that sum with the law $$\mu$$. See [Expectation · Characteristic functions]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
 
 </details>
 
@@ -447,7 +447,7 @@ $$
 
 Multiply each probability $$p_\theta(n)$$ by $$s^n$$ and sum. The resulting numerator is the series for $$g(\theta s)$$, which converges absolutely under the stated condition.
 
-Since $$s=1$$ is inside the radius of convergence of $$P_\theta$$, we can differentiate the series term by term there. Its $$k$$th derivative at $$1$$ is $$\sum_{n\ge k}(n)_k p_\theta(n)=\mathbb E_\theta[(N)_k]$$. Differentiating $$g(\theta s)/g(\theta)$$ gives the stated formula. See [Expectation · Probability generating function]({{ '/writing/expectation/#probability-generating-function' | relative_url }}).
+Since $$s=1$$ is inside the radius of convergence of $$P_\theta$$, we can differentiate the series term by term there. Its $$k$$th derivative at $$1$$ is $$\sum_{n\ge k}(n)_k p_\theta(n)=\mathbb E_\theta[(N)_k]$$. Differentiating $$g(\theta s)/g(\theta)$$ gives the stated formula. See [Expectation · Probability generating function]({{ '/writing/probability/expectation/#probability-generating-function' | relative_url }}).
 
 For $$k=1$$ this gives the mean. For $$k=2$$, use $$N^2=N(N-1)+N$$ to get $$\mathbb E_\theta[N^2]=\theta^2g''(\theta)/g(\theta)+\mathbb E_\theta[N]$$. Subtracting the square of the mean gives the variance.
 

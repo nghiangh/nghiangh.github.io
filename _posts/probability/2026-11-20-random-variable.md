@@ -29,7 +29,7 @@ We write $$\{X\in B\}$$ for this inverse image.
 
 </div>
 
-Measurability guarantees that events such as $$\{X\le x\}$$ and $$\{a<X\le b\}$$ can be assigned probabilities. In fact, it is enough to check that $$\{X\le t\}\in\mathcal F$$ for every rational $$t$$. The half-lines $$(-\infty,t]$$ with rational endpoints generate $$\mathcal B(\mathbb R)$$. The sets whose inverse images lie in $$\mathcal F$$ form a $$\sigma$$-algebra, because inverse images preserve complements and countable unions. The generator test then gives measurability. See [Measurable Space]({{ '/writing/measurable-space/#measurable-functions' | relative_url }}).
+Measurability guarantees that events such as $$\{X\le x\}$$ and $$\{a<X\le b\}$$ can be assigned probabilities. In fact, it is enough to check that $$\{X\le t\}\in\mathcal F$$ for every rational $$t$$. The half-lines $$(-\infty,t]$$ with rational endpoints generate $$\mathcal B(\mathbb R)$$. The sets whose inverse images lie in $$\mathcal F$$ form a $$\sigma$$-algebra, because inverse images preserve complements and countable unions. The generator test then gives measurability. See [Measurable Space]({{ '/writing/probability/measurable-space/#measurable-functions' | relative_url }}).
 
 <div class="math-statement" markdown="block">
 
@@ -225,7 +225,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-By definition, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. The law is the pushforward $$X_*\mathbb P$$, so the [pushforward formula for the Lebesgue integral]({{ '/writing/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}) gives the integral against $$\mu_X$$.
+By definition, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. The law is the pushforward $$X_*\mathbb P$$, so the [pushforward formula for the Lebesgue integral]({{ '/writing/probability/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}) gives the integral against $$\mu_X$$.
 
 For an indicator $$h=\mathbf 1_B$$, the discrete sum and the PDF integral reduce to the corresponding formula for $$\mu_X(B)$$. Finite linearity extends each formula to nonnegative simple functions. Approximating a nonnegative measurable function from below by simple functions and applying monotone convergence gives the nonnegative case.
 
@@ -475,7 +475,7 @@ The CDF is $$0$$ for $$y<0$$, $$(1+y)/2$$ for $$0\le y<1$$, and $$1$$ for $$y\ge
 
 ## Further reading
 
-[Expectation]({{ '/writing/expectation/' | relative_url }}) develops the integral properties of the mean, covariance, correlation, and generating functions. Its [Probability inequalities]({{ '/writing/expectation/#probability-inequalities' | relative_url }}) section proves the Markov, Chebyshev, and Hoeffding bounds and connects them to convergence of random variables.
+[Expectation]({{ '/writing/probability/expectation/' | relative_url }}) develops the integral properties of the mean, covariance, correlation, and generating functions. Its [Probability inequalities]({{ '/writing/probability/expectation/#probability-inequalities' | relative_url }}) section proves the Markov, Chebyshev, and Hoeffding bounds and connects them to convergence of random variables.
 
 ## References
 

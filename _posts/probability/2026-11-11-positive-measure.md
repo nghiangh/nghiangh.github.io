@@ -26,7 +26,7 @@ A **$$\pi-\text{system}$$** is a nonempty family $$\mathcal P\subseteq \mathcal 
 
 </div>
 
-As in [Measurable Space]({{ '/writing/measurable-space/' | relative_url }}), write $$\mathbb N=\{1,2,\ldots\}$$. Here $$\mathcal P(\Omega)$$ is the power set, while $$\mathcal P$$ alone denotes the $$\pi$$-system introduced above. The defining rule concerns two sets, but it is natural to extend to any nonempty finite list. First form $$A_1\cap A_2$$, which belongs to the system. Intersect that result with $$A_3$$ and continue. Inductively,
+As in [Measurable Space]({{ '/writing/probability/measurable-space/' | relative_url }}), write $$\mathbb N=\{1,2,\ldots\}$$. Here $$\mathcal P(\Omega)$$ is the power set, while $$\mathcal P$$ alone denotes the $$\pi$$-system introduced above. The defining rule concerns two sets, but it is natural to extend to any nonempty finite list. First form $$A_1\cap A_2$$, which belongs to the system. Intersect that result with $$A_3$$ and continue. Inductively,
 
 $$
 \bigcap_{i=1}^n A_i\in\mathcal P, \quad \forall n \ge 1

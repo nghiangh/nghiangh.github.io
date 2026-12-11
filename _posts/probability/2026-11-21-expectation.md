@@ -16,7 +16,7 @@ Throughout, $$(\Omega,\mathcal F,\mathbb P)$$ is a probability space. All random
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Expectation and integrability)</p>
 
-For $$X\ge0$$ almost surely, its expectation is the [Lebesgue integral]({{ '/writing/lebesgue-integral/' | relative_url }}) $$\mathbb E[X]=\int_\Omega X\,d\mathbb P\in[0,\infty]$$. For a signed variable, put $$X^+=\max(X,0)$$ and $$X^-=\max(-X,0)$$. Define
+For $$X\ge0$$ almost surely, its expectation is the [Lebesgue integral]({{ '/writing/probability/lebesgue-integral/' | relative_url }}) $$\mathbb E[X]=\int_\Omega X\,d\mathbb P\in[0,\infty]$$. For a signed variable, put $$X^+=\max(X,0)$$ and $$X^-=\max(-X,0)$$. Define
 
 $$
 \mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]
@@ -140,7 +140,7 @@ under the same assumptions as above. This formula works for discrete, continuous
 
 ## Passing expectation through limits, sums, and integrals
 
-All limits and inequalities in the following statements may hold almost surely. The proofs are the corresponding Lebesgue integral results applied to $$\mathbb P$$. See [Lebesgue Integral]({{ '/writing/lebesgue-integral/#interchanging-limits-sums-and-integrals' | relative_url }}) for their measure-theoretic proofs.
+All limits and inequalities in the following statements may hold almost surely. The proofs are the corresponding Lebesgue integral results applied to $$\mathbb P$$. See [Lebesgue Integral]({{ '/writing/probability/lebesgue-integral/#interchanging-limits-sums-and-integrals' | relative_url }}) for their measure-theoretic proofs.
 
 | Result | Assumptions | Conclusion |
 |---|---|---|
@@ -160,7 +160,7 @@ $$
 
 by Tonelli if $$w\ge0$$ or by Fubini if $$\int\mathbb E[\lvert w(t,\cdot)\rvert]\,\nu(dt)<\infty$$.
 
-These hypotheses matter. On $$(0,1]$$ with uniform probability, $$X_n=n\mathbf 1_{(0,1/n]}$$ tends to zero at every outcome and has $$\mathbb E[X_n]=1$$ for every $$n$$. See [Convergence of Random Variables]({{ '/writing/convergence-of-random-variables/#uniform-integrability-and-convergence-in-mean' | relative_url }}) for the uniform integrability criterion that recovers convergence of expectations from convergence in probability.
+These hypotheses matter. On $$(0,1]$$ with uniform probability, $$X_n=n\mathbf 1_{(0,1/n]}$$ tends to zero at every outcome and has $$\mathbb E[X_n]=1$$ for every $$n$$. See [Convergence of Random Variables]({{ '/writing/probability/convergence-of-random-variables/#uniform-integrability-and-convergence-in-mean' | relative_url }}) for the uniform integrability criterion that recovers convergence of expectations from convergence in probability.
 
 ## Convexity and Jensen's inequality
 
@@ -655,7 +655,7 @@ If $$M_X(t)=M_Y(t)<\infty$$ on an open interval containing zero, then $$X$$ and 
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Choose $$\delta>0$$ such that both MGFs are finite at $$-\delta$$ and $$\delta$$. Their complex extensions $$z\mapsto\mathbb E[e^{zX}]$$ and $$z\mapsto\mathbb E[e^{zY}]$$ are analytic on the strip $$\lvert\operatorname{Re}z\rvert<\delta$$ by local exponential domination. They agree on a real interval around zero, so the identity theorem gives equality throughout the strip. Evaluating at $$z=it$$ gives equality of the characteristic functions for every real $$t$$. The [uniqueness theorem for characteristic functions]({{ '/writing/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}) then gives equality of the laws.
+Choose $$\delta>0$$ such that both MGFs are finite at $$-\delta$$ and $$\delta$$. Their complex extensions $$z\mapsto\mathbb E[e^{zX}]$$ and $$z\mapsto\mathbb E[e^{zY}]$$ are analytic on the strip $$\lvert\operatorname{Re}z\rvert<\delta$$ by local exponential domination. They agree on a real interval around zero, so the identity theorem gives equality throughout the strip. Evaluating at $$z=it$$ gives equality of the characteristic functions for every real $$t$$. The [uniqueness theorem for characteristic functions]({{ '/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}) then gives equality of the laws.
 
 </details>
 
@@ -851,7 +851,7 @@ If $$X_n\xrightarrow{d}X$$, then $$\varphi_{X_n}(t)\to\varphi_X(t)$$ for every r
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-For the forward direction, apply the [bounded continuous test]({{ '/writing/convergence-of-random-variables/#equivalent-tests-for-weak-convergence' | relative_url }}) to $$\cos(tx)$$ and $$\sin(tx)$$.
+For the forward direction, apply the [bounded continuous test]({{ '/writing/probability/convergence-of-random-variables/#equivalent-tests-for-weak-convergence' | relative_url }}) to $$\cos(tx)$$ and $$\sin(tx)$$.
 
 For the converse, write $$\varphi_n=\varphi_{X_n}$$. For any $$h>0$$, integrate the real parts of the characteristic functions over $$[-h,h]$$. Fubini gives
 
@@ -1045,7 +1045,7 @@ $$
 \le 2\exp\left(-\frac{2n\varepsilon^2}{(b-a)^2}\right).
 $$
 
-For Bernoulli observations with success probability $$p$$, $$M_n$$ is the observed fraction of successes. Chebyshev bounds $$\mathbb P(\lvert M_n-p\rvert\ge\varepsilon)$$ by $$p(1-p)/(n\varepsilon^2)$$, and Hoeffding bounds it by $$2e^{-2n\varepsilon^2}$$. At every fixed tolerance $$\varepsilon>0$$, both bounds tend to zero as $$n\to\infty$$. This is exactly the criterion for convergence in probability. Continue with [Convergence of Random Variables]({{ '/writing/convergence-of-random-variables/' | relative_url }}) to see how this criterion relates to convergence in mean, almost-sure convergence, and convergence in distribution.
+For Bernoulli observations with success probability $$p$$, $$M_n$$ is the observed fraction of successes. Chebyshev bounds $$\mathbb P(\lvert M_n-p\rvert\ge\varepsilon)$$ by $$p(1-p)/(n\varepsilon^2)$$, and Hoeffding bounds it by $$2e^{-2n\varepsilon^2}$$. At every fixed tolerance $$\varepsilon>0$$, both bounds tend to zero as $$n\to\infty$$. This is exactly the criterion for convergence in probability. Continue with [Convergence of Random Variables]({{ '/writing/probability/convergence-of-random-variables/' | relative_url }}) to see how this criterion relates to convergence in mean, almost-sure convergence, and convergence in distribution.
 
 ## References
 

@@ -6,7 +6,9 @@ Website Jekyll cho GitHub Pages với hồ sơ, hướng nghiên cứu và các 
 
 - Điền họ tên, chức danh, đơn vị, email và URL hồ sơ học thuật trong `_data/profile.yml`. Các liên kết chỉ hiện khi có giá trị. Tiểu sử và hai hướng nghiên cứu hiện là nội dung minh họa.
 - Ảnh đại diện lấy từ trường `portrait` trong `_data/profile.yml`. Đổi đường dẫn này khi thay ảnh.
-- Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Các thư mục hiện có là `probability`, `statistics`, `machine-learning` và `computational-linguistics`. Điền `title`, `slug` duy nhất, `summary` và `topics` trong front matter. Danh sách chuyên mục lấy từ `_data/topics.yml`. Nếu một bài thuộc nhiều chuyên mục, lưu tệp trong thư mục của chủ đề chính và liệt kê các topic trong `topics`. Giữ `slug` để URL của bài giữ nguyên.
+- Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Điền `title`, `slug`, `summary` và `topics` trong front matter. Danh sách chuyên mục nằm trong `_data/topics.yml`.
+- URL của bài có dạng `/writing/<topic>/<slug>/`. Jekyll lấy mã chuyên mục từ thư mục đã cấu hình trong `_config.yml`. Dùng `slug` duy nhất trong thư mục đó, ví dụ `introduction`. Nếu bài thuộc nhiều chuyên mục, đặt tệp trong thư mục của chuyên mục chính và liệt kê các chuyên mục trong `topics`.
+- Khi thêm chuyên mục mới, thêm mã vào `_data/topics.yml`, cấu hình `category` tương ứng cho thư mục bài trong `_config.yml`, và tạo trang chuyên mục trong `writing/`.
 - Giao diện dùng tiếng Anh. Đặt `lang: vi` cho bài tiếng Việt.
 
 ## Tác giả bài viết

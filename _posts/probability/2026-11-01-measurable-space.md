@@ -10,7 +10,7 @@ authors: [nghia-hieu-nguyen]
 
 A sample space $$\Omega$$ describes the possible outcomes of an experiment. To assign probabilities, we also specify which questions about an outcome count as events. For two coin tosses, we might record the entire ordered outcome, or record only the number of heads. In the second case, the outcomes $$HT$$ and $$TH$$ must be treated alike, since they give the same observation. A $$\sigma$$-algebra formalizes the events that can be distinguished at a given level of information.
 
-In [Topological Space]({{ '/writing/topo-space/' | relative_url }}), the open sets describe neighborhoods. Here the measurable sets describe events. Taking the complement of an event describes its failure, and taking a countable union describes the occurrence of at least one event from a sequence. These operations motivate the axioms below.
+In [Topological Space]({{ '/writing/probability/topo-space/' | relative_url }}), the open sets describe neighborhoods. Here the measurable sets describe events. Taking the complement of an event describes its failure, and taking a countable union describes the occurrence of at least one event from a sequence. These operations motivate the axioms below.
 
 Throughout, $$\mathbb N=\{1,2,\ldots\}$$ and $$\mathcal P(E)$$ denotes the power set of $$E$$. For $$A\subseteq E$$, write $$A^c=E\setminus A$$.
 
@@ -299,7 +299,7 @@ For a topological space $$(E,\mathcal T)$$, its **Borel $$\sigma$$-algebra** is 
 
 Open sets belong to the generating family, and closed sets are their complements. The countable intersection and union rules give the two stated classes.
 
-Each singleton in a Hausdorff space is closed. A countable subset is a countable union of such singletons. [Topological Space · Separation properties]({{ '/writing/topo-space/#separation-properties' | relative_url }})
+Each singleton in a Hausdorff space is closed. A countable subset is a countable union of such singletons. [Topological Space · Separation properties]({{ '/writing/probability/topo-space/#separation-properties' | relative_url }})
 
 Since each basic set is open, $$\sigma(\mathcal U)\subseteq\mathcal B(E)$$. Conversely, each open set is a union of some basic sets. Because $$\mathcal U$$ is countable, this is a countable union, so every open set belongs to $$\sigma(\mathcal U)$$. Minimality gives the reverse inclusion.
 
@@ -689,7 +689,7 @@ The coordinate projections are continuous in the product topology, hence Borel m
 
 If the two spaces have countable bases, rectangles made from their basic sets form a countable basis for the product topology. Every product-open set is a union of a subfamily of this countable basis and hence is in $$\mathcal B(E)\otimes\mathcal B(S)$$. Taking the generated $$\sigma$$-algebra gives the reverse inclusion.
 
-In a separable metric space, choose a countable dense set $$D$$. Balls with centers in $$D$$ and positive rational radii form a countable basis. Indeed, for $$x\in B(x,r)$$ choose $$a\in D$$ with $$d(a,x)<r/3$$, and then a rational $$s$$ with $$d(a,x)<s<r-d(a,x)$$. We have $$x\in B(a,s)\subseteq B(x,r)$$ by the triangle inequality. This proves the basis property for every neighborhood. Finally, Euclidean topology agrees with the finite product topology from the real line, and finite products of countable bases are countable, giving the stated equality on $$\mathbb R^n$$. [Topological Space · Product topologies]({{ '/writing/topo-space/#product-topologies' | relative_url }})
+In a separable metric space, choose a countable dense set $$D$$. Balls with centers in $$D$$ and positive rational radii form a countable basis. Indeed, for $$x\in B(x,r)$$ choose $$a\in D$$ with $$d(a,x)<r/3$$, and then a rational $$s$$ with $$d(a,x)<s<r-d(a,x)$$. We have $$x\in B(a,s)\subseteq B(x,r)$$ by the triangle inequality. This proves the basis property for every neighborhood. Finally, Euclidean topology agrees with the finite product topology from the real line, and finite products of countable bases are countable, giving the stated equality on $$\mathbb R^n$$. [Topological Space · Product topologies]({{ '/writing/probability/topo-space/#product-topologies' | relative_url }})
 
 </details>
 
@@ -711,7 +711,7 @@ If $$S$$ is Hausdorff and second countable, then its diagonal belongs to $$\math
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Hausdorff separation makes the diagonal closed in the product topology, so the diagonal belongs to $$\mathcal B(S\times S)$$. Second countability identifies this Borel $$\sigma$$-algebra with $$\mathcal B(S)\otimes\mathcal B(S)$$. [Topological Space · Hausdorff spaces and the diagonal]({{ '/writing/topo-space/#product-topologies' | relative_url }})
+Hausdorff separation makes the diagonal closed in the product topology, so the diagonal belongs to $$\mathcal B(S\times S)$$. Second countability identifies this Borel $$\sigma$$-algebra with $$\mathcal B(S)\otimes\mathcal B(S)$$. [Topological Space · Hausdorff spaces and the diagonal]({{ '/writing/probability/topo-space/#product-topologies' | relative_url }})
 
 </details> -->
 
