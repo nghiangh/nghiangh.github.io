@@ -2,7 +2,7 @@
 title: Special Families of Distributions
 slug: special-families
 topics: [probability]
-order: 120
+order: 89
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]

@@ -2,7 +2,7 @@
 title: Conditional Expectation
 slug: conditional-expectation
 topics: [probability]
-order: 130
+order: 86
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]
