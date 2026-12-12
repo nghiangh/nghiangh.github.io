@@ -2,7 +2,7 @@
 title: Normal Distribution
 slug: normal-distribution
 topics: [statistics]
-order: 10
+order: 40
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]
@@ -171,6 +171,34 @@ This is the MGF of the stated normal law. Uniqueness of MGFs identifies the dist
 </details>
 
 In particular, the sample mean of an IID normal sample has the exact law $$\overline X_n\sim\mathcal N(\mu,\sigma^2/n)$$ for every $$n\ge1$$. For more general IID samples with finite positive variance, the [Central Limit Theorem]({{ '/writing/probability/central-limit-theorem/' | relative_url }}) gives a normal limit after centering and scaling. Also, $$Z^2$$ has the chi-squared distribution with one degree of freedom. Its CDF at $$x\ge0$$ is $$\mathbb P(-\sqrt x\le Z\le\sqrt x)=2\Phi(\sqrt x)-1$$.
+
+## Normal approximation to the binomial
+
+Let $$S_n$$ have the [binomial distribution]({{ '/writing/statistics/binomial-distribution/' | relative_url }}) with parameters $$n$$ and $$p$$, and write $$q=1-p$$. For fixed $$0<p<1$$, the [Central Limit Theorem]({{ '/writing/probability/central-limit-theorem/#binomial-approximation-and-continuity-correction' | relative_url }}) gives
+
+$$
+\frac{S_n-np}{\sqrt{npq}}\xrightarrow{d}\mathcal N(0,1).
+$$
+
+For an integer interval $$a\le S_n\le b$$, the continuity correction replaces the endpoints by $$a-\tfrac12$$ and $$b+\tfrac12$$ before standardizing.
+
+$$
+\mathbb P(a\le S_n\le b)\ \approx\
+\Phi\!\left(\frac{b+\tfrac12-np}{\sqrt{npq}}\right)
+-\Phi\!\left(\frac{a-\tfrac12-np}{\sqrt{npq}}\right).
+$$
+
+The corrected interval covers the unit-width cells centered at the integers from $$a$$ through $$b$$. The approximation is useful when both the expected success count $$np$$ and the expected failure count $$nq$$ are sufficiently large for the desired accuracy.
+
+**Worked example.** For $$S_{60}\sim\operatorname{Bin}(60,0.4)$$, the exact probability of $$20\le S_{60}\le28$$ is the sum of nine binomial masses, approximately $$0.76466$$. The normal approximation has mean $$24$$ and variance $$14.4$$. The corrected endpoints are $$19.5$$ and $$28.5$$, giving
+
+$$
+\Phi\left(\frac{28.5-24}{\sqrt{14.4}}\right)
+-\Phi\left(\frac{19.5-24}{\sqrt{14.4}}\right)
+\approx0.76432.
+$$
+
+In terms of a proportion, the event is $$20/60\le\widehat p_{60}\le28/60$$. Multiplying the endpoints by the sample size recovers the integer count limits before the continuity correction.
 
 ## The multivariate normal distribution
 

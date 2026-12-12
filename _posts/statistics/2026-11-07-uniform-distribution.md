@@ -2,7 +2,7 @@
 title: Uniform Distribution
 slug: uniform-distribution
 topics: [statistics]
-order: 20
+order: 10
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]
