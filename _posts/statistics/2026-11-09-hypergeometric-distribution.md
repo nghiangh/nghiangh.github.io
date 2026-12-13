@@ -354,5 +354,5 @@ To compute the probability of at least three components from A or B **combined**
 
 ## References
 
-- Random Services. [The Hypergeometric Distribution](https://www.randomservices.org/random/urn/Hypergeometric.html).
-- Random Services. [The Multivariate Hypergeometric Distribution](https://www.randomservices.org/random/urn/MultiHypergeometric.html).
+- Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
+- Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.

@@ -2,7 +2,7 @@
 title: Geometric Distribution
 slug: geometric-distribution
 topics: [statistics]
-order: 25
+order: 30
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]
@@ -125,7 +125,7 @@ Since $$W=T-1$$, $$\mathbb E[W]=q/p$$ and $$\operatorname{Var}(W)=q/p^2$$.
 </div>
 
 <details class="math-proof" markdown="block">
-<summary>Proof using tail sums</summary>
+<summary>Proof</summary>
 
 For a positive integer $$t$$, $$t=\sum_{k=0}^{t-1}1$$ and $$t^2=\sum_{k=0}^{t-1}(2k+1)$$. Taking expectations and using Tonelli gives
 
@@ -299,7 +299,7 @@ $$
 
 Set $$\lambda=-\log p=\sum_{j\ge1}q^j/j$$. Let $$K\sim\operatorname{Pois}(\lambda)$$ be independent of the IID jumps $$J_i$$ with masses $$\mathbb P(J_i=j)=q^j/(j\lambda)$$ for $$j\ge1$$. Then the PGF of $$\sum_{i=1}^{K}J_i$$ is $$\exp(\lambda(G_J(z)-1))=G_W(z)$$. Thus the failure count has a compound Poisson representation. Splitting the rate into $$m$$ equal parts expresses it as a sum of $$m$$ IID variables for every $$m\ge1$$, which proves infinite divisibility. See [Special Families of Distributions]({{ '/writing/probability/special-families/#infinitely-divisible-distributions' | relative_url }}) for the general definition.
 
-## Connections to the uniform and exponential laws
+<!-- ## Connections to the uniform and exponential laws
 
 ### A unique success has a uniform position
 
@@ -402,7 +402,7 @@ $$
 =\sum_{k\ge1}2^k2^{-k}=\infty.
 $$
 
-This is the geometric calculation behind the St. Petersburg example. The payoff grows fast enough to cancel the decay of the probability mass at each trial count.
+This is the geometric calculation behind the St. Petersburg example. The payoff grows fast enough to cancel the decay of the probability mass at each trial count. -->
 
 ## References
 

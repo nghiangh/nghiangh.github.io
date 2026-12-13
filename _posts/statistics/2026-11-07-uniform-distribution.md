@@ -22,11 +22,18 @@ $$
 \mathbb P_A(B)=\frac{\nu(A\cap B)}{\nu(A)},\qquad B\in\mathcal S.
 $$
 
-Its density with respect to $$\nu$$ is $$\mathbf 1_A/\nu(A)$$.
+Its density with respect to $$\nu$$ is
+
+$$
+
+f(x) = \frac{\mathbf 1_A (x)}{\nu(A)}
+$$
 
 </div>
 
-Countable additivity follows from that of $$\nu$$, and $$\mathbb P_A(S)=1$$. For Lebesgue measure this construction gives constant density over a region. For counting measure it gives equal point masses. See [Distribution]({{ '/writing/probability/distribution/' | relative_url }}) for the distinction between a density and a point mass.
+For disjoint measurable sets $$B_1,B_2,\ldots$$, their intersections with $$A$$ are disjoint and satisfy $$A\cap\bigcup_j B_j=\bigcup_j(A\cap B_j)$$. Countable additivity of $$\nu$$ and division by $$\nu(A)$$ therefore give $$\mathbb P_A(\bigcup_j B_j)=\sum_j\mathbb P_A(B_j)$$. The measure is nonnegative and $$\mathbb P_A(S)=\nu(A)/\nu(A)=1$$. For each measurable $$B$$, integrating the density over $$B$$ gives $$\int_B\mathbf 1_A/\nu(A)\,d\nu=\nu(A\cap B)/\nu(A)$$.
+
+For Lebesgue measure this construction gives constant density over a region. For counting measure it gives equal point masses. See [Distribution]({{ '/writing/probability/distribution/' | relative_url }}) for the distinction between a density and a point mass.
 
 <div class="math-statement" markdown="block">
 
@@ -40,8 +47,25 @@ Countable additivity follows from that of $$\nu$$, and $$\mathbb P_A(S)=1$$. For
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. Divide $$\mathbb P_A(B\cap C)=\nu(A\cap B\cap C)/\nu(A)$$ by $$\mathbb P_A(C)=\nu(A\cap C)/\nu(A)$$. The result is $$\nu((A\cap C)\cap B)/\nu(A\cap C)$$.
-2. Under the product reference measure, the probability of a measurable rectangle $$B_1\times B_2$$ is the product of $$\nu_1(A_1\cap B_1)/\nu_1(A_1)$$ and $$\nu_2(A_2\cap B_2)/\nu_2(A_2)$$. Setting either $$B_j$$ equal to its entire coordinate space gives the other marginal. The product on rectangles is also the defining probability for independent coordinates, and rectangles determine the joint law.
+The event $$\{X\in C\}$$ has probability $$\nu(A\cap C)/\nu(A)>0$$. For every measurable $$B$$, the intersection of $$\{X\in B\}$$ with this event is $$\{X\in B\cap C\}$$. Thus
+
+$$
+\mathbb P(X\in B\mid X\in C)
+=\frac{\nu(A\cap B\cap C)/\nu(A)}{\nu(A\cap C)/\nu(A)}
+=\frac{\nu((A\cap C)\cap B)}{\nu(A\cap C)}.
+$$
+
+Since $$0<\nu(A\cap C)\le\nu(A)<\infty$$, this is exactly the uniform law on $$A\cap C$$.
+
+For the product statement, let $$\rho$$ be the uniform law on $$A_1\times A_2$$. The intersection with a measurable rectangle $$B_1\times B_2$$ is $$(A_1\cap B_1)\times(A_2\cap B_2)$$. The rectangle formula for the product reference measure gives
+
+$$
+\rho(B_1\times B_2)
+=\frac{\nu_1(A_1\cap B_1)\nu_2(A_2\cap B_2)}{\nu_1(A_1)\nu_2(A_2)}
+=\mathbb P_{A_1}(B_1)\mathbb P_{A_2}(B_2).
+$$
+
+Taking one coordinate set to be the entire coordinate space gives the marginal in the other coordinate. With both marginals identified, the displayed factorization gives independence. Conversely, independent coordinates with these two uniform marginals have the same joint probabilities as $$\rho$$ on every measurable rectangle. Rectangles form a generating $$\pi$$-system, so uniqueness of finite measures gives equality on the entire product $$\sigma$$-algebra.
 
 </details>
 
@@ -70,7 +94,7 @@ The standard continuous uniform distribution has $$a=0$$ and $$b=1$$.
 
 </div>
 
-The density is constant because the probability of a Borel set is the length of its intersection with $$[a,b]$$ divided by $$b-a$$. Intersecting with $$(-\infty,x]$$ gives the CDF. In particular, for $$a\le c<d\le b$$,
+For the CDF, the intersection $$[a,b]\cap(-\infty,x]$$ is empty when $$x<a$$, has length $$x-a$$ when $$a\le x<b$$, and has length $$b-a$$ when $$x\ge b$$. Dividing these lengths by $$b-a$$ yields the three cases. In particular, for $$a\le c<d\le b$$,
 
 $$
 \mathbb P(c<X\le d)=\frac{d-c}{b-a},
@@ -78,7 +102,7 @@ $$
 F_X^{-1}(p)=a+p(b-a)\quad(0<p<1).
 $$
 
-The quantile formula comes from solving $$F_X(x)=p$$. An endpoint has probability zero, so open and closed versions of the interval give the same law. For example, if a bus door opens at a time uniformly distributed between $$0$$ and $$12$$ minutes from now, the probability it opens between minute $$3$$ and minute $$6$$ is $$(6-3)/12=1/4$$. Given that it opens between minutes $$2$$ and $$8$$, the conditional probability for minutes $$3$$ through $$6$$ is $$3/6=1/2$$.
+The interval probability is $$F_X(d)-F_X(c)$$. For $$0<p<1$$, the CDF is strictly increasing on $$[a,b]$$, and $$a+p(b-a)$$ is the first point at which it reaches $$p$$, so it equals the generalized quantile. An endpoint has probability zero, so open and closed versions of the interval give the same law. For example, if a bus door opens at a time uniformly distributed between $$0$$ and $$12$$ minutes from now, the probability it opens between minute $$3$$ and minute $$6$$ is $$(6-3)/12=1/4$$. Given that it opens between minutes $$2$$ and $$8$$, the conditional probability for minutes $$3$$ through $$6$$ is $$3/6=1/2$$.
 
 ### Affine transformations, moments, and the MGF
 
@@ -107,19 +131,47 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-1. For $$a\le x\le b$$ we have $$\mathbb P(X\le x)=\mathbb P(U\le(x-a)/(b-a))=(x-a)/(b-a)$$. This is the uniform CDF.
-2. Integrating the standard uniform density gives $$\mathbb E[U^r]=\int_0^1u^r\,du=1/(r+1)$$. In particular, $$\mathbb E[U]=1/2$$ and $$\operatorname{Var}(U)=1/3-1/4=1/12$$. Since $$X=a+(b-a)U$$, its mean is $$m$$ and its variance is $$(b-a)^2\operatorname{Var}(U)$$. Adding $$m^2$$ to the variance gives the stated second moment.
-3. The centered variable is uniform on $$[-L/2,L/2]$$ with $$L=b-a$$. Integrating an odd power over this symmetric interval gives zero. Integrating an even power gives
+Put $$L=b-a>0$$. For $$a\le x<b$$, the inequality $$a+LU\le x$$ is equivalent to $$U\le(x-a)/L$$, where the threshold lies in $$[0,1)$$. Its probability is $$(x-a)/L$$ by the standard uniform CDF. Since $$X\in[a,b]$$ almost surely, the CDF is zero below $$a$$ and one at or above $$b$$. Hence the law of $$X$$ is $$\operatorname{Unif}(a,b)$$.
 
-   $$
-   \mathbb E[(X-m)^{2k}]
-   =\frac2L\int_0^{L/2}u^{2k}\,du
-   =\frac{L^{2k}}{2^{2k}(2k+1)}.
-   $$
+The density of $$U$$ equals one on $$(0,1)$$, and its endpoints have probability zero. For any real $$r>-1$$, compute the moment by integrating away from zero and then letting the lower limit tend to zero:
+
+$$
+\mathbb E[U^r]
+=\lim_{\varepsilon\downarrow0}\int_\varepsilon^1 u^r\,du
+=\lim_{\varepsilon\downarrow0}\frac{1-\varepsilon^{r+1}}{r+1}
+=\frac{1}{r+1}.
+$$
+
+The limit follows by monotone convergence for the nonnegative integrand. In particular, $$\mathbb E[U]=1/2$$ and $$\mathbb E[U^2]=1/3$$. Thus $$\mathbb E[X]=a+L/2=m$$ and $$X-m=L(U-1/2)$$. Squaring and taking expectations gives
+
+$$
+\operatorname{Var}(X)
+=L^2\left(\mathbb E[U^2]-\mathbb E[U]+\tfrac14\right)
+=\frac{L^2}{12}.
+$$
+
+The second raw moment is $$m^2+L^2/12$$. In terms of the endpoints this equals $$\bigl(3(a+b)^2+(b-a)^2\bigr)/12=(a^2+ab+b^2)/3$$.
+
+Changing variables from $$x$$ to $$u=x-m$$ in the integral for the centered moments gives $$L^{-1}\int_{-L/2}^{L/2}u^j\,du$$ at order $$j$$. For $$j=2k+1$$, the change of sign $$u\mapsto-u$$ changes the integral to its negative, so it is zero. For $$j=2k$$, the two halves contribute equally, giving
+
+$$
+\mathbb E[(X-m)^{2k}]
+=\frac2L\int_0^{L/2}u^{2k}\,du
+=\frac2L\frac{(L/2)^{2k+1}}{2k+1}
+=\frac{L^{2k}}{2^{2k}(2k+1)}.
+$$
 
 </details>
 
-If $$s\ne0$$, the law of $$sX+t$$ is uniform on the interval with endpoints $$sa+t$$ and $$sb+t$$. When $$s<0$$ the endpoints exchange order. For $$s=0$$ all the mass is at $$t$$. Symmetry also gives median $$m$$, skewness zero, and kurtosis $$9/5$$ by dividing the fourth centered moment by the square of the variance.
+For $$s\ne0$$, let $$I$$ be the interval with endpoints $$sa+t$$ and $$sb+t$$ in increasing order. For any Borel set $$B$$, substituting $$y=sx+t$$ in the probability integral gives
+
+$$
+\mathbb P(sX+t\in B)
+=\frac{1}{b-a}\int_a^b \mathbf 1_B(sx+t)\,dx
+=\frac{\lambda(B\cap I)}{\lvert s\rvert(b-a)}.
+$$
+
+The absolute value accounts for the reversal of the endpoints when $$s<0$$, and $$\lvert s\rvert(b-a)$$ is the length of $$I$$. For $$s=0$$ all the mass is at $$t$$. The CDF gives median $$m$$, and the third centered moment gives skewness zero. Dividing the fourth centered moment $$L^4/80$$ by the squared variance $$(L^2/12)^2$$ gives kurtosis $$9/5$$.
 
 For the [moment generating function]({{ '/writing/probability/expectation/#moment-generating-function' | relative_url }}), direct integration gives
 
@@ -131,9 +183,9 @@ M_X(t)=
 \end{cases}
 $$
 
-Indeed, for $$t\ne0$$ integrate $$e^{tx}/(b-a)$$ from $$a$$ to $$b$$. At $$0$$ the integrand in the expectation is $$1$$. The transform is finite for every real $$t$$ because $$X$$ is bounded.
+Indeed, $$M_X(t)=(b-a)^{-1}\int_a^b e^{tx}\,dx$$. For $$t\ne0$$ the antiderivative is $$e^{tx}/t$$, so evaluating at both endpoints gives the first case. At $$t=0$$ the expectation is $$\mathbb E[1]=1$$. For any fixed real $$t$$, the bound $$e^{tX}\le e^{\lvert t\rvert\max\{\lvert a\rvert,\lvert b\rvert\}}$$ gives finiteness.
 
-### From a uniform variable to other laws
+<!-- ### From a uniform variable to other laws
 
 <div class="math-statement" markdown="block">
 
@@ -146,13 +198,21 @@ Let $$F$$ be a CDF and define $$Q(u)=\inf\{x:F(x)\ge u\}$$ for $$0<u<1$$. If $$U
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Monotonicity and right continuity give $$Q(u)\le x$$ exactly when $$u\le F(x)$$. In particular, the infimum belongs to the set $$\{x:F(x)\ge u\}$$ because a sequence of points in the set can decrease to it. Thus $$\mathbb P(Q(U)\le x)=\mathbb P(U\le F(x))=F(x)$$.
+For $$0<u<1$$, let $$C_u=\{x:F(x)\ge u\}$$. The limits of a CDF at $$-\infty$$ and $$+\infty$$ imply that $$C_u$$ is nonempty and bounded below, so $$q=\inf C_u$$ is finite. For each positive integer $$j$$, the definition of the infimum gives a point of $$C_u$$ below $$q+1/j$$. Monotonicity then yields $$F(q+1/j)\ge u$$. Right continuity gives $$F(q)\ge u$$, so $$q\in C_u$$.
+
+If $$F(x)\ge u$$, the definition of the infimum gives $$Q(u)\le x$$. Conversely, if $$Q(u)\le x$$, then monotonicity and $$F(Q(u))\ge u$$ give $$F(x)\ge u$$. Hence
+
+$$
+\{u\in(0,1):Q(u)\le x\}=\{u\in(0,1):u\le F(x)\}.
+$$
+
+The right-hand side is Borel for every $$x$$, so $$Q$$ is measurable. Define $$Q(U)$$ arbitrarily at the two null endpoints of $$U$$ if needed. Applying the event identity gives $$\mathbb P(Q(U)\le x)=\mathbb P(U\le F(x))=F(x)$$, since the standard uniform CDF is the identity on $$[0,1]$$.
 
 </details>
 
 For an exponential distribution of rate $$\lambda>0$$, the CDF on $$[0,\infty)$$ is $$1-e^{-\lambda x}$$. Solving $$1-e^{-\lambda x}=u$$ gives $$Q(u)=-\log(1-u)/\lambda$$. Since $$1-U$$ is also uniform, $$-\log U/\lambda$$ has the same exponential law. For a standard normal sample, use $$Q(U)=\Phi^{-1}(U)$$, or the Box–Muller construction in [Normal Distribution]({{ '/writing/statistics/normal-distribution/#simulation-by-the-boxmuller-transform' | relative_url }}).
 
-The transformation also works in the other direction when $$F$$ is continuous. For $$0<u<1$$, continuity gives $$F(Q(u))=u$$, since $$F$$ reaches level $$u$$ at its generalized inverse. By the theorem, $$X$$ with CDF $$F$$ has the same law as $$Q(U)$$. Applying $$F$$ to both sides in distribution shows that $$F(X)$$ has the same law as $$F(Q(U))=U$$. This is the **probability integral transform**.
+The transformation also works in the other direction when $$F$$ is continuous. For $$0<u<1$$ we already have $$F(Q(u))\ge u$$. Every $$x<Q(u)$$ satisfies $$F(x)<u$$, so letting $$x$$ increase to $$Q(u)$$ gives $$F(Q(u))\le u$$ by continuity. Hence $$F(Q(u))=u$$ even if $$F$$ has flat intervals. If $$X$$ has CDF $$F$$, the theorem gives $$X\stackrel d=Q(U)$$. Applying the same Borel map $$F$$ to variables with the same law gives $$F(X)\stackrel d=F(Q(U))=U$$. This is the **probability integral transform**.
 
 The standard uniform law is $$\operatorname{Beta}(1,1)$$ because the beta density with those parameters is constant on $$(0,1)$$. For independent standard uniforms $$U,V$$, their sum has the two-summand Irwin–Hall distribution. Convolution gives
 
@@ -165,7 +225,7 @@ s,&0<s\le1,\\
 \end{cases}
 $$
 
-The integral measures the length of $$(0,1)\cap(s-1,s)$$. The length grows until $$s=1$$, then shrinks to zero at $$s=2$$.
+For $$0<s\le1$$, the intersection $$(0,1)\cap(s-1,s)$$ is $$(0,s)$$ and has length $$s$$. For $$1<s<2$$ it is $$(s-1,1)$$ and has length $$2-s$$. Outside $$0<s<2$$ the intersection has length zero. -->
 
 ## Discrete uniform distribution
 
@@ -195,7 +255,7 @@ F_X(t)=\frac{1}{n}\sum_{j=1}^n\mathbf 1_{\{x_j\le t\}},
 Q_X(p)=x_{\lceil np\rceil}\quad(0<p\le1).
 $$
 
-The CDF rises by $$1/n$$ at each support value. The quantile picks the first index $$j$$ for which $$j/n\ge p$$. For every function $$g:D\to\mathbb R$$, $$\mathbb E[g(X)]=n^{-1}\sum_{j=1}^n g(x_j)$$. Taking $$g(x)=x$$ gives the ordinary arithmetic mean, and taking $$g(x)=(x-\mathbb E[X])^2$$ gives the variance of a draw from the set.
+The CDF rises by $$1/n$$ at each support value because the events $$\{X=x_j\}$$ are disjoint and each has probability $$1/n$$. For $$0<p\le1$$, put $$j=\lceil np\rceil$$. Then $$(j-1)/n<p\le j/n$$. At $$x_j$$ the CDF is $$j/n$$, while at every smaller point it is at most $$(j-1)/n$$. This verifies the quantile formula. For every function $$g:D\to\mathbb R$$, expanding the expectation over those same events gives $$\mathbb E[g(X)]=n^{-1}\sum_{j=1}^n g(x_j)$$. Taking $$g(x)=x$$ gives the ordinary arithmetic mean, and taking $$g(x)=(x-\mathbb E[X])^2$$ gives the variance of a draw from the set.
 
 **Example.** For a fair six-sided die, $$\mathbb P(X\ge4)=3/6=1/2$$. Given that the roll is even, the possibilities are $$2,4,6$$ with equal probabilities, so $$\mathbb P(X\ge4\mid X\text{ is even})=2/3$$.
 
@@ -205,7 +265,7 @@ The CDF rises by $$1/n$$ at each support value. The quantile picks the first ind
 
 <p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Moments of a discrete uniform grid)</p>
 
-Let $$Z$$ be uniform on $$\{0,1,\ldots,n-1\}$$ and let $$X=a+hZ$$ with $$h>0$$. Then $$X$$ is uniform on the grid $$\{a,a+h,\ldots,b\}$$ with $$b=a+h(n-1)$$. Its mean and variance are
+Let $$n\ge1$$ be an integer, let $$Z$$ be uniform on $$\{0,1,\ldots,n-1\}$$, and let $$X=a+hZ$$ with $$h>0$$. Then $$X$$ is uniform on the grid $$\{a,a+h,\ldots,b\}$$ with $$b=a+h(n-1)$$. Its mean and variance are
 
 $$
 \mathbb E[X]=\frac{a+b}{2},
@@ -220,7 +280,17 @@ In particular, for consecutive integers $$a,\ldots,b$$, there are $$n=b-a+1$$ po
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-The map $$j\mapsto a+hj$$ sends each of the $$n$$ equally likely integer values to a distinct grid point. The sums of the integers and their squares give
+Since $$h>0$$, the map $$j\mapsto a+hj$$ is one-to-one on $$\{0,\ldots,n-1\}$$. The event $$\{X=a+hj\}$$ is therefore exactly $$\{Z=j\}$$, with probability $$1/n$$. The grid accounts for all these masses.
+
+To compute the moments of $$Z$$, sum the identities $$(j+1)^2-j^2=2j+1$$ and $$(j+1)^3-j^3=3j^2+3j+1$$ over $$j=0,\ldots,n-1$$. The left sides telescope:
+
+$$
+n^2=2\sum_{j=0}^{n-1}j+n,
+\qquad
+n^3=3\sum_{j=0}^{n-1}j^2+3\sum_{j=0}^{n-1}j+n.
+$$
+
+The first equality gives $$\sum_j j=n(n-1)/2$$. Substituting this into the second gives $$\sum_j j^2=n(n-1)(2n-1)/6$$, with both sums over the same range. Multiplying by the common point mass $$1/n$$ gives the first and second moments. In particular,
 
 $$
 \begin{aligned}
@@ -234,7 +304,7 @@ $$
 \end{aligned}
 $$
 
-Finally, $$\mathbb E[X]=a+h\mathbb E[Z]$$ and $$\operatorname{Var}(X)=h^2\operatorname{Var}(Z)$$.
+Since $$X-\mathbb E[X]=h(Z-\mathbb E[Z])$$, the variance scales by $$h^2$$. Its mean is $$a+h(n-1)/2=(a+b)/2$$. When $$n=1$$, the formula gives variance zero, as the grid contains only $$a$$.
 
 </details>
 
@@ -250,7 +320,7 @@ G_Z(z)=\frac1n\sum_{j=0}^{n-1}z^j
 \end{cases}
 $$
 
-Substituting $$z=e^{ht}$$ and multiplying by $$e^{at}$$ gives the MGF of $$X=a+hZ$$:
+For $$z\ne1$$, multiplying the finite sum by $$1-z$$ cancels all terms except $$1-z^n$$. At $$z=1$$ the sum has $$n$$ terms equal to one. Since $$e^{tX}=e^{at}(e^{ht})^Z$$, taking expectations gives $$M_X(t)=e^{at}G_Z(e^{ht})$$. This yields the MGF
 
 $$
 M_X(t)=
@@ -260,11 +330,11 @@ e^{at}\dfrac{e^{nht}-1}{n(e^{ht}-1)},&t\ne0,\\[6pt]
 \end{cases}
 $$
 
-A uniform variable $$U$$ on $$(0,1)$$ also simulates the standard grid through $$Z_n=\lfloor nU\rfloor$$, since each event $$\{j\le nU<j+1\}$$ corresponds to an interval of length $$1/n$$. Using the same $$U$$ for every $$n$$ gives $$0\le U-Z_n/n<1/n$$. Thus $$Z_n/n\to U$$ almost surely, and the laws of these rescaled grids converge to the continuous uniform law.
+A uniform variable $$U$$ on $$(0,1)$$ also simulates the standard grid through $$Z_n=\lfloor nU\rfloor$$. For $$0\le j<n$$, the event $$\{Z_n=j\}$$ is $$\{j/n\le U<(j+1)/n\}$$ and has probability $$1/n$$. On the single probability-one event $$\{0<U<1\}$$, the floor inequality gives $$0\le U-Z_n/n<1/n$$ for every $$n$$. Thus $$Z_n/n\to U$$ almost surely, and almost-sure convergence implies convergence in distribution to the continuous uniform law.
 
 ## Uniform distributions on regions
 
-A uniform point on a rectangle has independent uniform coordinates by the product theorem. For a general planar region, a coordinate's marginal density is proportional to the length of the region's cross-section at that coordinate.
+A uniform point on a rectangle has independent uniform coordinates by the product theorem. For a Borel region $$R$$ of finite positive area $$\lambda_2(R)$$, Tonelli's theorem gives the first coordinate's marginal density as $$\lambda(R_x)/\lambda_2(R)$$, where $$R_x=\{y:(x,y)\in R\}$$. Indeed, integrating the joint density $$\mathbf 1_R(x,y)/\lambda_2(R)$$ over $$y$$ gives the cross-section length divided by the total area. Integrating over $$x$$ instead gives the second marginal.
 
 For example, let $$(X,Y)$$ be uniform on the triangle $$T=\{(x,y):0<y<x<1\}$$. Its area is $$\int_0^1 x\,dx=1/2$$, so its joint PDF is $$2\mathbf 1_T(x,y)$$. Integrating over the slice $$0<y<x$$ or over $$y<x<1$$ gives
 
@@ -289,14 +359,24 @@ Suppose $$C\subseteq A$$ with $$0<\nu(C)\le\nu(A)<\infty$$. Draw IID samples fro
 <details class="math-proof" markdown="block">
 <summary>Proof</summary>
 
-Since $$\mathbb P(T>k)=(1-p)^k\to0$$, acceptance occurs almost surely. For measurable $$B\subseteq C$$, independence gives
+Each trial accepts with probability $$p=\nu(C)/\nu(A)>0$$. The event $$\{T>k\}$$ is that each of the first $$k$$ draws lies outside $$C$$. Independence gives $$\mathbb P(T>k)=(1-p)^k$$ for $$k\ge1$$, and continuity from above yields $$\mathbb P(T=\infty)=0$$. The accepted value can be assigned any fixed value on this null event.
+
+For any measurable $$B$$, the event $$\{T=k,\ X_T\in B\}$$ occurs when the first $$k-1$$ draws lie outside $$C$$ and the $$k$$th lies in $$B\cap C$$. Thus
 
 $$
 \mathbb P(T=k,\ X_T\in B)
-=(1-p)^{k-1}\frac{\nu(B)}{\nu(A)}.
+=(1-p)^{k-1}\frac{\nu(B\cap C)}{\nu(A)}.
 $$
 
-Summing the geometric series over $$k\ge1$$ gives $$\mathbb P(X_T\in B)=\nu(B)/\nu(C)$$. The tail sum for the expected number of draws is $$\mathbb E[T]=\sum_{k\ge0}\mathbb P(T>k)=1/p$$.
+For $$k=1$$ there are no earlier draws and the factor for them is one. Summing over the disjoint possible acceptance times gives
+
+$$
+\mathbb P(X_T\in B)
+=\frac{\nu(B\cap C)}{\nu(A)}\sum_{k=1}^\infty(1-p)^{k-1}
+=\frac{\nu(B\cap C)}{\nu(C)}.
+$$
+
+This is the uniform law on $$C$$. Finally, for an integer-valued waiting time, $$T=\sum_{k=0}^\infty\mathbf 1_{\{T>k\}}$$ because exactly $$T$$ indices contribute when $$T$$ is finite. Monotone convergence allows the expectation to pass through this nonnegative sum, yielding $$\mathbb E[T]=\sum_{k=0}^\infty(1-p)^k=1/p$$.
 
 </details>
 

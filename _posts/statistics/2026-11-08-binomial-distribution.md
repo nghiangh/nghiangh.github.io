@@ -2,7 +2,7 @@
 title: Binomial Distribution
 slug: binomial-distribution
 topics: [statistics]
-order: 30
+order: 25
 lang: en
 math: true
 authors: [nghia-hieu-nguyen]
@@ -45,8 +45,6 @@ Fix a set of $$k$$ successful positions. Independence gives probability $$p^kq^{
 
 **Example.** If ten independent items each fail inspection with probability $$0.2$$, the number of failures has law $$\operatorname{Bin}(10,0.2)$$. The probability of exactly two failures is $$\binom{10}{2}(0.2)^2(0.8)^8\approx0.302$$. The probability of at least one failure is $$1-(0.8)^{10}\approx0.893$$, obtained by removing the event of zero failures.
 
-### Cumulative probabilities and quantiles
-
 For $$0\le x<n$$, the CDF is
 
 $$
@@ -55,7 +53,7 @@ $$
 
 It is zero for $$x<0$$ and one for $$x\ge n$$. For integers $$0\le a\le b\le n$$, inclusive interval probabilities satisfy $$\mathbb P(a\le S_n\le b)=F_n(b)-F_n(a-1)$$. Similarly, $$\mathbb P(S_n\ge k)=1-F_n(k-1)$$. The quantile of order $$u\in(0,1)$$ is the smallest integer $$k$$ with $$F_n(k)\ge u$$.
 
-For an integer $$0\le k<n$$, the CDF is also the probability that a $$\operatorname{Beta}(n-k,k+1)$$ variable is at most $$1-p$$. In integral form,
+<!-- For an integer $$0\le k<n$$, the CDF is also the probability that a $$\operatorname{Beta}(n-k,k+1)$$ variable is at most $$1-p$$. In integral form,
 
 $$
 F_n(k)=\frac{n!}{(n-k-1)!\,k!}
@@ -78,9 +76,7 @@ $$
 
 The first sum cancels all but the last term of the second. Since $$F_n(k)=0$$ at $$p=1$$ when $$k<n$$, integrate the negative derivative from $$p$$ to $$1$$ and substitute $$t=1-u$$, where $$u$$ is the integration variable. The coefficient $$n\binom{n-1}{k}$$ is the inverse beta normalizing constant.
 
-</details>
-
-### Where the PMF peaks
+</details> -->
 
 <div class="math-statement" markdown="block">
 
@@ -251,7 +247,7 @@ Each bit string with $$k$$ ones has unconditional probability $$p^kq^{n-k}$$. Di
 
 For example, if there are exactly three successes in eight trials, the probability that the first four trials contain exactly two of them is $$\binom42\binom41/\binom83=3/7$$. The value of $$p$$ cancels once the total is given.
 
-## Sampling without replacement
+<!-- ## Sampling without replacement
 
 Suppose a finite population of size $$M$$ contains $$R$$ marked items. A sample of size $$n$$ drawn uniformly with replacement produces a binomial count with $$p=R/M$$. For a sample drawn without replacement, the count $$H$$ has the **hypergeometric** mass function
 
@@ -402,7 +398,7 @@ $$
 
 The last step uses Chebyshev and $$p(1-p)\le1/4$$. The bound holds for every $$p\in[0,1]$$ with the same $$\delta$$ and $$n$$. For sufficiently large $$n$$, the last term is below $$\varepsilon/2$$, proving uniform convergence.
 
-</details>
+</details> -->
 
 ## References
 
