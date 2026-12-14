@@ -1,0 +1,37 @@
+{% include locale.html %}
+{% assign profile = site.data.profile %}
+{% assign role = profile.localized[locale].role | default: profile.role %}
+{% assign affiliation = profile.localized[locale].affiliation | default: profile.affiliation %}
+{% assign bio = profile.localized[locale].bio | default: profile.bio %}
+<section class="hero">
+  <div class="hero-profile">
+    <h1>{{ profile.name | default: site.title | escape }}</h1>
+    {% if role != empty or affiliation != empty %}
+      <p class="affiliation">{{ role | escape }}{% if role != empty and affiliation != empty %} · {% endif %}{{ affiliation | escape }}</p>
+    {% endif %}
+    {% if profile.email != empty or profile.linkedin != empty or profile.google_scholar != empty or profile.orcid != empty %}
+      <ul class="contacts" aria-label="{{ ui.contacts | escape }}">
+        {% if profile.email != empty %}<li><a href="mailto:{{ profile.email | escape }}">Email</a></li>{% endif %}
+        {% if profile.linkedin != empty %}<li><a href="{{ profile.linkedin | escape }}">LinkedIn</a></li>{% endif %}
+        {% if profile.google_scholar != empty %}<li><a href="{{ profile.google_scholar | escape }}">Google Scholar</a></li>{% endif %}
+        {% if profile.orcid != empty %}<li><a href="{{ profile.orcid | escape }}">ORCID</a></li>{% endif %}
+      </ul>
+    {% endif %}
+    <p class="intro">{{ bio | escape }}</p>
+  </div>
+  {% if profile.portrait and profile.portrait != empty %}
+    <img class="portrait" src="{{ profile.portrait | relative_url | escape }}" alt="{{ profile.name | default: 'Profile portrait' | escape }}">
+  {% endif %}
+</section>
+<section class="home-section">
+  <div class="section-heading">
+    <h2>{{ ui.selected_papers | escape }}</h2>
+    <a href="{{ '/publication/' | prepend: locale_prefix | relative_url }}">{{ ui.all_publications | escape }}</a>
+  </div>
+  {% assign selected_papers = site.data.selected_papers %}
+  {% if selected_papers.size > 0 %}
+    {% include publication-list.html publications=selected_papers heading="h3" %}
+  {% else %}
+    <p>{{ ui.no_selected_papers | escape }}</p>
+  {% endif %}
+</section>

@@ -1,0 +1,6 @@
+{%- assign locale = page.lang | default: site.lang -%}
+{%- assign ui = site.data.ui[locale] | default: site.data.ui.en -%}
+{%- assign locale_prefix = '' -%}
+{%- if locale == 'vi' -%}
+  {%- assign locale_prefix = '/vi' -%}
+{%- endif -%}

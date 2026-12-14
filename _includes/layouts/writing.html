@@ -1,0 +1,24 @@
+{% include locale.html %}
+{% assign first_topic = site.data.topics | first %}
+{% assign current_topic = page.topic | default: first_topic[0] %}
+{% assign heading = ui.writing %}
+{% if page.topic %}{% assign heading = ui.topics[page.topic] | default: site.data.topics[page.topic] %}{% endif %}
+<header class="page-heading"><h1>{{ heading | escape }}</h1></header>
+<nav class="filters" aria-label="{{ ui.post_topics | escape }}">
+  {% for topic in site.data.topics %}
+    {% assign topic_slug = topic[0] %}
+    <a href="{{ '/writing/' | append: topic_slug | append: '/' | prepend: locale_prefix | relative_url }}"{% if current_topic == topic_slug %} aria-current="page"{% endif %}>{{ ui.topics[topic_slug] | default: topic[1] | escape }}</a>
+  {% endfor %}
+</nav>
+{% if current_topic %}
+  {% assign posts = site.posts | where_exp: "post", "post.topics contains current_topic" | where: "lang", locale %}
+  {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
+  {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
+  {% assign posts = ordered_posts | concat: unordered_posts %}
+  <section aria-label="{{ ui.articles | escape }}">
+    {% include post-list.html posts=posts %}
+    {% if locale == 'vi' and posts.size == 0 %}
+      <p><a href="{{ '/writing/' | append: current_topic | append: '/' | relative_url }}" hreflang="en">{{ ui.source_articles | escape }}</a></p>
+    {% endif %}
+  </section>
+{% endif %}

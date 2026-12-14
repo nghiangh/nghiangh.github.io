@@ -7,9 +7,9 @@
       <li>
         <div class="meta">
           {% include topics.html topics=post.topics %}
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: ui.date_format }}</time>
           {% include post-authors.html authors=post.authors %}
-          {% if post.sample %}<span>Sample article</span>{% endif %}
+          {% if post.sample %}<span>{{ ui.sample | escape }}</span>{% endif %}
         </div>
         <{{ title_tag }} lang="{{ post.lang | default: site.lang | escape }}"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ title_tag }}>
         <p lang="{{ post.lang | default: site.lang | escape }}">{{ post.summary | escape }}</p>
@@ -17,5 +17,5 @@
     {% endfor %}
   </ul>
 {% else %}
-  <p>There are no articles in this topic yet.</p>
+  <p>{{ ui.no_articles | escape }}</p>
 {% endif %}

@@ -7,3 +7,8 @@ linkedin: "https://www.linkedin.com/in/hieunghia-nhn/"
 google_scholar: "https://scholar.google.com/citations?user=r1CmDvwAAAAJ&hl=en"
 orcid: "https://orcid.org/0009-0008-9635-9232"
 bio: "This blog was created for saving my lecture notes and implementations of various Data Science major subjects I have been instructing at the University of Information and Technology, VNU-HCM. Moreover, I also share findings from my research, tell the stories in linguistics, computational linguistics, and machine learning."
+localized:
+  vi:
+    role: "NCS. ThS."
+    affiliation: "Bộ môn Khoa học Dữ liệu, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM"
+    bio: "Mình xây dựng blog này để lưu ghi chú bài giảng và nội dung thực hành cho những môn thuộc ngành Khoa học dữ liệu mà mình đã và đang giảng dạy tại Trường Đại học Công nghệ Thông tin, ĐHQG-HCM. Mình cũng chia sẻ kết quả nghiên cứu của mình về ngôn ngữ học, ngôn ngữ học tính toán và học máy."
