@@ -235,7 +235,7 @@ $$
 
 Định nghĩa danh tính cho $$\mathbb P(E,X\in A)$$ trong số và $$\mathbb P(E)$$ trong tên gọi. Do đó, phân phối sau được đạt bằng cách cân nặng phân phối trước $$\mu_X$$ bằng khả năng $$\ell_E$$ và tái chuẩn hóa.
 
-Sự độc lập là đúng khi $$K(x,\cdot)=\mu_Y$$ cho $$\mu_X$$ - gần như mỗi $$x$$. Nếu $$X$$ và $$Y$$ là độc lập, hạt nhân liên tục $$K(x,\cdot)=\mu_Y$$ đáp ứng với bản sắc xác định, vì vậy mọi phiên bản đều đồng ý với nó hầu khắp nơi. Ngược lại, thay thế hạt nhân này vào danh tính tạo ra $$\mathbb P(X\in A,Y\in B)=\mu_X(A)\mu_Y(B)$$ cho tất cả các hình chữ nhật Borel, đó là độc lập.
+Sự độc lập là đúng khi $$K(x,\cdot)=\mu_Y$$ cho $$\mu_X$$ - gần như mỗi $$x$$. Nếu $$X$$ và $$Y$$ là độc lập, hạt nhân liên tục $$K(x,\cdot)=\mu_Y$$ đáp ứng với bản sắc xác định, vì vậy mọi phiên bản đều đồng ý với nó hầu chắc. Ngược lại, thay thế hạt nhân này vào danh tính tạo ra $$\mathbb P(X\in A,Y\in B)=\mu_X(A)\mu_Y(B)$$ cho tất cả các hình chữ nhật Borel, đó là độc lập.
 
 ### Tính kỳ vọng từ phân phối có điều kiện {#computing-expectation-from-the-conditional-law}
 

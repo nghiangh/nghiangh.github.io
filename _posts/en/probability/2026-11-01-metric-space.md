@@ -26,7 +26,7 @@ The pair $$(E,d)$$ is a **metric space**.
 
 </div>
 
-If we start with a real-valued function, the three axioms already imply nonnegativity. Indeed, $$0=d(x,x)\le d(x,y)+d(y,x)=2d(x,y)$$ and division by $$2$$ gives $$d(x,y)\ge0$$. Both directions of the first axiom matter. On a set with at least two elements, the identically zero function satisfies $$d(x,x)=0$$, symmetry, and the triangle inequality, yet it assigns distance zero to distinct points.
+If we start with a real-valued function, the three axioms already imply nonnegativity. Indeed, $$0=d(x,x)\le d(x,y)+d(y,x)=2d(x,y)$$ and division by $$2$$ gives $$d(x,y)\ge0$$.
 
 <div class="math-statement" markdown="block">
 

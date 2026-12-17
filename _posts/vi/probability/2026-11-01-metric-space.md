@@ -1,5 +1,5 @@
 ---
-title: "Nền tảng – Không gian mêtric"
+title: "Nền tảng – Không gian metric"
 slug: metric-space
 topics: [probability]
 order: 10
@@ -9,38 +9,37 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Mêtric gán một khoảng cách cho mỗi cặp điểm. Các điểm có thể là số thực, vectơ, hàm số hoặc đỉnh của một đồ thị. Ta bắt đầu từ các tiên đề khoảng cách rồi dùng chúng để định nghĩa tập mở, sự hội tụ và tính compact. Trong toàn bài, đặt $$\mathbb N=\{1,2,\ldots\}$$.
+Metric cho ta cách đo khoảng cách giữa hai điểm, dù đó là số thực, vectơ hay hàm số. Từ các tiên đề về khoảng cách, ta sẽ định nghĩa tập mở, sự hội tụ và tính compact. Trong bài này, ta quy ước $$\mathbb N=\{1,2,\ldots\}$$.
 
-## Mêtric và hình cầu {#metrics-and-balls}
+## Metric và dạng cầu {#metrics-and-balls}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Không gian mêtric)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Không gian metric)</p>
 
-Cho $$E\ne\varnothing$$. Một **mêtric** là một hàm $$d:E\times E\to[0,\infty)$$ thỏa mãn các điều kiện sau với mọi $$x,y,z\in E$$.
+Cho $$E\ne\varnothing$$. Một **metric** là một hàm $$d: E\times E \to \mathbb R$$ thỏa mãn các điều kiện sau với mọi $$x,y,z\in E$$.
 
-1. **Định dạng của những người không thể nhận ra.** $$d(x,y)=0$$ nếu và chỉ khi $$x=y$$.
-2. **Tương đối.** $$d(x,y)=d(y,x)$$.
-3. **Sự bất đẳng thức trong tam giác.** $$d(x,z)\le d(x,y)+d(y,z)$$.
+1. **Điều kiện khoảng cách bằng không.** $$d(x,y)=0$$ nếu và chỉ nếu $$x=y$$.
+2. **Tính đối xứng.** $$d(x,y)=d(y,x)$$.
+3. **Bất đẳng thức tam giác.** $$d(x,z)\le d(x,y)+d(y,z)$$.
 
-Cặp $$(E,d)$$ là một **không gian mêtric**.
+Cặp $$(E,d)$$ được gọi là một **không gian metric**.
 
 </div>
 
-Nếu ta bắt đầu với một hàm giá trị thực, ba định nghĩa đã liên quan đến không âm tính. Thật vậy, $$0=d(x,x)\le d(x,y)+d(y,x)=2d(x,y)$$ và chia bằng $$2$$ cho ra $$d(x,y)\ge0$$. Cả hai hướng của chủ đề đầu tiên. Trên một tập hợp ít nhất có hai yếu tố, hàm không giống nhau đáp ứng $$d(x,x)=0$$, đối xứng và bất đẳng thức tam giác, nhưng nó chỉ định khoảng cách không cho các điểm khác nhau.
+Ba tiên đề trên suy ra rằng khoảng cách luôn không âm. Thật vậy, $$0=d(x,x)\le d(x,y)+d(y,x)=2d(x,y)$$. Chia hai vế cho $$2$$, ta được $$d(x,y)\ge0$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Những hình cầu mở và đóng)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Dạng cầu mở và dạng cầu đóng)</p>
 
-Đối với $$x\in E$$ và $$r>0$$, **hình cầu mở** và **hình cầu đóng** là:
+Với $$x\in E$$ và $$r>0$$, ta gọi các tập sau lần lượt là **dạng cầu mở** và **dạng cầu đóng** tâm $$x$$, bán kính $$r$$.
 
 $$
-B_d(x,r)=\{y\in E:d(x,y)<r\},\qquad
-\bar B_d(x,r)=\{y\in E:d(x,y)\le r\}.
+  B_d(x,r)=\{y\in E:d(x,y)<r\},\qquad \bar B_d(x,r)=\{y\in E:d(x,y)\le r\}.
 $$
 
-Ta bỏ qua chữ phụ khi métric rõ ràng. Một bộ $$N\subseteq E$$ là một bộ **lân cận** của $$x$$ nếu có $$r>0$$ như $$B(x,r)\subseteq N$$.
+Khi metric đã rõ, ta lược bỏ chỉ số $$_d$$. Tập $$N\subseteq E$$ là một **lân cận** của $$x$$ nếu tồn tại $$r>0$$ sao cho $$B(x,r)\subseteq N$$.
 
 </div>
 
@@ -48,14 +47,14 @@ Ta bỏ qua chữ phụ khi métric rõ ràng. Một bộ $$N\subseteq E$$ là m
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bất đẳng thức tam giác ngược)</p>
 
-Đối với mỗi $$x,y,z\in E$$, $$\lvert d(x,z)-d(y,z)\rvert\le d(x,y)$$.
+Với mọi $$x,y,z\in E$$, ta có $$\lvert d(x,z)-d(y,z)\rvert\le d(x,y)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự bất đẳng thức tam giác mang lại $$d(x,z)\le d(x,y)+d(y,z)$$, do đó là $$d(x,z)-d(y,z)\le d(x,y)$$. Thay đổi $$x$$ và $$y$$ sẽ mang lại $$d(y,z)-d(x,z)\le d(y,x)=d(x,y)$$. Giá trị tuyệt đối là lớn hơn hai sự khác biệt, vì vậy nó có cùng một giới hạn trên.
+Từ bất đẳng thức tam giác ta có $$d(x,z)\le d(x,y)+d(y,z)$$, do đó $$d(x,z)-d(y,z)\le d(x,y)$$. Đổi $$x$$ và $$y$$ ta cũng được $$d(y,z)-d(x,z)\le d(y,x)=d(x,y)$$. Từ đây ta có điều phải chứng minh.
 
 </details>
 
@@ -63,167 +62,167 @@ Sự bất đẳng thức tam giác mang lại $$d(x,z)\le d(x,y)+d(y,z)$$, do �
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập mở/bỏ)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập mở và tập đóng)</p>
 
-- Một tập con $$U\subseteq E$$ là **mở** nếu nó là một khu vực của mỗi điểm nó chứa.
+- Tập con $$U\subseteq E$$ là **mở** nếu nó là lân cận của mọi điểm thuộc nó.
 
-- Một tập con $$F\subseteq E$$ là **đóng** nếu bổ sung của nó $$E\setminus F$$ mở.
+- Tập con $$F\subseteq E$$ là **đóng** nếu phần bù $$E\setminus F$$ là tập mở.
 
 </div>
 
 ### Các phép toán tập hợp trên tập mở {#set-operations-on-open-sets}
 
-Áo trong định nghĩa của một tập hợp mở có thể phụ thuộc vào điểm. Để nghiên cứu một hợp, chỉ cần tìm thấy một hình cầu trong một thành viên trong gia đình. Để có giao, cùng một hình cầu phải phù hợp với mỗi thành viên.
-
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các hợp và giao thông của các tập mở)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hợp và giao của các tập mở)</p>
 
-Cho $$(E,d)$$ là một không gian mêtric và để $$(\Omega_i)_{i\in I}$$ là một họ các tập con mở của $$E$$, được lập chỉ mục bởi một bộ tự do $$I$$. Đối với bất kỳ họ con hữu hạn nào, hãy dán nhãn lại thành viên của nó là $$\Omega_1,\ldots,\Omega_N$$. Vậy thì
+Cho $$(E,d)$$ là một không gian metric và $$(\Omega_i)_{i\in I}$$ là một họ tập mở của $$E$$ với tập chỉ số $$I$$ tùy ý. Ký hiệu $$\Omega_1,\ldots,\Omega_N$$ là các tập trong một họ con hữu hạn bất kỳ. Khi đó các khẳng định sau đều đúng.
 
-1. $$\varnothing$$ và $$E$$ đang mở.
-2. Hợp hữu hạn $$\displaystyle\bigcup_{i=1}^{N}\Omega_i$$ đã mở.
-3. Hợp $$\displaystyle\bigcup_{i\in I}\Omega_i$$ là mở, bao gồm cả khi $$I$$ là vô hạn.
-4. Đường giao cắt $$\displaystyle\bigcap_{i=1}^{N}\Omega_i$$ đã mở.
+1. $$\varnothing$$ và $$E$$ là hai tập mở.
+2. Hợp hữu hạn $$\displaystyle\bigcup_{i=1}^{N}\Omega_i$$ là một tập mở.
+3. Hợp tùy ý $$\displaystyle\bigcup_{i\in I}\Omega_i$$ là một tập mở.
+4. Giao hữu hạn $$\displaystyle\bigcap_{i=1}^{N}\Omega_i$$ là một tập mở.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Không có điểm nào để kiểm tra ở $$\varnothing$$. Đối với bất kỳ $$x\in E$$, hình cầu $$B(x,1)$$ nằm trong $$E$$.
+Với mọi $$x\in E$$, ta có $$B(x,1)\subseteq E$$, nên $$E$$ mở.
 
-Để $$U=\bigcup_{i\in I}\Omega_i$$ và lấy $$x\in U$$. Có ít nhất một chỉ số $$j\in I$$ với $$x\in\Omega_j$$. Vì $$\Omega_j$$ mở, hãy chọn $$r>0$$ như là $$B(x,r)\subseteq\Omega_j$$. Sau đó là $$B(x,r)\subseteq U$$, và $$U$$ mở. Điều này chứng minh vụ việc hợp tự do. Nguyên lý tương tự được áp dụng cho họ con $$(\Omega_i)_{i=1}^{N}$$ chứng minh trường hợp hợp hữu hạn. Khi $$I=\varnothing$$, hợp là $$\varnothing$$.
+Tập rỗng cũng mở vì điều kiện trong định nghĩa được thỏa mãn một cách hiển nhiên khi tập không có phần tử nào.
 
-Để $$x\in\bigcap_{i=1}^{N}\Omega_i$$, nơi $$N\ge1$$. Đối với mỗi $$i$$, chọn $$r_i>0$$ với $$B(x,r_i)\subseteq\Omega_i$$. Vì gia đình là hữu hạn, $$r=\min_{1\le i\le N}r_i$$ là dương tính. Nếu $$y\in B(x,r)$$, thì $$d(x,y)<r\le r_i$$ cho mỗi $$i$$, và $$y\in\Omega_i$$ cho mỗi $$i$$. Do đó là $$B(x,r)\subseteq\bigcap_{i=1}^{N}\Omega_i$$. Điểm giao điểm của các tập có độ đo không là $$E$$.
+Đặt $$U=\bigcup_{i\in I}\Omega_i$$ và lấy $$x\in U$$. Khi đó có một chỉ số $$j\in I$$ sao cho $$x\in\Omega_j$$. Vì $$\Omega_j$$ mở, ta chọn được $$r>0$$ sao cho $$B(x,r)\subseteq\Omega_j$$. Suy ra $$B(x,r)\subseteq U$$, nên hợp này là tập mở. Lập luận áp dụng cho cả họ hữu hạn lẫn họ vô hạn. Khi $$I=\varnothing$$, hợp bằng $$\varnothing$$.
+
+Lấy $$x\in\bigcap_{i=1}^{N}\Omega_i$$ với $$N\ge1$$. Với mỗi $$i$$, chọn $$r_i>0$$ sao cho $$B(x,r_i)\subseteq\Omega_i$$. Vì họ đang xét là hữu hạn nên $$r=\min_{1\le i\le N}r_i$$ vẫn dương. Nếu $$y\in B(x,r)$$, thì $$d(x,y)<r\le r_i$$ với mọi chỉ số, suy ra $$y\in\Omega_i$$ với mọi chỉ số. Vậy $$B(x,r)\subseteq\bigcap_{i=1}^{N}\Omega_i$$. Giao của họ rỗng được quy ước là $$E$$.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Phản ứng: Một giao đếm được được của các tập hợp mở</summary>
+<summary>Phản ví dụ về giao đếm được của các tập mở</summary>
 
-Ở $$\mathbb R$$ với khoảng cách bình thường, để $$\Omega_n=(-1/n,1/n)$$. Để xem $$\Omega_n$$ mở, lấy $$x\in\Omega_n$$ và đặt $$r=1/n-\lvert x\rvert>0$$. Nếu $$\lvert y-x\rvert<r$$, sự bất đẳng thức tam giác sẽ là $$\lvert y\rvert\le\lvert x\rvert+\lvert y-x\rvert<1/n$$, vì vậy $$B(x,r)\subseteq\Omega_n$$.
+Trên $$\mathbb R$$ với khoảng cách thông thường, đặt $$\Omega_n=(-1/n,1/n)$$. Để chứng minh $$\Omega_n$$ mở, lấy $$x\in\Omega_n$$ và đặt $$r=1/n-\lvert x\rvert>0$$. Nếu $$\lvert y-x\rvert<r$$ thì theo bất đẳng thức tam giác, $$\lvert y\rvert\le\lvert x\rvert+\lvert y-x\rvert<1/n$$. Vậy $$B(x,r)\subseteq\Omega_n$$.
 
-Mỗi $$\Omega_n$$ chứa $$0$$. Đối với bất kỳ $$x\ne0$$ nào, chọn $$n>1/\lvert x\rvert$$. Sau đó là $$1/n<\lvert x\rvert$$, tức là $$x\notin\Omega_n$$. Do đó, $$\bigcap_{n=1}^\infty\Omega_n=\{0\}$$. Mỗi hình cầu $$B(0,r)$$ chứa $$r/2\ne0$$, vì vậy giao không mở. Ở đây các bán kính $$1/n$$ ở $$0$$ có tối thiểu 0 và lập luận giao hữu hạn không thể tạo ra một bán kính tích cực chung.
+Mỗi $$\Omega_n$$ đều chứa $$0$$. Với bất kỳ $$x\ne0$$, ta chọn $$n>1/\lvert x\rvert$$. Khi đó $$1/n<\lvert x\rvert$$, nên $$x\notin\Omega_n$$. Do đó $$\bigcap_{n=1}^\infty\Omega_n=\{0\}$$. Mọi dạng cầu $$B(0,r)$$ đều chứa $$r/2\ne0$$, nên giao này không mở. Trong ví dụ này, các bán kính $$1/n$$ tại $$0$$ có cận dưới đúng bằng 0, nên ta không thể chọn một bán kính dương dùng chung như trong trường hợp giao hữu hạn.
 
 </details>
 
 ### Các phép toán tập hợp trên tập đóng {#set-operations-on-closed-sets}
 
-Một tập đóng có một bộ bổ sung mở. Các luật của De Morgan trao đổi các hợp và giao khi thực hiện bổ sung, vì vậy các quy tắc cho tập hợp mở cung cấp các quy tắc tương ứng cho tập hợp đóng.
+Phần bù của một tập đóng là tập mở. Định luật De Morgan cho biết phép lấy phần bù biến hợp thành giao và giao thành hợp. Nhờ đó, ta có thể suy ra các quy tắc cho tập đóng từ các quy tắc cho tập mở.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các hợp và giao thông của các tập đóng)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hợp và giao của các tập đóng)</p>
 
-Cho $$(E,d)$$ là một không gian mêtric và để $$(\Theta_i)_{i\in I}$$ là một họ của các tập con đóng của $$E$$, được lập chỉ mục bởi một bộ tùy ý $$I$$. Đối với bất kỳ họ con hữu hạn nào, hãy dán nhãn lại thành viên của nó là $$\Theta_1,\ldots,\Theta_N$$. Vậy thì
+Cho $$(E,d)$$ là một không gian metric và $$(\Theta_i)_{i\in I}$$ là một họ tập đóng của $$E$$ với tập chỉ số $$I$$ tùy ý. Ký hiệu $$\Theta_1,\ldots,\Theta_N$$ là các tập trong một họ con hữu hạn bất kỳ. Khi đó các khẳng định sau đều đúng.
 
-1. $$\varnothing$$ và $$E$$ đã đóng.
-2. Hợp hữu hạn $$\displaystyle\bigcup_{i=1}^{N}\Theta_i$$ đã đóng.
-3. Đường giao cắt $$\displaystyle\bigcap_{i=1}^{N}\Theta_i$$ đã đóng.
-4. Đường giao cắt $$\displaystyle\bigcap_{i\in I}\Theta_i$$ bị đóng, bao gồm cả khi $$I$$ là vô hạn.
+1. $$\varnothing$$ và $$E$$ đều đóng.
+2. Hợp hữu hạn $$\displaystyle\bigcup_{i=1}^{N}\Theta_i$$ là một tập đóng.
+3. Giao hữu hạn $$\displaystyle\bigcap_{i=1}^{N}\Theta_i$$ là một tập đóng.
+4. Giao tùy ý $$\displaystyle\bigcap_{i\in I}\Theta_i$$ là một tập đóng, kể cả khi $$I$$ vô hạn.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các tập $$\varnothing$$ và $$E$$ là bổ sung cho nhau, và cả hai đều được mở bởi định lý trước đó.
+Hai tập $$\varnothing$$ và $$E$$ là phần bù của nhau và đều mở theo định lý trước. Vì vậy, cả hai đều đóng.
 
-Vì $$\Theta_1,\ldots,\Theta_N$$ đóng, bộ $$E\setminus\Theta_i$$ mở. Theo luật của De Morgan,
+Vì $$\Theta_1,\ldots,\Theta_N$$ đóng nên mỗi phần bù $$E\setminus\Theta_i$$ đều mở. Theo định luật De Morgan, ta có
 
 $$
 E\setminus\bigcup_{i=1}^{N}\Theta_i=\bigcap_{i=1}^{N}(E\setminus\Theta_i).
 $$
 
-Bên phải là một giao hữu hạn của các tập hợp mở, vì vậy nó là mở. Do đó, $$\bigcup_{i=1}^{N}\Theta_i$$ đã đóng.
+Vế phải là giao hữu hạn của các tập mở nên cũng mở. Do đó $$\bigcup_{i=1}^{N}\Theta_i$$ đóng.
 
-Đối với toàn bộ gia đình $$(\Theta_i)_{i\in I}$$, định luật De Morgan cho
+Với cả họ $$(\Theta_i)_{i\in I}$$, định luật De Morgan cho ta
 
 $$
 E\setminus\bigcap_{i\in I}\Theta_i=\bigcup_{i\in I}(E\setminus\Theta_i).
 $$
 
-Bên phải là một sự hợp nhất tùy tiện của các tập mở, vì vậy nó là mở. Do đó, $$\bigcap_{i\in I}\Theta_i$$ đã đóng. Việc áp dụng kết quả này cho họ con $$(\Theta_i)_{i=1}^{N}$$ cho thấy độ đóng của $$\bigcap_{i=1}^{N}\Theta_i$$. Khi $$I=\varnothing$$, giao là $$E$$.
+Vế phải là hợp của các tập mở nên cũng mở. Do đó $$\bigcap_{i\in I}\Theta_i$$ đóng. Áp dụng kết quả này cho họ con $$(\Theta_i)_{i=1}^{N}$$, ta thấy $$\bigcap_{i=1}^{N}\Theta_i$$ cũng đóng. Khi $$I=\varnothing$$, giao bằng $$E$$.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Phản ứng: Một hợp có khả năng đếm các tập hợp đóng</summary>
+<summary>Phản ví dụ về hợp đếm được của các tập đóng</summary>
 
-Ở $$\mathbb R$$ để $$\Theta_n=\{1/n\}$$. Đối với bất kỳ $$x\ne 1/n$$ nào, bán kính $$r=\lvert x-1/n\rvert$$ là dương và $$B(x,r)$$ không chứa $$1/n$$. Do đó $$\mathbb R\setminus\Theta_n$$ mở, và mỗi $$\Theta_n$$ đóng.
+Trên $$\mathbb R$$, đặt $$\Theta_n=\{1/n\}$$. Với mỗi $$x\ne 1/n$$, bán kính $$r=\lvert x-1/n\rvert$$ dương và dạng cầu $$B(x,r)$$ không chứa $$1/n$$. Vậy $$\mathbb R\setminus\Theta_n$$ mở, nên mỗi $$\Theta_n$$ đều đóng.
 
-Các bổ sung của $$\bigcup_{n=1}^\infty\Theta_n$$ chứa $$0$$. Đối với mỗi $$r>0$$, chọn $$n>1/r$$. Sau đó là $$1/n\in B(0,r)\cap\Theta_n$$, vì vậy không có hình cầu nào về $$0$$ nằm trong bộ phận này. Sự bổ sung không mở, chứng minh rằng hợp không đóng.
+Phần bù của $$\bigcup_{n=1}^\infty\Theta_n$$ chứa $$0$$. Với mỗi $$r>0$$, chọn $$n>1/r$$. Ta có $$1/n\in B(0,r)\cap\Theta_n$$, nên không có dạng cầu mở nào tâm $$0$$ nằm trọn trong phần bù. Vì phần bù không mở nên hợp đã cho không đóng.
 
 </details>
 
 ### Không gian tôpô {#topological-spaces}
 
-Tôpô nghiên cứu các tính chất bảo vệ sự mở và gần gũi của tập hợp hoặc có thể được thể hiện bằng cách sử dụng tập hợp mở và đóng, bao gồm hội tụ và liên tục. Một điểm khởi đầu là hỏi các hoạt động nào giữ được sự mở hay đóng. Hai định lý trước đây cung cấp các quy tắc bổ sung. Các hiệp hội tùy tiện và giao thông hữu hạn giữ sự cởi mở, trong khi các giao thông tùy tiện và hợp hữu hạn giữ bao đóng. Việc bổ sung chuyển đổi giữa hai quy tắc theo luật của De Morgan. Do đó, nó đủ để xác định các tập mở và yêu cầu họ tuân thủ các quy tắc mở.
+Hai định lý trên cho thấy hợp tùy ý và giao hữu hạn của các tập mở vẫn mở. Trong khi đó, giao tùy ý và hợp hữu hạn của các tập đóng vẫn đóng. Do đó chúng ta có thể xác định tính chất đóng hoặc mở của tập hợp thông qua tính ổn định của các phép toán trên tập hợp vừa đề cập trên mà không cần phải định nghĩa một metric.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Không gian tôpô)</p>
 
-A **Tôpô** trên $$E$$ là một họ $$\mathcal T\subseteq\mathcal P(E)$$, trong đó $$\mathcal P(E)$$ là họ mọi tập tiểu tập thể của $$E$$, đáp ứng ba định nghĩa.
+Một **tôpô** trên $$E$$ là một họ $$\mathcal T\subseteq\mathcal P(E)$$ thỏa mãn ba điều kiện sau, trong đó $$\mathcal P(E)$$ là tập tất cả các tập con của $$E$$.
 
 1. $$\varnothing\in\mathcal T$$ và $$E\in\mathcal T$$.
-2. Nếu $$\Omega_i\in\mathcal T$$ cho mỗi $$i\in I$$, thì $$\displaystyle\bigcup_{i\in I}\Omega_i\in\mathcal T$$ cho bất kỳ bộ chỉ số nào là $$I$$.
-3. Nếu $$\Omega_1,\ldots,\Omega_N\in\mathcal T$$, thì $$\displaystyle\bigcap_{i=1}^{N}\Omega_i\in\mathcal T$$ cho mỗi $$N\ge1$$.
+2. Nếu $$\Omega_i\in\mathcal T$$ với mọi $$i\in I$$ thì $$\displaystyle\bigcup_{i\in I}\Omega_i\in\mathcal T$$, với tập chỉ số $$I$$ tùy ý.
+3. Nếu $$\Omega_1,\ldots,\Omega_N\in\mathcal T$$ thì $$\displaystyle\bigcap_{i=1}^{N}\Omega_i\in\mathcal T$$ với mọi $$N\ge1$$.
 
-Cặp $$(E,\mathcal T)$$ là một **không gian topological**, trong đó $$\mathcal T$$ là tập hợp của tất cả các tập hợp mở. Một bộ $$U\subseteq E$$ mở trong không gian này nếu $$U\in\mathcal T$$, và một bộ $$F\subseteq E$$ đóng nếu $$E\setminus F\in\mathcal T$$.
+Cặp $$(E,\mathcal T)$$ là một **không gian tôpô**, trong đó $$\mathcal T$$ là họ các tập mở. Tập $$U\subseteq E$$ mở khi $$U\in\mathcal T$$, còn tập $$F\subseteq E$$ đóng khi $$E\setminus F\in\mathcal T$$.
 
 </div>
 
-### Tôpô cảm sinh bởi mêtric {#the-topology-induced-by-a-metric}
+### Tôpô cảm sinh bởi metric {#the-topology-induced-by-a-metric}
 
-Một số liệu cho ta một cách để chọn các tập mở trong tôpô. Một tập con mở khi mỗi điểm của nó là trung tâm của một hình cầu mở chứa trong tập con.
+Metric cho ta một cách xác định các tập mở. Một tập là mở nếu quanh mỗi điểm của nó có một dạng cầu mở nằm trọn trong tập đó.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tôpô được tạo ra bởi một metric)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tôpô cảm sinh bởi metric)</p>
 
-Đối với không gian métric $$(E,d)$$, hãy
+Cho không gian metric $$(E,d)$$. Đặt
 
 $$
 \mathcal T_d=\bigl\{U\subseteq E\mid
-  \forall x\in U,\ \exists r>0\ \text{such that } B_d(x,r)\subseteq U\bigr\}.
+  \forall x\in U,\ \exists r>0\ \text{ sao cho } B_d(x,r)\subseteq U\bigr\}.
 $$
 
-Các định lý về các tập mở chứng minh rằng $$\mathcal T_d$$ chứa $$\varnothing$$ và $$E$$, đóng trong các hợp tùy tiện, và đóng đối với giao hữu hạn. Do đó $$(E,\mathcal T_d)$$ là một không gian topological, và $$\mathcal T_d$$ là **Tôpô được tạo ra bởi** $$d$$.
+Theo các tính chất của tập mở, $$\mathcal T_d$$ chứa $$\varnothing$$ và $$E$$, đồng thời chứa mọi hợp tùy ý và mọi giao hữu hạn của các phần tử của nó. Vì vậy, $$(E,\mathcal T_d)$$ là một không gian tôpô và $$\mathcal T_d$$ được gọi là **tôpô cảm sinh bởi** $$d$$.
 
 </div>
 
-Bây giờ ta sử dụng bóng để mô tả các tập mở trong $$\mathcal T_d$$ và tôpô trên một tập con của $$E$$.
+Ta có thể dùng dạng cầu mở để mô tả các tập mở của $$\mathcal T_d$$ và của các không gian con của $$E$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hình cầu, lân cận và không gian con)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Dạng cầu, lân cận và không gian con)</p>
 
-Mỗi hình cầu mở đều mở, và mỗi hình cầu đóng đều đóng. Các hình cầu mở tạo thành một **cơ sở** cho $$\mathcal T_d$$, nghĩa là mỗi tập mở là một hợp của các hình cầu mở. Đối với một tập con khác rỗng $$A\subseteq E$$, chỉ số giới hạn $$d_A=d\restriction_{A\times A}$$ tạo ra tôpô vùng $$\{A\cap U:U\in\mathcal T_d\}$$.
+Mỗi dạng cầu mở là một tập mở và mỗi dạng cầu đóng là một tập đóng. Các dạng cầu mở tạo thành một **cơ sở** của $$\mathcal T_d$$, nghĩa là mọi tập mở đều là hợp của các dạng cầu mở. Với tập con khác rỗng $$A\subseteq E$$, metric $$d_A=d\restriction_{A\times A}$$ cảm sinh tôpô con $$\{A\cap U:U\in\mathcal T_d\}$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy lấy $$y\in B(x,r)$$ và đặt $$s=r-d(x,y)>0$$. Đối với $$z\in B(y,s)$$, sự bất đẳng thức tam giác mang lại $$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$$. Do đó là $$B(y,s)\subseteq B(x,r)$$.
+Lấy $$y\in B(x,r)$$ và đặt $$s=r-d(x,y)>0$$. Với $$z\in B(y,s)$$, bất đẳng thức tam giác cho $$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$$. Suy ra $$B(y,s)\subseteq B(x,r)$$.
 
-Hãy lấy $$y\notin \bar B(x,r)$$ và đặt $$s=d(x,y)-r>0$$. Đối với $$z\in B(y,s)$$, bất đẳng thức tam giác ngược sẽ là $$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$$. $$B(y,s)$$ nằm trong bổ sung của $$\bar B(x,r)$$, chứng minh rằng bổ sung là mở.
+Lấy $$y\notin \bar B(x,r)$$ và đặt $$s=d(x,y)-r>0$$. Với $$z\in B(y,s)$$, bất đẳng thức tam giác ngược cho $$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$$. Vậy $$B(y,s)$$ nằm trong phần bù của $$\bar B(x,r)$$, nên phần bù này mở.
 
-Nếu $$U$$ mở, các hình cầu chứa trong $$U$$ bao phủ nó bởi vì mỗi $$x\in U$$ có một hình cầu như vậy tập trung vào $$x$$. Ngược lại, mọi hiệp hội của những hình cầu mở đều mở. Nó cũng theo sau rằng $$N$$ là một khu vực của $$x$$ chính xác khi một số tập hợp mở $$U$$ đáp ứng $$x\in U\subseteq N$$. Một hình cầu hoạt động theo một hướng, và định nghĩa mở cung cấp một hình cầu trong hướng khác.
+Nếu $$U$$ mở, mỗi $$x\in U$$ là tâm của một dạng cầu mở nằm trọn trong $$U$$. Những dạng cầu này hợp lại thành $$U$$. Ngược lại, mọi hợp của các dạng cầu mở đều mở. Từ đó, $$N$$ là lân cận của $$x$$ nếu và chỉ nếu có một tập mở $$U$$ sao cho $$x\in U\subseteq N$$. Theo một chiều, ta chọn $$U$$ là dạng cầu mở trong định nghĩa lân cận. Theo chiều ngược lại, ta lấy một dạng cầu mở tâm $$x$$ nằm trong $$U$$.
 
-Tất cả các định nghĩa số liệu vẫn còn hợp lệ khi các điểm bị giới hạn ở $$A$$. Đối với $$x\in A$$, hình cầu trong bán kính $$r$$ ở $$A$$ là $$A\cap B_d(x,r)$$. Nếu $$U$$ mở trong $$E$$, thì một hình cầu khoảng mỗi $$x\in A\cap U$$ chứa trong $$U$$ tạo ra một hình cầu hạn chế chứa trong $$A\cap U$$. Ngược lại, nếu $$V$$ mở trong $$A$$, cho mỗi $$x\in V$$ chọn $$r_x>0$$ với $$A\cap B_d(x,r_x)\subseteq V$$. Bộ $$U=\bigcup_{x\in V}B_d(x,r_x)$$ mở ở $$E$$. Mỗi $$x\in V$$ thuộc về $$A\cap U$$, và mỗi điểm của $$A\cap U$$ thuộc về một trong những hình cầu hạn chế và do đó là $$V$$. Do đó, $$V=A\cap U$$.
+Khi thu hẹp $$d$$ vào $$A$$, ta vẫn có một metric. Với tâm $$x\in A$$ và bán kính $$r$$, dạng cầu mở trong $$A$$ là $$A\cap B_d(x,r)$$. Nếu $$U$$ mở trong $$E$$, thì tại mỗi $$x\in A\cap U$$, một dạng cầu trong $$E$$ nằm trọn trong $$U$$ cho ta một dạng cầu trong $$A$$ nằm trọn trong $$A\cap U$$. Ngược lại, nếu $$V$$ mở trong $$A$$, với mỗi $$x\in V$$ chọn $$r_x>0$$ sao cho $$A\cap B_d(x,r_x)\subseteq V$$. Tập $$U=\bigcup_{x\in V}B_d(x,r_x)$$ mở trong $$E$$. Mỗi điểm của $$V$$ thuộc $$A\cap U$$, và mỗi điểm của $$A\cap U$$ thuộc một trong các dạng cầu trong $$A$$ đã chọn nên thuộc $$V$$. Vậy $$V=A\cap U$$.
 
 </details>
 
-### Bao đóng và tính tách Hausdorff {#closure-and-hausdorff-separation}
+### Bao đóng và tính chất Hausdorff {#closure-and-hausdorff-separation}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Bao đóng)</p>
 
-Cho $$(E,\mathcal T)$$ là một không gian topological và để $$A\subseteq E$$. **đóng** $$\overline A$$ là điểm giao nhau của tất cả các tập con đóng của $$E$$ chứa $$A$$.
+Cho $$(E,\mathcal T)$$ là một không gian tôpô và $$A\subseteq E$$. **Bao đóng** $$\overline A$$ là giao của tất cả các tập đóng trong $$E$$ chứa $$A$$.
 
 $$
 \overline A
@@ -232,105 +231,105 @@ $$
 
 </div>
 
-Gia đình ở giao có $$E$$ vì $$E\setminus E=\varnothing\in\mathcal T$$. Mỗi thành viên chứa $$A$$, do đó là $$A\subseteq\overline A$$. Đường giao cắt được đóng bởi định lý tập hợp đóng, và nó nằm trong mỗi tập hợp đóng chứa $$A$$. Do đó, $$\overline A$$ là tập đóng nhỏ nhất có chứa $$A$$, liên quan đến việc bao gồm.
+Họ các tập lấy giao có chứa $$E$$ vì $$E\setminus E=\varnothing\in\mathcal T$$. Mỗi tập trong họ đều chứa $$A$$, nên $$A\subseteq\overline A$$. Giao của các tập đóng là tập đóng và nằm trong mọi tập đóng chứa $$A$$. Do đó, $$\overline A$$ là tập đóng nhỏ nhất chứa $$A$$ theo quan hệ bao hàm.
 
-Một không gian là **Hausdorff** nếu hai điểm khác nhau có lân cận mở tách rời.
+Một không gian tôpô là **Hausdorff** nếu hai điểm phân biệt bất kỳ có hai lân cận mở rời nhau.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bao đóng và tính tách bằng hình cầu)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bao đóng và tính chất Hausdorff bằng dạng cầu)</p>
 
-Một điểm $$x$$ thuộc về $$\overline A$$ chính xác khi mỗi $$B(x,r)$$ với $$r>0$$ đáp ứng $$A$$. Mỗi không gian mêtric là Hausdorff.
+Điểm $$x$$ thuộc $$\overline A$$ nếu và chỉ nếu mọi dạng cầu $$B(x,r)$$ với $$r>0$$ đều giao với $$A$$. Mọi không gian metric đều là Hausdorff.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$x\notin\overline A$$, tập mở $$E\setminus\overline A$$ chứa $$x$$ và tách khỏi $$A$$. Một hình cầu đủ nhỏ khoảng $$x$$ nằm trong tập mở đó. Ngược lại, nếu $$B(x,r)\cap A=\varnothing$$, tập đóng $$E\setminus B(x,r)$$ chứa $$A$$ và bỏ qua $$x$$. Vì $$\overline A$$ được chứa trong tập đóng, nó cũng bỏ qua $$x$$.
+Nếu $$x\notin\overline A$$, tập mở $$E\setminus\overline A$$ chứa $$x$$ và rời $$A$$. Vì vậy, một dạng cầu mở đủ nhỏ tâm $$x$$ cũng rời $$A$$. Ngược lại, nếu $$B(x,r)\cap A=\varnothing$$ thì tập đóng $$E\setminus B(x,r)$$ chứa $$A$$ và không chứa $$x$$. Do $$\overline A$$ nằm trong tập đóng đó nên $$x\notin\overline A$$.
 
-Đối với $$x,y$$ khác nhau đặt $$r=d(x,y)/2>0$$. Nếu $$z$$ thuộc về cả $$B(x,r)$$ và $$B(y,r)$$, thì $$d(x,y)\le d(x,z)+d(z,y)<2r=d(x,y)$$ là một mâu thuẫn. Do đó, hai hình cầu mở là rời nhau.
+Với hai điểm phân biệt $$x,y$$, đặt $$r=d(x,y)/2>0$$. Nếu có điểm $$z$$ thuộc cả $$B(x,r)$$ lẫn $$B(y,r)$$ thì $$d(x,y)\le d(x,z)+d(z,y)<2r=d(x,y)$$, mâu thuẫn. Vậy hai dạng cầu mở này rời nhau.
 
 </details>
 
-Một hình cầu đóng lại có thể chứa đúng cách việc đóng lại hình cầu mở tương ứng. Ví dụ, trên $$E=\{0,1\}$$ với khoảng cách thông thường, $$B(0,1)=\{0\}$$ và $$\bar B(0,1)=E$$. Vì $$B(1,1)=\{1\}$$ mở, $$\{0\}$$ đóng và là khóa của riêng nó.
+Dạng cầu đóng có thể chứa thực sự bao đóng của dạng cầu mở cùng tâm và bán kính. Ví dụ, trên $$E=\{0,1\}$$ với khoảng cách thông thường, ta có $$B(0,1)=\{0\}$$ và $$\bar B(0,1)=E$$. Vì $$B(1,1)=\{1\}$$ mở nên $$\{0\}$$ là tập đóng và bằng bao đóng của chính nó.
 
-## So sánh các mêtric và tính mêtric hóa {#comparing-metrics-and-metrizability}
+## So sánh các metric và tính metric hóa {#comparing-metrics-and-metrizability}
 
-Một tôpô trên $$E$$ là **Metrizable** nếu nó là $$\mathcal T_d$$ cho một số metric $$d$$ trên $$E$$. Ví dụ, tôpô $$\{\varnothing,E\}$$ trên một tập với ít nhất hai yếu tố thất bại trong điều kiện Hausdorff vì khu vực mở duy nhất của một điểm là $$E$$. Do đó nó không thể đến từ một số liệu. Hai số liệu trên cùng một bộ là **Topologically equivalent** nếu chúng tạo ra cùng một tập mở. Sự bình đẳng của các tôpô được tạo ra làm cho mối quan hệ này phản xạ, đối xứng và chuyển tiếp.
+Một tôpô trên $$E$$ gọi là **metric hóa được** nếu nó có dạng $$\mathcal T_d$$ với một metric $$d$$ trên $$E$$. Chẳng hạn, tôpô $$\{\varnothing,E\}$$ trên một tập có ít nhất hai phần tử không thỏa mãn điều kiện Hausdorff, vì lân cận mở duy nhất của mỗi điểm là $$E$$. Vì vậy, tôpô này không thể do một metric cảm sinh. Hai metric trên cùng một tập **tương đương về tôpô** nếu chúng cảm sinh cùng một họ tập mở. Đây là một quan hệ tương đương vì tính bằng nhau của các tôpô có tính phản xạ, đối xứng và bắc cầu.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (So sánh hai tôpô sinh bởi mêtric)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (So sánh hai tôpô sinh bởi metric)</p>
 
-Đối với các chỉ số $$d,e$$ trên $$E$$, tôpô $$\mathcal T_e$$ là tốt hơn $$\mathcal T_d$$, nghĩa là $$\mathcal T_d\subseteq\mathcal T_e$$, nếu và chỉ khi cho mỗi $$x\in E$$ và mỗi $$r>0$$ có $$s>0$$ với $$B_e(x,s)\subseteq B_d(x,r)$$. Các số liệu là tương đương về mặt tôpô khi điều kiện bóng giữ vững trong cả hai hướng.
+Với hai metric $$d,e$$ trên $$E$$, tôpô $$\mathcal T_e$$ **mịn hơn** $$\mathcal T_d$$, tức là $$\mathcal T_d\subseteq\mathcal T_e$$, nếu và chỉ nếu với mỗi $$x\in E$$ và mỗi $$r>0$$, tồn tại $$s>0$$ sao cho $$B_e(x,s)\subseteq B_d(x,r)$$. Hai metric tương đương về tôpô khi điều kiện về dạng cầu này đúng theo cả hai chiều.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử là $$\mathcal T_d\subseteq\mathcal T_e$$. Mỗi $$B_d(x,r)$$ là $$d$$ mở, do đó $$e$$ mở. Đưa ra $$e$$ mở ở trung tâm của nó sẽ đưa đến hình cầu $$B_e(x,s)$$.
+Giả sử $$\mathcal T_d\subseteq\mathcal T_e$$. Mỗi dạng cầu $$B_d(x,r)$$ mở theo metric $$d$$ nên cũng mở theo metric $$e$$. Áp dụng định nghĩa tập mở theo $$e$$ tại tâm dạng cầu, ta tìm được một dạng cầu $$B_e(x,s)$$ nằm trong đó.
 
-Ngược lại, giả sử điều kiện bóng giữ và để $$U\in\mathcal T_d$$. Đối với mỗi $$x\in U$$, chọn $$r>0$$ với $$B_d(x,r)\subseteq U$$, sau đó chọn $$s>0$$ với $$B_e(x,s)\subseteq B_d(x,r)$$. Vì vậy, mỗi $$x\in U$$ có một hình cầu $$e$$ bên trong $$U$$, chứng minh là $$U\in\mathcal T_e$$.
+Ngược lại, giả sử điều kiện về dạng cầu được thỏa mãn và lấy $$U\in\mathcal T_d$$. Với mỗi $$x\in U$$, chọn $$r>0$$ sao cho $$B_d(x,r)\subseteq U$$, rồi chọn $$s>0$$ sao cho $$B_e(x,s)\subseteq B_d(x,r)$$. Vậy quanh mỗi $$x\in U$$ có một dạng cầu mở theo metric $$e$$ nằm trọn trong $$U$$, nên $$U\in\mathcal T_e$$.
 
-Đặc biệt, nếu các định vị $$a,b>0$$ đáp ứng $$a d(x,y)\le e(x,y)\le b d(x,y)$$ cho tất cả $$x,y$$, thì $$B_e(x,ar)\subseteq B_d(x,r)$$ và $$B_d(x,r/b)\subseteq B_e(x,r)$$. Hai sự bao gồm tiếp theo là chia ranh giới dưới bằng $$a$$ và áp dụng ranh giới trên bằng $$d(x,y)<r/b$$, tương ứng. Do đó, các số liệu tạo ra cùng một tôpô.
+Cụ thể, nếu các hằng số $$a,b>0$$ thỏa mãn $$a d(x,y)\le e(x,y)\le b d(x,y)$$ với mọi $$x,y$$, thì $$B_e(x,ar)\subseteq B_d(x,r)$$ và $$B_d(x,r/b)\subseteq B_e(x,r)$$. Bao hàm thứ nhất theo cận dưới với hệ số dương $$a$$, còn bao hàm thứ hai theo cận trên với hệ số $$b$$. Vậy hai metric cảm sinh cùng một tôpô.
 
 </details>
 
-<!-- ### Điều kiện đủ cho khả năng đo lường
+<!-- ### Điều kiện đủ để một tôpô metric hóa được
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Urysohn metri)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý metric hóa Urysohn)</p>
 
-Một không gian Hausdorff có thể đo được nếu nó là **chính quy**, nghĩa là một điểm và một tập hợp đóng bỏ qua nó có lân cận mở tách rời, và **thứ hai tính toán**, nghĩa là tôpô của nó có một cơ sở đếm được.
+Một không gian Hausdorff metric hóa được nếu nó **chính quy** và có **cơ sở đếm được**. Tính chính quy ở đây nghĩa là mỗi điểm và mỗi tập đóng không chứa điểm đó có hai lân cận mở rời nhau.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trong chứng minh này, các kết thúc đề cập đến tôpô được đưa ra. Đối với một tập mở $$O$$ và $$x\in O$$, sử dụng chính quy để tìm các tập mở tách rời $$W$$ chứa $$x$$ và $$V$$ chứa $$E\setminus O$$. Tập đóng $$E\setminus V$$ chứa $$W$$, do đó là $$\overline W\subseteq E\setminus V\subseteq O$$. Kết luận tương tự cũng áp dụng cho một yếu tố cơ bản có trong $$W$$ và chứa $$x$$.
+Trong chứng minh này, ta lấy bao đóng theo tôpô ban đầu. Với một tập mở $$O$$ và $$x\in O$$, tính chính quy cho ta hai tập mở rời nhau, $$W$$ chứa $$x$$ và $$V$$ chứa $$E\setminus O$$. Tập đóng $$E\setminus V$$ chứa $$W$$, nên $$\overline W\subseteq E\setminus V\subseteq O$$. Kết luận tương tự đúng cho một phần tử cơ sở nằm trong $$W$$ và chứa $$x$$.
 
-Cho $$F,G$$ là các bộ khép kín rời nhau. Bằng cách thu hẹp ở mỗi điểm của $$F$$, ta có được một họ đếm được các nguyên tố cơ bản $$U_n$$ bao gồm $$F$$ với $$\overline{U_n}\cap G=\varnothing$$. Tương tự, chọn các yếu tố cơ bản $$V_n$$ bao gồm $$G$$ với $$\overline{V_n}\cap F=\varnothing$$. Một họ hữu hạn có thể được lấp đầy với các tập rỗng. Định nghĩa
+Cho $$F,G$$ là hai tập đóng rời nhau. Áp dụng cách thu nhỏ lân cận ở trên tại mỗi điểm của $$F$$, ta tìm được một họ đếm được các phần tử cơ sở $$U_n$$ phủ $$F$$ và thỏa mãn $$\overline{U_n}\cap G=\varnothing$$. Tương tự, chọn các phần tử cơ sở $$V_n$$ phủ $$G$$ và thỏa mãn $$\overline{V_n}\cap F=\varnothing$$. Nếu một họ hữu hạn, ta có thể bổ sung các tập rỗng để đánh chỉ số bằng số tự nhiên. Đặt
 
 $$
 U=\bigcup_{n\ge1}\left(U_n\setminus\bigcup_{k=1}^{n}\overline{V_k}\right),\qquad
 V=\bigcup_{m\ge1}\left(V_m\setminus\bigcup_{k=1}^{m}\overline{U_k}\right).
 $$
 
-Mỗi thuật ngữ là mở bởi vì nó loại bỏ một hợp hữu hạn của các tập hợp đóng từ một tập hợp mở. Các hợp có $$F$$ và $$G$$ tương ứng, bởi vì các khóa bị xóa bỏ các tập hợp đóng tương ứng. Nếu một điểm nằm trong thời gian $$n$$ của $$U$$ và thời gian $$m$$ của $$V$$, thì đối với $$m\le n$$ thời gian đầu tiên sẽ loại bỏ nó khỏi $$V_m$$, và đối với $$n\le m$$ thời gian thứ hai sẽ loại bỏ nó khỏi $$U_n$$. Do đó, $$U$$ và $$V$$ rời nhau. Đây là **bình thường**. Đặc biệt, đối với bất kỳ $$K$$ đóng nào trong một tập hợp mở $$O$$, tách ra $$K$$ và $$E\setminus O$$ bằng các tập hợp mở rời nhau. Kết quả khu vực mở $$W$$ của $$K$$ thỏa mãn $$K\subseteq W\subseteq\overline W\subseteq O$$ bằng cùng một lập luận bổ sung.
+Mỗi tập lấy hợp trong công thức trên đều mở vì ta bỏ khỏi một tập mở một hợp hữu hạn các tập đóng. Hai hợp lần lượt chứa $$F$$ và $$G$$ vì những bao đóng bị loại không giao với tập cần phủ. Giả sử một điểm thuộc cả tập thứ $$n$$ trong hợp $$U$$ và tập thứ $$m$$ trong hợp $$V$$. Nếu $$m\le n$$ thì theo công thức thứ nhất, điểm đó không thể thuộc $$V_m$$. Nếu $$n\le m$$ thì theo công thức thứ hai, điểm đó không thể thuộc $$U_n$$. Vậy $$U$$ và $$V$$ rời nhau, chứng tỏ không gian là **chuẩn tắc**. Đặc biệt, nếu tập đóng $$K$$ nằm trong tập mở $$O$$, ta có thể tách $$K$$ và $$E\setminus O$$ bằng hai tập mở rời nhau. Với tập mở $$W$$ chứa $$K$$ thu được theo cách này, lập luận lấy phần bù cho $$K\subseteq W\subseteq\overline W\subseteq O$$.
 
-Đối với khép kín $$F,G$$, đặt $$W_1=E\setminus G$$ và chọn mở $$W_0$$ với $$F\subseteq W_0\subseteq\overline{W_0}\subseteq W_1$$. Ở giai đoạn $$j$$, hãy chèn một tập mở tại mỗi điểm trung bình diadic mới $$q=(a+b)/2$$ giữa các chỉ số liên tiếp của giai đoạn trước đó. Sử dụng tính năng thu hẹp đóng vào $$\overline{W_a}\subseteq W_b$$ để có được $$\overline{W_a}\subseteq W_q\subseteq\overline{W_q}\subseteq W_b$$. Sau tất cả các giai đoạn, $$\overline{W_a}\subseteq W_b$$ bất cứ khi nào $$a<b$$ là chỉ số diadic trong $$[0,1]$$.
+Với hai tập đóng rời nhau $$F,G$$, đặt $$W_1=E\setminus G$$ và chọn tập mở $$W_0$$ sao cho $$F\subseteq W_0\subseteq\overline{W_0}\subseteq W_1$$. Ở bước $$j$$, chèn một tập mở ứng với mỗi trung điểm $$q=(a+b)/2$$ giữa hai chỉ số liên tiếp của bước trước. Áp dụng tính chất thu nhỏ lân cận cho $$\overline{W_a}\subseteq W_b$$, ta được $$\overline{W_a}\subseteq W_q\subseteq\overline{W_q}\subseteq W_b$$. Sau tất cả các bước, $$\overline{W_a}\subseteq W_b$$ với mọi cặp chỉ số nhị phân $$a<b$$ trong $$[0,1]$$.
 
-Viết $$D$$ cho các chỉ số này và xác định $$f(x)=\inf\bigl(\{q\in D:x\in W_q\}\cup\{1\}\bigr)$$. Trên $$F$$ chỉ số $$0$$ có sẵn, do đó $$f=0$$. Trên $$G$$ không có chỉ số nào có sẵn, vì vậy $$f=1$$. Đối với $$0<t\le1$$, $$\{f<t\}=\bigcup_{q<t}W_q$$ theo định nghĩa của infimum. Đối với $$0\le t<1$$,
+Gọi $$D$$ là tập các chỉ số nhị phân vừa dùng và đặt $$f(x)=\inf\bigl(\{q\in D:x\in W_q\}\cup\{1\}\bigr)$$. Với các điểm thuộc $$F$$, chỉ số $$0$$ có mặt trong tập lấy cận dưới đúng, nên $$f=0$$. Với các điểm thuộc $$G$$, không có chỉ số nào như vậy, nên $$f=1$$. Với $$0<t\le1$$, theo định nghĩa cận dưới đúng, ta có $$\{f<t\}=\bigcup_{q<t}W_q$$. Còn với $$0\le t<1$$, ta có
 
 $$
 \{f>t\}=\bigcup_{\substack{q\in D\\t<q<1}}(E\setminus\overline{W_q}).
 $$
 
-Nếu là $$f(x)>t$$, chọn chỉ số diadic $$t<q<b<f(x)$$. Sau đó là $$x\notin W_b$$, tức là $$x\notin\overline{W_q}$$. Ngược lại, nếu $$x\notin\overline{W_q}$$, nó không thuộc về bất kỳ $$W_a$$ nào với $$a\le q$$ và do đó là $$f(x)\ge q>t$$. Các bộ cấp dưới và siêu cấp khác trống hoặc tất cả $$E$$. Cả hai loại bộ đều mở, do đó hình ảnh ngược của khoảng mở thực là mở và $$f$$ là liên tục.
+Nếu $$f(x)>t$$, chọn hai chỉ số nhị phân $$t<q<b<f(x)$$. Khi đó $$x\notin W_b$$, nên $$x\notin\overline{W_q}$$. Ngược lại, nếu $$x\notin\overline{W_q}$$ thì điểm đang xét không thuộc bất kỳ $$W_a$$ nào với $$a\le q$$, suy ra $$f(x)\ge q>t$$. Với các giá trị ngưỡng còn lại, hai loại tập ở trên hoặc rỗng hoặc bằng $$E$$. Vì chúng đều mở, ảnh ngược của mỗi khoảng mở trong đường thẳng thực là tập mở, nên $$f$$ liên tục.
 
-Viết cơ sở đếm là $$\{O_i\}$$. Đối với mỗi cặp với $$\overline{O_i}\subseteq O_j$$, sử dụng cấu trúc chức năng tách ở trên để có được một chức năng liên tục là $$1$$ trên $$\overline{O_i}$$ và $$0$$ trên $$E\setminus O_j$$, lấy các giá trị trong $$[0,1]$$. Đăng số các chức năng như là $$(f_k)_{k\ge1}$$, đệm với không chức năng nếu cần thiết. Định nghĩa
+Ký hiệu cơ sở đếm được là $$\{O_i\}$$. Với mỗi cặp thỏa mãn $$\overline{O_i}\subseteq O_j$$, dùng cách xây dựng hàm tách ở trên để tìm một hàm liên tục bằng $$1$$ trên $$\overline{O_i}$$, bằng $$0$$ trên $$E\setminus O_j$$ và nhận giá trị trong $$[0,1]$$. Đánh số các hàm thành $$(f_k)_{k\ge1}$$, bổ sung hàm không nếu cần. Đặt
 
 $$
 d(x,y)=\sum_{k=1}^{\infty}2^{-k}\lvert f_k(x)-f_k(y)\rvert.
 $$
 
-Tổng này là hữu hạn vì nó bị chặn bởi $$\sum_{k\ge1}2^{-k}=1$$. Nó đối xứng và không âm tính, và cộng các bất đẳng thức tam giác thực tế cho ra sự bất đẳng thức tam giác cho $$d$$. Đối với $$x,y$$ khác nhau, chọn một yếu tố cơ bản $$O_j$$ chứa $$x$$ và bỏ qua $$y$$ bằng cách sử dụng phân tách Hausdorff. Sau đó thu nhỏ một yếu tố cơ bản $$O_i$$ khoảng $$x$$ để $$\overline{O_i}\subseteq O_j$$. Các phối hợp liên quan có giá trị $$1$$ tại $$x$$ và $$0$$ tại $$y$$, do đó $$d(x,y)>0$$. Đối với $$x=y$$, mọi thuật ngữ biến mất.
+Tổng trên hữu hạn vì bị chặn bởi $$\sum_{k\ge1}2^{-k}=1$$. Nó đối xứng và không âm. Cộng các bất đẳng thức tam giác trên đường thẳng thực cho ta bất đẳng thức tam giác của $$d$$. Với hai điểm phân biệt $$x,y$$, dùng tính Hausdorff để chọn một phần tử cơ sở $$O_j$$ chứa $$x$$ và không chứa $$y$$. Sau đó chọn phần tử cơ sở $$O_i$$ quanh $$x$$ sao cho $$\overline{O_i}\subseteq O_j$$. Hàm tương ứng nhận giá trị $$1$$ tại $$x$$ và $$0$$ tại $$y$$, nên $$d(x,y)>0$$. Khi $$x=y$$, mọi số hạng đều bằng 0.
 
-Đối với một số cố định $$x$$ và bán kính $$r>0$$, chọn $$N$$ với $$\sum_{k>N}2^{-k}<r/2$$. Lân cận mở ban đầu của $$x$$ nơi $$\lvert f_k(y)-f_k(x)\rvert<r/2$$ cho mỗi $$k\le N$$ được chứa trong $$B_d(x,r)$$ vì tổng ban đầu là tối đa $$r/2$$ và đuôi nhỏ hơn $$r/2$$. Việc áp dụng điều này tại mọi điểm của một tập hợp mở $$d$$ cho thấy nó mở trong tôpô ban đầu. Ngược lại, nếu $$O$$ mở và $$x\in O$$, chọn các yếu tố cơ sở với $$x\in O_i\subseteq\overline{O_i}\subseteq O_j\subseteq O$$. Đối với phối hợp $$f_k$$, mỗi $$y\notin O_j$$ đều có $$d(x,y)\ge2^{-k}$$. Do đó $$B_d(x,2^{-k})\subseteq O_j\subseteq O$$, và tập mở ban đầu là $$d$$-open.
+Cố định $$x$$ và bán kính $$r>0$$. Chọn $$N$$ sao cho $$\sum_{k>N}2^{-k}<r/2$$. Trong tôpô ban đầu, quanh $$x$$, các điểm thỏa mãn $$\lvert f_k(y)-f_k(x)\rvert<r/2$$ với mọi chỉ số $$k\le N$$ tạo thành một lân cận mở nằm trong $$B_d(x,r)$$. Thật vậy, tổng riêng đến chỉ số đã chọn không vượt quá $$r/2$$ và phần đuôi nhỏ hơn $$r/2$$. Áp dụng điều này tại mỗi điểm của một tập mở theo $$d$$, ta thấy tập đó mở trong tôpô ban đầu. Ngược lại, nếu $$O$$ mở trong tôpô ban đầu và $$x\in O$$, chọn các phần tử cơ sở sao cho $$x\in O_i\subseteq\overline{O_i}\subseteq O_j\subseteq O$$. Với hàm tương ứng $$f_k$$, mọi điểm $$y\notin O_j$$ đều thỏa mãn $$d(x,y)\ge2^{-k}$$. Vậy $$B_d(x,2^{-k})\subseteq O_j\subseteq O$$, nên tập mở ban đầu cũng mở theo $$d$$.
 
 </details> -->
 
-## Sự hội tụ và tính đầy đủ {#convergence-and-completeness}
+## Hội tụ và tính đầy đủ {#convergence-and-completeness}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hội tụ của dãy)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Sự hội tụ của dãy)</p>
 
-Cho $$(x_n)$$ là một chuỗi trong không gian métric $$(E,d)$$ và để $$x\in E$$. Dòng **hội tụ** đến $$x$$ nếu nó cuối cùng là trong mọi lân cận của $$x$$. Tương tự, đối với bất kỳ dung nạp khoảng cách nào $$\varepsilon>0$$, tất cả các thuật ngữ từ một số chỉ số $$N$$ trở lên nằm trong dung nạp $$x$$.
+Cho $$(x_n)$$ là một dãy trong không gian metric $$(E,d)$$ và lấy $$x\in E$$. Dãy **hội tụ** về $$x$$ nếu với mỗi lân cận của $$x$$, mọi số hạng từ một chỉ số nào đó trở đi đều nằm trong lân cận ấy. Nói theo khoảng cách, với mỗi $$\varepsilon>0$$, ta có thể chọn $$N$$ sao cho mọi số hạng từ chỉ số này trở đi đều cách $$x$$ một khoảng nhỏ hơn $$\varepsilon$$.
 
 $$
 x_n\to x
@@ -343,22 +342,22 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Các tính chất của sự hội tụ métric)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Các tính chất của sự hội tụ)</p>
 
-1. Đối với một chuỗi $$(x_n)$$ trong $$(E,d)$$ và $$x\in E$$, sự hội tụ theo nghĩa hàng xóm, điều kiện métric $$\varepsilon$$ và giới hạn thực $$d(x_n,x)\to0$$ tương đương.
-2. Biên của một chuỗi hội tụ trong không gian mêtric là duy nhất. Nếu $$x_n\to x$$ và $$x_n\to y$$, thì $$x=y$$.
-3. Nếu $$d$$ và $$e$$ là các chỉ số tương đương trên topologies trên $$E$$, thì $$x_n\to x$$ đối với $$d$$ nếu và chỉ khi $$x_n\to x$$ đối với $$e$$.
+1. Với dãy $$(x_n)$$ trong $$(E,d)$$ và điểm $$x\in E$$, điều kiện hội tụ theo lân cận, điều kiện theo khoảng cách ở trên với $$\varepsilon$$ và điều kiện $$d(x_n,x)\to0$$ là tương đương.
+2. Giới hạn của một dãy hội tụ trong không gian metric là duy nhất. Nếu $$x_n\to x$$ và $$x_n\to y$$ thì $$x=y$$.
+3. Nếu $$d$$ và $$e$$ là hai metric tương đương về tôpô trên $$E$$, thì $$x_n\to x$$ theo $$d$$ nếu và chỉ nếu $$x_n\to x$$ theo $$e$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$x_n\to x$$ trong ý nghĩa hàng xóm, áp dụng định nghĩa cho $$B(x,\varepsilon)$$ để có được $$d(x_n,x)<\varepsilon$$ cho tất cả $$n$$ đủ lớn. Ngược lại, nếu điều kiện métric là đúng và $$U$$ là một khu vực của $$x$$, chọn $$\varepsilon>0$$ với $$B(x,\varepsilon)\subseteq U$$. Điều kiện số liệu cho $$x_n\in B(x,\varepsilon)\subseteq U$$ cho tất cả $$n$$ đủ lớn. Kể từ $$d(x_n,x)\ge0$$, điều kiện tương tự tương đương với giới hạn thực $$d(x_n,x)\to0$$.
+Nếu $$x_n\to x$$ theo nghĩa lân cận, áp dụng định nghĩa cho $$B(x,\varepsilon)$$, ta được $$d(x_n,x)<\varepsilon$$ với mọi $$n$$ đủ lớn. Ngược lại, giả sử điều kiện theo khoảng cách được thỏa mãn và $$U$$ là một lân cận của $$x$$. Chọn $$\varepsilon>0$$ sao cho $$B(x,\varepsilon)\subseteq U$$. Theo giả thiết, $$x_n\in B(x,\varepsilon)\subseteq U$$ với mọi $$n$$ đủ lớn. Vì $$d(x_n,x)\ge0$$, điều kiện theo khoảng cách cũng chính là điều kiện dãy số thực $$d(x_n,x)\to0$$.
 
-Giả sử $$x_n\to x$$ và $$x_n\to y$$ với $$x\ne y$$. Đặt $$\varepsilon=d(x,y)/2>0$$. Chọn $$N_1,N_2$$ như là $$d(x_n,x)<\varepsilon$$ cho $$n\ge N_1$$ và $$d(x_n,y)<\varepsilon$$ cho $$n\ge N_2$$. Đối với $$n\ge\max(N_1,N_2)$$, sự bất đẳng thức tam giác mang lại $$d(x,y)\le d(x,x_n)+d(x_n,y)<2\varepsilon=d(x,y)$$, một mâu thuẫn. Do đó, giới hạn là duy nhất.
+Giả sử $$x_n\to x$$ và $$x_n\to y$$ với $$x\ne y$$. Đặt $$\varepsilon=d(x,y)/2>0$$. Chọn $$N_1,N_2$$ sao cho $$d(x_n,x)<\varepsilon$$ khi $$n\ge N_1$$ và $$d(x_n,y)<\varepsilon$$ khi $$n\ge N_2$$. Với $$n\ge\max(N_1,N_2)$$, bất đẳng thức tam giác cho $$d(x,y)\le d(x,x_n)+d(x_n,y)<2\varepsilon=d(x,y)$$, mâu thuẫn. Vậy giới hạn là duy nhất.
 
-Các số liệu tương đương có cùng các tập hợp mở và do đó là cùng các lân cận. Vì sự hội tụ phụ thuộc vào thành viên cuối cùng trong các lân cận này, các métrics tương đương cho ra các chuỗi hội tụ tương tự với cùng giới hạn.
+Hai metric tương đương về tôpô có cùng các tập mở, nên cũng có cùng các lân cận. Vì sự hội tụ được xác định qua lân cận, một dãy hội tụ theo metric này cũng hội tụ theo metric kia về cùng một giới hạn.
 
 </details>
 
@@ -366,64 +365,64 @@ Các số liệu tương đương có cùng các tập hợp mở và do đó l�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Dãy Cauchy)</p>
 
-Một chuỗi $$(x_n)$$ trong $$(E,d)$$ là **Chất khói** nếu, cho mỗi dung lượng khoảng cách $$\varepsilon>0$$, bất kỳ hai thuật ngữ nào từ một số chỉ số $$N$$ trở lên là ít hơn $$\varepsilon$$ khác nhau. Tương tự $$N$$ phải làm việc cho tất cả các cặp chỉ số trong đuôi đó.
+Dãy $$(x_n)$$ trong $$(E,d)$$ là **dãy Cauchy** nếu với mỗi $$\varepsilon>0$$, ta tìm được một chỉ số $$N$$ sao cho khoảng cách giữa hai số hạng bất kỳ có chỉ số từ đó trở đi đều nhỏ hơn $$\varepsilon$$. Cùng một chỉ số $$N$$ phải dùng được cho mọi cặp số hạng ở phần đuôi của dãy.
 
 $$
 \forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall m,n\in\mathbb N,\quad
-(m\ge N\ \text{and}\ n\ge N)\ \Longrightarrow\ d(x_m,x_n)<\varepsilon.
+(m\ge N\ \text{và}\ n\ge N)\ \Longrightarrow\ d(x_m,x_n)<\varepsilon.
 $$
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tính chất của chuỗi Cauchy)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tính chất của dãy Cauchy)</p>
 
-1. Mỗi chuỗi hội tụ là Cauchy.
-2. Một chuỗi Cauchy với một chuỗi phụ hội tụ hội tụ đến giới hạn của chuỗi đó.
+1. Mọi dãy hội tụ đều là dãy Cauchy.
+2. Nếu một dãy Cauchy có dãy con hội tụ thì cả dãy hội tụ về cùng giới hạn đó.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử là $$x_n\to x$$ và xác định $$\varepsilon>0$$. Chọn $$N$$ với $$d(x_n,x)<\varepsilon/2$$ cho mỗi $$n\ge N$$. Đối với $$m,n\ge N$$, sự bất đẳng thức tam giác và đối xứng mang lại $$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon$$.
+Giả sử $$x_n\to x$$ và lấy $$\varepsilon>0$$. Chọn $$N$$ sao cho $$d(x_n,x)<\varepsilon/2$$ với mọi $$n\ge N$$. Khi $$m,n\ge N$$, bất đẳng thức tam giác và tính đối xứng cho $$d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\varepsilon$$.
 
-Giả sử là $$x_{n_k}\to x$$. Đối với một $$\varepsilon>0$$ cố định, lấy $$N$$ từ tình trạng Cauchy với dung nạp $$\varepsilon/2$$. Chỉ số $$n_k$$ tăng chặt chẽ, vì vậy ta có thể chọn $$k$$ đủ lớn để thỏa mãn cả $$n_k\ge N$$ và $$d(x_{n_k},x)<\varepsilon/2$$. Đối với mỗi $$n\ge N$$ ta có $$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\varepsilon$$.
+Giả sử $$x_{n_k}\to x$$. Với $$\varepsilon>0$$, áp dụng điều kiện Cauchy với ngưỡng $$\varepsilon/2$$ để chọn $$N$$. Vì $$n_k$$ tăng nghiêm ngặt, ta có thể chọn $$k$$ đủ lớn để đồng thời có $$n_k\ge N$$ và $$d(x_{n_k},x)<\varepsilon/2$$. Với mỗi $$n\ge N$$, ta có $$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\varepsilon$$.
 
 </details>
 
-Khi nào điều kiện Cauchy duy nhất đảm bảo sự hội tụ với một điểm trong không gian?
+Khi nào điều kiện Cauchy đủ để bảo đảm dãy hội tụ về một điểm trong không gian đang xét?
 
-Hãy xem xét $$x_n=1/(n+1)$$ trong $$(0,1)$$ và $$[0,1]$$, cả hai với khoảng cách thông thường. Với $$\varepsilon>0$$, chọn một số nguyên $$N>1/\varepsilon$$. Đối với tất cả $$m,n\ge N$$, cả $$x_m$$ và $$x_n$$ nằm trong $$(0,\varepsilon)$$, do đó $$\lvert x_m-x_n\rvert<\varepsilon$$. Điều này làm cho chuỗi Cauchy trong cả hai không gian. Các thuật ngữ có xu hướng đến $$0$$ trong dòng thực bởi vì $$\lvert x_n-0\rvert=1/(n+1)\to0$$. Điểm $$0$$ thuộc về $$[0,1]$$, vì vậy chuỗi hội tụ ở đó. Bất kỳ giới hạn nào trong $$(0,1)$$ cũng sẽ là một giới hạn thực, vì khoảng cách là giống nhau. Theo tính duy nhất nó sẽ phải là $$0$$, loại trừ khỏi $$(0,1)$$.
+Xét dãy $$x_n=1/(n+1)$$ trong $$(0,1)$$ và $$[0,1]$$, cùng với khoảng cách thông thường. Với $$\varepsilon>0$$, chọn số nguyên $$N>1/\varepsilon$$. Khi $$m,n\ge N$$, cả $$x_m$$ lẫn $$x_n$$ đều thuộc $$(0,\varepsilon)$$, nên $$\lvert x_m-x_n\rvert<\varepsilon$$. Vậy dãy là dãy Cauchy trong cả hai không gian. Trên trục số thực, dãy tiến về $$0$$ vì $$\lvert x_n-0\rvert=1/(n+1)\to0$$. Điểm $$0$$ thuộc $$[0,1]$$, nên dãy hội tụ trong đoạn này. Nếu dãy có giới hạn trong $$(0,1)$$ thì điểm đó cũng là giới hạn trên trục số thực, do hai khoảng cách trùng nhau. Theo tính duy nhất của giới hạn, điểm đó phải là $$0$$, vốn nằm ngoài $$(0,1)$$.
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-completeness.png' | relative_url }}" alt="Hai đường số cho thấy cùng một chuỗi gần bằng không. Một điểm cuối hố loại trừ không khỏi khoảng trống mở. Một điểm cuối được lấp đầy bao gồm không trong khoảng thời gian đóng." width="1584" height="720">
-  <figcaption>Các chấm xanh là các thuật ngữ của chuỗi Cauchy. Các điểm cuối trống và đầy cho thấy điểm giới hạn có thuộc về từng không gian.</figcaption>
+  <img src="{{ '/assets/metric-space-completeness.png' | relative_url }}" alt="Hai trục số biểu diễn cùng một dãy tiến về 0. Chấm rỗng cho biết khoảng mở không chứa 0. Chấm đặc cho biết đoạn đóng chứa 0." width="1584" height="720">
+  <figcaption>Các chấm xanh biểu diễn các số hạng của dãy Cauchy. Chấm rỗng và chấm đặc cho biết điểm giới hạn có thuộc không gian đang xét hay không.</figcaption>
 </figure>
 
-Câu hỏi bây giờ liên quan đến không gian nói chung. Nếu mỗi chuỗi Cauchy trong không gian có giới hạn của nó trong không gian đó, ta gọi thuộc tính này là **hoàn chỉnh**.
+Tính chất mọi dãy Cauchy đều có giới hạn ngay trong không gian đang xét được gọi là **tính đầy đủ**.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Không gian đầy đủ)</p>
 
-Một không gian métric $$(E,d)$$ là **hoàn chỉnh** nếu mỗi chuỗi Cauchy $$(x_n)$$ trong $$E$$ hội tụ với khoảng $$x\in E$$.
+Không gian metric $$(E,d)$$ là **đầy đủ** nếu mọi dãy Cauchy $$(x_n)$$ trong $$E$$ đều hội tụ về một điểm $$x\in E$$.
 
 </div>
 
-Dòng trong hình cho thấy rằng $$(0,1)$$ là không đầy đủ. Để xem tại sao $$[0,1]$$ là hoàn chỉnh, hãy lấy bất kỳ chuỗi Cauchy nào trong $$[0,1]$$. Nó cũng là Cauchy trong $$\mathbb R$$ bởi vì khoảng cách là giống nhau. Do đó, nó có một giới hạn thực về độ hoàn chỉnh là $$\mathbb R$$, và giới hạn đó nằm ở $$[0,1]$$ vì khoảng cách bị đóng.
+Dãy trong hình cho thấy khoảng $$(0,1)$$ không đầy đủ. Để thấy đoạn $$[0,1]$$ đầy đủ, xét một dãy Cauchy bất kỳ trong $$[0,1]$$. Dãy này cũng là dãy Cauchy trong $$\mathbb R$$ vì khoảng cách không đổi. Vì $$\mathbb R$$ đầy đủ nên dãy có giới hạn thực, và vì $$[0,1]$$ đóng nên giới hạn vẫn thuộc đoạn này.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính năng theo trình tự của việc đóng)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đặc trưng bao đóng bằng dãy)</p>
 
-Cho $$(E,d)$$ là không gian métric, $$A\subseteq E$$ và $$x\in E$$. Một điểm $$x$$ thuộc vào việc đóng của $$A$$ nếu và chỉ khi có một chuỗi trong $$A$$ hội tụ với $$x$$.
+Cho $$(E,d)$$ là một không gian metric, $$A\subseteq E$$ và $$x\in E$$. Điểm $$x$$ thuộc bao đóng của $$A$$ nếu và chỉ nếu có một dãy trong $$A$$ hội tụ về $$x$$.
 
 $$
 x\in\overline A
 \quad\Longleftrightarrow\quad
-\exists (x_n)\in A^{\mathbb N}\ \text{such that }x_n\to x.
+\exists (x_n)\in A^{\mathbb N}\ \text{ sao cho }x_n\to x.
 $$
 
 </div>
@@ -431,32 +430,32 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử là $$x\in\overline A$$. Các đặc điểm bóng của đóng lại cho $$B(x,1/n)\cap A\ne\varnothing$$ cho mỗi $$n\ge1$$, vì vậy chọn $$x_n$$ trong giao này. Với $$\varepsilon>0$$, chọn $$N>1/\varepsilon$$. Đối với mỗi $$n\ge N$$ ta có $$d(x_n,x)<1/n\le1/N<\varepsilon$$. Do đó $$x_n\to x$$.
+Giả sử $$x\in\overline A$$. Theo đặc trưng bao đóng bằng dạng cầu, ta có $$B(x,1/n)\cap A\ne\varnothing$$ với mọi $$n\ge1$$. Chọn $$x_n$$ trong giao đó. Với $$\varepsilon>0$$, chọn $$N>1/\varepsilon$$. Khi $$n\ge N$$, ta có $$d(x_n,x)<1/n\le1/N<\varepsilon$$. Vậy $$x_n\to x$$.
 
-Giả sử một chuỗi $$(x_n)$$ trong $$A$$ hội tụ với $$x$$. Đối với bất kỳ $$r>0$$ nào, sự hội tụ cho một chỉ số $$N$$ như vậy là $$d(x_n,x)<r$$ cho tất cả $$n\ge N$$. Đặc biệt là $$x_N\in B(x,r)\cap A$$, vì vậy mỗi hình cầu mở tập trung vào $$x$$ sẽ đáp ứng với $$A$$. Charakterization bóng của việc đóng cho $$x\in\overline A$$.
+Giả sử dãy $$(x_n)$$ trong $$A$$ hội tụ về $$x$$. Với mỗi $$r>0$$, tồn tại một chỉ số $$N$$ sao cho $$d(x_n,x)<r$$ với mọi $$n\ge N$$. Đặc biệt, $$x_N\in B(x,r)\cap A$$. Vậy mọi dạng cầu mở tâm $$x$$ đều giao với $$A$$, nên theo đặc trưng bao đóng bằng dạng cầu, $$x\in\overline A$$.
 
 </details>
 
-Do đó, $$A$$ được đóng chính xác khi nó chứa giới hạn trong $$E$$ của tất cả các chuỗi hội tụ trong $$A$$. Thật vậy, định lý xác định các giới hạn đó với $$\overline A$$, và $$A$$ được đóng chính xác khi $$\overline A=A$$.
+Do đó, $$A$$ đóng nếu và chỉ nếu nó chứa giới hạn trong $$E$$ của mọi dãy hội tụ có các số hạng thuộc $$A$$. Thật vậy, theo định lý, các giới hạn ấy tạo thành $$\overline A$$, và $$A$$ đóng khi và chỉ khi $$\overline A=A$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Không gian con đầy đủ và tập đóng)</p>
 
-Cho $$(E,d)$$ là một không gian métric và để $$A\subseteq E$$ là khác rỗng. Đơn vị $$A$$ với số liệu giới hạn $$d_A=d\restriction_{A\times A}$$, và đóng $$\overline A$$ trong $$E$$.
+Cho $$(E,d)$$ là một không gian metric và $$A\subseteq E$$ là một tập con khác rỗng. Gọi $$d_A=d\restriction_{A\times A}$$ là metric $$d$$ thu hẹp vào $$A$$ và xét bao đóng $$\overline A$$ trong $$E$$.
 
-1. Một không gian phụ hoàn chỉnh được đóng lại trong không gian xung quanh.
-
-   $$
-   (A,d_A)\text{ is complete}\ \Longrightarrow\ \overline A=A.
-   $$
-
-2. Trong một không gian hoàn chỉnh, một tiểu không gian hoàn chỉnh chính xác khi nó đóng.
+1. Một không gian con đầy đủ là tập đóng trong không gian chứa nó.
 
    $$
-   (E,d)\text{ is complete}
+   (A,d_A)\text{ đầy đủ}\ \Longrightarrow\ \overline A=A.
+   $$
+
+2. Trong một không gian đầy đủ, một không gian con đầy đủ nếu và chỉ nếu nó là tập đóng.
+
+   $$
+   (E,d)\text{ đầy đủ}
    \ \Longrightarrow\
-   \bigl((A,d_A)\text{ is complete}\ \Longleftrightarrow\ \overline A=A\bigr).
+   \bigl((A,d_A)\text{ đầy đủ}\ \Longleftrightarrow\ \overline A=A\bigr).
    $$
 
 </div>
@@ -464,37 +463,37 @@ Cho $$(E,d)$$ là một không gian métric và để $$A\subseteq E$$ là khác
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử $$(A,d_A)$$ là hoàn chỉnh, và lấy một chuỗi $$(x_n)$$ trong $$A$$ hội tụ vào $$E$$ đến $$x$$. Các định lý về chuỗi Cauchy làm cho $$(x_n)$$ Cauchy trong $$E$$. Đối với tất cả $$m,n$$ ta có $$d_A(x_m,x_n)=d(x_m,x_n)$$, vì vậy chuỗi cũng là Cauchy trong $$A$$. Sự hoàn chỉnh cho ra giới hạn $$a\in A$$. Kể từ $$d(x_n,a)=d_A(x_n,a)$$, chuỗi cũng hội tụ với $$a$$ trong $$E$$. Tính riêng của giới hạn trong $$E$$ cho ra $$x=a\in A$$. Do đó, $$A$$ chứa giới hạn trong $$E$$ của chuỗi tương thích của nó. Bằng cách mô tả theo trình tự của các tập hợp đóng, $$A$$ được đóng trong $$E$$, do đó là $$\overline A=A$$.
+Giả sử $$(A,d_A)$$ đầy đủ. Lấy một dãy $$(x_n)$$ trong $$A$$ hội tụ trong $$E$$ về $$x$$. Dãy $$(x_n)$$ là dãy Cauchy trong $$E$$ vì nó hội tụ. Với mọi cặp chỉ số $$m,n$$, ta có $$d_A(x_m,x_n)=d(x_m,x_n)$$, nên đây cũng là dãy Cauchy trong $$A$$. Tính đầy đủ cho ta giới hạn $$a\in A$$. Vì $$d(x_n,a)=d_A(x_n,a)$$, dãy cũng hội tụ về $$a$$ trong $$E$$. Theo tính duy nhất của giới hạn trong $$E$$, ta được $$x=a\in A$$. Vậy $$A$$ chứa giới hạn trong $$E$$ của mọi dãy hội tụ có các số hạng thuộc nó. Theo đặc trưng của tập đóng bằng dãy, $$A$$ đóng trong $$E$$, tức là $$\overline A=A$$.
 
-Giả sử $$(E,d)$$ đã hoàn thành. Ta đã chứng minh rằng tính toàn diện của $$A$$ đồng nghĩa với bao đóng. Đối với ngược lại, giả định $$\overline A=A$$ và để $$(x_n)$$ là một chuỗi Cauchy trong $$A$$. Bởi vì $$d$$ và $$d_A$$ đồng ý về $$A\times A$$, chuỗi cũng là Cauchy trong $$E$$. Sự hoàn chỉnh của $$E$$ cho ra một giới hạn $$x\in E$$. Vì $$A$$ được đóng vào $$E$$ và tất cả các thuật ngữ nằm trong $$A$$, đặc trưng theo trình tự mang lại $$x\in A$$. Sau đó là $$d_A(x_n,x)=d(x_n,x)\to0$$, và $$(x_n)$$ hội tụ vào $$A$$. Điều này chứng minh rằng $$(A,d_A)$$ đã hoàn thành.
+Giả sử $$(E,d)$$ đầy đủ. Chiều từ đầy đủ đến đóng đã được chứng minh ở trên. Ngược lại, giả sử $$\overline A=A$$ và lấy một dãy Cauchy $$(x_n)$$ trong $$A$$. Vì $$d$$ và $$d_A$$ trùng nhau trên $$A\times A$$, dãy này cũng là dãy Cauchy trong $$E$$, nên có giới hạn $$x\in E$$. Do $$A$$ đóng trong $$E$$ và chứa mọi số hạng của dãy, ta có $$x\in A$$. Khi đó $$d_A(x_n,x)=d(x_n,x)\to0$$, nên $$(x_n)$$ hội tụ trong $$A$$. Vậy $$(A,d_A)$$ đầy đủ.
 
 </details>
 
 ## Hàm liên tục {#continuous-function}
 
-Hãy để $$(E,d)$$ và $$(F,e)$$ là không gian métric. Một ánh xạ $$f:E\to F$$ là **liên tục tại** $$x$$ nếu hình ảnh ngược của mỗi lân cận của $$f(x)$$ là một lân cận của $$x$$. Nó là **liên tục** nếu nó liên tục ở mọi điểm của $$E$$.
+Cho $$(E,d)$$ và $$(F,e)$$ là hai không gian metric. Ánh xạ $$f:E\to F$$ **liên tục tại** $$x$$ nếu ảnh ngược của mỗi lân cận của $$f(x)$$ là một lân cận của $$x$$. Ánh xạ **liên tục** nếu nó liên tục tại mọi điểm của $$E$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Ba hình thức liên tục)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các đặc trưng của tính liên tục)</p>
 
-Sự liên tục tại $$x$$ tương đương với mỗi số sau:
+Tính liên tục tại $$x$$ tương đương với từng điều kiện sau.
 
-1. Đối với mỗi $$\varepsilon>0$$ có $$\delta>0$$ như vậy mà $$d(x,y)<\delta$$ có nghĩa là $$e(f(x),f(y))<\varepsilon$$.
-2. Đối với mỗi chuỗi $$x_n\to x$$ trong $$E$$, chuỗi hình ảnh thỏa mãn $$f(x_n)\to f(x)$$ trong $$F$$.
+1. Với mỗi $$\varepsilon>0$$, tồn tại $$\delta>0$$ sao cho với mọi $$y\in E$$, nếu $$d(x,y)<\delta$$ thì $$e(f(x),f(y))<\varepsilon$$.
+2. Với mỗi dãy $$x_n\to x$$ trong $$E$$, ta có $$f(x_n)\to f(x)$$ trong $$F$$.
 
-Trên toàn cầu, $$f$$ là liên tục chính xác khi hình ảnh ngược của mỗi tập con mở của $$F$$ được mở trong $$E$$.
+Ánh xạ $$f$$ liên tục trên toàn miền xác định nếu và chỉ nếu ảnh ngược của mọi tập mở trong $$F$$ là tập mở trong $$E$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử $$f$$ là liên tục ở $$x$$. Đối với một $$\varepsilon>0$$, $$f^{-1}(B_e(f(x),\varepsilon))$$ là một lân cận của $$x$$, vì vậy nó chứa $$B_d(x,\delta)$$ cho khoảng $$\delta>0$$. Sự bao gồm này là sự liên quan được khẳng định. Ngược lại, nếu hàm ý là đúng và $$V$$ là một khu vực của $$f(x)$$, chọn $$\varepsilon>0$$ với $$B_e(f(x),\varepsilon)\subseteq V$$. $$\delta$$ tương ứng cho ra $$B_d(x,\delta)\subseteq f^{-1}(V)$$, do đó $$f^{-1}(V)$$ là một lân cận của $$x$$.
+Giả sử $$f$$ liên tục tại $$x$$. Với mỗi $$\varepsilon>0$$, tập $$f^{-1}(B_e(f(x),\varepsilon))$$ là một lân cận của $$x$$, nên nó chứa $$B_d(x,\delta)$$ với một $$\delta>0$$ nào đó. Bao hàm này chính là điều kiện cần chứng minh. Ngược lại, giả sử điều kiện đó được thỏa mãn và $$V$$ là một lân cận của $$f(x)$$. Chọn $$\varepsilon>0$$ sao cho $$B_e(f(x),\varepsilon)\subseteq V$$. Khi đó, $$\delta$$ tương ứng cho ta $$B_d(x,\delta)\subseteq f^{-1}(V)$$, nên $$f^{-1}(V)$$ là một lân cận của $$x$$.
 
-Giả sử điều kiện $$\varepsilon$$ – $$\delta$$ và để cho $$x_n\to x$$. Với $$\varepsilon>0$$, chọn $$\delta$$ tương ứng. Đối với mọi tập phận đủ lớn $$n$$, $$d(x_n,x)<\delta$$, do đó là $$e(f(x_n),f(x))<\varepsilon$$. Ngược lại, nếu điều kiện $$\varepsilon$$ – $$\delta$$ thất bại, có một điều kiện $$\varepsilon_0>0$$ như vậy cho mỗi $$\delta>0$$ khoảng $$y$$ đáp ứng $$d(x,y)<\delta$$ và $$e(f(x),f(y))\ge\varepsilon_0$$. Lấy $$\delta=1/n$$ sẽ tạo ra một chuỗi $$y_n\to x$$ mà hình ảnh không bao giờ vào $$B_e(f(x),\varepsilon_0)$$. Điều này mâu thuẫn với điều kiện theo trình tự.
+Giả sử điều kiện $$\varepsilon$$–$$\delta$$ được thỏa mãn và $$x_n\to x$$. Với mỗi $$\varepsilon>0$$, chọn $$\delta$$ tương ứng. Với mọi $$n$$ đủ lớn, ta có $$d(x_n,x)<\delta$$, suy ra $$e(f(x_n),f(x))<\varepsilon$$. Ngược lại, nếu điều kiện $$\varepsilon$$–$$\delta$$ không thỏa mãn thì tồn tại $$\varepsilon_0>0$$ sao cho với mọi $$\delta>0$$, ta tìm được một điểm $$y$$ thỏa mãn $$d(x,y)<\delta$$ và $$e(f(x),f(y))\ge\varepsilon_0$$. Lấy $$\delta=1/n$$, ta thu được một dãy $$y_n\to x$$ có ảnh luôn nằm ngoài $$B_e(f(x),\varepsilon_0)$$. Điều này mâu thuẫn với điều kiện hội tụ theo dãy.
 
-Nếu $$f$$ là liên tục ở khắp mọi nơi và $$V\subseteq F$$ là mở, thì mỗi $$x\in f^{-1}(V)$$ có một hình cầu bên trong $$f^{-1}(V)$$ bằng liên tục hướng điểm. Do đó hình ảnh trước đã mở ra. Ngược lại, nếu hình ảnh trước của các tập mở được mở, bất kỳ khu vực $$V$$ của $$f(x)$$ có chứa một hình cầu mở khoảng $$f(x)$$. Hình trước của nó mở và chứa $$x$$, vì vậy bộ lớn hơn $$f^{-1}(V)$$ là một lân cận của $$x$$.
+Giả sử $$f$$ liên tục tại mọi điểm và $$V\subseteq F$$ mở. Theo tính liên tục tại mỗi $$x\in f^{-1}(V)$$, có một dạng cầu mở tâm $$x$$ nằm trong $$f^{-1}(V)$$. Vậy $$f^{-1}(V)$$ mở. Ngược lại, giả sử ảnh ngược của mọi tập mở đều mở. Với một lân cận $$V$$ bất kỳ của $$f(x)$$, ta chọn một dạng cầu mở tâm $$f(x)$$ nằm trong $$V$$. Ảnh ngược của dạng cầu này là một tập mở chứa $$x$$ và nằm trong $$f^{-1}(V)$$. Vậy $$f^{-1}(V)$$ là lân cận của $$x$$.
 
 </details>
 
@@ -504,18 +503,18 @@ Nếu $$f$$ là liên tục ở khắp mọi nơi và $$V\subseteq F$$ là mở,
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục đều)</p>
 
-Một ánh xạ $$f:E\to F$$ giữa các không gian métric $$(E,d)$$ và $$(F,e)$$ là **liên tục một cách đồng nhất** nếu
+Ánh xạ $$f:E\to F$$ giữa hai không gian metric $$(E,d)$$ và $$(F,e)$$ **liên tục đều** nếu
 
 $$
 \forall\varepsilon>0,\ \exists\delta>0,\ \forall x,y\in E,\qquad
 d(x,y)<\delta\ \Longrightarrow\ e(f(x),f(y))<\varepsilon.
 $$
 
-Đối với mỗi dung lượng đầu ra $$\varepsilon$$, dung lượng đầu vào duy nhất $$\delta$$ hoạt động cho mỗi cặp $$x,y$$. Trong thứ tự định lượng, $$\delta$$ được chọn trước khi các điểm được xác định.
+Với mỗi $$\varepsilon$$, ta chọn một $$\delta$$ dùng chung cho mọi cặp $$x,y$$. Trong thứ tự các lượng từ, $$\delta$$ được chọn trước khi chọn các điểm.
 
 </div>
 
-Đối với $$f(x)=x^2$$ trên $$[0,1]$$ với khoảng cách thông thường,
+Với $$f(x)=x^2$$ trên $$[0,1]$$ và khoảng cách thông thường, ta có
 
 $$
 \lvert f(x)-f(y)\rvert
@@ -523,17 +522,17 @@ $$
 \le2\lvert x-y\rvert.
 $$
 
-Với $$\varepsilon>0$$, chọn $$\delta=\varepsilon/2$$. Sau đó $$\lvert x-y\rvert<\delta$$ nghĩa là $$\lvert f(x)-f(y)\rvert<\varepsilon$$ ở khắp mọi nơi trên khoảng. Việc cố định một trong những điểm trong định nghĩa cũng cho thấy rằng tính liên tục đồng nhất có nghĩa là tính liên tục ở mỗi điểm.
+Với $$\varepsilon>0$$, chọn $$\delta=\varepsilon/2$$. Khi đó $$\lvert x-y\rvert<\delta$$ kéo theo $$\lvert f(x)-f(y)\rvert<\varepsilon$$ với mọi cặp điểm trong đoạn. Cố định một điểm trong định nghĩa cũng cho thấy tính liên tục đều kéo theo tính liên tục tại điểm đó.
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-uniform-continuity.png' | relative_url }}" alt="Hai biểu đồ x bình phương trên khoảng cách đơn vị cho thấy cùng một bán kính đầu vào 0,15 và dung lượng đầu ra tương tự là 0,30 xung quanh các điểm khác nhau. Trong cả hai tấm, đường cong được nhấn mạnh vẫn nằm bên trong hình chữ nhật tương ứng." width="1440" height="720">
-  <figcaption>Cả hai hình chữ nhật đều sử dụng cùng một bán kính đầu vào và dung lượng đầu ra. Phần nổi bật của biểu đồ vẫn nằm trong băng thông đầu ra trong mỗi bảng.</figcaption>
+  <img src="{{ '/assets/metric-space-uniform-continuity.png' | relative_url }}" alt="Hai đồ thị hàm bình phương trên đoạn đơn vị. Quanh hai điểm khác nhau, cùng một bán kính đầu vào 0,15 giữ đồ thị trong dải sai số đầu ra 0,30." width="1440" height="720">
+  <figcaption>Cả hai hình chữ nhật dùng cùng một bán kính đầu vào và cùng một ngưỡng sai số đầu ra. Phần đồ thị được tô đậm nằm trong dải sai số ở cả hai hình.</figcaption>
 </figure>
 
 <details class="math-proof" markdown="block">
-<summary>Phản ví dụ: liên tục hướng điểm của x bình phương trên đường thực</summary>
+<summary>Phản ví dụ về tính liên tục đều của hàm bình phương trên đường thẳng thực</summary>
 
-Ánh xạ liên tục $$f(x)=x^2$$ trên $$\mathbb R$$ là một ví dụ khi các lựa chọn hướng điểm của $$\delta$$ không đủ cho sự liên tục đồng nhất. Ở số cố định $$x$$, lấy $$\delta=\min(1,\varepsilon/(2\lvert x\rvert+1))$$. Đối với $$\lvert y-x\rvert<\delta$$, ta có $$\lvert y+x\rvert\le2\lvert x\rvert+\lvert y-x\rvert<2\lvert x\rvert+1$$, vì vậy $$\lvert y^2-x^2\rvert=\lvert y-x\rvert\lvert y+x\rvert<\varepsilon$$. Đối với điều kiện đồng nhất lấy $$x_n=n$$ và $$y_n=n+1/n$$. Khoảng cách của họ là $$1/n\to0$$, trong khi $$\lvert y_n^2-x_n^2\rvert=2+1/n^2>1$$ cho mỗi $$n$$. Do đó không có $$\delta$$ hoạt động cho dung nạp $$1$$.
+Hàm $$f(x)=x^2$$ liên tục trên $$\mathbb R$$, nhưng giá trị $$\delta$$ dùng để chứng minh tính liên tục tại từng điểm không dùng chung được trên toàn miền. Với $$x$$ cố định, chọn $$\delta=\min(1,\varepsilon/(2\lvert x\rvert+1))$$. Khi $$\lvert y-x\rvert<\delta$$, ta có $$\lvert y+x\rvert\le2\lvert x\rvert+\lvert y-x\rvert<2\lvert x\rvert+1$$, nên $$\lvert y^2-x^2\rvert=\lvert y-x\rvert\lvert y+x\rvert<\varepsilon$$. Để kiểm tra tính liên tục đều, lấy $$x_n=n$$ và $$y_n=n+1/n$$. Khoảng cách giữa hai điểm là $$1/n\to0$$, trong khi $$\lvert y_n^2-x_n^2\rvert=2+1/n^2>1$$ với mọi $$n$$. Vì vậy, không có $$\delta$$ nào dùng chung khi $$\varepsilon=1$$.
 
 </details>
 
@@ -543,18 +542,18 @@ Với $$\varepsilon>0$$, chọn $$\delta=\varepsilon/2$$. Sau đó $$\lvert x-y\
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục Hölder)</p>
 
-Xác định một số biểu diễn $$\alpha>0$$. Một ánh xạ $$f:E\to F$$ là **Hölder liên tục với nhân tố** $$\alpha$$ nếu
+Cố định số mũ $$\alpha>0$$. Ánh xạ $$f:E\to F$$ **liên tục Hölder với số mũ** $$\alpha$$ nếu
 
 $$
 \exists L>0,\ \forall x,y\in E,\qquad
 e(f(x),f(y))\le L\,d(x,y)^\alpha.
 $$
 
-Hằng số $$L$$ hoạt động cho mỗi cặp. Tỷ lệ biểu hiện kiểm soát tốc độ ranh giới trên khoảng cách đầu ra có xu hướng đến không như khoảng cách nhập vào có xu hướng đến không.
+Cùng một hằng số $$L$$ phải dùng được cho mọi cặp điểm. Số mũ quyết định tốc độ mà cận trên của khoảng cách giữa hai ảnh tiến về 0 khi khoảng cách giữa hai điểm ban đầu tiến về 0.
 
 </div>
 
-Đối với $$f(x)=\sqrt{x}$$ trên $$[0,1]$$ với khoảng cách thông thường, viết $$a=\sqrt{x}$$ và $$b=\sqrt{y}$$. Từ $$a,b\ge0$$, ta có $$\lvert a-b\rvert\le a+b$$, và do đó
+Với $$f(x)=\sqrt{x}$$ trên $$[0,1]$$ và khoảng cách thông thường, đặt $$a=\sqrt{x}$$ và $$b=\sqrt{y}$$. Vì $$a,b\ge0$$ nên $$\lvert a-b\rvert\le a+b$$, suy ra
 
 $$
 \lvert\sqrt{x}-\sqrt{y}\rvert^2
@@ -563,11 +562,11 @@ $$
 =\lvert x-y\rvert.
 $$
 
-Lấy rễ vuông cho Hölder kết nối với $$\alpha=\tfrac12$$ và $$L=1$$.
+Lấy căn bậc hai hai vế, ta được bất đẳng thức Hölder với $$\alpha=\tfrac12$$ và $$L=1$$.
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-holder-continuity.png' | relative_url }}" alt="Khúc đường hình vuông nằm trong một băng tần có ranh giới là f của một phần tư cộng hoặc trừ gốc vuông của khoảng cách đến một phần tư." width="1440" height="720">
-  <figcaption>Đối với điểm tham chiếu ở một phần tư, sự lệch thẳng đứng được cho phép tăng lên với gốc vuông của khoảng cách ngang.</figcaption>
+  <img src="{{ '/assets/metric-space-holder-continuity.png' | relative_url }}" alt="Đồ thị hàm căn bậc hai nằm giữa hai đường biên. Tại mỗi điểm, hai đường biên cách giá trị hàm tại 1/4 một khoảng bằng căn bậc hai của khoảng cách ngang đến 1/4." width="1440" height="720">
+  <figcaption>Quanh điểm có hoành độ 1/4, độ lệch theo phương đứng được chặn bởi căn bậc hai của khoảng cách theo phương ngang.</figcaption>
 </figure>
 
 ### Tính liên tục Lipschitz {#lipschitz-continuity}
@@ -576,35 +575,35 @@ Lấy rễ vuông cho Hölder kết nối với $$\alpha=\tfrac12$$ và $$L=1$$.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục Lipschitz)</p>
 
-Một ánh xạ $$f:E\to F$$ là **Lipschitz liên tục** nếu
+Ánh xạ $$f:E\to F$$ **liên tục Lipschitz** nếu
 
 $$
 \exists L>0,\ \forall x,y\in E,\qquad
 e(f(x),f(y))\le L\,d(x,y).
 $$
 
-Một $$L$$ như vậy được gọi là **Hằng số Lipschitz**. Nó giới hạn khoảng cách đầu ra bằng một số liên tục cố định của khoảng cách đầu vào. Một ánh xạ cho phép một liên tục Lipschitz $$0<L<1$$ là **thu hẹp**.
+Một giá trị $$L$$ thỏa mãn bất đẳng thức trên được gọi là **hằng số Lipschitz**. Khoảng cách giữa hai ảnh tối đa bằng $$L$$ lần khoảng cách giữa hai điểm ban đầu. Nếu có thể chọn $$0<L<1$$, ánh xạ đó được gọi là **ánh xạ co**.
 
 </div>
 
-Đối với $$f(x)=\lvert x\rvert$$ trên $$\mathbb R$$, sự bất đẳng thức tam giác mang lại $$\lvert x\rvert\le\lvert x-y\rvert+\lvert y\rvert$$ và $$\lvert y\rvert\le\lvert x-y\rvert+\lvert x\rvert$$. Hai giới hạn này cho $$\bigl\lvert\,\lvert x\rvert-\lvert y\rvert\,\bigr\rvert\le\lvert x-y\rvert$$, vì vậy $$L=1$$ hoạt động.
+Với $$f(x)=\lvert x\rvert$$ trên $$\mathbb R$$, bất đẳng thức tam giác cho ta $$\lvert x\rvert\le\lvert x-y\rvert+\lvert y\rvert$$ và $$\lvert y\rvert\le\lvert x-y\rvert+\lvert x\rvert$$. Kết hợp hai bất đẳng thức, ta được $$\bigl\lvert\,\lvert x\rvert-\lvert y\rvert\,\bigr\rvert\le\lvert x-y\rvert$$, nên có thể chọn $$L=1$$.
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-lipschitz-continuity.png' | relative_url }}" alt="Hình đồ giá trị tuyệt đối nằm trong một băng tần bóng xung quanh một điểm tham chiếu. Biên phía trên và bên dưới giá trị tham chiếu mở rộng theo đường thẳng khi xa xôi từ đầu vào tham chiếu." width="1440" height="720">
-  <figcaption>Đối với một điểm tham chiếu cố định, Lipschitz liên kết với một liên tục cho ra một băng có ranh giới thẳng. Chữ đồ thị giá trị tuyệt đối vẫn ở bên trong nó, bao gồm cả qua góc ở mức không.</figcaption>
+  <img src="{{ '/assets/metric-space-lipschitz-continuity.png' | relative_url }}" alt="Đồ thị hàm giá trị tuyệt đối nằm giữa hai đường biên thẳng, mở rộng về hai phía khi đi xa điểm tham chiếu." width="1440" height="720">
+  <figcaption>Quanh điểm tham chiếu, bất đẳng thức Lipschitz cho hai đường biên thẳng. Đồ thị hàm giá trị tuyệt đối nằm giữa hai đường biên, kể cả tại điểm gấp ở 0.</figcaption>
 </figure>
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính liên tục Lipschitz và Hölder kéo theo tính liên tục đều)</p>
 
-Sự liên tục Lipschitz tương đương với sự liên tục Hölder với số nhân $$1$$. Hölder liên tục với bất kỳ nhân tố $$\alpha>0$$ nào có nghĩa là liên tục đồng nhất. Đặc biệt, mỗi ánh xạ Lipschitz đều liên tục.
+Tính liên tục Lipschitz tương đương với tính liên tục Hölder có số mũ $$1$$. Với bất kỳ số mũ $$\alpha>0$$ nào, tính liên tục Hölder kéo theo tính liên tục đều. Đặc biệt, mọi ánh xạ Lipschitz đều liên tục.
 
 $$
 \begin{aligned}
-\text{Lipschitz} &\ \Longleftrightarrow\ \text{Hölder with exponent }1,\\
-\text{Hölder with exponent }\alpha>0
-&\ \Longrightarrow\ \text{uniformly continuous}.
+\text{Lipschitz} &\ \Longleftrightarrow\ \text{Hölder với số mũ }1,\\
+\text{Hölder với số mũ }\alpha>0
+&\ \Longrightarrow\ \text{liên tục đều}.
 \end{aligned}
 $$
 
@@ -613,9 +612,9 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Thay thế $$\alpha=1$$ trong bất đẳng thức Hölder chính xác tạo ra bất đẳng thức Lipschitz. Một liên tục $$L$$ hoạt động cho một điều kiện nào đó do đó hoạt động cho điều kiện khác.
+Thay $$\alpha=1$$ vào bất đẳng thức Hölder, ta thu được bất đẳng thức Lipschitz với cùng hằng số $$L$$.
 
-Giả sử $$f$$ là Hölder liên tục với hàm số $$\alpha>0$$ và định vị $$L>0$$. Với $$\varepsilon>0$$, chọn $$\delta=(\varepsilon/L)^{1/\alpha}>0$$. Nếu $$d(x,y)<\delta$$, thì
+Giả sử $$f$$ liên tục Hölder với số mũ $$\alpha>0$$ và hằng số $$L>0$$. Với $$\varepsilon>0$$, chọn $$\delta=(\varepsilon/L)^{1/\alpha}>0$$. Nếu $$d(x,y)<\delta$$ thì
 
 $$
 e(f(x),f(y))
@@ -624,7 +623,7 @@ e(f(x),f(y))
 =\varepsilon.
 $$
 
-Cùng $$\delta$$ hoạt động cho mỗi cặp $$x,y\in E$$. Đây là sự liên tục đồng nhất. Đối với một ánh xạ Lipschitz, sự lựa chọn giảm xuống còn $$\delta=\varepsilon/L$$.
+Cùng một $$\delta$$ dùng được cho mọi cặp $$x,y\in E$$, nên ánh xạ liên tục đều. Với ánh xạ Lipschitz, lựa chọn này cho $$\delta=\varepsilon/L$$.
 
 </details>
 
@@ -632,14 +631,14 @@ Cùng $$\delta$$ hoạt động cho mỗi cặp $$x,y\in E$$. Đây là sự li�
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Giảm số mũ Hölder trên miền bị chặn)</p>
 
-Nếu $$E$$ bị chặn và $$f:E\to F$$ là Hölder liên tục với hàm số $$\alpha>0$$, thì nó là Hölder liên tục với mỗi hàm số $$\beta$$ đáp ứng $$0<\beta\le\alpha$$. Đặc biệt, trên một miền bị giới hạn một ánh xạ Lipschitz là Hölder liên tục với mỗi nhân tố trong $$(0,1]$$.
+Nếu $$E$$ bị chặn và $$f:E\to F$$ liên tục Hölder với số mũ $$\alpha>0$$, thì ánh xạ này cũng liên tục Hölder với mọi số mũ $$\beta$$ thỏa mãn $$0<\beta\le\alpha$$. Đặc biệt, trên một miền bị chặn, ánh xạ Lipschitz liên tục Hölder với mọi số mũ thuộc $$(0,1]$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Chọn một số $$D\ge1$$ hữu hạn với $$d(x,y)\le D$$ cho mỗi $$x,y\in E$$. Nếu $$\beta=\alpha$$, giới hạn ban đầu áp dụng. Nếu $$0<\beta<\alpha$$, thì cho tất cả $$x,y\in E$$,
+Vì miền bị chặn, ta chọn được một số hữu hạn $$D\ge1$$ sao cho $$d(x,y)\le D$$ với mọi $$x,y\in E$$. Nếu $$\beta=\alpha$$ thì dùng bất đẳng thức ban đầu. Nếu $$0<\beta<\alpha$$ thì với mọi $$x,y\in E$$, ta có
 
 $$
 e(f(x),f(y))
@@ -648,53 +647,53 @@ e(f(x),f(y))
 \le LD^{\alpha-\beta}d(x,y)^\beta.
 $$
 
-Điều này cho một liên tục cho số biểu thức $$\beta$$. Lấy $$\alpha=1$$ đưa ra trường hợp Lipschitz.
+Bất đẳng thức này cho ta một hằng số Hölder ứng với số mũ $$\beta$$. Trường hợp Lipschitz tương ứng với $$\alpha=1$$.
 
-Trên miền không giới hạn $$\mathbb R$$, danh tính $$f(x)=x$$ là Lipschitz với vĩnh viễn $$1$$. Nếu là Hölder liên tục cho bất kỳ cố định $$0<\beta<1$$, lấy $$x=t>0$$ và $$y=0$$ sẽ đưa ra $$t\le L t^\beta$$, hoặc $$t^{1-\beta}\le L$$. Mặt trái không giới hạn là $$t\to\infty$$, vì vậy $$L$$ như vậy không thể tồn tại.
+Trên miền không bị chặn $$\mathbb R$$, ánh xạ đồng nhất $$f(x)=x$$ là Lipschitz với hằng số $$1$$. Nếu ánh xạ này liên tục Hölder với một số mũ $$0<\beta<1$$, chọn $$x=t>0$$ và $$y=0$$, ta được $$t\le L t^\beta$$, hay $$t^{1-\beta}\le L$$. Vế trái tăng vô hạn khi $$t\to\infty$$, nên không tồn tại hằng số $$L$$ như vậy.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự nghiêm ngặt của các tác động liên tục)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Chiều ngược của các hệ quả về tính liên tục)</p>
 
-Có các ánh xạ liên tục Hölder không thể là Lipschitz, và các ánh xạ liên tục đồng nhất không thể là Hölder liên tục cho mỗi biểu thức $$\alpha>0$$. Cả hai ví dụ có thể được chọn trên $$[0,1]$$ với khoảng cách thông thường.
+Có ánh xạ liên tục Hölder nhưng không Lipschitz, và có ánh xạ liên tục đều nhưng không liên tục Hölder với bất kỳ số mũ $$\alpha>0$$ nào. Cả hai ví dụ đều có thể xây dựng trên $$[0,1]$$ với khoảng cách thông thường.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các hàm $$f(x)=\sqrt{x}$$ là Hölder liên tục với số nhân $$\tfrac12$$ theo ước tính trên. Đối với $$x>0$$,
+Theo bất đẳng thức đã chứng minh ở trên, hàm $$f(x)=\sqrt{x}$$ liên tục Hölder với số mũ $$\tfrac12$$. Với $$x>0$$, ta có
 
 $$
 \frac{\lvert f(x)-f(0)\rvert}{\lvert x-0\rvert}
 =\frac{1}{\sqrt{x}}\longrightarrow\infty
-\qquad\text{as }x\downarrow0.
+\qquad\text{khi }x\downarrow0.
 $$
 
-Một định mệnh Lipschitz sẽ ràng buộc tỷ lệ này cho tất cả $$x>0$$, do đó $$f$$ thất bại trong điều kiện Lipschitz.
+Nếu $$f$$ là Lipschitz, hằng số Lipschitz phải chặn trên tỉ số này với mọi $$x>0$$. Tỉ số tăng vô hạn, nên $$f$$ không Lipschitz.
 
-Định nghĩa $$g(0)=0$$ và $$g(x)=1/(1-\log x)$$ cho $$0<x\le1$$. Chức năng không âm và tăng, và $$g(x)\to0$$ là $$x\downarrow0$$. Để chứng minh tính liên tục đồng nhất trực tiếp, đặt $$\varepsilon>0$$. Chọn $$0<\eta<1/2$$ với $$g(2\eta)<\varepsilon$$, và đặt $$\delta=\min\{\eta,\eta\varepsilon\}$$. Giả sử là $$\lvert x-y\rvert<\delta$$.
+Đặt $$g(0)=0$$ và $$g(x)=1/(1-\log x)$$ khi $$0<x\le1$$. Hàm này không âm, tăng và thỏa mãn $$g(x)\to0$$ khi $$x\downarrow0$$. Để chứng minh tính liên tục đều, lấy $$\varepsilon>0$$. Chọn $$0<\eta<1/2$$ sao cho $$g(2\eta)<\varepsilon$$ và đặt $$\delta=\min\{\eta,\eta\varepsilon\}$$. Giả sử $$\lvert x-y\rvert<\delta$$.
 
-Nếu là $$\min\{x,y\}<\eta$$, thì là $$\max\{x,y\}<2\eta$$. Cả hai giá trị hàm nằm giữa $$0$$ và $$g(2\eta)$$, do đó sự khác biệt của chúng trong giá trị tuyệt đối là ít hơn $$\varepsilon$$.
+Nếu $$\min\{x,y\}<\eta$$ thì $$\max\{x,y\}<2\eta$$. Cả hai giá trị của hàm đều nằm giữa $$0$$ và $$g(2\eta)$$, nên trị tuyệt đối của hiệu nhỏ hơn $$\varepsilon$$.
 
-Nếu $$\min\{x,y\}\ge\eta$$, thì dọc theo khoảng cách giữa các điểm ta có
+Nếu $$\min\{x,y\}\ge\eta$$ thì trên đoạn nối hai điểm, ta có
 
 $$
 0<g'(t)=\frac{1}{t(1-\log t)^2}\le\frac{1}{\eta}.
 $$
 
-Nếu các điểm khác nhau, định lý giá trị trung bình sẽ đưa ra $$\lvert g(x)-g(y)\rvert\le\lvert x-y\rvert/\eta<\varepsilon$$. Nếu các điểm trùng nhau, sự khác biệt là không.
+Nếu hai điểm phân biệt, định lý giá trị trung bình cho $$\lvert g(x)-g(y)\rvert\le\lvert x-y\rvert/\eta<\varepsilon$$. Nếu hai điểm trùng nhau, hiệu bằng 0.
 
-Do đó, một $$\delta$$ làm việc cho tất cả $$x,y\in[0,1]$$. Để kiểm tra một Hölder kết nối, cố định bất kỳ $$\alpha>0$$ và lấy $$x_n=\exp(-n)$$ và $$y=0$$. Vậy thì
+Vậy cùng một $$\delta$$ dùng được cho mọi $$x,y\in[0,1]$$. Để xét điều kiện Hölder, cố định $$\alpha>0$$ và lấy $$x_n=\exp(-n)$$ và $$y=0$$. Khi đó
 
 $$
 \frac{\lvert g(x_n)-g(0)\rvert}{\lvert x_n-0\rvert^\alpha}
 =\frac{\exp(\alpha n)}{1+n}\longrightarrow\infty.
 $$
 
-Ví dụ, $$\exp(\alpha n)\ge(\alpha n)^2/2$$ cho một ranh giới dưới khác nhau. Do đó không có bất kỳ liên tục hữu hạn nào làm việc cho nhân tố này. Vì $$\alpha>0$$ là tùy tiện, $$g$$ thất bại trong mọi điều kiện Hölder có hàm tích cực, bao gồm tính liên tục Lipschitz.
+Chẳng hạn, từ $$\exp(\alpha n)\ge(\alpha n)^2/2$$, ta thấy ngay tỉ số trên tăng vô hạn. Vì vậy, không có hằng số Hölder hữu hạn ứng với số mũ đã chọn. Do $$\alpha>0$$ là tùy ý, $$g$$ không liên tục Hölder với bất kỳ số mũ dương nào, kể cả trường hợp Lipschitz.
 
 </details>
 
@@ -704,13 +703,13 @@ Ví dụ, $$\exp(\alpha n)\ge(\alpha n)^2/2$$ cho một ranh giới dưới khá
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép đẳng cự)</p>
 
-Hãy để $$(E,d)$$ và $$(F,e)$$ là không gian métric. Một ánh xạ $$f:E\to F$$ là một **Isometry** nếu nó giữ lại khoảng cách giữa mỗi cặp điểm.
+Cho $$(E,d)$$ và $$(F,e)$$ là hai không gian metric. Ánh xạ $$f:E\to F$$ là một **phép đẳng cự** nếu nó bảo toàn khoảng cách giữa mọi cặp điểm.
 
 $$
 \forall x,y\in E,\qquad e(f(x),f(y))=d(x,y).
 $$
 
-Hai không gian métric là **isometric** nếu có một isometry phụ thuộc giữa chúng.
+Hai không gian metric **đẳng cự với nhau** nếu có một phép đẳng cự toàn ánh từ không gian này lên không gian kia.
 
 </div>
 
@@ -718,26 +717,26 @@ Hai không gian métric là **isometric** nếu có một isometry phụ thuộc
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính đẳng cự và tính liên tục)</p>
 
-1. Mỗi đồng trắc học là tiêm và Lipschitz với vĩnh viễn $$1$$. Do đó, nó là Hölder với số biểu thức $$1$$ và liên tục đồng nhất, với lựa chọn $$\delta=\varepsilon$$. Nếu $$E$$ bị chặn, nó là Hölder với mỗi biểu thức $$0<\alpha\le1$$.
-2. Một isometry có một ngược được xác định trên hình ảnh $$f(E)$$. Với số liệu giới hạn trên $$f(E)$$, ngược lại đó cũng là một isometry. Đặc biệt, một isometry phụ thuộc là một phép đồng phôi, một đợt đếm liên tục với một ngược liên tục.
-3. Đối với một ánh xạ tiêm $$f:E\to F$$, đủ là cả $$f$$ và $$f^{-1}:f(E)\to E$$ đều đáp ứng sự bất đẳng thức Lipschitz với vĩnh viễn $$1$$. Cùng với hai ranh giới đó có nghĩa là $$f$$ là một isometry.
+1. Mọi phép đẳng cự đều là đơn ánh và Lipschitz với hằng số $$1$$. Do đó, nó liên tục Hölder với số mũ $$1$$ và liên tục đều với lựa chọn $$\delta=\varepsilon$$. Nếu $$E$$ bị chặn, nó liên tục Hölder với mọi số mũ $$0<\alpha\le1$$.
+2. Một phép đẳng cự có ánh xạ ngược xác định trên ảnh $$f(E)$$. Khi trang bị cho $$f(E)$$ metric $$e$$ thu hẹp vào $$f(E)$$, ánh xạ ngược cũng là một phép đẳng cự. Đặc biệt, một phép đẳng cự toàn ánh là một phép đồng phôi, tức là song ánh liên tục có ánh xạ ngược liên tục.
+3. Một đơn ánh $$f:E\to F$$ là phép đẳng cự nếu cả $$f$$ và $$f^{-1}:f(E)\to E$$ đều thỏa mãn bất đẳng thức Lipschitz với hằng số $$1$$. Hai bất đẳng thức này buộc $$f$$ bảo toàn khoảng cách.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu là $$f(x)=f(y)$$, thì là $$d(x,y)=e(f(x),f(y))=0$$, và đó là $$x=y$$. Sự bình đẳng của khoảng cách cho ra $$e(f(x),f(y))\le 1\cdot d(x,y)$$, đó là cả hai Lipschitz liên kết với vĩnh viễn $$1$$ và Hölder liên kết với nhân tố $$1$$. Đối với mỗi $$\varepsilon>0$$, khi dùng $$\delta=\varepsilon$$ sẽ có $$e(f(x),f(y))=d(x,y)<\varepsilon$$ bất cứ khi nào $$d(x,y)<\delta$$. Kết quả trên các nhân tố Hölder thấp hơn áp dụng khi $$E$$ bị chặn.
+Nếu $$f(x)=f(y)$$ thì $$d(x,y)=e(f(x),f(y))=0$$, suy ra $$x=y$$. Vì phép đẳng cự bảo toàn khoảng cách nên $$e(f(x),f(y))\le 1\cdot d(x,y)$$. Đây vừa là bất đẳng thức Lipschitz với hằng số $$1$$, vừa là bất đẳng thức Hölder với số mũ $$1$$. Với mỗi $$\varepsilon>0$$, chọn $$\delta=\varepsilon$$. Khi đó $$e(f(x),f(y))=d(x,y)<\varepsilon$$ mỗi khi $$d(x,y)<\delta$$. Kết quả về giảm số mũ Hölder áp dụng khi $$E$$ bị chặn.
 
-Theo tính tiêm, mỗi $$u\in f(E)$$ đến từ chính xác một $$x\in E$$. Đối với $$u=f(x)$$ và $$v=f(y)$$,
+Do tính đơn ánh, mỗi $$u\in f(E)$$ là ảnh của đúng một điểm $$x\in E$$. Với $$u=f(x)$$ và $$v=f(y)$$, ta có
 
 $$
 d(f^{-1}(u),f^{-1}(v))=d(x,y)=e(u,v).
 $$
 
-Do đó, ngược lại bảo tồn khoảng cách và liên tục một cách đồng nhất vì nó bảo vệ khoảng cách. Nếu $$f$$ là tính tự chủ, thì $$f(E)=F$$, và các ánh xạ liên tục $$f$$ và $$f^{-1}$$ cho ra chủ nghĩa phép đồng phôi được tuyên bố.
+Vậy ánh xạ ngược bảo toàn khoảng cách, nên cũng liên tục đều. Nếu $$f$$ toàn ánh thì $$f(E)=F$$, và tính liên tục của $$f$$ và $$f^{-1}$$ cho thấy đây là một phép đồng phôi.
 
-Nếu $$f$$ và ngược của nó trên hình ảnh đáp ứng hai giới hạn Lipschitz, thì cho tất cả $$x,y\in E$$,
+Giả sử $$f$$ và ánh xạ ngược trên ảnh của nó cùng thỏa mãn các bất đẳng thức Lipschitz nói trên. Với mọi $$x,y\in E$$, ta có
 
 $$
 d(x,y)=d(f^{-1}(f(x)),f^{-1}(f(y)))
@@ -745,21 +744,21 @@ d(x,y)=d(f^{-1}(f(x)),f^{-1}(f(y)))
 \le d(x,y).
 $$
 
-Các giới hạn dưới và trên đồng ý, vì vậy $$e(f(x),f(y))=d(x,y)$$.
+Hai cận trùng nhau, nên $$e(f(x),f(y))=d(x,y)$$.
 
 </details>
 
-Ánh xạ $$f(x)=x/2$$ trên $$\mathbb R$$ minh họa lý do tại sao liên kết ngược lại quan trọng. Nó là phun và Lipschitz với vĩnh viễn $$1/2$$, vì vậy nó cũng là Hölder với biểu thức $$1$$ và liên tục một cách đồng đều. Đối với $$x,y$$ khác nhau, nó đáp ứng $$\lvert f(x)-f(y)\rvert=\tfrac12\lvert x-y\rvert<\lvert x-y\rvert$$. Nó thay đổi khoảng cách và do đó thất bại trong điều kiện đồng đo.
+Ánh xạ $$f(x)=x/2$$ trên $$\mathbb R$$ minh họa vai trò của điều kiện Lipschitz đối với ánh xạ ngược. Nó là đơn ánh và Lipschitz với hằng số $$1/2$$, nên cũng liên tục Hölder với số mũ $$1$$ và liên tục đều. Với hai điểm phân biệt $$x,y$$, ta có $$\lvert f(x)-f(y)\rvert=\tfrac12\lvert x-y\rvert<\lvert x-y\rvert$$. Vì làm thay đổi khoảng cách, ánh xạ này không phải là phép đẳng cự.
 
-Là đồng tính là một quan hệ tương đương trên không gian mêtric. Sự xác định là một isometry phụ, và ngược lại của một isometry phụ là một isometry phụ bằng phần 2. Đối với các đồng trắc $$f:(E,d)\to(F,e)$$ và $$g:(F,e)\to(G,\rho)$$, thành phần của chúng là tổng thể và đáp ứng $$\rho(g(f(x)),g(f(y)))=e(f(x),f(y))=d(x,y)$$ cho mỗi $$x,y\in E$$.
+Tính đẳng cự là một quan hệ tương đương giữa các không gian metric. Ánh xạ đồng nhất là phép đẳng cự toàn ánh, và ánh xạ ngược của một phép đẳng cự toàn ánh cũng là phép đẳng cự toàn ánh theo phần 2. Nếu $$f:(E,d)\to(F,e)$$ và $$g:(F,e)\to(G,\rho)$$ là hai phép đẳng cự toàn ánh thì hợp thành của chúng toàn ánh và thỏa mãn $$\rho(g(f(x)),g(f(y)))=e(f(x),f(y))=d(x,y)$$ với mọi $$x,y\in E$$.
 
-<!-- ### Thuyết định điểm cố định của Banach
+<!-- ### Định lý điểm bất động Banach
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý điểm bất động Banach)</p>
 
-Cho $$(E,d)$$ là hoàn chỉnh và để $$f:E\to E$$ là một sự suy giảm với vĩnh viễn $$q\in(0,1)$$. Có một $$x^*\in E$$ với $$f(x^*)=x^*$$. Bắt đầu từ bất kỳ $$x_0\in E$$, sự tái phát $$x_{n+1}=f(x_n)$$ hội tụ với $$x^*$$ và đáp ứng
+Cho $$(E,d)$$ là một không gian metric đầy đủ và $$f:E\to E$$ là một ánh xạ co với hằng số $$q\in(0,1)$$. Tồn tại duy nhất một điểm $$x^*\in E$$ sao cho $$f(x^*)=x^*$$. Bắt đầu từ bất kỳ $$x_0\in E$$, dãy truy hồi $$x_{n+1}=f(x_n)$$ hội tụ về $$x^*$$ và thỏa mãn
 
 $$
 d(x_n,x^*)\le \frac{q^n}{1-q}\,d(x_1,x_0).
@@ -770,9 +769,9 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$n=0$$, ước tính $$d(x_{n+1},x_n)\le q^n d(x_1,x_0)$$ là bình đẳng. Nếu nó giữ cho $$n$$, giới hạn thu hẹp sẽ là $$d(x_{n+2},x_{n+1})\le qd(x_{n+1},x_n)\le q^{n+1}d(x_1,x_0)$$. Sự thấm nhuần chứng minh ước tính cho mỗi $$n\ge0$$.
+Khi $$n=0$$, bất đẳng thức $$d(x_{n+1},x_n)\le q^n d(x_1,x_0)$$ trở thành đẳng thức. Nếu bất đẳng thức đúng tại $$n$$, áp dụng tính co ta được $$d(x_{n+2},x_{n+1})\le qd(x_{n+1},x_n)\le q^{n+1}d(x_1,x_0)$$. Theo quy nạp, bất đẳng thức đúng với mọi $$n\ge0$$.
 
-Đối với $$m>n$$, áp dụng lặp lại sự bất đẳng thức tam giác và sau đó ước tính cho
+Với $$m>n$$, áp dụng bất đẳng thức tam giác nhiều lần rồi dùng ước lượng trên, ta được
 
 $$
 d(x_m,x_n)\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)
@@ -780,19 +779,19 @@ d(x_m,x_n)\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)
 \le \frac{q^n}{1-q}d(x_1,x_0).
 $$
 
-Như $$n\to\infty$$ giới hạn trên có xu hướng là không. Bằng đối xứng, lý luận tương tự cũng áp dụng khi $$m<n$$ với vai trò của chúng đảo ngược. Do đó $$(x_n)$$ là Cauchy, và tính toàn diện cho một giới hạn $$x^*\in E$$.
+Khi $$n\to\infty$$, cận trên tiến về 0. Nhờ tính đối xứng, ta có thể đổi vai trò của hai chỉ số khi $$m<n$$. Vì vậy, $$(x_n)$$ là dãy Cauchy và tính đầy đủ cho ta giới hạn $$x^*\in E$$.
 
-Vì sự thu hẹp là liên tục, $$x_{n+1}=f(x_n)\to f(x^*)$$. Cũng $$x_{n+1}\to x^*$$ bởi vì nó là một đuôi của chuỗi hội tụ. Tính riêng của giới hạn cho ra $$f(x^*)=x^*$$.
+Vì ánh xạ co liên tục, ta có $$x_{n+1}=f(x_n)\to f(x^*)$$. Mặt khác, $$x_{n+1}\to x^*$$ vì bỏ số hạng đầu không làm đổi giới hạn. Tính duy nhất của giới hạn cho $$f(x^*)=x^*$$.
 
-Nếu là $$y^*=f(y^*)$$, thì là $$d(x^*,y^*)=d(f(x^*),f(y^*))\le qd(x^*,y^*)$$. Như $$1-q>0$$, điều này buộc $$d(x^*,y^*)=0$$ và do đó $$x^*=y^*$$.
+Nếu $$y^*=f(y^*)$$ thì $$d(x^*,y^*)=d(f(x^*),f(y^*))\le qd(x^*,y^*)$$. Vì $$1-q>0$$, suy ra $$d(x^*,y^*)=0$$, tức là $$x^*=y^*$$.
 
-Đối với cố định $$n$$, sự bất đẳng thức tam giác ngược sẽ mang lại $$\lvert d(x_m,x_n)-d(x^*,x_n)\rvert\le d(x_m,x^*)\to0$$. Lấy $$m\to\infty$$ trong ước tính khoảng cách ở trên chứng minh đường lỗi.
+Cố định $$n$$. Bất đẳng thức tam giác ngược cho $$\lvert d(x_m,x_n)-d(x^*,x_n)\rvert\le d(x_m,x^*)\to0$$. Cho $$m\to\infty$$ trong ước lượng khoảng cách ở trên, ta được cận sai số đã nêu.
 
 </details> -->
 
 ## Tính bị chặn và tính compact {#boundedness-and-compactness}
 
-Trong phần này, $$A\subseteq E$$ nơi $$(E,d)$$ là một không gian mêtric.
+Trong phần này, xét tập con $$A\subseteq E$$ của không gian metric $$(E,d)$$.
 
 ### Đường kính và tính bị chặn {#diameter-and-boundedness}
 
@@ -800,7 +799,7 @@ Trong phần này, $$A\subseteq E$$ nơi $$(E,d)$$ là một không gian mêtric
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đường kính)</p>
 
-**đường kính** đo khoảng cách lớn nhất có thể giữa các cặp điểm trong một tập hợp, sử dụng tối cao ngay cả khi không có cặp nào đạt được nó. Đối với $$A\ne\varnothing$$,
+**Đường kính** của một tập là cận trên đúng của các khoảng cách giữa hai điểm trong tập. Cận trên này có thể không đạt được bởi cặp điểm nào. Với $$A\ne\varnothing$$, ta đặt
 
 $$
 \operatorname{diam}(A)=\sup\{d(x,y)\mid x,y\in A\}\in[0,\infty].
@@ -814,10 +813,10 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập bị chặn)</p>
 
-Một tập $$A$$ là **giới hạn** nếu tất cả các khoảng cách đôi trong $$A$$ có ranh giới chung hữu hạn trên.
+Tập $$A$$ **bị chặn** nếu các khoảng cách giữa hai điểm bất kỳ trong $$A$$ có chung một cận trên hữu hạn.
 
 $$
-A\text{ is bounded}
+A\text{ bị chặn}
 \quad\Longleftrightarrow\quad
 \exists M\in[0,\infty),\ \forall x,y\in A,\ d(x,y)\le M
 \quad\Longleftrightarrow\quad
@@ -828,13 +827,13 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đường kính và điều kiện nằm trong một hình cầu)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đường kính và điều kiện nằm trong một dạng cầu)</p>
 
-1. Nếu là $$A\subseteq B\subseteq E$$, thì là $$\operatorname{diam}(A)\le\operatorname{diam}(B)$$.
-2. Một tập hợp bị chặn chính xác khi nó chứa trong một hình cầu bán kính hữu hạn.
+1. Nếu $$A\subseteq B\subseteq E$$ thì $$\operatorname{diam}(A)\le\operatorname{diam}(B)$$.
+2. Một tập bị chặn nếu và chỉ nếu nó nằm trong một dạng cầu mở có bán kính hữu hạn.
 
    $$
-   A\text{ is bounded}
+   A\text{ bị chặn}
    \quad\Longleftrightarrow\quad
    \exists a\in E,\ \exists r>0,\ A\subseteq B(a,r).
    $$
@@ -844,21 +843,21 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với khác rỗng $$A$$, mỗi khoảng cách $$d(x,y)$$ với $$x,y\in A$$ cũng là khoảng cách giữa các điểm của $$B$$. Lấy quyền tối cao là tạo ra sự bất đẳng thức. Nó giữ cho $$A=\varnothing$$ bởi vì đường kính của nó là không.
+Với tập $$A$$ khác rỗng, mỗi khoảng cách $$d(x,y)$$ với $$x,y\in A$$ cũng là khoảng cách giữa hai điểm của $$B$$. Lấy cận trên đúng cho ta bất đẳng thức cần chứng minh. Bất đẳng thức cũng đúng khi $$A=\varnothing$$ vì đường kính của tập rỗng bằng 0.
 
-Giả sử $$A$$ khác rỗng và bị giới hạn, với đường kính $$D<\infty$$. Chọn $$a\in A$$. Đối với mỗi $$x\in A$$, $$d(a,x)\le D<D+1$$, do đó là $$A\subseteq B(a,D+1)$$. Nếu $$A=\varnothing$$, bất kỳ hình cầu nào trong $$E$$ đều chứa nó. Ngược lại, nếu $$A\subseteq B(a,r)$$, thì cho tất cả $$x,y\in A$$,
+Giả sử $$A$$ khác rỗng và bị chặn, có đường kính $$D<\infty$$. Chọn $$a\in A$$. Với mỗi $$x\in A$$, ta có $$d(a,x)\le D<D+1$$, nên $$A\subseteq B(a,D+1)$$. Nếu $$A=\varnothing$$, mọi dạng cầu trong $$E$$ đều chứa nó. Ngược lại, nếu $$A\subseteq B(a,r)$$ thì với mọi $$x,y\in A$$, ta có
 
 $$
 d(x,y)\le d(x,a)+d(a,y)<2r.
 $$
 
-Do đó, $$2r$$ là ranh giới trên cùng hữu hạn trên các khoảng cách đôi trong $$A$$.
+Do đó, $$2r$$ là một cận trên hữu hạn chung cho khoảng cách giữa hai điểm bất kỳ trong $$A$$.
 
 </details>
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-boundedness.png' | relative_url }}" alt="Một tập hợp màu xanh A nằm hoàn toàn bên trong một hình cầu mở xanh tập trung vào a. Một mũi tên đánh dấu bán kính r, vì vậy đường kính của A là tối đa hai lần r." width="1440" height="720">
-  <figcaption>Một hình cầu bán kính hữu hạn chứa toàn bộ tập hợp. Sự bất đẳng thức tam giác qua trung tâm giới hạn mọi khoảng cách đôi bằng hai lần bán kính.</figcaption>
+  <img src="{{ '/assets/metric-space-boundedness.png' | relative_url }}" alt="Tập A nằm trọn trong một dạng cầu mở tâm a. Mũi tên chỉ bán kính r của dạng cầu." width="1440" height="720">
+  <figcaption>Dùng bất đẳng thức tam giác qua tâm dạng cầu, ta chặn được khoảng cách giữa hai điểm bất kỳ trong tập bởi hai lần bán kính.</figcaption>
 </figure>
 
 ### Phủ và tính hoàn toàn bị chặn {#covers-and-total-boundedness}
@@ -867,39 +866,39 @@ Do đó, $$2r$$ là ranh giới trên cùng hữu hạn trên các khoảng các
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phủ và phủ con)</p>
 
-Một họ $$(U_i)_{i\in I}$$ của các tập con thuộc của $$E$$ là một **bìa** của $$A$$ nếu
+Họ $$(U_i)_{i\in I}$$ gồm các tập con của $$E$$ là một **phủ** của $$A$$ nếu
 
 $$
 A\subseteq\bigcup_{i\in I} U_i.
 $$
 
-Đó là **bìa mở** nếu mỗi $$U_i$$ mở. A **bìa phụ** là một họ con $$(U_i)_{i\in J}$$, với $$J\subseteq I$$, vẫn còn bao gồm $$A$$. Căn hộ dưới là hữu hạn nếu $$J$$ là hữu hạn.
+Phủ đó là **phủ mở** nếu mỗi $$U_i$$ đều mở. Một **phủ con** là một họ con $$(U_i)_{i\in J}$$ với $$J\subseteq I$$ vẫn phủ được $$A$$. Phủ con là hữu hạn nếu $$J$$ hữu hạn.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Bộ hoàn toàn bị giới hạn)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập hoàn toàn bị chặn)</p>
 
-Một bộ $$A$$ là **hoàn toàn bị giới hạn** nếu nó có thể được bao phủ bởi nhiều hình cầu mở hữu hạn của bất kỳ bán kính tích cực nào được quy định.
+Tập $$A$$ **hoàn toàn bị chặn** nếu với mỗi bán kính dương, ta có thể phủ tập này bằng hữu hạn dạng cầu mở có cùng bán kính đó.
 
 $$
 \forall r>0,\ \exists m\in\mathbb N,\ \exists c_1,\ldots,c_m\in E,\qquad
 A\subseteq\bigcup_{i=1}^{m}B(c_i,r).
 $$
 
-Các trung tâm và số lượng hình cầu có thể phụ thuộc vào $$r$$.
+Số lượng dạng cầu và tâm của chúng có thể phụ thuộc vào $$r$$.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự giới hạn toàn diện nghĩa là sự giới hạn)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính hoàn toàn bị chặn kéo theo tính bị chặn)</p>
 
-Đối với mỗi $$A\subseteq E$$,
+Với mọi $$A\subseteq E$$, ta có
 
 $$
-A\text{ is totally bounded}\quad\Longrightarrow\quad
+A\text{ hoàn toàn bị chặn}\quad\Longrightarrow\quad
 \operatorname{diam}(A)<\infty.
 $$
 
@@ -908,15 +907,15 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tập rỗng có đường kính bằng không. Đối với khác rỗng $$A$$, áp dụng giới hạn tổng tại bán kính $$1$$ và chọn một lớp phủ hữu hạn bằng bóng có trung tâm $$c_1,\ldots,c_m$$. Hãy để $$M=\max_{1\le i,j\le m}d(c_i,c_j)$$, là hữu hạn bởi vì danh sách các trung tâm là hữu hạn.
+Tập rỗng có đường kính bằng 0. Nếu $$A$$ khác rỗng và hoàn toàn bị chặn, lấy một phủ hữu hạn gồm các dạng cầu mở bán kính $$1$$ với các tâm $$c_1,\ldots,c_m$$. Đặt $$M=\max_{1\le i,j\le m}d(c_i,c_j)$$. Giá trị này hữu hạn vì chỉ có hữu hạn tâm.
 
-Với $$x,y\in A$$, chọn $$i,j$$ với $$x\in B(c_i,1)$$ và $$y\in B(c_j,1)$$. Sử dụng sự bất đẳng thức tam giác hai lần cho
+Với $$x,y\in A$$, chọn $$i,j$$ sao cho $$x\in B(c_i,1)$$ và $$y\in B(c_j,1)$$. Áp dụng bất đẳng thức tam giác hai lần, ta được
 
 $$
 d(x,y)\le d(x,c_i)+d(c_i,c_j)+d(c_j,y)<2+M.
 $$
 
-Lấy quyền tối cao sẽ là $$\operatorname{diam}(A)\le 2+M<\infty$$.
+Lấy cận trên đúng theo mọi cặp điểm, ta được $$\operatorname{diam}(A)\le 2+M<\infty$$.
 
 </details>
 
@@ -926,33 +925,33 @@ Lấy quyền tối cao sẽ là $$\operatorname{diam}(A)\le 2+M<\infty$$.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập compact)</p>
 
-Một bộ $$A$$ là **nhỏ compact** nếu mỗi trang bìa mở của $$A$$ có một trang bìa phụ hữu hạn. Trong biểu tượng, cho mỗi gia đình $$(U_i)_{i\in I}$$ của các tập con mở của $$E$$,
+Tập $$A$$ là **compact** nếu mọi phủ mở của $$A$$ đều có một phủ con hữu hạn. Cụ thể, với mọi họ $$(U_i)_{i\in I}$$ gồm các tập mở trong $$E$$, ta có
 
 $$
 A\subseteq\bigcup_{i\in I}U_i
 \quad\Longrightarrow\quad
-\exists\, J\subseteq I\ \text{finite such that }\
+\exists\, J\subseteq I\ \text{ hữu hạn sao cho }\
 A\subseteq\bigcup_{j\in J}U_j.
 $$
 
-Người ta có thể sử dụng tương đương các tập hợp mở trong tiểu không gian $$A$$. Giữa mỗi tập mở môi trường với $$A$$ tạo ra một bộ tương đối mở, và mỗi bộ tương đối mở có hình thức này. Các chỉ số tương tự bao gồm $$A$$ trước và sau khi đi qua các giao thông đó.
+Ta cũng có thể dùng các phủ gồm những tập mở trong không gian con $$A$$. Mỗi tập mở tương đối là giao của một tập mở trong $$E$$ với $$A$$. Các chỉ số của một phủ của $$A$$ vẫn phủ được $$A$$ sau khi lấy giao với $$A$$.
 
 </div>
 
 <figure class="article-figure">
-  <img src="{{ '/assets/metric-space-compactness.png' | relative_url }}" alt="Hai tấm hiển thị một hình elip màu nâu giống nhau được phủ bởi các tập mở xanh tươi chồng chéo. Phong bảng bên trái cho thấy trang bìa gốc. Phanele bên phải giữ lại năm thành viên vẫn còn bao phủ toàn bộ hình elip." width="1440" height="594">
-  <figcaption>Năm bộ từ trang bìa mở ban đầu vẫn bao phủ toàn bộ hình elip. Các đường vạch của chúng đánh dấu ranh giới không được bao gồm trong các tập mở.</figcaption>
+  <img src="{{ '/assets/metric-space-compactness.png' | relative_url }}" alt="Hai hình biểu diễn cùng một miền elip được phủ bằng các tập mở. Hình bên phải giữ lại năm tập vẫn phủ được toàn bộ miền elip." width="1440" height="594">
+  <figcaption>Năm tập được chọn từ phủ mở ban đầu vẫn phủ toàn bộ miền elip. Nét đứt đánh dấu phần biên nằm ngoài mỗi tập mở.</figcaption>
 </figure>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Bộ sưu tập nhỏ compact theo trình tự)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập compact theo dãy)</p>
 
-Một bộ $$A$$ là **Dòng nhỏ compact theo trình tự** nếu mỗi chuỗi trong $$A$$ có một phần sau tương ứng với điểm $$A$$.
+Tập $$A$$ **compact theo dãy** nếu mọi dãy trong tập đều có một dãy con hội tụ về một điểm thuộc $$A$$.
 
 $$
 \forall (x_n)\in A^{\mathbb N},\
-\exists x\in A,\ \exists n_1<n_2<\cdots\text{ in }\mathbb N,\qquad
+\exists x\in A,\ \exists n_1<n_2<\cdots\text{ trong }\mathbb N,\qquad
 \lim_{k\to\infty}d(x_{n_k},x)=0.
 $$
 
@@ -960,14 +959,14 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự hợp nhất, hoàn chỉnh và hoàn toàn giới hạn theo trình tự)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính compact theo dãy, tính đầy đủ và tính hoàn toàn bị chặn)</p>
 
-Đối với khác rỗng $$A\subseteq E$$, hãy để cho $$d_A=d\restriction_{A\times A}$$. Vậy thì
+Với tập khác rỗng $$A\subseteq E$$, gọi $$d_A=d\restriction_{A\times A}$$ là metric $$d$$ thu hẹp vào $$A$$. Khi đó
 
 $$
-A\text{ is sequentially compact}
+A\text{ compact theo dãy}
 \quad\Longleftrightarrow\quad
-(A,d_A)\text{ is complete and }A\text{ is totally bounded}.
+(A,d_A)\text{ đầy đủ và }A\text{ hoàn toàn bị chặn}.
 $$
 
 </div>
@@ -975,17 +974,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Cho $$(x_n)$$ là một chuỗi Cauchy trong $$(A,d_A)$$. Sự nhỏ compact theo trình tự cung cấp một chuỗi tương ứng với khoảng $$x\in A$$. Vì $$d_A$$ đồng ý với $$d$$ trên $$A\times A$$, đây là sự hội tụ trong số liệu giới hạn. Các định lý về chuỗi Cauchy với một sự tiếp theo hội tụ sau đó đưa ra $$x_n\to x$$ trong $$A$$.
+Giả sử $$A$$ compact theo dãy và lấy một dãy Cauchy $$(x_n)$$ trong $$(A,d_A)$$. Theo giả thiết, dãy này có một dãy con hội tụ về $$x\in A$$. Vì $$d_A$$ trùng với $$d$$ trên $$A\times A$$, dãy con cũng hội tụ theo metric $$d_A$$. Một dãy Cauchy có dãy con hội tụ sẽ hội tụ về cùng giới hạn, nên $$x_n\to x$$ trong $$A$$.
 
-Nếu sự giới hạn tổng thể không thành công, có một $$r>0$$ mà không có gia đình bóng hữu hạn bán kính-$$r$$ bao gồm $$A$$. Chọn $$x_1\in A$$. Sau khi chọn $$x_1,\ldots,x_n$$, chọn
+Nếu tập không hoàn toàn bị chặn thì có bán kính $$r>0$$ sao cho không thể phủ $$A$$ bằng hữu hạn dạng cầu bán kính đó. Chọn $$x_1\in A$$. Khi đã chọn $$x_1,\ldots,x_n$$, lấy
 
 $$
 x_{n+1}\in A\setminus\bigcup_{i=1}^{n}B(x_i,r).
 $$
 
-Sau đó $$d(x_i,x_j)\ge r$$ cho mỗi $$i\ne j$$. Sự tách biệt tương tự được giữ trong mọi hậu tố, vì vậy không có một Cauchy ở dung lượng $$r$$. Mỗi chuỗi hội tụ là Cauchy, mâu thuẫn với sự nhỏ compact theo trình tự.
+Khi đó $$d(x_i,x_j)\ge r$$ với mọi $$i\ne j$$. Mọi dãy con đều giữ tính chất này, nên không dãy con nào thỏa điều kiện Cauchy với ngưỡng $$r$$. Vì mọi dãy hội tụ đều là dãy Cauchy, điều này mâu thuẫn với tính compact theo dãy.
 
-Ngược lại, giả sử $$A$$ là hoàn chỉnh và hoàn toàn giới hạn. Cho $$(x_n)$$ là một chuỗi trong $$A$$ và đặt $$I_0=\mathbb N$$. Đối với mỗi $$k\ge1$$, bao gồm $$A$$ bằng một số bóng hữu hạn trong bán kính $$2^{-k}$$. Ít nhất một trong số đó chứa các thuật ngữ $$x_n$$ cho vô số chỉ số $$n\in I_{k-1}$$. Cho $$I_k\subseteq I_{k-1}$$ là tập hợp vô hạn của các chỉ số này. Chọn $$n_k\in I_k$$ theo cách lặp lại với $$n_k>n_{k-1}$$ cho $$k\ge2$$. Đối với $$j,\ell\ge k$$, cả $$n_j$$ và $$n_\ell$$ đều thuộc về $$I_k$$, do đó $$x_{n_j}$$ và $$x_{n_\ell}$$ nằm trong cùng một bóng bán kính-$$2^{-k}$$. Khoảng cách của chúng là ít hơn $$2^{1-k}$$ bởi sự bất đẳng thức tam giác. Vì đường này có xu hướng đến không, hậu quả là Cauchy. Sự hoàn chỉnh của $$(A,d_A)$$ cho phép giới hạn ở $$A$$.
+Ngược lại, giả sử $$A$$ đầy đủ và hoàn toàn bị chặn. Cho $$(x_n)$$ là một dãy trong $$A$$ và đặt $$I_0=\mathbb N$$. Với mỗi $$k\ge1$$, phủ $$A$$ bằng hữu hạn dạng cầu bán kính $$2^{-k}$$. Ít nhất một dạng cầu chứa số hạng $$x_n$$ với vô hạn chỉ số $$n\in I_{k-1}$$. Gọi $$I_k\subseteq I_{k-1}$$ là tập vô hạn gồm các chỉ số này. Lần lượt chọn $$n_k\in I_k$$ sao cho $$n_k>n_{k-1}$$ với $$k\ge2$$. Với $$j,\ell\ge k$$, cả $$n_j$$ và $$n_\ell$$ đều thuộc $$I_k$$, nên $$x_{n_j}$$ và $$x_{n_\ell}$$ nằm trong cùng một dạng cầu bán kính $$2^{-k}$$. Theo bất đẳng thức tam giác, khoảng cách giữa chúng nhỏ hơn $$2^{1-k}$$. Cận trên này tiến về 0 nên dãy con là dãy Cauchy. Tính đầy đủ của $$(A,d_A)$$ cho ta một giới hạn thuộc $$A$$.
 
 </details>
 
@@ -993,10 +992,10 @@ Ngược lại, giả sử $$A$$ là hoàn chỉnh và hoàn toàn giới hạn.
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính compact và tính compact theo dãy)</p>
 
-Đối với mỗi $$A\subseteq E$$,
+Với mọi $$A\subseteq E$$, ta có
 
 $$
-A\text{ is compact}\quad\Longleftrightarrow\quad A\text{ is sequentially compact}.
+A\text{ compact}\quad\Longleftrightarrow\quad A\text{ compact theo dãy}.
 $$
 
 </div>
@@ -1004,142 +1003,142 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tập rỗng là nhỏ compact bởi vì các bộ phận trống bao phủ nó, và nó liên tục nhỏ compact bởi vì nó không có chuỗi. Giả sử là $$A\ne\varnothing$$.
+Tập rỗng compact vì họ rỗng là một phủ con hữu hạn của mọi phủ của nó. Tập rỗng cũng compact theo dãy vì nó không chứa dãy nào. Xét trường hợp $$A\ne\varnothing$$.
 
-Giả sử $$A$$ là nhỏ compact. Cho $$(x_n)$$ là một chuỗi trong $$A$$. Giả sử mỗi $$a\in A$$ có một hình cầu chứa các thuật ngữ của chuỗi chỉ cho số chỉ số hữu hạn. Những hình cầu này bao phủ $$A$$, vì vậy sự nhỏ compact cung cấp một lớp phủ dưới hữu hạn. Một sự kết hợp hữu hạn của các tập hợp chỉ số hữu hạn là hữu hạn, nhưng các phụ bao gồm $$x_n$$ cho mỗi $$n\in\mathbb N$$. Đây là một mâu thuẫn. Do đó, khoảng $$a\in A$$ có vô số chỉ số với $$x_n\in B(a,r)$$ cho mỗi $$r>0$$. Đối với mỗi $$k$$ chọn $$n_k>n_{k-1}$$, với $$n_0=0$$, như là $$x_{n_k}\in B(a,1/k)$$. Đường $$d(x_{n_k},a)<1/k$$ cho $$x_{n_k}\to a$$.
+Giả sử $$A$$ compact. Lấy một dãy $$(x_n)$$ trong $$A$$. Nếu mỗi $$a\in A$$ có một dạng cầu mở chỉ chứa các số hạng ứng với hữu hạn chỉ số, thì các dạng cầu này tạo thành một phủ mở của $$A$$. Theo tính compact, ta chọn được một phủ con hữu hạn. Mỗi dạng cầu chỉ chứa số hạng ứng với hữu hạn chỉ số, nên cả phủ con cũng chỉ chứa số hạng ứng với hữu hạn chỉ số. Nhưng nó phủ $$A$$, nên phải chứa số hạng $$x_n$$ với mọi $$n\in\mathbb N$$, mâu thuẫn. Vậy tồn tại $$a\in A$$ sao cho có vô hạn chỉ số thỏa mãn $$x_n\in B(a,r)$$ với mỗi $$r>0$$. Với mỗi $$k$$, chọn $$n_k>n_{k-1}$$, với $$n_0=0$$, sao cho $$x_{n_k}\in B(a,1/k)$$. Bất đẳng thức $$d(x_{n_k},a)<1/k$$ cho thấy $$x_{n_k}\to a$$.
 
-Ngược lại, giả sử $$A$$ là liên tục nhỏ compact. Cho $$\mathcal U$$ là một trang bìa mở của $$A$$.
+Ngược lại, giả sử $$A$$ compact theo dãy. Lấy một phủ mở $$\mathcal U$$ của $$A$$.
 
-Đầu tiên ta cho thấy rằng khoảng $$r>0$$ đáp ứng
+Trước hết, ta chứng minh tồn tại $$r>0$$ sao cho
 
 $$
 \forall a\in A,\ \exists U\in\mathcal U,\qquad A\cap B(a,r)\subseteq U.
 $$
 
-Nếu không có $$r$$ như vậy, cho mỗi $$n\ge1$$ chọn $$a_n\in A$$ để $$A\cap B(a_n,1/n)$$ không được chứa trong bất kỳ thành viên nào của $$\mathcal U$$. Sự nhỏ compact theo trình tự tạo ra một phần sau $$a_{n_k}\to a\in A$$. Chọn $$U\in\mathcal U$$ chứa $$a$$ và lấy $$s>0$$ với $$B(a,s)\subseteq U$$. Đối với $$k$$, $$d(a_{n_k},a)<s/2$$ và $$1/n_k<s/2$$ đủ lớn. Đối với bất kỳ $$y\in B(a_{n_k},1/n_k)$$, sự bất đẳng thức tam giác sẽ mang lại $$d(a,y)<s$$. Do đó $$A\cap B(a_{n_k},1/n_k)\subseteq U$$, mâu thuẫn với sự lựa chọn của $$a_{n_k}$$.
+Giả sử không có $$r$$ như vậy. Với mỗi $$n\ge1$$, chọn $$a_n\in A$$ sao cho $$A\cap B(a_n,1/n)$$ không nằm trọn trong bất kỳ tập nào thuộc $$\mathcal U$$. Do tính compact theo dãy, ta trích được dãy con $$a_{n_k}\to a\in A$$. Chọn $$U\in\mathcal U$$ chứa $$a$$, rồi lấy $$s>0$$ sao cho $$B(a,s)\subseteq U$$. Với $$k$$ đủ lớn, ta có đồng thời $$d(a_{n_k},a)<s/2$$ và $$1/n_k<s/2$$. Với mọi $$y\in B(a_{n_k},1/n_k)$$, bất đẳng thức tam giác cho $$d(a,y)<s$$. Suy ra $$A\cap B(a_{n_k},1/n_k)\subseteq U$$, mâu thuẫn với cách chọn $$a_{n_k}$$.
 
-Các định lý trước cho phép tổng giới hạn của $$A$$. Lấy một lớp phủ hữu hạn bằng các hình cầu trong bán kính $$r/2$$, loại bỏ những hình cầu thiếu $$A$$, và chọn $$a_i\in A\cap B(c_i,r/2)$$ cho mỗi hình cầu còn lại. Nếu là $$y\in A\cap B(c_i,r/2)$$, thì là $$d(y,a_i)\le d(y,c_i)+d(c_i,a_i)<r$$. Do đó $$A\cap B(c_i,r/2)\subseteq A\cap B(a_i,r)$$. Theo thuộc tính của $$r$$, bộ cuối cùng được chứa trong một thành viên của $$\mathcal U$$. Chọn một thành viên như vậy cho mỗi hình cầu còn lại sẽ tạo ra một lớp phủ phụ hữu hạn của $$A$$.
+Theo định lý trước, $$A$$ hoàn toàn bị chặn. Lấy một phủ hữu hạn bằng các dạng cầu bán kính $$r/2$$, bỏ các dạng cầu không giao với $$A$$ và chọn $$a_i\in A\cap B(c_i,r/2)$$ trong mỗi dạng cầu còn lại. Nếu $$y\in A\cap B(c_i,r/2)$$ thì $$d(y,a_i)\le d(y,c_i)+d(c_i,a_i)<r$$. Do đó $$A\cap B(c_i,r/2)\subseteq A\cap B(a_i,r)$$. Theo cách chọn $$r$$, tập ở vế phải nằm trong một phần tử của $$\mathcal U$$. Chọn một phần tử như vậy cho mỗi dạng cầu còn lại, ta thu được một phủ con hữu hạn của $$A$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Tập compact có tính đầy đủ, đóng và bị chặn)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Tập compact đầy đủ, đóng và bị chặn)</p>
 
-Đối với khác rỗng $$A\subseteq E$$ với số liệu giới hạn $$d_A$$,
+Với tập khác rỗng $$A\subseteq E$$ cùng metric $$d_A$$ thu hẹp vào $$A$$, ta có
 
 $$
-A\text{ is compact}
+A\text{ compact}
 \quad\Longleftrightarrow\quad
-(A,d_A)\text{ is complete and }A\text{ is totally bounded}.
+(A,d_A)\text{ đầy đủ và }A\text{ hoàn toàn bị chặn}.
 $$
 
-Mỗi tập con nhỏ compact của $$E$$ được đóng vào $$E$$ và giới hạn.
+Mọi tập con compact của $$E$$ đều đóng trong $$E$$ và bị chặn.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các định lý trước đây xác định sự nhỏ compact với sự nhỏ compact theo trình tự, và sự nhỏ compact theo trình tự với sự hoàn chỉnh và giới hạn tổng thể. Một tiểu không gian hoàn chỉnh được đóng lại trong không gian métric xung quanh của nó bởi định lý về các tiểu không gian hoàn chỉnh. Tổng giới hạn nghĩa là giới hạn bằng đường kính ước tính ở trên. Tập rỗng cũng đóng và bị giới hạn.
+Theo hai định lý trên, tính compact tương đương với tính compact theo dãy, và tính compact theo dãy tương đương với tính đầy đủ và tính hoàn toàn bị chặn. Một không gian con đầy đủ là tập đóng trong không gian chứa nó. Tính hoàn toàn bị chặn kéo theo tính bị chặn theo ước lượng đường kính ở trên. Tập rỗng cũng đóng và bị chặn.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Phản ứng: Một không gian đóng kín, bị giới hạn mà không có độ nét</summary>
+<summary>Phản ví dụ về một không gian đóng và bị chặn nhưng không compact</summary>
 
-Trên một bộ vô hạn $$E$$ với métric phân định (sự cách $$1$$ giữa các yếu tố khác nhau và $$0$$ nếu không), toàn bộ không gian bị đóng và có đường kính $$1$$. Mỗi hình cầu trong bán kính $$1/2$$ là một đơn vị. Bất kỳ sự kết hợp hữu hạn nào của những hình cầu này chỉ chứa rất nhiều điểm. Do đó, $$E$$ không hoàn toàn bị chặn và theo tiêu chí nhỏ compact trên, không phải là nhỏ compact.
+Xét một tập vô hạn $$E$$ với metric rời rạc, trong đó khoảng cách bằng $$1$$ giữa hai điểm phân biệt và bằng $$0$$ nếu hai điểm trùng nhau. Toàn bộ không gian là tập đóng và có đường kính $$1$$. Mỗi dạng cầu mở bán kính $$1/2$$ chỉ chứa một điểm, nên hợp hữu hạn của các dạng cầu này chỉ chứa hữu hạn điểm. Do đó, $$E$$ không hoàn toàn bị chặn, suy ra không compact theo tiêu chuẩn trên.
 
 </details>
 
-<!-- ## Mức và kích thước Hausdorff
+<!-- ## Độ đo và số chiều Hausdorff
 
-Mức Hausdorff gán một kích thước bằng cách bao phủ một tập với các mảnh có đường kính nhỏ tùy tiện. Cho phép các lớp phủ hữu hạn và vô hạn bằng các bộ khác rỗng. Gia đình trống rỗng sẽ bao phủ tập rỗng rỗng. Đối với $$s\ge0$$ và $$\delta>0$$, đặt
+Độ đo Hausdorff đo kích cỡ của một tập bằng cách phủ nó bởi các tập có đường kính nhỏ tùy ý. Ta xét các phủ hữu hạn hoặc đếm được gồm những tập khác rỗng. Họ rỗng phủ tập rỗng. Với $$s\ge0$$ và $$\delta>0$$, đặt
 
 $$
 \mathcal H^s_\delta(A)
 =\inf\left\{\sum_i (\operatorname{diam}U_i)^s:
  A\subseteq\bigcup_i U_i,\quad
- \operatorname{diam}U_i<\delta\text{ for all }i\right\}.
+ \operatorname{diam}U_i<\delta\text{ với mọi }i\right\}.
 $$
 
-Sử dụng $$\inf\varnothing=+\infty$$, và cho $$s=0$$ đếm mỗi thành viên khác rỗng là có chi phí $$1$$, bao gồm cả đơn. Các **Đường pháp Hausdorff** ở kích thước $$s$$ và **Kích thước Hausdorff** là
+Quy ước $$\inf\varnothing=+\infty$$. Khi $$s=0$$, mỗi tập khác rỗng trong phủ đóng góp $$1$$ vào tổng, kể cả tập một phần tử. **Độ đo Hausdorff** chiều $$s$$ và **số chiều Hausdorff** được định nghĩa như sau.
 
 $$
 \mathcal H^s(A)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(A),\qquad
 \dim_H A=\inf\{s\ge0:\mathcal H^s(A)=0\}.
 $$
 
-Một số quy ước nhân $$\mathcal H^s$$ bằng một liên tục tích cực tùy thuộc vào $$s$$. Điều này thay đổi các giá trị số của các biện pháp và bảo vệ chiều kích.
+Một số quy ước nhân $$\mathcal H^s$$ với một hằng số dương phụ thuộc vào $$s$$. Hệ số này làm thay đổi giá trị độ đo và giữ nguyên số chiều.
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$0<\delta<\eta$$, mỗi bảo hiểm $$\delta$$ được chấp nhận cũng là một bảo hiểm $$\eta$$ được chấp nhận. Do đó $$\mathcal H^s_\eta(A)\le\mathcal H^s_\delta(A)$$. Khi $$\delta$$ giảm xuống không giá trị tăng lên, do đó giới hạn tồn tại ở $$[0,\infty]$$ và bằng với tối đa của họ trên $$\delta>0$$.
+Nếu $$0<\delta<\eta$$, mọi phủ thỏa điều kiện ở mức $$\delta$$ cũng thỏa điều kiện ở mức $$\eta$$. Do đó $$\mathcal H^s_\eta(A)\le\mathcal H^s_\delta(A)$$. Khi $$\delta$$ giảm về 0, giá trị tăng, nên giới hạn tồn tại trong $$[0,\infty]$$ và bằng cận trên đúng của các giá trị ứng với $$\delta>0$$.
 
-Bức phủ trống cho thấy $$\mathcal H^s(\varnothing)=0$$. Nếu $$A\subseteq B$$, mỗi trang bìa của $$B$$ bao gồm $$A$$, thì lấy infima và sau đó suprema sẽ đưa ra $$\mathcal H^s(A)\le\mathcal H^s(B)$$. Đối với tính năng phụ gia đáng kể, đủ để xem xét $$\sum_j\mathcal H^s(A_j)<\infty$$. Xây dựng $$\delta,\varepsilon>0$$. Đối với mỗi $$j\ge1$$, chọn một trang bìa $$\delta$$ của $$A_j$$ với chi phí tối đa là $$\mathcal H^s_\delta(A_j)+\varepsilon 2^{-j}$$. Những bảo hiểm như vậy tồn tại theo định nghĩa của giới hạn, kể từ $$\mathcal H^s_\delta(A_j)\le\mathcal H^s(A_j)<\infty$$. Họ họ kết hợp đếm được, bao gồm $$\bigcup_j A_j$$, và có chi phí tối đa là $$\sum_j\mathcal H^s(A_j)+\varepsilon$$. Đường giới hạn là độc lập với $$\delta$$. Việc đưa mức tối cao của nó lên trên $$\delta$$ và để cho $$\varepsilon\downarrow0$$ cung cấp sự phụ gia đáng kể. Cùng nhau đây là các định nghĩa của một thước đo bên ngoài.
+Phủ rỗng cho ta $$\mathcal H^s(\varnothing)=0$$. Nếu $$A\subseteq B$$ thì mọi phủ của $$B$$ cũng phủ $$A$$. Lấy cận dưới đúng rồi lấy cận trên đúng, ta được $$\mathcal H^s(A)\le\mathcal H^s(B)$$. Để chứng minh tính dưới cộng đếm được, chỉ cần xét trường hợp $$\sum_j\mathcal H^s(A_j)<\infty$$. Cố định $$\delta,\varepsilon>0$$. Với mỗi $$j\ge1$$, chọn một phủ ở mức $$\delta$$ của $$A_j$$ có tổng chi phí không quá $$\mathcal H^s_\delta(A_j)+\varepsilon 2^{-j}$$. Phủ như vậy tồn tại theo định nghĩa của cận dưới đúng, vì $$\mathcal H^s_\delta(A_j)\le\mathcal H^s(A_j)<\infty$$. Gộp các phủ này, ta được một phủ đếm được của $$\bigcup_j A_j$$ với tổng chi phí không quá $$\sum_j\mathcal H^s(A_j)+\varepsilon$$. Cận này độc lập với $$\delta$$. Lấy cận trên đúng theo $$\delta$$ rồi cho $$\varepsilon\downarrow0$$, ta được tính dưới cộng đếm được. Các tính chất vừa chứng minh là các tiên đề của độ đo ngoài.
 
-Ngoài ra còn có tính phụ gia cho các bộ tách biệt tích cực. Giả sử $$A,B$$ khác rỗng và $$\rho=\inf_{x\in A,y\in B}d(x,y)>0$$. Bất kỳ trang bị nào của $$A\cup B$$ bằng các bộ đường kính dưới $$\delta<\rho$$ được chia thành các thành viên họp $$A$$, các thành viên họp $$B$$, và có thể là các thành viên không gặp. Không có thành viên nào gặp cả hai. Hai gia đình đầu tiên bao gồm $$A$$ và $$B$$ riêng biệt, do đó tổng chi phí là ít nhất $$\mathcal H^s_\delta(A)+\mathcal H^s_\delta(B)$$. Lấy số infimum rồi giới hạn $$\delta\downarrow0$$ chứng minh ranh giới dưới là $$\mathcal H^s(A\cup B)\ge\mathcal H^s(A)+\mathcal H^s(B)$$. Subadditivity cung cấp đường ngược.
+Độ đo này còn có tính cộng đối với hai tập cách nhau một khoảng dương. Giả sử $$A,B$$ khác rỗng và $$\rho=\inf_{x\in A,y\in B}d(x,y)>0$$. Xét một phủ của $$A\cup B$$ bằng các tập có đường kính nhỏ hơn $$\delta<\rho$$. Mỗi tập trong phủ có thể giao với $$A$$, giao với $$B$$ hoặc không giao với tập nào. Không tập nào giao với cả hai. Hai họ đầu lần lượt phủ $$A$$ và $$B$$, nên tổng chi phí ít nhất là $$\mathcal H^s_\delta(A)+\mathcal H^s_\delta(B)$$. Lấy cận dưới đúng rồi cho $$\delta\downarrow0$$, ta được $$\mathcal H^s(A\cup B)\ge\mathcal H^s(A)+\mathcal H^s(B)$$. Tính dưới cộng cho bất đẳng thức ngược lại.
 
 </details>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$0\le s<t$$, mỗi bảo hiểm được chấp nhận đáp ứng
+Với $$0\le s<t$$, mỗi phủ thỏa điều kiện phải thỏa mãn
 
 $$
 \sum_i(\operatorname{diam}U_i)^t
 \le \delta^{t-s}\sum_i(\operatorname{diam}U_i)^s.
 $$
 
-Điều này theo sau cho mỗi cuộc gọi từ $$\operatorname{diam}U_i<\delta$$, bao gồm các thành viên đường kính bằng không bởi công ước được nêu. Tiêu chuẩn infima cho ra $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. Nếu $$\mathcal H^s(A)<\infty$$, thì bên phải bị chặn bởi $$\delta^{t-s}\mathcal H^s(A)\to0$$. Do đó, $$\mathcal H^t(A)=0$$. Nếu $$t>\dim_H A$$, có một $$s<t$$ với $$\mathcal H^s(A)=0$$ theo định nghĩa của infimum, do đó $$\mathcal H^t(A)=0$$. Nếu $$s<\dim_H A$$ và $$\mathcal H^s(A)<\infty$$, chọn $$t$$ nghiêm ngặt giữa $$s$$ và $$\dim_H A$$. ước tính cho $$\mathcal H^t(A)=0$$, mâu thuẫn với $$t<\dim_H A$$. Do đó, $$\mathcal H^s(A)=+\infty$$ dưới ngưỡng.
+Bất đẳng thức đúng theo từng số hạng vì $$\operatorname{diam}U_i<\delta$$, kể cả trường hợp đường kính bằng 0 theo quy ước đã nêu. Lấy cận dưới đúng, ta được $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. Nếu $$\mathcal H^s(A)<\infty$$ thì vế phải bị chặn trên bởi $$\delta^{t-s}\mathcal H^s(A)\to0$$. Vậy $$\mathcal H^t(A)=0$$. Nếu $$t>\dim_H A$$ thì theo định nghĩa cận dưới đúng, có một $$s<t$$ sao cho $$\mathcal H^s(A)=0$$, suy ra $$\mathcal H^t(A)=0$$. Nếu $$s<\dim_H A$$ và $$\mathcal H^s(A)<\infty$$, chọn $$t$$ nằm hẳn giữa $$s$$ và $$\dim_H A$$. Theo ước lượng trên, $$\mathcal H^t(A)=0$$, mâu thuẫn với $$t<\dim_H A$$. Vậy $$\mathcal H^s(A)=+\infty$$ khi số mũ nằm dưới số chiều Hausdorff.
 
-Đối với $$s=0$$ và bất kỳ $$m$$ các điểm khác nhau của $$A$$, chọn $$\delta>0$$ tối đa là khoảng cách tích cực nhỏ nhất giữa chúng, hoặc bất kỳ $$\delta>0$$ Nếu $$m=1$$. Mỗi thành viên bảo hiểm có thể chứa tối đa một điểm được chọn, vì vậy bảo hiểm của nó phải có ít nhất $$m$$ thành viên và chi phí là ít nhất $$m$$. Đối với $$A$$ hữu hạn, một tấm bìa bằng các đơn vị của nó cung cấp chi phí chính xác là $$\lvert A\rvert$$, và giới hạn dưới cho $$\mathcal H^0(A)=\lvert A\rvert$$. Đối với vô hạn $$A$$, ranh giới dưới là giữ cho mỗi kết thúc $$m$$, đưa ra $$+\infty$$. Đặc biệt, một điểm duy nhất có chiều kích không vì lớp phủ đơn của nó có chi phí không cho mỗi $$s>0$$.
+Với $$s=0$$, chọn $$m$$ điểm phân biệt trong $$A$$. Lấy $$\delta>0$$ không lớn hơn khoảng cách nhỏ nhất giữa hai điểm đã chọn, hoặc lấy $$\delta>0$$ tùy ý nếu $$m=1$$. Mỗi tập trong phủ chứa tối đa một điểm đã chọn, nên phủ có ít nhất $$m$$ tập và tổng chi phí ít nhất là $$m$$. Nếu $$A$$ hữu hạn, phủ bằng các tập một phần tử cho tổng chi phí đúng bằng $$\lvert A\rvert$$. Kết hợp với cận dưới, ta được $$\mathcal H^0(A)=\lvert A\rvert$$. Nếu $$A$$ vô hạn, cận dưới đúng với mọi $$m$$ hữu hạn, nên độ đo bằng $$+\infty$$. Đặc biệt, tập một điểm có số chiều bằng 0 vì phủ bằng chính nó có chi phí 0 với mọi $$s>0$$.
 
 </details>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy viết $$\mu=\mathcal H^s$$. Theo tiêu chí Carathéodory, một bộ $$F$$ có thể đo được nếu $$\mu(A)=\mu(A\cap F)+\mu(A\setminus F)$$ cho mỗi $$A\subseteq E$$. Ta xác minh điều này cho mỗi $$F$$ đóng. Các trường hợp $$F=\varnothing$$ và $$F=E$$ tiếp theo ngay lập tức, và ta có thể giả định $$\mu(A)<\infty$$ bởi vì sự phụ gia buộc phía bên phải là vô hạn bất cứ khi nào $$\mu(A)=\infty$$.
+Đặt $$\mu=\mathcal H^s$$. Theo tiêu chuẩn Carathéodory, tập $$F$$ đo được nếu $$\mu(A)=\mu(A\cap F)+\mu(A\setminus F)$$ với mọi $$A\subseteq E$$. Ta sẽ kiểm tra điều này với mọi tập đóng $$F$$. Hai trường hợp $$F=\varnothing$$ và $$F=E$$ là hiển nhiên. Ta có thể giả sử $$\mu(A)<\infty$$ vì theo tính dưới cộng, vế phải buộc phải vô hạn khi $$\mu(A)=\infty$$.
 
-Định nghĩa $$h(x)=\inf_{z\in F}d(x,z)$$. Đối với mỗi $$z\in F$$, $$d(x,z)\le d(x,y)+d(y,z)$$, nên lấy infimum sẽ là $$h(x)\le d(x,y)+h(y)$$. Chuyển đổi $$x,y$$ mang lại $$\lvert h(x)-h(y)\rvert\le d(x,y)$$. Giá trị của $$h$$ là không trên $$F$$. Ở bất kỳ điểm nào bên ngoài bộ $$F$$ đóng có một hình cầu bán kính $$r>0$$ tách khỏi $$F$$, cho ra $$h(x)\ge r>0$$.
+Đặt $$h(x)=\inf_{z\in F}d(x,z)$$. Với mỗi $$z\in F$$, ta có $$d(x,z)\le d(x,y)+d(y,z)$$. Lấy cận dưới đúng, ta được $$h(x)\le d(x,y)+h(y)$$. Đổi vai trò của $$x,y$$, ta thu được $$\lvert h(x)-h(y)\rvert\le d(x,y)$$. Hàm $$h$$ bằng 0 trên $$F$$. Tại mỗi điểm ngoài tập đóng $$F$$, có một dạng cầu bán kính $$r>0$$ rời $$F$$, nên $$h(x)\ge r>0$$.
 
-Hãy để $$A_n=A\cap\{h\ge1/n\}$$ và $$S_n=A\cap\{1/(n+1)\le h<1/n\}$$ cho $$n\ge1$$. Vì $$A_n$$ được tách biệt với $$A\cap F$$ bằng khoảng cách ít nhất là $$1/n$$, tính đơn vị và độ gia tăng đối với các bộ tách biệt tích cực sẽ là $$\mu(A)\ge\mu(A\cap F)+\mu(A_n)$$. Nếu $$m\ge n+2$$, các giá trị $$h$$ trên $$S_n$$ và $$S_m$$ khác nhau ít nhất $$1/(n+1)-1/(n+2)>0$$, do đó các tập hợp này được tách ra tích cực. Mỗi bộ sưu tập hữu hạn của các vỏ được lập chỉ số bằng nhau có tổng số đo tối đa là $$\mu(A)$$ bằng sự phụ gia và đơn vị phân biệt lặp đi lặp lại. Điều này cũng đúng với các vỏ có chỉ số kỳ lạ. Do đó, $$\sum_n\mu(S_n)\le2\mu(A)<\infty$$.
+Đặt $$A_n=A\cap\{h\ge1/n\}$$ và $$S_n=A\cap\{1/(n+1)\le h<1/n\}$$ với $$n\ge1$$. Vì $$A_n$$ cách $$A\cap F$$ ít nhất $$1/n$$, tính đơn điệu và tính cộng đối với các tập cách nhau một khoảng dương cho $$\mu(A)\ge\mu(A\cap F)+\mu(A_n)$$. Nếu $$m\ge n+2$$ thì các giá trị của $$h$$ trên $$S_n$$ và $$S_m$$ chênh nhau ít nhất $$1/(n+1)-1/(n+2)>0$$, nên hai tập này cách nhau một khoảng dương. Áp dụng lặp lại tính cộng và dùng tính đơn điệu, ta thấy tổng độ đo của mỗi họ hữu hạn các lớp có chỉ số chẵn không vượt quá $$\mu(A)$$. Điều tương tự đúng với các lớp có chỉ số lẻ. Vậy $$\sum_n\mu(S_n)\le2\mu(A)<\infty$$.
 
-Giờ là $$A\setminus F=A_n\cup\bigcup_{j\ge n}S_j$$. Subadditivity là $$\mu(A\setminus F)\le\mu(A_n)+\sum_{j\ge n}\mu(S_j)$$. Chân ngòi có xu hướng đến không, trong khi $$A_n\subseteq A\setminus F$$ cho đường ngược $$\mu(A_n)\le\mu(A\setminus F)$$. Do đó là $$\mu(A_n)\to\mu(A\setminus F)$$. Việc vượt qua giới hạn ở $$\mu(A)\ge\mu(A\cap F)+\mu(A_n)$$ chứng minh ranh giới dưới trong tiêu chí. Subadditivity chứng minh giới hạn trên. Theo định lý độ đo ngoài của Carathéodory, các bộ đo tạo thành một đại số sigma và hạn chế $$\mu$$ đối với chúng là một thước đo. Vì hệ số sigma này chứa tất cả các tập hợp đóng và do đó tất cả các tập hợp mở, nó chứa hệ số sigma Borel.
+Ta có $$A\setminus F=A_n\cup\bigcup_{j\ge n}S_j$$. Theo tính dưới cộng, $$\mu(A\setminus F)\le\mu(A_n)+\sum_{j\ge n}\mu(S_j)$$. Tổng ở phần đuôi tiến về 0, còn $$A_n\subseteq A\setminus F$$ cho cận ngược lại $$\mu(A_n)\le\mu(A\setminus F)$$. Do đó $$\mu(A_n)\to\mu(A\setminus F)$$. Lấy giới hạn trong $$\mu(A)\ge\mu(A\cap F)+\mu(A_n)$$ cho một chiều của tiêu chuẩn Carathéodory. Tính dưới cộng cho chiều còn lại. Theo định lý độ đo ngoài Carathéodory, các tập đo được tạo thành một sigma-đại số và hạn chế của $$\mu$$ lên họ này là một độ đo. Vì sigma-đại số này chứa mọi tập đóng, nên cũng chứa mọi tập mở và do đó chứa sigma-đại số Borel.
 
 </details> -->
 
-<!-- ## Ví dụ và cấu trúc
+<!-- ## Ví dụ và cách xây dựng metric
 
-### Nhân mêtric với một hệ số, cộng và cắt ngọn các mêtric
+### Nhân metric với một hệ số, cộng hai metric và chặn trên metric
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Cho $$d,e$$ là số liệu trên $$E$$ và $$c>0$$. Hàm $$cd$$ là không âm và đối xứng, và $$cd(x,y)=0$$ chính xác khi $$d(x,y)=0$$. Bội số bất đẳng thức tam giác cho $$d$$ bằng $$c$$ chứng minh nó cho $$cd$$. Tôpô là giống nhau bởi vì $$B_{cd}(x,r)=B_d(x,r/c)$$.
+Cho $$d,e$$ là các metric trên $$E$$ và $$c>0$$. Hàm $$cd$$ không âm, đối xứng và thỏa mãn $$cd(x,y)=0$$ nếu và chỉ nếu $$d(x,y)=0$$. Nhân bất đẳng thức tam giác của $$d$$ với $$c$$, ta được bất đẳng thức tam giác của $$cd$$. Tôpô cảm sinh giữ nguyên vì $$B_{cd}(x,r)=B_d(x,r/c)$$.
 
-Tổng $$d+e$$ là không âm và đối xứng. Giá trị của nó là không chính xác khi cả hai tổng số không âm đều là không, tương đương với $$x=y$$. Thêm hai bất đẳng thức tam giác cho
+Tổng $$d+e$$ không âm và đối xứng. Vì hai số hạng đều không âm, tổng bằng 0 nếu và chỉ nếu cả hai bằng 0, tức là khi $$x=y$$. Cộng hai bất đẳng thức tam giác, ta được
 
 $$
 (d+e)(x,z)\le(d+e)(x,y)+(d+e)(y,z).
 $$
 
-Khoảng cách cắt ngắn $$\rho(x,y)=\min\{1,d(x,y)\}$$ giữ lại không âm tính, đối xứng và tập có độ đo không của $$d$$. Đối với $$a,b\ge0$$, sự bất đẳng thức là $$\min(1,a+b)\le\min(1,a)+\min(1,b)$$. Nếu $$a$$ hoặc $$b$$ là ít nhất $$1$$, thì bên phải là ít nhất $$1$$, và nếu cả hai đều nhỏ hơn $$1$$, thì bên phải là $$a+b$$. Đưa ra với $$a=d(x,y)$$ và $$b=d(y,z)$$ sau khi sử dụng bất đẳng thức tam giác cho $$d$$ để kết nối $$\rho(x,z)$$ bằng $$\min(1,a+b)$$. Điều này chứng minh sự bất đẳng thức tam giác cho $$\rho$$. Đối với các bán kính $$0<r\le1$$, các hình cầu cho $$\rho$$ và $$d$$ đồng ý, do đó mỗi tôpô có cùng một cơ sở của các hình cầu nhỏ.
+Khoảng cách bị chặn trên $$\rho(x,y)=\min\{1,d(x,y)\}$$ giữ tính không âm, tính đối xứng và điều kiện khoảng cách bằng 0 của $$d$$. Với $$a,b\ge0$$, ta có $$\min(1,a+b)\le\min(1,a)+\min(1,b)$$. Nếu $$a$$ hoặc $$b$$ ít nhất bằng $$1$$ thì vế phải ít nhất bằng $$1$$. Nếu cả hai nhỏ hơn $$1$$ thì vế phải bằng $$a+b$$. Áp dụng điều này với $$a=d(x,y)$$ và $$b=d(y,z)$$ sau khi dùng bất đẳng thức tam giác của $$d$$ để chặn $$\rho(x,z)$$ bởi $$\min(1,a+b)$$. Vậy $$\rho$$ thỏa mãn bất đẳng thức tam giác. Với bán kính $$0<r\le1$$, các dạng cầu của $$\rho$$ và $$d$$ trùng nhau, nên hai metric có cùng một cơ sở gồm các dạng cầu bán kính nhỏ.
 
 </details>
 
-### Mêtric sinh bởi chuẩn
+### Metric sinh bởi chuẩn
 
-Một **chuẩn** $$\lVert \cdot\rVert$$ trên không gian vectơ gán một số thực không âm cho mỗi vectơ, biến mất chính xác ở mức không, thỏa mãn $$\lVert a x\rVert=\lvert a\rvert\lVert x\rVert$$, và tuân thủ $$\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$$.
+Một **chuẩn** $$\lVert \cdot\rVert$$ trên không gian vectơ gán cho mỗi vectơ một số thực không âm. Chuẩn bằng 0 nếu và chỉ nếu vectơ bằng 0, đồng thời thỏa mãn tính thuần nhất $$\lVert a x\rVert=\lvert a\rvert\lVert x\rVert$$ và bất đẳng thức tam giác $$\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các chỉ số được tạo ra bởi các chuẩn và các chuẩn p)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Metric sinh bởi chuẩn và các chuẩn p)</p>
 
-Một chuẩn xác định một métric bằng $$d(x,y)=\lVert x-y\rVert$$. Đối với $$\mathbb R^n$$, các tiêu chuẩn sau đây là cho $$1\le p<\infty$$ và cho $$p=\infty$$, tương ứng.
+Một chuẩn xác định metric $$d(x,y)=\lVert x-y\rVert$$. Trên $$\mathbb R^n$$, hai công thức sau lần lượt xác định chuẩn với $$1\le p<\infty$$ và với $$p=\infty$$.
 
 $$
 \lVert x\rVert_p=\left(\sum_{i=1}^{n}\lvert x_i\rvert^p\right)^{1/p},
@@ -1147,20 +1146,20 @@ $$
 \lVert x\rVert_\infty=\max_{1\le i\le n}\lvert x_i\rvert.
 $$
 
-Khoảng cách được tạo ra là $$d_p(x,y)=\lVert x-y\rVert_p$$. Vụ $$p=2$$ là khoảng cách Euclidean.
+Các khoảng cách cảm sinh là $$d_p(x,y)=\lVert x-y\rVert_p$$. Trường hợp $$p=2$$ cho khoảng cách Euclid.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tỷ lệ là không âm, và $$\lVert x-y\rVert=0$$ chính xác khi $$x-y=0$$. Sự đồng nhất với scalar $$-1$$ mang lại $$\lVert x-y\rVert=\lVert y-x\rVert$$. Cuối cùng, viết $$x-z=(x-y)+(y-z)$$ và áp dụng tiêu chuẩn bất đẳng thức tam giác. Đây là các định nghĩa metric.
+Chuẩn luôn không âm, và $$\lVert x-y\rVert=0$$ nếu và chỉ nếu $$x-y=0$$. Tính thuần nhất với hệ số $$-1$$ cho ta $$\lVert x-y\rVert=\lVert y-x\rVert$$. Cuối cùng, viết $$x-z=(x-y)+(y-z)$$ rồi áp dụng bất đẳng thức tam giác của chuẩn. Như vậy, các tiên đề metric đều được thỏa mãn.
 
-Đối với mỗi công thức được hiển thị, không âm tính và đồng nhất theo sau từ các giá trị tuyệt đối, và tổng hoặc tối đa biến mất chính xác khi mọi điều phối là không. Đối với $$p=1$$, tổng $$\lvert x_i+y_i\rvert\le\lvert x_i\rvert+\lvert y_i\rvert$$ trên $$i$$. Đối với $$p=\infty$$, buộc mỗi $$\lvert x_i+y_i\rvert$$ bằng $$\lVert x\rVert_\infty+\lVert y\rVert_\infty$$ và lấy tối đa.
+Với mỗi công thức trên, tính không âm và tính thuần nhất suy ra từ giá trị tuyệt đối. Tổng hoặc giá trị lớn nhất bằng 0 nếu và chỉ nếu mọi tọa độ đều bằng 0. Với $$p=1$$, cộng các bất đẳng thức $$\lvert x_i+y_i\rvert\le\lvert x_i\rvert+\lvert y_i\rvert$$ theo $$i$$. Với $$p=\infty$$, chặn từng $$\lvert x_i+y_i\rvert$$ bởi $$\lVert x\rVert_\infty+\lVert y\rVert_\infty$$ rồi lấy giá trị lớn nhất.
 
-Đối với $$1<p<\infty$$, lấy $$q=p/(p-1)$$, vì vậy $$1/p+1/q=1$$. Đầu tiên ta thiết lập sự bất đẳng thức Hölder với tổng hữu hạn. Đối với $$u,v\ge0$$, $$uv\le u^p/p+v^q/q$$. Đối với $$v>0$$ cố định, dẫn xuất của $$u^p/p-uv$$ là $$u^{p-1}-v$$, thay đổi từ âm xuống dương tính ở $$u=v^{1/(p-1)}$$. Thay thế cho máy giảm thiểu đó là tối thiểu $$-v^q/q$$. Đối với $$v=0$$, sự bất đẳng thức được giữ bởi không âm tính. Nếu $$\lVert a\rVert_p$$ và $$\lVert b\rVert_q$$ không phải là 0, áp dụng sự bất đẳng thức quy mô cho $$u=\lvert a_i\rvert/\lVert a\rVert_p$$ và $$v=\lvert b_i\rvert/\lVert b\rVert_q$$ và tổng. Bên phải tổng cộng là $$1/p+1/q=1$$. Bội nhân bằng cả hai tên gọi cho ra $$\sum_i \lvert a_i b_i\rvert\le\lVert a\rVert_p\lVert b\rVert_q$$. Nếu bất kỳ tên gọi nào là không, vectơ của nó là không và sự bất đẳng thức giữ nguyên với bình đẳng.
+Với $$1<p<\infty$$, đặt $$q=p/(p-1)$$, nên $$1/p+1/q=1$$. Trước hết ta chứng minh bất đẳng thức Hölder cho tổng hữu hạn. Với $$u,v\ge0$$, ta có $$uv\le u^p/p+v^q/q$$. Cố định $$v>0$$. Đạo hàm của $$u^p/p-uv$$ là $$u^{p-1}-v$$ và đổi dấu từ âm sang dương tại $$u=v^{1/(p-1)}$$. Thế giá trị này, ta được giá trị nhỏ nhất là $$-v^q/q$$. Khi $$v=0$$, bất đẳng thức đúng do tính không âm. Nếu $$\lVert a\rVert_p$$ và $$\lVert b\rVert_q$$ đều khác 0, áp dụng bất đẳng thức cho $$u=\lvert a_i\rvert/\lVert a\rVert_p$$ và $$v=\lvert b_i\rvert/\lVert b\rVert_q$$ rồi lấy tổng. Tổng ở vế phải là $$1/p+1/q=1$$. Nhân hai vế với tích hai mẫu số, ta được $$\sum_i \lvert a_i b_i\rvert\le\lVert a\rVert_p\lVert b\rVert_q$$. Nếu một trong hai mẫu số bằng 0 thì vectơ tương ứng bằng 0 và bất đẳng thức trở thành đẳng thức.
 
-Hãy viết $$z=x+y$$. Nếu $$z=0$$, sự bất đẳng thức tam giác vẫn còn. Nếu không,
+Đặt $$z=x+y$$. Nếu $$z=0$$, bất đẳng thức tam giác hiển nhiên đúng. Trong trường hợp còn lại, ta có
 
 $$
 \begin{aligned}
@@ -1173,15 +1172,15 @@ $$
 \end{aligned}
 $$
 
-Sự bất đẳng thức thứ hai áp dụng Hölder riêng cho $$x$$ và $$y$$. Sự bình đẳng cuối cùng sử dụng $$(p-1)q=p$$ và $$p/q=p-1$$. Chia bằng $$\lVert z\rVert_p^{p-1}>0$$ chứng minh sự bất đẳng thức tam giác. Điều này hoàn thành việc xác minh chuẩn.
+Bất đẳng thức thứ hai áp dụng Hölder riêng cho hai tổng chứa $$x$$ và $$y$$. Đẳng thức cuối dùng $$(p-1)q=p$$ và $$p/q=p-1$$. Chia hai vế cho $$\lVert z\rVert_p^{p-1}>0$$, ta được bất đẳng thức tam giác, hoàn tất việc kiểm tra các tiên đề của chuẩn.
 
 </details>
 
-Các giới hạn $$\lVert x\rVert_\infty\le\lVert x\rVert_p\le n^{1/p}\lVert x\rVert_\infty$$ tiếp theo là giữ một thuật ngữ lớn nhất trong tổng cho giới hạn dưới và giới hạn mỗi thuật ngữ bằng $$\lVert x\rVert_\infty^p$$ cho giới hạn trên. Từ $$n^{1/p}\to1$$, giới hạn cho $$\lVert x\rVert_p\to\lVert x\rVert_\infty$$ là $$p\to\infty$$. Việc áp dụng chúng cho sự khác biệt cũng cho thấy rằng tất cả các số liệu này tạo ra cùng một tôpô theo tiêu chí so sánh định lượng.
+Để có hai cận $$\lVert x\rVert_\infty\le\lVert x\rVert_p\le n^{1/p}\lVert x\rVert_\infty$$, ta giữ một số hạng lớn nhất trong tổng khi lấy cận dưới, rồi chặn từng số hạng bởi $$\lVert x\rVert_\infty^p$$ khi lấy cận trên. Vì $$n^{1/p}\to1$$ nên $$\lVert x\rVert_p\to\lVert x\rVert_\infty$$ khi $$p\to\infty$$. Áp dụng hai cận cho hiệu của hai vectơ, rồi dùng tiêu chuẩn so sánh metric ở trên, ta thấy các metric này cảm sinh cùng một tôpô.
 
 ### Hàm bị chặn và chuẩn supremum
 
-Hãy để $$X\ne\varnothing$$ và $$\mathcal B(X)$$ là không gian vectơ của các hàm giá trị thực bị chặn trên $$X$$, với việc cộng và nhân hóa quy mô được xác định theo hướng điểm. Điểm số tối cao của nó là
+Cho $$X\ne\varnothing$$ và gọi $$\mathcal B(X)$$ là không gian vectơ các hàm thực bị chặn trên $$X$$, với phép cộng và phép nhân vô hướng được xác định tại từng điểm. Metric supremum trên không gian này được cho bởi
 
 $$
 d_\infty(f,g)=\sup_{x\in X}\lvert f(x)-g(x)\rvert.
@@ -1190,15 +1189,15 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự giới hạn làm cho $$\lVert f\rVert_\infty=\sup_x\lvert f(x)\rvert$$ hữu hạn. Nó không âm và bằng với 0 chính xác khi mỗi $$f(x)$$ là 0. Sự đồng nhất quy mô tiếp theo là lấy vĩnh viễn $$\lvert a\rvert$$ bên ngoài tối cao cho $$a\ne0$$, và cho $$a=0$$ cả hai mặt biến mất. Điểm $$\lvert f(x)+g(x)\rvert\le\lVert f\rVert_\infty+\lVert g\rVert_\infty$$ cho mỗi $$x$$ chứng minh sự bất đẳng thức tam giác chuẩn sau khi lấy tối cao. Do đó, chuẩn dẫn đến số liệu được hiển thị.
+Do hàm bị chặn, $$\lVert f\rVert_\infty=\sup_x\lvert f(x)\rvert$$ hữu hạn. Giá trị này không âm và chỉ bằng 0 khi mọi giá trị $$f(x)$$ đều bằng 0. Để chứng minh tính thuần nhất, đưa hệ số $$\lvert a\rvert$$ ra ngoài phép lấy supremum khi $$a\ne0$$. Khi $$a=0$$, hai vế đều bằng 0. Bất đẳng thức $$\lvert f(x)+g(x)\rvert\le\lVert f\rVert_\infty+\lVert g\rVert_\infty$$ đúng với mọi $$x$$. Lấy supremum hai vế cho ta bất đẳng thức tam giác của chuẩn. Vậy chuẩn này cảm sinh metric đã nêu.
 
-Nếu $$(f_n)$$ là Cauchy cho phép đo này, thì tại mỗi $$x\in X$$, $$\lvert f_m(x)-f_n(x)\rvert\le d_\infty(f_m,f_n)$$ làm cho $$(f_n(x))$$ là một chuỗi Cauchy thực sự. Sử dụng tính đầy đủ của $$\mathbb R$$ để xác định $$f(x)=\lim_n f_n(x)$$. Với $$\varepsilon>0$$, chọn $$N$$ với $$d_\infty(f_m,f_n)<\varepsilon/2$$ cho tất cả $$m,n\ge N$$. Đặt $$n\ge N$$, áp dụng đường dây này cho mỗi $$x$$, và để $$m\to\infty$$. Điều này cho $$\lvert f(x)-f_n(x)\rvert\le\varepsilon/2$$ cho tất cả $$x$$. Với $$\varepsilon=1$$ và $$n=N$$ theo đó $$\lvert f(x)\rvert\le\lVert f_N\rVert_\infty+1/2$$, do đó $$f$$ bị chặn. Đối với $$\varepsilon$$ tùy ý cùng một giới hạn đưa ra $$d_\infty(f_n,f)\le\varepsilon/2<\varepsilon$$ cho mỗi $$n\ge N$$. Do đó, chuỗi hội tụ trong $$\mathcal B(X)$$. Dự báo cũng giải thích sự hội tụ đồng nhất: cùng một chỉ số hoạt động cho mỗi $$x$$.
+Giả sử $$(f_n)$$ là dãy Cauchy theo metric này. Tại mỗi $$x\in X$$, bất đẳng thức $$\lvert f_m(x)-f_n(x)\rvert\le d_\infty(f_m,f_n)$$ cho thấy $$(f_n(x))$$ là một dãy Cauchy trong đường thẳng thực. Dùng tính đầy đủ của $$\mathbb R$$ để đặt $$f(x)=\lim_n f_n(x)$$. Với $$\varepsilon>0$$, chọn $$N$$ sao cho $$d_\infty(f_m,f_n)<\varepsilon/2$$ với mọi $$m,n\ge N$$. Cố định $$n\ge N$$, áp dụng cận này tại mỗi $$x$$ rồi cho $$m\to\infty$$. Ta được $$\lvert f(x)-f_n(x)\rvert\le\varepsilon/2$$ với mọi $$x$$. Lấy $$\varepsilon=1$$ và $$n=N$$, ta thấy $$\lvert f(x)\rvert\le\lVert f_N\rVert_\infty+1/2$$, nên $$f$$ là hàm bị chặn. Với $$\varepsilon$$ bất kỳ, cùng một ước lượng cho $$d_\infty(f_n,f)\le\varepsilon/2<\varepsilon$$ với mọi $$n\ge N$$. Vậy dãy hội tụ trong $$\mathcal B(X)$$. Đây cũng là sự hội tụ đều vì cùng một chỉ số dùng được cho mọi $$x$$.
 
 </details>
 
 ### Tích hữu hạn
 
-Cho $$(E_i,d_i)$$ là không gian métric cho $$1\le i\le n$$. Trên $$E_1\times\cdots\times E_n$$, sử dụng một chuẩn $$N$$ trên $$\mathbb R^n$$ là đơn điệu trên không âm orthant. Điều này có nghĩa là $$N(a)\le N(b)$$ bất cứ khi nào $$0\le a_i\le b_i$$ cho tất cả $$i$$. Các chuẩn $$p$$ trên đáp ứng tính chất này bằng cách so sánh tổng hoặc tối đa. Định nghĩa
+Cho $$(E_i,d_i)$$ là các không gian metric với $$1\le i\le n$$. Trên $$E_1\times\cdots\times E_n$$, dùng một chuẩn $$N$$ trên $$\mathbb R^n$$ đơn điệu trên miền các tọa độ không âm. Cụ thể, $$N(a)\le N(b)$$ nếu $$0\le a_i\le b_i$$ với mọi $$i$$. Các chuẩn $$p$$ ở trên có tính chất này vì tổng và giá trị lớn nhất đều bảo toàn thứ tự. Đặt
 
 $$
 D(x,y)=N\bigl(d_1(x_1,y_1),\ldots,d_n(x_n,y_n)\bigr).
@@ -1207,29 +1206,29 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Không tiêu cực là kết quả của quy tắc. Một chuẩn số không buộc mọi khoảng cách phối hợp phải là không, tương đương với sự bình đẳng của các điểm sản phẩm. Sự đối xứng theo sau từ sự đối xứng trong mỗi tọa độ. Đối với sự bất đẳng thức tam giác hãy cho $$a_i=d_i(x_i,y_i)$$, $$b_i=d_i(y_i,z_i)$$ và $$c_i=d_i(x_i,z_i)$$. Ta có $$0\le c_i\le a_i+b_i$$ cho mỗi $$i$$. Monotonicity đưa ra $$N(c)\le N(a+b)$$, và sự bất đẳng thức tam giác chuẩn cho ra $$N(a+b)\le N(a)+N(b)$$. Cùng nhau, đây là những gì cần thiết.
+Tính không âm suy ra từ tính không âm của chuẩn. Chuẩn bằng 0 kéo theo khoảng cách ở mỗi tọa độ bằng 0, tức là hai điểm trong không gian tích trùng nhau. Tính đối xứng suy ra từ tính đối xứng ở từng tọa độ. Để chứng minh bất đẳng thức tam giác, đặt $$a_i=d_i(x_i,y_i)$$, $$b_i=d_i(y_i,z_i)$$ và $$c_i=d_i(x_i,z_i)$$. Ta có $$0\le c_i\le a_i+b_i$$ với mọi $$i$$. Tính đơn điệu cho $$N(c)\le N(a+b)$$, còn bất đẳng thức tam giác của chuẩn cho $$N(a+b)\le N(a)+N(b)$$. Kết hợp hai bất đẳng thức, ta được kết quả cần chứng minh.
 
-Để xem điều gì có thể sai với một chuẩn chung, hãy lấy $$N(a,b)=\lvert a-b\rvert+\tfrac12\lvert b\rvert$$. Đây là một chuẩn vì nó là chuẩn tổng của biến đổi tuyến tính đảo ngược $$(a,b)\mapsto(a-b,b/2)$$. Trên $$\mathbb R\times\mathbb R$$ với các khoảng cách phối hợp thông thường, chọn $$x=(0,0)$$, $$y=(1,1)$$ và $$z=(2,0)$$. Hai chân mỗi cung cấp các đường phối hợp $$(1,1)$$ và do đó $$D(x,y)=D(y,z)=1/2$$. Khoảng cách trực tiếp là $$D(x,z)=N(2,0)=2$$, vì vậy sự bất đẳng thức tam giác thất bại.
+Để thấy vì sao cần tính đơn điệu, xét $$N(a,b)=\lvert a-b\rvert+\tfrac12\lvert b\rvert$$. Đây là một chuẩn vì nó là chuẩn tổng áp dụng cho ảnh qua phép biến đổi tuyến tính khả nghịch $$(a,b)\mapsto(a-b,b/2)$$. Trên $$\mathbb R\times\mathbb R$$ với khoảng cách thông thường ở từng tọa độ, lấy $$x=(0,0)$$, $$y=(1,1)$$ và $$z=(2,0)$$. Hai chặng qua điểm giữa đều có vectơ khoảng cách theo tọa độ bằng $$(1,1)$$, nên $$D(x,y)=D(y,z)=1/2$$. Trong khi đó, $$D(x,z)=N(2,0)=2$$, do đó bất đẳng thức tam giác không thỏa mãn.
 
 </details>
 
-Đối với số liệu tối đa, $$B_D(x,r)=\prod_i B_{d_i}(x_i,r)$$, bởi vì số tối đa là ít hơn $$r$$ chính xác khi mỗi khoảng cách phối hợp là ít hơn $$r$$. Ngược lại, một sản phẩm của các hình cầu phối hợp khác nhau tập trung ở $$x_i$$ chứa hình cầu métric tối đa với bán kính bằng với tối thiểu số bán kính hữu hạn của chúng. Những sự kiện này cho ra tôpô sản phẩm hữu hạn thông thường, cơ sở của nó bao gồm các sản phẩm của các tập hợp mở trong các yếu tố.
+Với metric cực đại, $$B_D(x,r)=\prod_i B_{d_i}(x_i,r)$$ vì giá trị lớn nhất nhỏ hơn $$r$$ nếu và chỉ nếu khoảng cách ở mọi tọa độ đều nhỏ hơn $$r$$. Ngược lại, tích các dạng cầu tâm $$x_i$$ với những bán kính khác nhau chứa dạng cầu của metric cực đại có bán kính bằng giá trị nhỏ nhất trong số các bán kính đó. Vì vậy, metric này cảm sinh tôpô tích hữu hạn thông thường, có cơ sở gồm các tích của những tập mở trong từng không gian thành phần.
 
-### Khoảng cách trên đồ thị và mêtric rời rạc
+### Khoảng cách trên đồ thị và metric rời rạc
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trên đỉnh của biểu đồ không hướng kết nối, định nghĩa $$d(x,y)$$ là chiều dài tối thiểu của một bước đi kết hợp với $$x$$ và $$y$$, nơi chiều dài là số cạnh. Kết nối cung cấp ít nhất một bước đi hữu hạn, và một bộ khác rỗng của số nguyên tích không âm có yếu tố ít nhất. Một bước đi dài bằng không bắt đầu và kết thúc ở cùng một đỉnh. Do đó $$d(x,y)=0$$ chính xác khi $$x=y$$. Trở lại một bước đi cho ra một bước đi cùng chiều dài theo hướng ngược lại, do đó hai tối thiểu là bằng nhau. Đối với sự bất đẳng thức tam giác, kết nối một bước đi ngắn nhất từ $$x$$ đến $$y$$ và một bước đi ngắn nhất từ $$y$$ đến $$z$$. Nó có chiều dài $$d(x,y)+d(y,z)$$, vì vậy chiều dài tối thiểu từ $$x$$ đến $$z$$ không lớn hơn.
+Trên tập đỉnh của một đồ thị vô hướng liên thông, định nghĩa $$d(x,y)$$ là độ dài nhỏ nhất của một hành trình nối $$x$$ và $$y$$. Độ dài là số cạnh đi qua và một cạnh có thể được đi qua nhiều lần. Tính liên thông bảo đảm có ít nhất một hành trình hữu hạn, và một tập số nguyên không âm khác rỗng luôn có phần tử nhỏ nhất. Hành trình có độ dài 0 bắt đầu và kết thúc tại cùng một đỉnh. Vậy $$d(x,y)=0$$ nếu và chỉ nếu $$x=y$$. Đảo chiều hành trình giữ nguyên độ dài, nên khoảng cách theo hai chiều bằng nhau. Để chứng minh bất đẳng thức tam giác, ghép một hành trình ngắn nhất từ $$x$$ đến $$y$$ với một hành trình ngắn nhất từ $$y$$ đến $$z$$. Hành trình thu được có độ dài $$d(x,y)+d(y,z)$$, nên độ dài nhỏ nhất từ $$x$$ đến $$z$$ không vượt quá giá trị này.
 
 </details>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-**metric phân biệt** trên $$E$$ là $$d(x,y)=0$$ khi $$x=y$$ và $$d(x,y)=1$$ khác. Nó là khoảng cách biểu đồ của biểu đồ hoàn chỉnh, trong đó mỗi cặp đỉnh khác nhau là lân cận. Thường, đối xứng và điều kiện cho khoảng cách không theo sau từ sự bình đẳng của các điểm. Nếu $$x=z$$, sự bất đẳng thức tam giác được giữ bởi không âm tính. Nếu $$x\ne z$$ có ít nhất một trong số $$x\ne y$$ hoặc $$y\ne z$$ giữ, thì $$d(x,y)+d(y,z)\ge1=d(x,z)$$.
+**Metric rời rạc** trên $$E$$ được xác định bởi $$d(x,y)=0$$ khi $$x=y$$ và $$d(x,y)=1$$ khi hai điểm phân biệt. Đây là khoảng cách trên đồ thị đầy đủ, nơi mỗi cặp đỉnh phân biệt đều kề nhau. Tính đối xứng và điều kiện khoảng cách bằng 0 suy ra ngay từ định nghĩa. Nếu $$x=z$$ thì bất đẳng thức tam giác đúng vì khoảng cách không âm. Nếu $$x\ne z$$ thì ít nhất một trong hai điều kiện $$x\ne y$$ hoặc $$y\ne z$$ đúng, nên $$d(x,y)+d(y,z)\ge1=d(x,z)$$.
 
-Nói chung hơn, giả sử một số liệu chỉ số đáp ứng $$d(x,y)\ge c>0$$ cho tất cả các $$x,y$$ khác nhau. Sau đó là $$B(x,c)=\{x\}$$ bởi vì sự bất đẳng thức xác định một hình cầu mở là nghiêm ngặt. Mỗi đơn vị là mở, và mỗi tập con là một hợp của các đơn vị và do đó mở. Sự bổ sung của nó cũng mở, vì vậy mỗi tập con cũng đóng. Đây là **tôpô phân biệt**. Đặc biệt, trên một không gian mẫu đếm được với métrics phân định mỗi tập con là Borel đo được bởi vì các Borel sigma-đại số chứa tất cả các tập mở. -->
+Tổng quát hơn, giả sử một metric thỏa mãn $$d(x,y)\ge c>0$$ với mọi cặp điểm phân biệt $$x,y$$. Khi đó $$B(x,c)=\{x\}$$ vì dạng cầu mở dùng bất đẳng thức nghiêm ngặt. Mỗi tập một phần tử đều mở, nên mọi tập con cũng mở vì là hợp của các tập một phần tử. Phần bù của mỗi tập con cũng mở, nên mọi tập con đều đóng. Ta gọi tôpô này là **tôpô rời rạc**. Đặc biệt, trên một không gian mẫu đếm được với metric rời rạc, mọi tập con đều đo được Borel vì sigma-đại số Borel chứa mọi tập mở. -->
 
 <!-- </details> -->
 

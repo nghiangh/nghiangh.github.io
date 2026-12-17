@@ -114,7 +114,7 @@ Một phân phối chỉ định xác suất trực tiếp cho các tập hợp.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục tuyệt đối và mật độ)</p>
 
-Trên một không gian đo $$(S,\mathcal S)$$, biện pháp $$\nu$$ là **hoàn toàn liên tục** đối với biện pháp tham chiếu $$m$$, viết là $$\nu\ll m$$, nếu:
+Trên không gian đo được $$(S,\mathcal S)$$, độ đo $$\nu$$ **liên tục tuyệt đối** đối với độ đo tham chiếu $$m$$, ký hiệu $$\nu\ll m$$, nếu
 
 $$
 m(A)=0\implies\nu(A)=0
@@ -138,7 +138,7 @@ Khi $$\nu$$ là phân phối của một biến ngẫu nhiên giá trị thực 
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất của mật độ xác suất)</p>
 
-Nếu $$\nu$$ là một thước đo xác suất và $$m$$ là một thước đo tham chiếu hữu hạn $$\sigma$$ trên cùng không gian độ đo, thì $$\nu$$ có mật độ so với $$m$$ nếu và chỉ khi $$\nu\ll m$$. Hai phiên bản của mật độ đều đồng ý $$m$$ gần như ở mọi nơi. Đặc biệt, $$X$$ có một Lebesgue PDF nếu và chỉ khi $$\mu_X\ll\lambda$$.
+Nếu $$\nu$$ là một thước đo xác suất và $$m$$ là một thước đo tham chiếu hữu hạn $$\sigma$$ trên cùng không gian đo, thì $$\nu$$ có mật độ so với $$m$$ nếu và chỉ khi $$\nu\ll m$$. Hai phiên bản của mật độ đều đồng ý $$m$$ gần như ở mọi nơi. Đặc biệt, $$X$$ có một Lebesgue PDF nếu và chỉ khi $$\mu_X\ll\lambda$$.
 
 </div>
 
@@ -149,7 +149,7 @@ Nếu $$f$$ đại diện cho $$\nu$$ và $$m(A)=0$$, thì $$\nu(A)=\int_A f\,dm
 
 Nếu $$\nu\ll m$$, định lý Radon – Nikodym cho ra dẫn xả có thể đo không âm $$d\nu/dm$$ đại diện cho $$\nu$$. Các giả thuyết của nó áp dụng bởi vì $$m$$ là $$\sigma$$ kết thúc và $$\nu$$ là hữu hạn. Xem [Dịch vụ ngẫu nhiên · Cụ thể liên tục và mật độ chức năng](https://randomservices.org/random/foundations/Density.html).
 
-Nếu $$f,g$$ là hai mật độ, cả hai đều khả tích vì mỗi chúng đều có phần integral $$1$$. Đối với $$A=\{f>g\}$$, ta có $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. Integrand là tích cực trên $$A$$, vì vậy tiêu chí không khả tích mang lại $$m(A)=0$$. Thay đổi $$f$$ và $$g$$ sẽ mang lại $$m(\{g>f\})=0$$. Như vậy $$f=g$$ hầu khắp nơi.
+Nếu $$f,g$$ là hai mật độ, cả hai đều khả tích vì mỗi chúng đều có phần integral $$1$$. Đối với $$A=\{f>g\}$$, ta có $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. Integrand là tích cực trên $$A$$, vì vậy tiêu chí không khả tích mang lại $$m(A)=0$$. Thay đổi $$f$$ và $$g$$ sẽ mang lại $$m(\{g>f\})=0$$. Như vậy $$f=g$$ hầu chắc.
 
 </details>
 

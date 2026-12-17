@@ -301,7 +301,7 @@ Mỗi công thức biên tổng hợp trên các cách khác nhau để thực h
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mật độ biên từ mật độ đồng thời)</p>
 
-Giả sử $$\mu_{X,Y}\ll\lambda_2$$ với PDF chung $$f_{X,Y}$$. Sau đó $$f_{X,Y}\ge0$$ hầu khắp nơi, tích phân của nó trên $$\mathbb R^2$$ là một, và
+Giả sử $$\mu_{X,Y}\ll\lambda_2$$ với PDF chung $$f_{X,Y}$$. Sau đó $$f_{X,Y}\ge0$$ hầu chắc, tích phân của nó trên $$\mathbb R^2$$ là một, và
 
 $$
 \begin{aligned}

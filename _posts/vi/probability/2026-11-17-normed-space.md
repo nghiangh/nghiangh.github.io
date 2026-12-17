@@ -390,7 +390,7 @@ Dòng $$f_n(x)=x^n$$ trên cho một ví dụ phản đối cho sự hội tụ 
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Sự hội tụ và khả tích đều trên một không gian độ đo hữu hạn)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Sự hội tụ và khả tích đều trên một không gian đo hữu hạn)</p>
 
 Hãy để $$(E,\mathcal F,\mu)$$ đáp ứng $$\mu(E)<\infty$$. Nếu mỗi $$f_n$$ là khả tích và $$f_n\to f$$ đồng nhất trên $$E$$, thì $$f$$ là khả tích và
 
@@ -416,9 +416,9 @@ $$
 
 Chỉ riêng sự hội tụ theo hướng điểm cho phép lỗi vẫn lớn trong khoảng thu hẹp. [ví dụ về khoảng cách thu hẹp]({{ '/vi/writing/probability/lebesgue-integral/#pointwise-convergence-alone-cannot-justify-an-interchange' | relative_url }}) hội tụ theo hướng điểm đến không trên $$[0,1]$$ và có tích phân $$1$$ cho mỗi $$n$$.
 
-### Các lớp tương đương hầu khắp nơi và chuẩn ứng viên {#almost-everywhere-classes-and-candidate-norms}
+### Các lớp tương đương hầu chắc và chuẩn ứng viên {#almost-everywhere-classes-and-candidate-norms}
 
-Đặt một [đo không gian]({{ '/vi/writing/probability/measure-space/' | relative_url }}) $$(E,\mathcal F,\mu)$$. Ta làm việc với các hàm giá trị thực được đo ở đây. Hãy viết $$f\sim g$$ nếu là $$\mu(\{x:f(x)\ne g(x)\})=0$$. Đây là mối quan hệ tương đương. Sự phản xạ và đối xứng bắt nguồn từ sự bình đẳng, và sự chuyển tiếp bắt nguồn từ $$\{f\ne h\}\subseteq\{f\ne g\}\cup\{g\ne h\}$$. Viết $$[f]$$ cho lớp $$f$$. Nếu $$f,f'$$ và $$g,g'$$ gần như ở mọi nơi trong cặp tương ứng của họ, thì $$af+bg=af'+bg'$$ bên ngoài sự kết hợp của hai tập hợp đặc biệt của họ. Do đó, việc cộng và nhân đúc đường độ có thể được định nghĩa bằng cách sử dụng đại diện.
+Cho [không gian đo]({{ '/vi/writing/probability/measure-space/' | relative_url }}) $$(E,\mathcal F,\mu)$$. Ta làm việc với các hàm giá trị thực được đo ở đây. Hãy viết $$f\sim g$$ nếu là $$\mu(\{x:f(x)\ne g(x)\})=0$$. Đây là mối quan hệ tương đương. Sự phản xạ và đối xứng bắt nguồn từ sự bình đẳng, và sự chuyển tiếp bắt nguồn từ $$\{f\ne h\}\subseteq\{f\ne g\}\cup\{g\ne h\}$$. Viết $$[f]$$ cho lớp $$f$$. Nếu $$f,f'$$ và $$g,g'$$ gần như ở mọi nơi trong cặp tương ứng của họ, thì $$af+bg=af'+bg'$$ bên ngoài sự kết hợp của hai tập hợp đặc biệt của họ. Do đó, việc cộng và nhân đúc đường độ có thể được định nghĩa bằng cách sử dụng đại diện.
 
 <div class="math-statement" markdown="block">
 
@@ -537,7 +537,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$p=1$$, tích hợp $$\lvert f+g\rvert\le\lvert f\rvert+\lvert g\rvert$$. Đối với $$p=\infty$$, đường $$\lvert f+g\rvert$$ hầu khắp nơi bởi $$\lVert f\rVert_\infty+\lVert g\rVert_\infty$$. Cả hai ước tính đều chứng minh sự hữu hạn cần thiết cũng như sự bất đẳng thức.
+Đối với $$p=1$$, tích hợp $$\lvert f+g\rvert\le\lvert f\rvert+\lvert g\rvert$$. Đối với $$p=\infty$$, đường $$\lvert f+g\rvert$$ hầu chắc bởi $$\lVert f\rVert_\infty+\lVert g\rVert_\infty$$. Cả hai ước tính đều chứng minh sự hữu hạn cần thiết cũng như sự bất đẳng thức.
 
 Đối với $$1<p<\infty$$, đặt $$h=f+g$$. Sự trộn nhịp của $$t\mapsto t^p$$ trên $$[0,\infty)$$ cho
 
@@ -621,7 +621,7 @@ $$
 
 Định nghĩa $$G_k=\sum_{j=k}^{\infty}u_j$$ là giới hạn tăng điểm của $$S_{k,m}$$. Đối với $$p$$ hữu hạn, sự hội tụ đơn điệu áp dụng cho $$S_{k,m}^p$$ sẽ tạo ra $$\int_E G_k^p\,d\mu\le(2^{1-k})^p$$. Đặc biệt, $$G_1$$ là hữu hạn hầu như ở khắp mọi nơi. Đối với $$p=\infty$$, mỗi $$S_{k,m}$$ bị chặn bởi $$2^{1-k}$$ hầu như ở khắp mọi nơi. Việc kết hợp các tập hợp đặc biệt trên nhiều cặp $$(k,m)$$ có thể được đưa ra một tập có độ đo không đơn lẻ mà bên ngoài mỗi giới hạn giữ. Nếu lấy giới hạn ở $$m$$ sẽ có $$G_k\le2^{1-k}$$ ở đó.
 
-Bên ngoài một tập đo được có độ đo không, nơi $$G_1$$ có thể vô hạn, chuỗi sự khác biệt $$\sum_{j\ge1}(f_{n_{j+1}}-f_{n_j})$$ hội tụ tuyệt đối. Cho $$f$$ là $$f_{n_1}$$ cộng với tổng này ở đó, và xác định nó là 0 trên tập có độ đo không. Các bộ phận tổng rút gọn, do đó $$f$$ là giới hạn điểm của đại diện đo $$f_{n_k}$$ được đặt lên không trên tập có độ đo không. Theo cận của phần đuôi, $$\lvert f-f_{n_k}\rvert\le G_k$$ hầu khắp nơi, nên là $$\lVert f-f_{n_k}\rVert_p\le2^{1-k}$$. Đặc biệt, $$f-f_{n_1}$$ có chuẩn hữu hạn và $$f\in L^p$$.
+Bên ngoài một tập đo được có độ đo không, nơi $$G_1$$ có thể vô hạn, chuỗi sự khác biệt $$\sum_{j\ge1}(f_{n_{j+1}}-f_{n_j})$$ hội tụ tuyệt đối. Cho $$f$$ là $$f_{n_1}$$ cộng với tổng này ở đó, và xác định nó là 0 trên tập có độ đo không. Các bộ phận tổng rút gọn, do đó $$f$$ là giới hạn điểm của đại diện đo $$f_{n_k}$$ được đặt lên không trên tập có độ đo không. Theo cận của phần đuôi, $$\lvert f-f_{n_k}\rvert\le G_k$$ hầu chắc, nên là $$\lVert f-f_{n_k}\rVert_p\le2^{1-k}$$. Đặc biệt, $$f-f_{n_1}$$ có chuẩn hữu hạn và $$f\in L^p$$.
 
 Với $$\varepsilon>0$$, chọn ngưỡng Cauchy $$N$$ cho $$\varepsilon/2$$ và sau đó chọn $$k$$ với $$n_k\ge N$$ và $$2^{1-k}<\varepsilon/2$$. Đối với bất kỳ $$n\ge N$$,
 

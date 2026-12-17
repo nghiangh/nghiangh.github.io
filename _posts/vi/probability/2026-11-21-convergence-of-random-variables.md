@@ -530,7 +530,7 @@ Trên không gian métric, sự hội tụ yếu của các phân phối có th�
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý Scheffé cho mật độ xác suất)</p>
 
-Giả sử $$\mu_n,\mu$$ có mật độ $$f_n,f$$ đối với cùng một độ đo $$\nu$$. Nếu $$f_n\to f$$ $$\nu$$ hầu khắp nơi, thì
+Giả sử $$\mu_n,\mu$$ có mật độ $$f_n,f$$ đối với cùng một độ đo $$\nu$$. Nếu $$f_n\to f$$ $$\nu$$ hầu chắc, thì
 
 $$
 \int\lvert f_n-f\rvert\,d\nu\longrightarrow0,
@@ -545,7 +545,7 @@ nơi mà tối cao là trên các tập hợp đo được. Đặc biệt, các 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Ta có $$\min(f_n,f)\to f$$ hầu khắp nơi và $$0\le\min(f_n,f)\le f$$. Bằng sự hội tụ bị chặn trội,
+Ta có $$\min(f_n,f)\to f$$ hầu chắc và $$0\le\min(f_n,f)\le f$$. Bằng sự hội tụ bị chặn trội,
 
 $$
 \int\lvert f_n-f\rvert\,d\nu

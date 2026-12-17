@@ -17,7 +17,7 @@ Phân phối đều gán cùng xác suất cho các tập có cùng độ lớn.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối đều trên một tập đo được)</p>
 
-Cho không gian độ đo $$(S,\mathcal S,\nu)$$ và lấy $$A\in\mathcal S$$ thỏa mãn $$0<\nu(A)<\infty$$. **Phân phối đều trên $$A$$ theo độ đo $$\nu$$** là độ đo xác suất
+Cho không gian đo $$(S,\mathcal S,\nu)$$ và lấy $$A\in\mathcal S$$ thỏa mãn $$0<\nu(A)<\infty$$. **Phân phối đều trên $$A$$ theo độ đo $$\nu$$** là độ đo xác suất
 
 $$
 \mathbb P_A(B)=\frac{\nu(A\cap B)}{\nu(A)},\qquad B\in\mathcal S.

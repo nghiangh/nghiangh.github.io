@@ -566,7 +566,7 @@ $$
 
 Tập rỗng luôn là một tập con được chấp nhận. Nếu $$E\in\mathcal F$$, thì $$E$$ chính nó là chấp nhận và mỗi $$A$$ chấp nhận được có $$\mu(A)\le\mu(E)$$. Do đó, $$\mu_\ast(E)=\mu(E)$$ cho phép đo $$E$$.
 
-Đối với cùng một không gian độ đo, phép đo bên ngoài được tạo bởi $$\mu$$ có thể được viết bằng cách sử dụng các bộ thay thế đo được:
+Đối với cùng một không gian đo, phép đo bên ngoài được tạo bởi $$\mu$$ có thể được viết bằng cách sử dụng các bộ thay thế đo được:
 
 $$
 \mu^\ast_{\mathcal F}(E)
@@ -597,7 +597,7 @@ Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo.
 
    với cả hai bên bằng $$\mu(E)$$ nếu $$E\in\mathcal F$$.
 
-4. **Hoàn thành danh tính trong một không gian độ đo hữu hạn.** Nếu là $$\mu(\Omega)<\infty$$, thì
+4. **Hoàn thành danh tính trong một không gian đo hữu hạn.** Nếu là $$\mu(\Omega)<\infty$$, thì
 
    $$
    \mu_\ast(E)=\mu(\Omega)-\mu^\ast_{\mathcal F}(E^c).
