@@ -9,29 +9,29 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Một biến ngẫu nhiên Bernoulli ghi nhận một biến cố có xảy ra trong một phép thử hay không. Chẳng hạn, nó cho biết đồng xu có ra mặt ngửa hay linh kiện có đạt yêu cầu kiểm tra hay không. Lặp lại phép thử trong cùng điều kiện cho ta một dãy phép thử. Từ dãy đó, ta có thể nghiên cứu số lần thành công, thời gian chờ đến lần thành công đầu tiên hoặc tỉ lệ phép thử thành công.
+Biến ngẫu nhiên Bernoulli ghi kết quả của một phép thử bằng $$1$$ nếu biến cố đang xét xảy ra và bằng $$0$$ nếu biến cố đó không xảy ra. Chẳng hạn, ta có thể dùng biến này để ghi nhận đồng xu ra mặt ngửa hoặc sản phẩm đạt yêu cầu kiểm tra. Với một dãy phép thử độc lập có cùng xác suất thành công, số lần thành công dẫn đến [phân phối nhị thức]({{ '/vi/writing/statistics/binomial-distribution/' | relative_url }}), còn số phép thử cần chờ đến lần thành công đầu tiên dẫn đến [phân phối hình học]({{ '/vi/writing/statistics/geometric-distribution/' | relative_url }}).
 
-Trong toàn bài, $$p$$ là xác suất thành công và $$q=1-p$$ là xác suất thất bại. Xem bài [Phân phối]{{ '/vi/writing/probability/distribution/' | relative_url }} để ôn lại định nghĩa của hàm khối xác suất và hàm phân phối tích lũy.
+Trong bài này, $$p$$ là xác suất thành công và $$q=1-p$$ là xác suất thất bại. Các khái niệm hàm khối xác suất và hàm phân phối được trình bày trong bài [Phân phối]({{ '/vi/writing/probability/distribution/' | relative_url }}).
 
 ## Phân phối Bernoulli {#the-bernoulli-law}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (phân phối Bernoulli)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối Bernoulli)</p>
 
-Một biến ngẫu nhiên $$X$$ có **phân phối Bernoulli** với tham số $$p\in[0,1]$$, viết là $$X\sim\operatorname{Bernoulli}(p)$$, nếu
+Biến ngẫu nhiên $$X$$ có **phân phối Bernoulli** với tham số $$p\in[0,1]$$, ký hiệu $$X\sim\operatorname{Bernoulli}(p)$$, nếu
 
 $$
 \mathbb P(X=1)=p,\qquad \mathbb P(X=0)=q.
 $$
 
-Hàm khối xác suất của nó là 0 bên ngoài $$\{0,1\}$$. Đối với $$0<p<1$$, nó có thể được viết là $$p_X(x)=p^xq^{1-x}$$ cho $$x\in\{0,1\}$$.
+Hàm khối xác suất $$p_X(x)=\mathbb P(X=x)$$ bằng $$p$$ tại $$x=1$$, bằng $$q$$ tại $$x=0$$ và bằng $$0$$ ở mọi điểm khác. Với $$0<p<1$$, có thể gộp hai giá trị tại $$0$$ và $$1$$ thành công thức $$p_X(x)=p^xq^{1-x}$$ cho $$x\in\{0,1\}$$.
 
 </div>
 
-Hai nhãn $$1$$ và $$0$$ lần lượt biểu thị thành công và thất bại. Thành công ở đây là biến cố được chọn để nghiên cứu. Với biến cố $$A$$, hàm chỉ thị $$\mathbf 1_A$$ có phân phối Bernoulli với tham số $$\mathbb P(A)$$. Ngược lại, mọi biến Bernoulli đều thỏa mãn $$X=\mathbf 1_{\{X=1\}}$$ hầu chắc chắn. Đổi nhãn tương đương với thay $$X$$ bằng $$1-X$$, có phân phối $$\operatorname{Bernoulli}(q)$$. Tại hai đầu mút $$p=0$$ và $$p=1$$, phân phối tập trung lần lượt tại $$0$$ và $$1$$.
+Quy ước gọi biến cố đang xét là **thành công** và biến cố đối là **thất bại**. Với một biến cố $$A$$, hàm chỉ thị $$\mathbf 1_A$$ có phân phối Bernoulli với tham số $$\mathbb P(A)$$. Ngược lại, mọi biến Bernoulli đều thỏa $$X=\mathbf 1_{\{X=1\}}$$ a.s. Nếu đổi nhãn $$0$$ và $$1$$, ta được $$1-X\sim\operatorname{Bernoulli}(q)$$. Tại hai đầu mút, $$p=0$$ cho $$X=0$$ a.s. và $$p=1$$ cho $$X=1$$ a.s.
 
-CDF là không dưới $$0$$. Đối với $$0\le t<1$$, sự kiện $$\{X\le t\}$$ chỉ chứa khối lượng tại $$0$$, vì vậy xác suất của nó là $$q$$. Đối với $$t\ge1$$, nó chứa cả hai khối lượng, tổng của chúng là một.
+Hàm phân phối $$F_X(t)=\mathbb P(X\le t)$$ được tính bằng cách cộng xác suất của các giá trị không vượt quá $$t$$. Khi $$t<0$$ thì cả hai giá trị đều lớn hơn $$t$$. Khi $$0\le t<1$$ thì chỉ có giá trị $$0$$ thỏa điều kiện. Khi $$t\ge1$$ thì cả hai giá trị đều thỏa.
 
 $$
 F_X(t)=
@@ -42,28 +42,28 @@ q,&0\le t<1,\\
 \end{cases}
 $$
 
-Đối với bất kỳ hàm giá trị thực $$g$$ trên $$\{0,1\}$$, ta có thể viết $$g(X)=g(0)\mathbf 1_{\{X=0\}}+g(1)\mathbf 1_{\{X=1\}}$$ hầu chắc chắn. Đặt những kỳ vọng cho
+Cho hàm $$g\colon\{0,1\}\to\mathbb R$$. Trên biến cố $$\{X=0\}$$, $$g(X)=g(0)$$ và trên biến cố $$\{X=1\}$$, $$g(X)=g(1)$$. Hai biến cố này có tổng xác suất bằng $$1$$, nên kỳ vọng là
 
 $$
 \mathbb E[g(X)]=q\,g(0)+p\,g(1).
 $$
 
-Trung bình hai điểm này là điểm khởi đầu cho cả các công thức khoảnh khắc và biến đổi.
+Công thức này cho phép tính moment, hàm sinh và hàm đặc trưng bằng cách thay vào một hàm $$g$$ thích hợp.
 
-## Mômen và các phép biến đổi {#moments-and-transforms}
+## Moment, hàm sinh và hàm đặc trưng {#moments-and-transforms}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Mômen của biến Bernoulli)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Moment của biến Bernoulli)</p>
 
-Nếu $$X\sim\operatorname{Bernoulli}(p)$$, thì cho mỗi số nguyên $$k\ge1$$,
+Nếu $$X\sim\operatorname{Bernoulli}(p)$$ thì với mỗi số nguyên $$k\ge1$$,
 
 $$
 \mathbb E[X^k]=p,\qquad
 \mathbb E[(X-p)^k]=q(-p)^k+p q^k.
 $$
 
-Đặc biệt là $$\mathbb E[X]=p$$ và $$\operatorname{Var}(X)=pq$$. Đối với $$0<p<1$$, sự ngơ và kurtosis là
+Cụ thể, $$\mathbb E[X]=p$$ và $$\operatorname{Var}(X)=pq$$. Với $$0<p<1$$, hệ số bất đối xứng (skewness) và hệ số độ nhọn (kurtosis) lần lượt là
 
 $$
 \gamma_1=\frac{1-2p}{\sqrt{pq}},
@@ -71,16 +71,16 @@ $$
 \beta_2=\frac{1}{pq}-3.
 $$
 
-Cục cortosis dư thừa là $$\beta_2-3=1/(pq)-6$$.
+Độ nhọn dư (excess kurtosis) bằng $$\beta_2-3=1/(pq)-6$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi số nguyên $$k\ge1$$, kỳ vọng hai điểm sẽ mang lại $$\mathbb E[X^k]=q\cdot 0^k+p\cdot 1^k=p$$. Đặc biệt là $$\mathbb E[X]=\mathbb E[X^2]=p$$, tức là $$\operatorname{Var}(X)=p-p^2=pq$$.
+**Moment và phương sai.** Với mỗi số nguyên $$k\ge1$$, lấy $$g(x)=x^k$$ trong công thức kỳ vọng, ta được $$\mathbb E[X^k]=q\cdot0^k+p\cdot1^k=p$$. Vì $$\mathbb E[X]=\mathbb E[X^2]=p$$, suy ra $$\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2=p-p^2=pq$$.
 
-Các biến trung tâm lấy giá trị $$-p$$ trên $$\{X=0\}$$ và giá trị $$1-p=q$$ trên $$\{X=1\}$$. Việc áp dụng kỳ vọng hai điểm cho $$g(x)=(x-p)^k$$ sẽ mang lại $$\mathbb E[(X-p)^k]=q(-p)^k+pq^k$$. Ở các lệnh 3 và 4, nó sẽ
+**Moment trung tâm.** Biến $$X-p$$ nhận giá trị $$-p$$ với xác suất $$q$$ và giá trị $$1-p=q$$ với xác suất $$p$$. Do đó $$\mathbb E[(X-p)^k]=q(-p)^k+pq^k$$. Với $$k=3$$ và $$k=4$$, dùng $$p+q=1$$ để rút gọn.
 
 $$
 \begin{aligned}
@@ -89,49 +89,49 @@ $$
 \end{aligned}
 $$
 
-Đối với $$0<p<1$$, lệch chuẩn là $$\sqrt{pq}>0$$. Sự ngơ là kỳ vọng của khối $$(X-p)/\sqrt{pq}$$, và kurtosis là kỳ vọng của lực thứ tư của nó. Chia các khoảnh khắc trung tâm bằng $$(pq)^{3/2}$$ và $$(pq)^2$$ sẽ có kết quả là $$(1-2p)/\sqrt{pq}$$ và $$1/(pq)-3$$, tương ứng. Giảm ba từ sau này tạo ra độ nhọn vượt mức.
+**Moment chuẩn hóa.** Với $$0<p<1$$, độ lệch chuẩn là $$\sqrt{pq}>0$$. Đặt $$Z=(X-p)/\sqrt{pq}$$. Hệ số bất đối xứng là $$\mathbb E[Z^3]$$ và hệ số độ nhọn là $$\mathbb E[Z^4]$$. Chia hai moment trung tâm ở trên lần lượt cho $$(pq)^{3/2}$$ và $$(pq)^2$$, ta được $$\gamma_1=(1-2p)/\sqrt{pq}$$ và $$\beta_2=1/(pq)-3$$. Lấy $$\beta_2-3$$ cho độ nhọn dư.
 
 </details>
 
-Sự khác biệt đáp ứng $$pq=\tfrac14-(p-\tfrac12)^2$$. Nó lớn nhất ở $$p=1/2$$ và biến mất ở $$p=0,1$$. Những khoảnh khắc tiêu chuẩn được xác định chỉ khi sự khác biệt tích cực.
+Viết $$pq=\tfrac14-(p-\tfrac12)^2$$, ta thấy phương sai đạt giá trị lớn nhất $$1/4$$ tại $$p=1/2$$ và bằng $$0$$ tại $$p=0,1$$. Các moment chuẩn hóa chỉ xác định khi phương sai dương.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các hàm sinh của biến Bernoulli)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh và hàm đặc trưng của biến Bernoulli)</p>
 
-Hãy để $$X\sim\operatorname{Bernoulli}(p)$$ với $$p\in[0,1]$$ và $$q=1-p$$. **chức năng tạo khả năng (PGF)** của nó là
+Cho $$X\sim\operatorname{Bernoulli}(p)$$ với $$p\in[0,1]$$ và $$q=1-p$$. **Hàm sinh xác suất (PGF)** của $$X$$ là
 
 $$
 G_X(z):=\mathbb E[z^X]=q+pz,\qquad z\in\mathbb C,
 $$
 
-ở đó $$z^0=1$$ cũng là $$z=0$$. Đặc biệt là $$G_X(0)=\mathbb P(X=0)=q$$ và $$G_X'(0)=\mathbb P(X=1)=p$$.
+Quy ước $$z^0=1$$ kể cả khi $$z=0$$. Giá trị tại gốc cho $$G_X(0)=\mathbb P(X=0)=q$$, còn đạo hàm tại gốc cho $$G_X'(0)=\mathbb P(X=1)=p$$.
 
-**chức năng tạo thời gian (MGF)** của nó là hữu hạn cho mọi lập luận thực và đáp ứng
+**Hàm sinh moment (MGF)** của $$X$$ hữu hạn với mọi $$t\in\mathbb R$$ và được cho bởi
 
 $$
 M_X(t):=\mathbb E[e^{tX}]=q+pe^t,\qquad t\in\mathbb R.
 $$
 
-Đối với mỗi số nguyên $$k\ge1$$, dẫn xuất thứ $$k$$ của nó ở không mang lại thời điểm thô $$M_X^{(k)}(0)=\mathbb E[X^k]=p$$.
+Với mỗi số nguyên $$k\ge1$$, đạo hàm bậc $$k$$ tại $$t=0$$ cho moment bậc $$k$$, tức $$M_X^{(k)}(0)=\mathbb E[X^k]=p$$.
 
-**hàm đặc trưng** của nó là
+**Hàm đặc trưng** của $$X$$ được cho bởi
 
 $$
 \varphi_X(t):=\mathbb E[e^{itX}]
 =q+pe^{it}=q+p\cos t+i\,p\sin t,\qquad t\in\mathbb R.
 $$
 
-Đối với $$t$$ thực, những biến đổi này có liên quan bởi $$M_X(t)=G_X(e^t)$$ và $$\varphi_X(t)=G_X(e^{it})$$.
+Với mọi $$t\in\mathbb R$$, ta có $$M_X(t)=G_X(e^t)$$ và $$\varphi_X(t)=G_X(e^{it})$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Luật $$X$$ chỉ định khối lượng $$q$$ đến $$0$$ và khối lượng $$p$$ đến $$1$$. Đối với bất kỳ hàm $$h\colon\{0,1\}\to\mathbb C$$, kỳ vọng của nó là $$\mathbb E[h(X)]=q\,h(0)+p\,h(1)$$. Điều này cũng đúng với $$h$$ có giá trị phức tạp bằng cách lấy kỳ vọng của các phần thực và tưởng tượng. Chỉ có hai thuật ngữ nhập vào tổng, bao gồm cả khi một trong hai khối lượng là không.
+Với mỗi hàm $$h\colon\{0,1\}\to\mathbb C$$, công thức $$\mathbb E[h(X)]=q\,h(0)+p\,h(1)$$ vẫn đúng. Khi $$h$$ nhận giá trị phức, ta áp dụng công thức riêng cho phần thực và phần ảo. Ba công thức dưới đây tương ứng với ba cách chọn $$h$$.
 
-Đối với PGF, xác định $$z\in\mathbb C$$. Các hàm $$h(x)=z^x$$ có giá trị $$h(0)=1$$ và $$h(1)=z$$. Vì vậy
+**Hàm sinh xác suất.** Cố định $$z\in\mathbb C$$ và chọn $$h(x)=z^x$$. Khi đó $$h(0)=1$$ và $$h(1)=z$$, nên
 
 $$
 G_X(z)
@@ -140,9 +140,9 @@ G_X(z)
 =q+pz.
 $$
 
-Bởi vì chuỗi kết thúc sau mức một, công thức này áp dụng cho tất cả các phức tạp $$z$$, bao gồm cả những người có $$\lvert z\rvert>1$$. Ở $$z=0$$ thuật ngữ tuyến tính biến mất, do đó $$G_X(0)=q$$. Việc phân biệt đa số cho ra $$G_X'(z)=p$$, mà phục hồi khối lượng ở một khi đánh giá ở không.
+Vì $$G_X(z)$$ là đa thức bậc không quá một, công thức xác định hàm trên toàn bộ $$\mathbb C$$. Thế $$z=0$$ cho hệ số tự do $$q$$. Lấy đạo hàm rồi thế $$z=0$$ cho hệ số của $$z$$ là $$p$$. Đó lần lượt là xác suất tại $$0$$ và tại $$1$$.
 
-Đối với MGF, xác định $$t\in\mathbb R$$. Ở $$\{X=0\}$$, hàm số biểu diễn bằng $$1$$, trong khi ở $$\{X=1\}$$ nó bằng $$e^t$$. Do đó
+**Hàm sinh moment.** Với $$t\in\mathbb R$$, lấy $$h(x)=e^{tx}$$. Hai giá trị của $$h$$ tại $$0$$ và $$1$$ là $$1$$ và $$e^t$$, nên
 
 $$
 M_X(t)
@@ -151,7 +151,7 @@ M_X(t)
 =q+pe^t.
 $$
 
-Cả hai thuật ngữ đều hữu hạn cho mỗi $$t$$ thực. Ta có thể phân biệt số lượng hạn bằng thuật ngữ. Đối với mỗi số nguyên $$k\ge1$$,
+Tổng chỉ có hai số hạng, đều hữu hạn với mọi $$t\in\mathbb R$$. Vì vậy, ta lấy đạo hàm bậc $$k\ge1$$ theo từng số hạng.
 
 $$
 M_X^{(k)}(t)
@@ -160,9 +160,9 @@ M_X^{(k)}(t)
 =pe^t.
 $$
 
-Lệnh gọi tại $$x=0$$ biến mất vì $$k\ge1$$. Tại $$t=0$$, nhân tố biểu diễn bằng một, vì vậy $$M_X^{(k)}(0)=\mathbb E[X^k]=p$$.
+Số hạng ứng với $$x=0$$ triệt tiêu vì $$k\ge1$$. Tại $$t=0$$, ta có $$e^{tX}=1$$, nên đạo hàm bậc $$k$$ bằng moment $$\mathbb E[X^k]=p$$.
 
-Đối với hàm đặc trưng, $$t\in\mathbb R$$ nghĩa là $$\lvert e^{itX}\rvert=1$$, vì vậy kỳ vọng phức tạp được xác định. Các giá trị tại $$X=0$$ và $$X=1$$ là $$1$$ và $$e^{it}$$, tương ứng. Kết hợp hai khối lượng và sử dụng công thức của Euler sẽ cho ra
+**Hàm đặc trưng.** Lấy $$h(x)=e^{itx}$$ với $$t\in\mathbb R$$. Vì $$\lvert e^{itX}\rvert=1$$, kỳ vọng phức xác định. Tính kỳ vọng rồi dùng công thức Euler $$e^{it}=\cos t+i\sin t$$, ta được
 
 $$
 \varphi_X(t)
@@ -171,11 +171,11 @@ $$
 =q+p\cos t+i\,p\sin t.
 $$
 
-Cuối cùng, thay thế $$z=e^t$$ và $$z=e^{it}$$ vào đa số $$G_X(z)=q+pz$$ sẽ tạo ra $$M_X(t)$$ và $$\varphi_X(t)$$, tương ứng.
+Cuối cùng, thay $$z=e^t$$ và $$z=e^{it}$$ lần lượt vào $$G_X(z)=q+pz$$ cho $$M_X(t)$$ và $$\varphi_X(t)$$.
 
 </details>
 
-Xem [Kỳ vọng]({{ '/vi/writing/probability/expectation/#generating-functions' | relative_url }}) cho các quy tắc chung liên kết những biến đổi này với xác suất và thời điểm.
+Bài [Kỳ vọng]({{ '/vi/writing/probability/expectation/#generating-functions' | relative_url }}) trình bày các công thức tổng quát để tính xác suất và moment từ các hàm này.
 
 ## Các phép thử Bernoulli độc lập {#independent-bernoulli-trials}
 
@@ -183,15 +183,15 @@ Xem [Kỳ vọng]({{ '/vi/writing/probability/expectation/#generating-functions'
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Các phép thử Bernoulli)</p>
 
-Một chuỗi của **Các thử nghiệm Bernoulli với tham số $$p$$** bao gồm các biến ngẫu nhiên độc lập đồng thời $$X_1,X_2,\ldots$$, mỗi thứ đều có luật $$\operatorname{Bernoulli}(p)$$. Tương tự như vậy là có thể thành công trong mọi thử nghiệm.
+Một **dãy phép thử Bernoulli với tham số $$p$$** là dãy biến ngẫu nhiên độc lập $$X_1,X_2,\ldots$$, trong đó mỗi $$X_j$$ có phân phối $$\operatorname{Bernoulli}(p)$$. Xác suất thành công bằng $$p$$ ở mọi phép thử.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Xác suất của một dãy phép thử có thứ tự)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Xác suất của một dãy kết quả cho trước)</p>
 
-Nếu $$0<p<1$$ và $$x_1,\ldots,x_n\in\{0,1\}$$, hãy để cho $$s=\sum_{j=1}^n x_j$$. Vậy thì
+Xét $$n$$ phép thử Bernoulli độc lập với tham số $$0<p<1$$. Với một dãy kết quả cho trước $$x_1,\ldots,x_n\in\{0,1\}$$, đặt $$s=\sum_{j=1}^n x_j$$ là số lần thành công trong dãy đó. Khi ấy,
 
 $$
 \mathbb P(X_1=x_1,\ldots,X_n=x_n)=p^s q^{n-s}.
@@ -202,15 +202,25 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự kiện cho chuỗi được sắp xếp là $$\bigcap_{j=1}^n\{X_j=x_j\}$$. Mỗi sự kiện phối hợp phụ thuộc vào chỉ một biến, vì vậy sự độc lập đồng thời cho khả năng của nó là $$\prod_{j=1}^n\mathbb P(X_j=x_j)$$. Các chỉ số mà $$x_j=1$$ đóng góp $$s$$ yếu tố bằng $$p$$ và các chỉ số còn lại đóng góp $$n-s$$ yếu tố bằng $$q$$. Sản phẩm của họ là $$p^s q^{n-s}$$.
+Biến cố cần tính là giao $$\bigcap_{j=1}^n\{X_j=x_j\}$$. Do các biến $$X_j$$ độc lập, xác suất của giao bằng tích $$\prod_{j=1}^n\mathbb P(X_j=x_j)$$. Mỗi vị trí có $$x_j=1$$ đóng góp một thừa số $$p$$, còn mỗi vị trí có $$x_j=0$$ đóng góp một thừa số $$q$$. Vậy tích bằng $$p^s q^{n-s}$$.
 
-Nếu $$p=0$$, mỗi thử nghiệm bằng không hầu chắc chắn, do đó chuỗi tất cả-không có xác suất một. Nếu $$p=1$$, cùng một lập luận cho xác suất một cho chuỗi tất cả-một. Bất kỳ chuỗi nào khác cũng đòi hỏi một kết quả có xác suất bằng không ở một số phối điểm.
+Khi $$p=0$$, dãy gồm toàn số $$0$$ có xác suất $$1$$. Khi $$p=1$$, dãy gồm toàn số $$1$$ có xác suất $$1$$. Ở mỗi trường hợp, mọi dãy khác đều có ít nhất một kết quả có xác suất $$0$$.
 
 </details>
 
-**Ví dụ.** Giả sử một máy sản xuất một mục bị lỗi với xác suất $$p=0.1$$ trên mỗi lần chạy độc lập. Trong ba lần chạy, chuỗi cụ thể bị lỗi, chấp nhận, bị lỗi có xác suất $$0.1^2(0.9)=0.009$$. Các chuỗi khác với chính xác hai lỗi có khả năng tương tự, vì số lượng thành công và thất bại của chúng là giống nhau.
+**Ví dụ.** Giả sử các lần chạy máy độc lập và mỗi lần máy tạo ra một sản phẩm lỗi với xác suất $$p=0.1$$. Quy ước $$1$$ là sản phẩm lỗi. Trong ba lần chạy, riêng dãy kết quả $$(1,0,1)$$ có xác suất $$0.1^2(0.9)=0.009$$. Hai dãy $$(1,1,0)$$ và $$(0,1,1)$$ cũng có xác suất $$0.009$$ cho mỗi dãy vì cùng có hai giá trị $$1$$ và một giá trị $$0$$.
 
-Tính độc lập là một giả thiết mô hình riêng biệt. Nếu một hộp chứa $$K$$ đối tượng được đánh dấu trong số $$M$$ và các bản vẽ đều đồng nhất có hoàn lại, các chỉ số của các bản vẽ được đánh dấu là IID Bernoulli với $$p=K/M$$. Bây giờ giả sử số rút thăm là không hoàn lại và $$0<K<M$$. Sau khi đánh dấu lần đầu tiên, $$K-1$$ trong số $$M-1$$ đối tượng còn lại được đánh dấu. Sau khi rút thăm đầu tiên không đánh dấu, tất cả các đối tượng được đánh dấu $$K$$ vẫn còn. Do đó $$\mathbb P(X_2=1\mid X_1=1)=(K-1)/(M-1)$$ và $$\mathbb P(X_2=1\mid X_1=0)=K/(M-1)$$. Luật xác suất tổng cộng cho
+**Lấy mẫu có hoàn lại và không hoàn lại.** Xét một hộp có $$M$$ vật, trong đó $$K$$ vật được đánh dấu, với $$0<K<M$$. Mỗi lần rút, ta chọn đều một vật trong số các vật còn trong hộp. Gọi $$X_j$$ là chỉ thị của biến cố vật rút ở lần $$j$$ được đánh dấu.
+
+Khi rút **có hoàn lại**, các biến $$X_j$$ độc lập và cùng có phân phối Bernoulli với tham số $$K/M$$. Khi rút **không hoàn lại**, sau lần rút đầu tiên còn $$M-1$$ vật. Số vật được đánh dấu còn lại là $$K-1$$ nếu $$X_1=1$$, và là $$K$$ nếu $$X_1=0$$. Do đó,
+
+$$
+\mathbb P(X_2=1\mid X_1=1)=\frac{K-1}{M-1},
+\qquad
+\mathbb P(X_2=1\mid X_1=0)=\frac{K}{M-1}.
+$$
+
+Áp dụng công thức xác suất toàn phần theo hai kết quả ở lần rút thứ nhất, ta được
 
 $$
 \mathbb P(X_2=1)
@@ -219,21 +229,21 @@ $$
 =\frac K M.
 $$
 
-Kể từ $$K<M$$, ta có $$(K-1)/(M-1)<K/M$$. Tỷ lệ thành công cho rút thăm thứ hai thay đổi khi điều kiện trên một rút thăm đầu tiên được đánh dấu, thiết lập sự phụ thuộc mặc dù cả hai chỉ số đều có cùng một biên Bernoulli. Xem [Tính độc lập]({{ '/vi/writing/probability/independence/' | relative_url }}).
+Vì $$0<K<M$$, ta có $$(K-1)/(M-1)<K/M$$. Như vậy, biết vật thứ nhất được đánh dấu làm giảm xác suất vật thứ hai được đánh dấu. Hai biến $$X_1,X_2$$ phụ thuộc dù cả hai có cùng phân phối biên Bernoulli với tham số $$K/M$$. Xem bài [Tính độc lập]({{ '/vi/writing/probability/independence/' | relative_url }}).
 
 ### Mô phỏng và ghép cặp {#simulation-and-coupling}
 
-Cho $$U_1,U_2,\ldots$$ là các biến tiêu chuẩn độc lập và đơn vị định nghĩa là $$X_j(p)=\mathbf 1_{\{U_j\le p\}}$$. Sau đó là $$\mathbb P(X_j(p)=1)=p$$, và các chỉ số độc lập vì mỗi chỉ số là hàm của một $$U_j$$ riêng biệt. Điều này cung cấp một phương pháp mô phỏng trực tiếp sử dụng [Phân phối đều]({{ '/vi/writing/statistics/uniform-distribution/' | relative_url }}).
+Cho $$U_1,U_2,\ldots$$ là các biến có [phân phối đều chuẩn]({{ '/vi/writing/statistics/uniform-distribution/' | relative_url }}) độc lập. Đặt $$X_j(p)=\mathbf 1_{\{U_j\le p\}}$$. Vì $$\mathbb P(U_j\le p)=p$$, mỗi $$X_j(p)$$ có phân phối $$\operatorname{Bernoulli}(p)$$. Với $$p$$ cố định, các $$X_j(p)$$ độc lập vì mỗi biến chỉ phụ thuộc vào $$U_j$$ tương ứng.
 
-Sử dụng đồng phục tương tự cho nhiều giá trị của $$p$$ là **kết nối**. Nếu là $$p\le r$$, thì là $$X_j(p)\le X_j(r)$$ cho mỗi kết quả, kể từ $$\{U_j\le p\}\subseteq\{U_j\le r\}$$. Hai chỉ số khác nhau chính xác khi $$p<U_j\le r$$, một sự kiện có khả năng là $$r-p$$.
+Có thể **ghép cặp** hai biến Bernoulli có tham số $$0\le p\le r\le1$$ bằng cách dùng cùng một $$U_j$$. Bao hàm $$\{U_j\le p\}\subseteq\{U_j\le r\}$$ cho $$X_j(p)\le X_j(r)$$. Hai chỉ thị khác nhau đúng khi $$p<U_j\le r$$, với xác suất $$r-p$$.
 
-<!-- ## Số lượng thành công, thời gian chờ và tỷ lệ mẫu
+<!-- ## Số lần thành công, thời gian chờ và tỷ lệ mẫu
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đếm số lần thành công cho phân phối nhị thức)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Số lần thành công có phân phối nhị thức)</p>
 
-Đối với thử nghiệm Bernoulli độc lập $$n$$ với tham số chung $$0<p<1$$, hãy cho $$S_n=\sum_{j=1}^n X_j$$. Sau đó là $$S_n\sim\operatorname{Bin}(n,p)$$, với
+Xét $$n$$ phép thử Bernoulli độc lập có cùng tham số $$0<p<1$$. Đặt $$S_n=\sum_{j=1}^n X_j$$ là số lần thành công. Khi đó $$S_n\sim\operatorname{Bin}(n,p)$$, với
 
 $$
 \mathbb P(S_n=k)=\binom nk p^kq^{n-k},\qquad k=0,\ldots,n.
@@ -246,9 +256,9 @@ Ngoài ra, $$\mathbb E[S_n]=np$$ và $$\operatorname{Var}(S_n)=npq$$.
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi tập con $$J\subseteq\{1,\ldots,n\}$$ với $$\lvert J\rvert=k$$, hãy cho rằng $$A_J$$ là trường hợp các thử nghiệm ở vị trí trong $$J$$ thành công và tất cả các thử nghiệm khác thất bại. Các biến cố $$A_J$$ là đôi rời nhau bởi vì các tập con khác nhau đòi hỏi kết quả khác nhau trong một số thử nghiệm. Sự hợp nhất của họ là $$\{S_n=k\}$$ bởi vì mỗi kết quả với $$k$$ thành công xác định chính xác một bộ các vị trí thành công. Theo công thức theo thứ tự, mỗi $$A_J$$ có xác suất $$p^kq^{n-k}$$. Việc cộng thêm các tập con $$\binom nk$$ cho ra khối lượng được tuyên bố là $$k$$. khối lượng bên ngoài $$\{0,\ldots,n\}$$ là không vì mỗi tổng hợp là hoặc không hoặc một hầu chắc chắn.
+Với mỗi tập $$J\subseteq\{1,\ldots,n\}$$ có $$\lvert J\rvert=k$$, gọi $$A_J$$ là biến cố các phép thử ở vị trí thuộc $$J$$ thành công và mọi phép thử ở vị trí khác thất bại. Các $$A_J$$ đôi một rời nhau vì hai tập vị trí khác nhau đòi hỏi kết quả khác nhau ở ít nhất một phép thử. Hợp của chúng là $$\{S_n=k\}$$ vì mỗi dãy có $$k$$ lần thành công xác định đúng một tập $$J$$. Mỗi $$A_J$$ có xác suất $$p^kq^{n-k}$$ theo công thức cho dãy kết quả cho trước. Cộng xác suất qua $$\binom nk$$ tập vị trí cho xác suất tại $$k$$. Vì $$0\le S_n\le n$$ a.s., xác suất bên ngoài $$\{0,\ldots,n\}$$ bằng $$0$$.
 
-Theo tính tuyến tính, $$\mathbb E[S_n]=\sum_{j=1}^n\mathbb E[X_j]=np$$. Để tính toán sự khác biệt, viết $$S_n-np=\sum_{j=1}^n(X_j-p)$$ và mở rộng vuông.
+Theo tính tuyến tính, $$\mathbb E[S_n]=\sum_{j=1}^n\mathbb E[X_j]=np$$. Để tính phương sai, viết $$S_n-np=\sum_{j=1}^n(X_j-p)$$ rồi khai triển bình phương.
 
 $$
 \operatorname{Var}(S_n)
@@ -256,9 +266,9 @@ $$
 +2\sum_{1\le i<j\le n}\mathbb E[(X_i-p)(X_j-p)].
 $$
 
-Đối với $$i\ne j$$, độc lập là $$\mathbb E[(X_i-p)(X_j-p)]=\mathbb E[X_i-p]\mathbb E[X_j-p]=0$$. Mỗi thuật ngữ của số tiền đầu tiên bằng $$pq$$ bằng công thức biến thể Bernoulli, đưa ra $$\operatorname{Var}(S_n)=npq$$.
+Với $$i\ne j$$, tính độc lập cho $$\mathbb E[(X_i-p)(X_j-p)]=\mathbb E[X_i-p]\mathbb E[X_j-p]=0$$. Mỗi số hạng trong tổng thứ nhất bằng $$pq$$ theo công thức phương sai Bernoulli, nên $$\operatorname{Var}(S_n)=npq$$.
 
-Đối với PGF, danh tính $$z^{S_n}=\prod_{j=1}^n z^{X_j}$$ cho phép ta áp dụng độc lập một lần nữa.
+Để tính hàm sinh xác suất của $$S_n$$, viết $$z^{S_n}=\prod_{j=1}^n z^{X_j}$$ rồi dùng tính độc lập để tách kỳ vọng của tích.
 
 $$
 G_{S_n}(z)=\mathbb E\Bigl[\prod_{j=1}^n z^{X_j}\Bigr]
@@ -267,15 +277,15 @@ G_{S_n}(z)=\mathbb E\Bigl[\prod_{j=1}^n z^{X_j}\Bigr]
 =\sum_{k=0}^{n}\binom nk p^kq^{n-k}z^k.
 $$
 
-Tỷ lệ $$z^k$$ phù hợp với xác suất được thu được bằng cách đếm các vị trí thành công.
+Hệ số của $$z^k$$ bằng xác suất thu được khi đếm các tập vị trí thành công.
 
 </details>
 
-Trong ví dụ máy, khả năng có chính xác hai lỗi trong ba lần chạy là $$\binom32(0.009)=0.027$$. Đối với một bảng Galton được mô hình bằng các chuyển động trái và phải độc lập, cùng một số lượng cho vị trí ngang cuối cùng. Các con đường khác nhau có thể đạt đến vị trí đó bởi vì chỉ số các chuyển động phải là quyết định điểm cuối.
+Trong ví dụ về máy sản xuất, xác suất có đúng hai sản phẩm lỗi trong ba lần chạy là $$\binom32(0.009)=0.027$$. Trên bảng Galton với các bước trái và phải độc lập, số bước sang phải xác định vị trí ngang cuối cùng. Các đường đi khác nhau có thể đến cùng một vị trí nếu có cùng số bước sang phải.
 
-Đối với $$0<p<1$$, hãy để $$T=\inf\{j\ge1:X_j=1\}$$ là thử nghiệm thành công đầu tiên, với $$T=\infty$$ nếu không có thành công. Đối với mỗi số nguyên $$k\ge1$$, sự kiện $$\{T=k\}$$ là giao điểm của $$\{X_j=0\}$$ cho $$1\le j<k$$ với $$\{X_k=1\}$$. Sự độc lập cho $$\mathbb P(T=k)=q^{k-1}p$$, hàm khối lượng của phân phối hình học trên các số nguyên tích tích cực.
+Với $$0<p<1$$, đặt $$T=\inf\{j\ge1:X_j=1\}$$ là chỉ số của phép thử thành công đầu tiên, quy ước $$T=\infty$$ khi không có lần thành công. Với mỗi số nguyên $$k\ge1$$, biến cố $$\{T=k\}$$ xảy ra khi $$k-1$$ phép thử đầu thất bại và phép thử thứ $$k$$ thành công. Tính độc lập cho $$\mathbb P(T=k)=q^{k-1}p$$, là hàm khối xác suất của phân phối hình học trên các số nguyên dương.
 
-Tương tự, $$\{T>k\}$$ có nghĩa là các thử nghiệm đầu tiên $$k$$ thất bại, do đó $$\mathbb P(T>k)=q^k$$ cho $$k\ge1$$. Công thức này cũng có hiệu lực cho $$k=0$$ vì $$T\ge1$$. Các biến cố $$\{T>k\}$$ giảm xuống còn $$\{T=\infty\}$$. Theo tính liên tục của xác suất từ trên, $$\mathbb P(T=\infty)=\lim_{k\to\infty}q^k=0$$. Đối với kết quả với $$T=t<\infty$$, chính xác các thuật ngữ được lập chỉ số bởi $$k=0,\ldots,t-1$$ bằng một trong $$\sum_{k=0}^{\infty}\mathbf 1_{\{T>k\}}$$. Số tiền này bằng $$T$$, và sự hội tụ đơn tông hợp lý cho phép tính thời hạn kỳ vọng của nó theo thời gian.
+Biến cố $$\{T>k\}$$ xảy ra khi $$k$$ phép thử đầu thất bại, nên $$\mathbb P(T>k)=q^k$$ với $$k\ge1$$. Công thức cũng đúng tại $$k=0$$ vì $$T\ge1$$. Dãy biến cố $$\{T>k\}$$ giảm đến $$\{T=\infty\}$$, nên tính liên tục từ trên cho $$\mathbb P(T=\infty)=\lim_{k\to\infty}q^k=0$$. Nếu $$T=t<\infty$$, đúng $$t$$ chỉ thị với chỉ số $$k=0,\ldots,t-1$$ bằng $$1$$. Vì vậy $$T=\sum_{k=0}^{\infty}\mathbf 1_{\{T>k\}}$$ a.s. Theo định lý hội tụ đơn điệu, có thể lấy kỳ vọng theo từng số hạng.
 
 $$
 \mathbb E[T]=\sum_{k=0}^\infty\mathbb P(T>k)
@@ -284,7 +294,7 @@ $$
 =\frac1p.
 $$
 
-Đối với tỷ lệ mẫu $$\widehat p_n=S_n/n$$, chia trung bình bằng $$n$$ sẽ là $$\mathbb E[\widehat p_n]=p$$, và chia biến số bằng $$n^2$$ sẽ là $$\operatorname{Var}(\widehat p_n)=pq/n$$. Các thử nghiệm là IID và thỏa mãn $$\mathbb E[\lvert X_1\rvert]=p<\infty$$, vì vậy [Luật số lớn]({{ '/vi/writing/probability/law-of-large-numbers/' | relative_url }}) cung cấp $$\widehat p_n\to p$$ hầu chắc chắn. Nếu $$0<p<1$$, sự khác biệt chung của chúng là $$pq$$ tích cực và hữu hạn. [Định lý giới hạn trung tâm]({{ '/vi/writing/probability/central-limit-theorem/' | relative_url }}) sau đó cho
+Tỷ lệ thành công trong mẫu là $$\widehat p_n=S_n/n$$. Chia kỳ vọng của $$S_n$$ cho $$n$$ và phương sai của $$S_n$$ cho $$n^2$$, ta được $$\mathbb E[\widehat p_n]=p$$ và $$\operatorname{Var}(\widehat p_n)=pq/n$$. Vì các $$X_j$$ là IID và bị chặn, [Luật số lớn]({{ '/vi/writing/probability/law-of-large-numbers/' | relative_url }}) cho $$\widehat p_n\xrightarrow{\mathrm{a.s.}}p$$. Nếu $$0<p<1$$, phương sai chung $$pq$$ hữu hạn và dương, nên [Định lý giới hạn trung tâm]({{ '/vi/writing/probability/central-limit-theorem/' | relative_url }}) cho
 
 $$
 \frac{\sqrt n(\widehat p_n-p)}{\sqrt{pq}}
@@ -294,11 +304,13 @@ $$
 
 ## Độ tin cậy của các thành phần độc lập
 
-Giả sử mỗi thành phần độc lập $$n$$ hoạt động với xác suất $$p$$. Trong một **hệ thống hàng loạt**, mỗi thành phần phải hoạt động, vì vậy hệ thống hoạt động với xác suất $$p^n$$. Trong một **hệ thống song song**, ít nhất một thành phần phải hoạt động, vì vậy khả năng thành công là $$1-q^n$$. Sự bổ sung là sự kiện mà mỗi thành phần thất bại.
+Giả sử $$n$$ linh kiện hoạt động độc lập và mỗi linh kiện hoạt động với xác suất $$p$$. Trong **hệ thống nối tiếp**, hệ thống hoạt động khi tất cả linh kiện hoạt động, với xác suất $$p^n$$. Trong **hệ thống song song**, chỉ cần ít nhất một linh kiện hoạt động. Biến cố đối là cả $$n$$ linh kiện đều hỏng, nên xác suất hệ thống hoạt động là $$1-q^n$$.
 
-Đối với hai thành phần với $$p=0.9$$, hệ thống chuỗi hoạt động với xác suất $$0.81$$ và hệ thống song song hoạt động với xác suất $$0.99$$. Những giá trị này phụ thuộc vào sự độc lập của hai bang thành phần. -->
+Với hai linh kiện độc lập và $$p=0.9$$, xác suất hoạt động của hệ thống nối tiếp là $$0.81$$, còn của hệ thống song song là $$0.99$$. -->
 
 ## Tài liệu tham khảo {#references}
 
+- Bertsekas, D. P., & Tsitsiklis, J. N. (2008). [*Introduction to Probability*](https://books.google.com/books/about/Introduction_to_Probability.html?id=-oNZEAAAQBAJ) (2nd ed.). Athena Scientific.
+- Forbes, C., Evans, M., Hastings, N., & Peacock, B. (2011). [*Statistical Distributions*](https://www.wiley.com/en-us/shop/general-introductory-statistics/statistical-distributions-4th-edition-p-9780470627242) (4th ed.). John Wiley & Sons.
 - Klenke, A. (2020). [*Probability Theory: A Comprehensive Course*](https://link.springer.com/book/10.1007/978-3-030-56402-5) (3rd ed.). Springer.
 - Le Gall, J.-F. (2022). [*Measure Theory, Probability, and Stochastic Processes*](https://link.springer.com/book/10.1007/978-3-031-14205-5). Springer.
