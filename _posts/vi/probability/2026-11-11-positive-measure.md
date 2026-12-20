@@ -9,17 +9,17 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Bài này nghiên cứu các cấu trúc đặc biệt trong lý thuyết độ đo như $$\lambda-\text{system}$$ và $$\pi-\text{system}$$, rồi xét sự tồn tại và tính duy nhất của độ đo dương trên một $$\sigma-\text{algebra}$$. Đây là phần nâng cao, sinh viên có thể bỏ qua ở lượt đọc đầu tiên.
+Bài viết giới thiệu một số cấu trúc cơ bản của lý thuyết độ đo, gồm $$\lambda-\text{system}$$ và $$\pi-\text{system}$$, rồi trình bày các kết quả về sự tồn tại và tính duy nhất của độ đo dương trên một $$\sigma-\text{algebra}$$. Đây là phần nâng cao; bạn có thể đọc lướt ở lần đầu và quay lại sau.
 
-Cố định một tập $$\Omega$$. Ta bắt đầu từ các họ tập con của $$\Omega$$ và xét những phép toán tập hợp nào giữ kết quả trong từng họ. Trong toàn bài, $$\mathcal A \in \mathcal P (\Omega)$$, $$A^c=\Omega\setminus A$$ và $$\sqcup$$ ký hiệu hợp rời nhau.
+Cố định tập $$\Omega$$. Ta sẽ xét các họ tập con của $$\Omega$$ và những phép toán tập hợp mà mỗi họ được đóng dưới đó. Trong toàn bài, $$\mathcal A\subseteq\mathcal P(\Omega)$$, $$A^c=\Omega\setminus A$$, còn $$\sqcup$$ ký hiệu hợp rời nhau.
 
-## Các π-hệ {#π-systems}
+## Cấu trúc $$\pi-\text{system}$$ {#π-systems}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hệ thống \(\pi\))</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (\(\pi\)-system)</p>
 
-A **$$\pi-\text{system}$$** là một họ khác rỗng $$\mathcal P\subseteq \mathcal P(\Omega)$$ đáp ứng các định nghĩa sau:
+Một **$$\pi-\text{system}$$** là một họ tập con khác rỗng $$\mathcal P\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\varnothing\ne\mathcal P$$.
 
@@ -27,13 +27,13 @@ A **$$\pi-\text{system}$$** là một họ khác rỗng $$\mathcal P\subseteq \m
 
 </div>
 
-Như trong [Không gian đo được]({{ '/vi/writing/probability/measurable-space/' | relative_url }}), viết $$\mathbb N=\{1,2,\ldots\}$$. Ở đây $$\mathcal P(\Omega)$$ là tập lũy thừa, trong khi $$\mathcal P$$ đơn giản chỉ định hệ thống $$\pi$$ được giới thiệu ở trên. Quy tắc xác định liên quan đến hai bộ, nhưng nó là tự nhiên để mở rộng đến bất kỳ danh sách hữu hạn khác rỗng rỗng. Mô hình đầu tiên là $$A_1\cap A_2$$, thuộc hệ thống. Giữa kết quả đó với $$A_3$$ và tiếp tục. Bằng cách gây ra,
+Như trong bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/' | relative_url }}), ta ký hiệu $$\mathbb N=\{1,2,\ldots\}$$. $$\mathcal P(\Omega)$$ là tập lũy thừa của $$\Omega$$, còn $$\mathcal P$$ ký hiệu $$\pi-system$$ đang xét. Tính đóng dưới giao hai tập mở rộng bằng quy nạp thành tính đóng dưới giao hữu hạn:
 
 $$
 \bigcap_{i=1}^n A_i\in\mathcal P, \quad \forall n \ge 1
 $$
 
-**Ví dụ.** Mức trống và tất cả các khoảng bán mở bị chặn $$(a,b]$$ tạo thành một hệ thống $$\pi$$ trên $$\mathbb R$$. Đối với hai khoảng như vậy, đặt $$u=\max(a,c)$$ và $$v=\min(b,d)$$. Một điểm thuộc về cả hai khoảng chính xác khi nó nghiêm ngặt trên $$u$$ và tối đa là $$v$$:
+**Ví dụ.** Họ gồm tập rỗng và mọi khoảng nửa kín bị chặn $$(a,b]$$ là một $$\pi-system$$ trên $$\mathbb R$$. Với hai khoảng như vậy, đặt $$u=\max(a,c)$$ và $$v=\min(b,d)$$. Giao của chúng gồm các điểm lớn hơn $$u$$ và không vượt quá $$v$$:
 
 $$
 (a,b]\cap(c,d]=
@@ -43,31 +43,31 @@ $$
 \end{cases}
 $$
 
-Sự bổ sung của một khoảng cách giới hạn nằm ngoài họ này, và sự kết hợp của hai khoảng cách tách biệt cũng nằm ngoài nó. Ví dụ này tách biệt việc đóng đối với giao từ việc đóng đối với bổ sung và liên đoàn.
+Phần bù của một khoảng bị chặn không thuộc họ này; hợp của hai khoảng rời nhau cũng vậy. Ví dụ cho thấy tính đóng dưới phép giao không kéo theo tính đóng dưới phép lấy phần bù hay phép hợp.
 
-## Các λ-hệ {#λ-systems}
+## Cấu trúc $$\lambda-\text{system}$$ {#λ-systems}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hệ thống \(\lambda\) hoặc hệ thống Dynkin)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (\(\lambda\)-system hay hệ Dynkin)</p>
 
-Một **$$\lambda-\text{system}$$** (hoặc **Hệ thống Dynkin**) là một họ $$\mathcal L\subseteq \mathcal P(\Omega)$$ đáp ứng các định nghĩa sau:
+Một **$$\lambda-\text{system}$$** (hay **hệ Dynkin**) là một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\Omega\in\mathcal L$$.
 
 2. $$\forall A\in\mathcal L, A^c\in\mathcal L$$.
 
-3. Đối với mỗi chuỗi tách đôi $$(A_n)_{n\ge1}$$ trong $$\mathcal L$$, $$\displaystyle\bigcup_{n=1}^{\infty}A_n\in\mathcal L$$.
+3. Với mọi dãy $$(A_n)_{n\ge1}$$ gồm các tập đôi một rời nhau thuộc $$\mathcal L$$, $$\displaystyle\bigcup_{n=1}^{\infty}A_n\in\mathcal L$$.
 
 </div>
 
-Nói cách khác, $$\lambda-\text{system}$$ là một họ tập hợp được đóng đối với các nhà khai thác hợp có tính toán hữu hạn. Ta cũng có một cách tương đương khác để xác định $$\lambda-\text{system}$$.
+Nói cách khác, $$\lambda-system$$ đóng dưới phép hợp đếm được của các tập đôi một rời nhau. Ta cũng có thể mô tả $$\lambda-system$$ bằng một bộ điều kiện tương đương.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Một định nghĩa tương đương của \(\lambda\)-hệ)</p>
 
-Một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một họ **Hệ thống $$\lambda$$** nếu và chỉ khi nó đáp ứng các điều kiện sau:
+Một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một $$\lambda-system$$ khi và chỉ khi thỏa mãn các điều kiện sau:
 
 1. $$\mathcal L\ne\varnothing$$.
 2. $$A\in\mathcal L\ \Longrightarrow\ A^c\in\mathcal L$$.
@@ -80,23 +80,23 @@ Theo cả hai định nghĩa, $$\Omega,\varnothing\in\mathcal L$$.
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử trước tiên rằng gia đình đáp ứng các định nghĩa của hệ thống Dynkin. Kể từ năm $$\Omega\in\mathcal L$$, gia đình không còn trống rỗng. Lấy bổ sung sẽ cho ra $$\varnothing=\Omega^c\in\mathcal L$$. Tự định của hợp rời nhau đếm được cũng áp dụng cho một họ rời nhau hữu hạn $$A_1,\ldots,A_m$$: đặt $$A_n=\varnothing$$ cho $$n>m$$, vì vậy
+Trước hết, giả sử $$\mathcal L$$ thỏa mãn các tiên đề của hệ Dynkin. Vì $$\Omega\in\mathcal L$$ nên họ này không rỗng. Lấy phần bù của $$\Omega$$, ta được $$\varnothing=\Omega^c\in\mathcal L$$. Tiên đề hợp đếm được rời nhau cũng áp dụng cho một họ hữu hạn $$A_1,\ldots,A_m$$: đặt $$A_n=\varnothing$$ với $$n>m$$. Khi đó,
 
 $$
 \bigcup_{i=1}^m A_i=\bigcup_{n=1}^{\infty} A_n\in\mathcal L.
 $$
 
-Ngược lại, giả sử ba điều kiện được nêu là đúng. Chọn $$A\in\mathcal L$$ bằng khác rỗng. Kết thúc dưới bổ sung cho $$A^c\in\mathcal L$$. Kể từ năm $$A\cap A^c=\varnothing$$, việc đóng trong các công ty hợp rời nhau được tính đến là $$\Omega=A\sqcup A^c\in\mathcal L$$. Lấy bổ sung của nó sẽ mang lại $$\varnothing\in\mathcal L$$. Các tính chất đóng giả định, cùng với thành viên của toàn bộ không gian, cho thấy rằng $$\mathcal L$$ là một hệ thống $$\lambda$$.
+Ngược lại, giả sử ba điều kiện trên được thỏa mãn. Vì $$\mathcal L\ne\varnothing$$, chọn $$A\in\mathcal L$$. Tính đóng dưới phép lấy phần bù cho $$A^c\in\mathcal L$$. Hai tập này rời nhau, nên tính đóng dưới hợp rời nhau cho $$\Omega=A\sqcup A^c\in\mathcal L$$. Lấy phần bù suy ra $$\varnothing\in\mathcal L$$. Vậy $$\mathcal L$$ là một $$\lambda-system$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Sự khác biệt và giới hạn đơn tông)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Hiệu của hai tập lồng nhau và giới hạn đơn điệu)</p>
 
 Cho $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một hệ thống $$\lambda$$.
 
-1. **Sự khác biệt đinh bẩn.** Đối với tất cả $$A,B\in\mathcal L$$,
+1. **Hiệu của hai tập lồng nhau.** Với mọi $$A,B\in\mathcal L$$,
 
    $$
    A\subseteq B\ \Longrightarrow\ B\setminus A\in\mathcal L.
@@ -121,7 +121,7 @@ Cho $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một hệ thống $$\lambda$$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tự kiện bổ sung cho $$B^c\in\mathcal L$$. Kể từ $$A\subseteq B$$, ta có $$A\cap B^c=\varnothing$$. Kết thúc trong các công ty hợp và bổ sung kết thúc
+Tính đóng dưới phép lấy phần bù cho $$B^c\in\mathcal L$$. Vì $$A\subseteq B$$ nên $$A\cap B^c=\varnothing$$. Tính đóng dưới hợp hữu hạn rời nhau và phép lấy phần bù suy ra
 
 $$
 A\sqcup B^c\in\mathcal L
@@ -129,14 +129,14 @@ A\sqcup B^c\in\mathcal L
 B\setminus A=(A\sqcup B^c)^c\in\mathcal L.
 $$
 
-Định nghĩa $$D_1=A_1$$ và $$D_n=A_n\setminus A_{n-1}$$ cho $$n\ge2$$. Bằng cách đóng đối với sự khác biệt tổ, mỗi $$D_n$$ thuộc về $$\mathcal L$$. Đối với $$i<j$$, ta có $$D_i\subseteq A_i\subseteq A_{j-1}$$, trong khi $$D_j\cap A_{j-1}=\varnothing$$. Do đó $$D_i\cap D_j=\varnothing$$. Ngoài ra, $$A_m=\bigsqcup_{n=1}^m D_n$$ cho mỗi $$m\ge1$$, do đó, các phân tử hợp rời nhau đếm được đưa ra
+Đặt $$D_1=A_1$$ và $$D_n=A_n\setminus A_{n-1}$$ với $$n\ge2$$. Theo tính đóng dưới hiệu của hai tập lồng nhau, mỗi $$D_n$$ thuộc $$\mathcal L$$. Nếu $$i<j$$ thì $$D_i\subseteq A_i\subseteq A_{j-1}$$, còn $$D_j\cap A_{j-1}=\varnothing$$; do đó $$D_i\cap D_j=\varnothing$$. Hơn nữa, $$A_m=\bigsqcup_{n=1}^m D_n$$ với mọi $$m\ge1$$. Áp dụng tính đóng dưới hợp đếm được rời nhau, ta được
 
 $$
 \bigcup_{m=1}^{\infty}A_m
 =\bigsqcup_{n=1}^{\infty}D_n\in\mathcal L.
 $$
 
-Đặt $$B_n=A_n^c\in\mathcal L$$. Việc bao gồm $$A_{n+1}\subseteq A_n$$ cho ra $$B_n\subseteq B_{n+1}$$. Bằng cách đóng đối với sự gia tăng của các hợp, $$\bigcup_{n=1}^{\infty}B_n\in\mathcal L$$. Việc thực hiện định luật De Morgan và bổ sung cho
+Đặt $$B_n=A_n^c\in\mathcal L$$. Vì $$A_{n+1}\subseteq A_n$$ nên $$B_n\subseteq B_{n+1}$$. Theo tính đóng dưới hợp của dãy tăng, $$\bigcup_{n=1}^{\infty}B_n\in\mathcal L$$. Lấy phần bù và áp dụng định luật De Morgan, ta có
 
 $$
 \bigcap_{n=1}^{\infty}A_n
@@ -147,9 +147,9 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tầng monotone)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Lớp đơn điệu)</p>
 
-A **lớp đơn âm** là một họ $$\mathcal M\subseteq \mathcal P(\Omega)$$ đáp ứng các điều kiện sau đây cho mỗi chuỗi $$(A_n)_{n\ge1}$$ trong $$\mathcal M$$:
+Một **lớp đơn điệu** là một họ $$\mathcal M\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau với mọi dãy $$(A_n)_{n\ge1}$$ gồm các phần tử của $$\mathcal M$$:
 
 1. $$A_1\subseteq A_2\subseteq\cdots\ \Longrightarrow\ \displaystyle\bigcup_{n=1}^{\infty} A_n\in\mathcal M$$.
 
@@ -157,41 +157,41 @@ A **lớp đơn âm** là một họ $$\mathcal M\subseteq \mathcal P(\Omega)$$ 
 
 </div>
 
-Đề xuất cho thấy rằng mỗi hệ thống $$\lambda$$ là một lớp đơn tòn. Có một sự ngược lại hữu ích: nếu một lớp đơn âm chứa $$\Omega$$ và bị đóng trong các sự khác biệt tổ hợp, đó là hệ thống $$\lambda$$. Thực tế, sử dụng $$\Omega\setminus A$$ cho bổ sung. Đối với phân khúc $$A,B$$, việc bao gồm $$B\subseteq A^c$$ cho ra $$A^c\setminus B$$ trong lớp, bổ sung của nó là $$A\cup B$$. Lặp lại quy tắc liên đoàn rời nhau hữu hạn này và áp dụng việc đóng liên đoàn tăng lên cho các liên đoàn một phần của chuỗi rời nhau.
+Mệnh đề trên cho thấy mọi $$\lambda-system$$ đều là một lớp đơn điệu. Mệnh đề đảo sau đây cũng hữu ích: nếu một lớp đơn điệu chứa $$\Omega$$ và đóng dưới hiệu của hai tập lồng nhau thì đó là $$\lambda-system$$. Thật vậy, phần bù của $$A$$ là $$\Omega\setminus A$$. Nếu $$A,B$$ rời nhau thì $$B\subseteq A^c$$, nên $$A^c\setminus B$$ thuộc lớp; lấy phần bù của tập này được $$A\cup B$$. Lặp lại suy ra tính đóng dưới hợp rời nhau hữu hạn. Kết hợp với tính đóng dưới hợp của dãy tăng, ta được tính đóng dưới hợp đếm được của các tập đôi một rời nhau.
 
-**Ví dụ.** Trong $$\Omega=\{1,2,3,4\}$$, lấy $$\varnothing$$, $$\Omega$$ và mỗi tập con hai yếu tố. Các chất bổ sung vẫn ở trong gia đình. Hai thành viên hai yếu tố rời nhau đã làm $$\Omega$$ kiệt sức, vì vậy mỗi hiệp hội rời nhau vẫn ở trong gia đình. Tuy nhiên, $$\{1,2\}\cap\{1,3\}=\{1\}$$ nằm bên ngoài nó. Do đó, một hệ thống $$\lambda$$ không thể là một hệ thống $$\pi$$.
+**Ví dụ.** Trên $$\Omega=\{1,2,3,4\}$$, xét họ gồm $$\varnothing$$, $$\Omega$$ và mọi tập con có hai phần tử. Họ này đóng dưới phép lấy phần bù. Hợp của hai tập có hai phần tử rời nhau bằng $$\Omega$$, nên các hợp rời nhau của các phần tử trong họ vẫn thuộc họ. Tuy nhiên, $$\{1,2\}\cap\{1,3\}=\{1\}$$ không thuộc họ. Do đó, đây là một $$\lambda-system$$ nhưng không phải là một $$\pi-system$$.
 
-## Các nửa đại số {#semi-algebras}
+## Cấu trúc nửa đại số {#semi-algebras}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân số)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Nửa đại số)</p>
 
-A **phân số** là một họ $$\mathcal S\subseteq \mathcal P(\Omega)$$ đáp ứng các nguyên tắc sau:
+Một **nửa đại số** là một họ $$\mathcal S\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\varnothing,\Omega\in\mathcal S$$.
 
 2. $$\forall A,B\in\mathcal S,\qquad A\cap B\in\mathcal S$$.
 
-3. Đối với mỗi $$A\in\mathcal S$$, có đôi một rời nhau $$B_1,\ldots,B_m\in\mathcal S$$ với $$m\ge1$$ như vậy là $$A^c=\bigsqcup_{i=1}^m B_i$$.
+3. Với mỗi $$A\in\mathcal S$$, tồn tại các tập đôi một rời nhau $$B_1,\ldots,B_m\in\mathcal S$$, $$m\ge1$$, sao cho $$A^c=\bigsqcup_{i=1}^m B_i$$.
 
 </div>
 
-Mỗi phân số là một hệ thống $$\pi$$. Tính chất bổ sung của nó cho phép bổ sung bao gồm một số mảnh cơ bản.
+Mọi nửa đại số đều là một $$\pi-system$$. Điều kiện về phần bù yêu cầu phần bù của mỗi tập là hợp rời nhau hữu hạn của các phần tử trong họ.
 
-**Ví dụ.** Trên $$\mathbb R$$, lấy $$\varnothing$$, $$\mathbb R$$, tất cả các khoảng cách bị chặn là $$(a,b]$$, và các tia $$(-\infty,b]$$ và $$(a,\infty)$$. Giữa hai thành phần khác rỗng giữ cho điểm cuối dưới lớn hơn và điểm cuối trên nhỏ hơn, với tập hợp trống là kết quả có thể. Đối với một thành phần bị giới hạn, bổ sung có sự phân hủy rời nhau
+**Ví dụ.** Trên $$\mathbb R$$, xét họ gồm $$\varnothing$$, $$\mathbb R$$, các khoảng bị chặn $$(a,b]$$ và các tia $$(-\infty,b]$$, $$(a,\infty)$$. Giao của hai phần tử khác rỗng có đầu mút trái bằng đầu mút trái lớn hơn và đầu mút phải bằng đầu mút phải nhỏ hơn; giao có thể là tập rỗng. Phần bù của một khoảng bị chặn được phân hoạch thành hai tia rời nhau:
 
 $$
 (a,b]^c=(-\infty,a]\sqcup(b,\infty).
 $$
 
-Một tia có tia đối lập như là sự bổ sung của nó. Điều này cho ra một số phân số. Bởi vì sự bổ sung hai tia của một khoảng khác rỗng bị giới hạn nằm ngoài gia đình, nó cũng cung cấp một ví dụ về một số phân số không tuân thủ quy tắc bổ sung của hệ thống $$\lambda$$.
+Phần bù của mỗi tia cũng thuộc họ này, nên đây là một nửa đại số. Tuy nhiên, phần bù của một khoảng bị chặn không thuộc họ; vì vậy, họ này không phải là $$\lambda-system$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đại số)</p>
 
-Một **đại số tập hợp** là một họ khác rỗng $$\mathcal A\subseteq \mathcal P(\Omega)$$ đáp ứng các định nghĩa sau:
+Một **đại số tập hợp** là một họ khác rỗng $$\mathcal A\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\forall A\in\mathcal A,\qquad A^c\in\mathcal A$$.
 
@@ -203,84 +203,83 @@ Một **đại số tập hợp** là một họ khác rỗng $$\mathcal A\subse
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các đại số sinh bởi một nửa đại số)</p>
 
-Cho $$\mathcal S\subseteq\mathcal P(\Omega)$$ là một nửa đại số. Định nghĩa
+Cho $$\mathcal S\subseteq\mathcal P(\Omega)$$ là một nửa đại số. Đặt
 
 $$
 \mathcal A=\left\{
 \bigsqcup_{i=1}^{m} S_i :
-m\in\mathbb N,\ S_1,\ldots,S_m\in\mathcal S
-\text{ are pairwise disjoint}
+m\in\mathbb N,\ S_1,\ldots,S_m\in\mathcal S, S_i \cap S_i = \emptyset \quad \forall i \ne j
 \right\}.
 $$
 
-1. **- Thử toán.** $$\mathcal A$$ là một đại số trên $$\Omega$$ và $$\mathcal S\subseteq\mathcal A$$.
-2. **Tâm hụt.** Đối với bất kỳ đại số nào $$\mathcal B$$ trên $$\Omega$$, $$\mathcal S\subseteq\mathcal B\ \Longrightarrow\ \mathcal A\subseteq\mathcal B$$.
-3. **Tạo ra $$\sigma$$-đại số.** $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
+1. **Tính chất đại số.** $$\mathcal A$$ là một đại số trên $$\Omega$$ và $$\mathcal S\subseteq\mathcal A$$.
+2. **Tính tối tiểu.** Với mọi đại số $$\mathcal B$$ trên $$\Omega$$, $$\mathcal S\subseteq\mathcal B\ \Longrightarrow\ \mathcal A\subseteq\mathcal B$$.
+3. **Sinh ra $$\sigma$$-đại số.** $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Vụ $$m=1$$ cho thấy $$\mathcal S\subseteq\mathcal A$$, do đó là $$\Omega\in\mathcal A$$. Đối với số $$A,B\in\mathcal A$$, chọn đại diện
+Trường hợp $$m=1$$ cho thấy $$\mathcal S\subseteq\mathcal A$$, nên $$\Omega\in\mathcal A$$. Lấy $$A,B\in\mathcal A$$ và viết chúng dưới dạng
 
 $$
 A=\bigsqcup_{i=1}^m A_i,\qquad B=\bigsqcup_{j=1}^r B_j,
 \qquad A_i,B_j\in\mathcal S.
 $$
 
-Việc phân phối giao thông qua các công ty hợp cho
+Phân phối phép giao qua phép hợp cho
 
 $$
 A\cap B=\bigsqcup_{i=1}^m\bigsqcup_{j=1}^r(A_i\cap B_j).
 $$
 
-Mỗi mảnh thuộc về $$\mathcal S$$ bằng cách đóng giao. Nếu hai cặp chỉ số khác nhau, thì chỉ số đầu tiên của chúng khác nhau hoặc chỉ số thứ hai của chúng khác nhau. Trong trường hợp đầu tiên, hai mảnh nằm trong rời nhau $$A_i$$. Trong trường hợp thứ hai, chúng nằm trong khu vực tách biệt $$B_j$$. Do đó, hợp được hiển thị là rời nhau và thuộc về $$\mathcal A$$.
+Mỗi mảnh thuộc $$\mathcal S$$ vì $$\mathcal S$$ đóng dưới phép giao. Hai mảnh ứng với hai cặp chỉ số khác nhau sẽ rời nhau: nếu chỉ số thứ nhất khác nhau, chúng nằm trong hai tập rời nhau $$A_i$$; nếu chỉ số thứ hai khác nhau, chúng nằm trong hai tập rời nhau $$B_j$$. Vì vậy, vế phải là hợp rời nhau và thuộc $$\mathcal A$$.
 
-Theo định nghĩa phụ kiện phân số, mỗi $$A_i^c$$ là một hợp rời nhau hữu hạn của các thành viên của $$\mathcal S$$, do đó thuộc về $$\mathcal A$$. Việc lặp lại quy tắc giao nhị phân vừa được chứng minh và áp dụng định luật De Morgan sẽ cho
+Theo định nghĩa nửa đại số, mỗi $$A_i^c$$ là hợp rời nhau hữu hạn của các phần tử thuộc $$\mathcal S$$, nên $$A_i^c\in\mathcal A$$. Áp dụng tính đóng dưới giao hữu hạn vừa chứng minh và định luật De Morgan, ta được
 
 $$
 A^c=\bigcap_{i=1}^m A_i^c\in\mathcal A.
 $$
 
-Cuối cùng, $$A\cup B=(A^c\cap B^c)^c\in\mathcal A$$. Điều này thiết lập các axiom bổ sung và hợp nhị phân.
+Cuối cùng, $$A\cup B=(A^c\cap B^c)^c\in\mathcal A$$. Do đó, $$\mathcal A$$ đóng dưới phép lấy phần bù và phép hợp hữu hạn, nên là một đại số.
 
-Cho $$\mathcal B$$ là bất kỳ đại số nào chứa $$\mathcal S$$. Nếu $$A\in\mathcal A$$, mỗi mảnh trong đại diện định nghĩa của nó thuộc về $$\mathcal S\subseteq\mathcal B$$. Việc đóng của $$\mathcal B$$ trong các công ty hữu hạn mang lại $$A\in\mathcal B$$. Do đó $$\mathcal A\subseteq\mathcal B$$.
+Cho $$\mathcal B$$ là một đại số bất kỳ chứa $$\mathcal S$$. Mỗi $$A\in\mathcal A$$ là hợp hữu hạn của các phần tử thuộc $$\mathcal S\subseteq\mathcal B$$. Vì $$\mathcal B$$ đóng dưới hợp hữu hạn nên $$A\in\mathcal B$$; do đó $$\mathcal A\subseteq\mathcal B$$.
 
-Bởi vì $$\mathcal S\subseteq\mathcal A$$, ta có $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Ngược lại, $$\sigma(\mathcal S)$$ là một đại số có chứa $$\mathcal S$$, vì vậy tối thiểu cho $$\mathcal A\subseteq\sigma(\mathcal S)$$. Vì $$\sigma(\mathcal S)$$ là một đại số $$\sigma$$, điều này có nghĩa là $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$.
+Vì $$\mathcal S\subseteq\mathcal A$$ nên $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Mặt khác, $$\sigma(\mathcal S)$$ là một $$\sigma$$-đại số chứa $$\mathcal S$$. Theo tính tối tiểu, $$\mathcal A\subseteq\sigma(\mathcal S)$$, nên $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$. Vậy $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
 
 </details>
 
-Mỗi $$\sigma$$ là cả một hệ thống $$\pi$$ và một hệ thống $$\lambda$$. Sự phản ứng ngược sử dụng các quy tắc đóng **cả hai**:
+Mọi $$\sigma$$-đại số đều đồng thời là một $$\pi-system$$ và một $$\lambda-system$$. Mệnh đề sau cho thấy hai tính chất đóng này kết hợp với nhau như thế nào:
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Một hệ π cũng là hệ λ)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Một họ vừa là \(\pi\)-system vừa là \(\lambda\)-system)</p>
 
-Nếu một họ $$\mathcal C$$ là cả một hệ thống $$\pi$$ và một hệ thống $$\lambda$$, thì đó là một hệ số $$\sigma$$.
+Nếu $$\mathcal C$$ vừa là $$\pi-system$$ vừa là $$\lambda-system$$ thì $$\mathcal C$$ là một $$\sigma$$-đại số.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các quy tắc về hệ thống $$\lambda$$ cho biết $$\Omega$$ và đóng đối với bổ sung. Cùng với quy tắc giao cắt hệ thống $$\pi$$, định luật De Morgan cho phép tính đóng đối với hợp hữu hạn. Đối với một chuỗi tùy tiện $$A_n\in\mathcal C$$, đặt $$F_n=\bigcup_{j=1}^n A_j$$. Mỗi $$F_n$$ là trong $$\mathcal C$$, và $$F_n\subseteq F_{n+1}$$. Việc đóng hợp tăng lên từ các quy tắc của hệ thống $$\lambda$$ cho
+Các tiên đề của $$\lambda-system$$ cho $$\Omega\in\mathcal C$$ và tính đóng dưới phép lấy phần bù. Kết hợp với tính đóng dưới giao của $$\pi-system$$, định luật De Morgan suy ra tính đóng dưới hợp hữu hạn. Với dãy tùy ý $$A_n\in\mathcal C$$, đặt $$F_n=\bigcup_{j=1}^n A_j$$. Khi đó $$F_n\in\mathcal C$$ và $$F_n\subseteq F_{n+1}$$. Tính đóng dưới hợp của dãy tăng trong $$\lambda-system$$ cho
 
 $$
 \bigcup_{n=1}^{\infty}A_n=\bigcup_{n=1}^{\infty}F_n\in\mathcal C.
 $$
 
-Điều này xác minh tất cả các quy tắc $$\sigma$$ của đại số.
+Vậy $$\mathcal C$$ đóng dưới phép lấy phần bù và hợp đếm được, nên là một $$\sigma$$-đại số.
 
 </details>
 
-Cũng lập luận hợp một phần cho thấy rằng **đại số là một lớp đơn điệu** là một đại số $$\sigma$$. Chỉ riêng kết thúc hữu hạn là yếu hơn: các tập con hữu hạn và có phần bù hữu hạn của $$\mathbb N$$ tạo thành một đại số, nhưng sự hợp nhất của các số nguyên đơn lẻ không phải là hữu hạn hoặc có phần bù hữu hạn.
+Lập luận tương tự cho thấy mọi đại số đồng thời là một lớp đơn điệu đều là $$\sigma$$-đại số. Chỉ đóng dưới các phép toán hữu hạn thì chưa đủ: họ gồm các tập hữu hạn và các tập có phần bù hữu hạn trong $$\mathbb N$$ là một đại số, nhưng hợp của các tập đơn $$\{n\}$$ là $$\mathbb N$$, không thuộc đại số này.
 
-Định lý của Dynkin giờ đây là cầu nối giữa hai quy tắc đóng. Bắt đầu từ một hệ thống $$\pi$$, nó cho thấy rằng hệ thống nhỏ nhất $$\lambda$$ chứa nó cũng đóng bên dưới giao, và do đó là lập số $$\sigma$$ được tạo ra.
+Định lý Dynkin là cầu nối giữa hai dạng đóng. Định lý khẳng định rằng $$\lambda-system$$ nhỏ nhất chứa một $$\pi-system$$ cũng đóng dưới phép giao, nên chứa $$\sigma$$-đại số sinh bởi $$\pi-system$$ đó.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Dynkin \(\pi\)–\(\lambda\) định lý)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý \(\pi\)–\(\lambda\) của Dynkin)</p>
 
 Nếu $$\mathcal P$$ là một hệ thống $$\pi$$ và $$\mathcal L$$ là một hệ thống $$\lambda$$ với $$\mathcal P\subseteq\mathcal L$$, thì $$\sigma(\mathcal P)\subseteq\mathcal L$$.
 
@@ -289,7 +288,7 @@ Nếu $$\mathcal P$$ là một hệ thống $$\pi$$ và $$\mathcal L$$ là một
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Cho $$\mathcal D$$ là giao điểm của tất cả các hệ thống $$\lambda$$ chứa $$\mathcal P$$. Các quy tắc đóng được áp dụng trong mỗi gia đình ở giao, vì vậy $$\mathcal D$$ là hệ thống nhỏ nhất $$\lambda$$. Vì $$\sigma(\mathcal P)$$ là một hệ thống $$\lambda$$, ta có $$\mathcal D\subseteq\sigma(\mathcal P)$$. Nó còn để cho thấy rằng $$\mathcal D$$ bị đóng bên dưới giao.
+Gọi $$\mathcal D$$ là giao của tất cả các $$\lambda-system$$ chứa $$\mathcal P$$. Các tính chất đóng được bảo toàn qua phép giao, nên $$\mathcal D$$ là $$\lambda-system$$ nhỏ nhất chứa $$\mathcal P$$. Vì $$\sigma(\mathcal P)$$ cũng là một $$\lambda-system$$ chứa $$\mathcal P$$, ta có $$\mathcal D\subseteq\sigma(\mathcal P)$$. Ta còn cần chứng minh $$\mathcal D$$ đóng dưới phép giao.
 
 Đối với $$A\in\mathcal D$$, xác định
 
@@ -297,25 +296,25 @@ $$
 \mathcal D_A=\{B\in\mathcal D:A\cap B\in\mathcal D\}.
 $$
 
-Đây là hệ thống $$\lambda$$. Nó chứa $$\Omega$$ vì $$A\cap\Omega=A$$. Đối với $$B\in\mathcal D_A$$, bộ $$A\cap B^c=A\setminus(A\cap B)$$ thuộc về $$\mathcal D$$ bằng cách đóng trong các sự khác biệt tổ. Đối với chuỗi rời nhau $$B_n$$ trong $$\mathcal D_A$$, các bộ $$A\cap B_n$$ là rời nhau và sự hợp nhất của chúng là $$A\cap\bigcup_n B_n$$. Điều này xác minh quy tắc đóng còn lại.
+Ta khẳng định $$\mathcal D_A$$ là một $$\lambda-system$$. Thật vậy, $$\Omega\in\mathcal D_A$$ vì $$A\cap\Omega=A\in\mathcal D$$. Nếu $$B\in\mathcal D_A$$ thì $$A\cap B^c=A\setminus(A\cap B)\in\mathcal D$$ theo tính đóng dưới hiệu của hai tập lồng nhau, nên $$B^c\in\mathcal D_A$$. Cuối cùng, nếu các tập $$B_n\in\mathcal D_A$$ đôi một rời nhau thì các tập $$A\cap B_n$$ cũng đôi một rời nhau và hợp của chúng là $$A\cap\bigcup_n B_n\in\mathcal D$$. Vậy $$\mathcal D_A$$ thỏa mãn các tiên đề của $$\lambda-system$$.
 
-Khi $$A\in\mathcal P$$, đóng của $$\mathcal P$$ dưới giao sẽ mang lại $$\mathcal P\subseteq\mathcal D_A$$. Tối thiểu là $$\mathcal D_A=\mathcal D$$. Do đó, mỗi giao điểm của một tập từ $$\mathcal P$$ với một tập từ $$\mathcal D$$ nằm trong $$\mathcal D$$.
+Nếu $$A\in\mathcal P$$ thì, do $$\mathcal P$$ đóng dưới phép giao, $$\mathcal P\subseteq\mathcal D_A$$. Tính tối tiểu của $$\mathcal D$$ suy ra $$\mathcal D_A=\mathcal D$$. Vì vậy, giao của một tập thuộc $$\mathcal P$$ với một tập thuộc $$\mathcal D$$ luôn nằm trong $$\mathcal D$$.
 
-Đối với bất kỳ $$A\in\mathcal D$$ và $$B\in\mathcal P$$, lập luận đầu máy trước đó cho ra $$B\cap A\in\mathcal D$$. Theo đối xứng giao, $$\mathcal P\subseteq\mathcal D_A$$ hiện là dành cho mỗi $$A\in\mathcal D$$. Minimality lại đưa ra $$\mathcal D_A=\mathcal D$$, thiết lập đóng đối với giao cắt đôi.
+Theo kết quả vừa chứng minh và tính giao hoán của phép giao, với mọi $$A\in\mathcal D$$ và $$B\in\mathcal P$$ ta có $$B\cap A\in\mathcal D$$. Do đó $$\mathcal P\subseteq\mathcal D_A$$ với mọi $$A\in\mathcal D$$. Tính tối tiểu lại cho $$\mathcal D_A=\mathcal D$$, suy ra $$\mathcal D$$ đóng dưới giao của hai phần tử bất kỳ.
 
-Các sự bổ sung và giao thông đôi tạo ra các hợp hữu hạn. Đối với bất kỳ chuỗi $$B_n\in\mathcal D$$, các hợp hữu hạn $$\bigcup_{k=1}^n B_k$$ tạo ra một chuỗi tăng lên trong $$\mathcal D$$. Do đó, hợp của nó thuộc về $$\mathcal D$$. Điều này chứng minh rằng $$\mathcal D$$ là một đại số $$\sigma$$ và do đó bằng $$\sigma(\mathcal P)$$. Theo mức tối thiểu của nó, $$\mathcal D\subseteq\mathcal L$$.
+Tính đóng dưới phép lấy phần bù và giao hữu hạn suy ra tính đóng dưới hợp hữu hạn. Với dãy bất kỳ $$B_n\in\mathcal D$$, các hợp riêng phần $$\bigcup_{k=1}^nB_k$$ tạo thành một dãy tăng trong $$\mathcal D$$. Theo tính đóng dưới giới hạn tăng, hợp đếm được của chúng cũng thuộc $$\mathcal D$$. Vậy $$\mathcal D$$ là một $$\sigma$$-đại số, nên $$\sigma(\mathcal P)\subseteq\mathcal D$$. Kết hợp với $$\mathcal D\subseteq\sigma(\mathcal P)$$, ta có $$\mathcal D=\sigma(\mathcal P)$$. Mặt khác, $$\mathcal P\subseteq\mathcal L$$ nên tính tối tiểu của $$\mathcal D$$ cho $$\mathcal D\subseteq\mathcal L$$. Điều này chứng minh định lý.
 
 </details>
 
 ## Độ đo dương {#positive-measures}
 
-Bây giờ ta đã sẵn sàng để nghiên cứu các chức năng tập hợp đặc biệt trên các cấu trúc được đề cập ở trên.
+Bây giờ ta chuyển sang nghiên cứu các hàm tập hợp được xác định trên những cấu trúc vừa xây dựng.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tỷ lệ quá mức)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (pre-measure)</p>
 
-Cho $$\mathcal A$$ là một đại số trên $$\Omega$$. A **dự đoán trước** là một hàm tập thể $$\mu_0:\mathcal A\to[0,\infty]$$ đáp ứng các định nghĩa sau:
+Cho $$\mathcal A$$ là một đại số trên $$\Omega$$. **Pre-measure** là một hàm tập hợp $$\mu_0:\mathcal A\to[0,\infty]$$ thỏa mãn các điều kiện sau:
 
 1. $$\mu_0(\varnothing)=0$$.
 
@@ -327,13 +326,13 @@ Cho $$\mathcal A$$ là một đại số trên $$\Omega$$. A **dự đoán trư�
 
 </div>
 
-Trên một đại số $$\mathcal A$$, tính toán tính thêm áp dụng khi sự hợp của chuỗi rời nhau thuộc về $$\mathcal A$$. Trên một số $$\sigma$$-đại số $$\mathcal F$$, điều kiện thành viên này là tự động. Một mở rộng của $$\mu_0$$ là một độ đo $$\mu$$ trên $$\sigma(\mathcal A)$$ đáp ứng $$\mu(A)=\mu_0(A)$$ cho mỗi $$A\in\mathcal A$$.
+Trên đại số $$\mathcal A$$, tính cộng đếm được chỉ được yêu cầu khi hợp của dãy rời nhau vẫn thuộc $$\mathcal A$$. Với một $$\sigma$$-đại số $$\mathcal F$$, hợp này luôn thuộc $$\mathcal F$$. Độ đo $$\mu$$ trên $$\sigma(\mathcal A)$$ được gọi là phần mở rộng của $$\mu_0$$ nếu $$\mu(A)=\mu_0(A)$$ với mọi $$A\in\mathcal A$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Động thái tích cực)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo dương)</p>
 
-Cho $$(\Omega,\mathcal F)$$ là một không gian đo được. Một **độ đo dương** là hàm $$\mu:\mathcal F\to[0,\infty]$$ đáp ứng các điều kiện sau:
+Cho $$(\Omega,\mathcal F)$$ là một không gian đo được. **Độ đo dương** là hàm $$\mu:\mathcal F\to[0,\infty]$$ thỏa mãn các điều kiện sau:
 
 1. $$\mu(\varnothing)=0$$.
 
@@ -345,44 +344,44 @@ Cho $$(\Omega,\mathcal F)$$ là một không gian đo được. Một **độ đ
 
 </div>
 
-Sự khác biệt giữa một độ đo và một độ đo trước nằm trong hai điều:
+Pre-measure và độ đo khác nhau ở hai điểm sau:
 
-1. Premeasure được định nghĩa trên một đại số nói chung, trong khi đo được định nghĩa trên một $$\sigma-\text{algebra}$$.
+1. Pre-measure được xác định trên một đại số, còn độ đo được xác định trên một $$\sigma-\text{algebra}$$.
 
-2. Vì đại số $$\mathcal A$$ ổn định trong các hợp hữu hạn, nó hàm ý rằng $$\bigcup_{i=1}^n A_i \in \mathcal A$$, trong khi điều này không cần thiết để có $$\bigcup_{i=1}^n A_i \in \mathcal A$$ khi $$\mathcal A$$ là $$\sigma-\text{algebra}$$.
+2. Cả đại số và $$\sigma$$-đại số đều đóng dưới hợp hữu hạn. Khác biệt là $$\sigma$$-đại số còn đóng dưới hợp đếm được.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các tính chất cơ bản của tiền độ đo)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các tính chất cơ bản của pre-measure)</p>
 
-Cho $$\mu_0$$ là một tiền định trên một đại số $$\mathcal A$$.
+Cho $$\mu_0$$ là một pre-measure trên đại số $$\mathcal A$$.
 
-1. **Tính cộng hữu hạn.** Đối với cặp đôi chia cắt $$A_1,\ldots,A_m\in\mathcal A$$, $$\mu_0(\bigsqcup_{i=1}^m A_i)=\sum_{i=1}^m\mu_0(A_i)$$.
-2. **Sự phân rã.** Đối với $$A,B\in\mathcal A$$, $$\mu_0(B)=\mu_0(A\cap B)+\mu_0(B\setminus A)$$.
+1. **Tính cộng hữu hạn.** Với các tập đôi một rời nhau $$A_1,\ldots,A_m\in\mathcal A$$, $$\mu_0(\bigsqcup_{i=1}^m A_i)=\sum_{i=1}^m\mu_0(A_i)$$.
+2. **Phân hoạch.** Với $$A,B\in\mathcal A$$, $$\mu_0(B)=\mu_0(A\cap B)+\mu_0(B\setminus A)$$.
 3. **Tính đơn điệu.** $$A\subseteq B\ \Longrightarrow\ \mu_0(A)\le\mu_0(B)$$.
-4. **Quy tắc khác biệt.** Nếu là $$\mu_0(B)<\infty$$, thì là $$\mu_0(B\setminus A)=\mu_0(B)-\mu_0(A\cap B)$$. Đặc biệt, nếu $$\mu_0(\Omega)<\infty$$, thì $$\mu_0(A^c)=\mu_0(\Omega)-\mu_0(A)$$.
+4. **Công thức hiệu.** Nếu $$\mu_0(B)<\infty$$ thì $$\mu_0(B\setminus A)=\mu_0(B)-\mu_0(A\cap B)$$. Đặc biệt, nếu $$\mu_0(\Omega)<\infty$$ thì $$\mu_0(A^c)=\mu_0(\Omega)-\mu_0(A)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đặt chuỗi rời nhau hữu hạn bằng các tập rỗng và áp dụng tính thêm đếm được. Hợp hữu hạn thuộc về đại số, và các thuật ngữ bổ sung có khối lượng bằng không.
+Bổ sung các tập rỗng vào họ hữu hạn để áp dụng tính cộng đếm được. Hợp hữu hạn thuộc đại số, còn các số hạng được thêm vào có độ đo bằng không.
 
-Hãy viết $$B=(A\cap B)\sqcup(B\setminus A)$$. Cả hai phần đều trong đại số. Sự gia tăng hữu hạn mang lại sự bình đẳng được tuyên bố.
+Ta phân hoạch $$B=(A\cap B)\sqcup(B\setminus A)$$. Cả hai phần đều thuộc đại số, nên tính cộng hữu hạn cho đẳng thức cần chứng minh.
 
-Nếu là $$A\subseteq B$$, thì là $$A\cap B=A$$. Sự phân hủy rời nhau sau đó tạo ra $$\mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A)$$.
+Nếu $$A\subseteq B$$ thì $$A\cap B=A$$. Từ phân hoạch rời nhau trên, ta có $$\mu_0(B)=\mu_0(A)+\mu_0(B\setminus A)\ge\mu_0(A)$$.
 
-Nếu $$\mu_0(B)<\infty$$, cả hai số hạng trong phân hủy rời nhau đều có giới hạn bởi sự đơn điệu. Khi trừ $$\mu_0(A\cap B)$$ đưa ra quy tắc khác biệt. Hãy lấy $$B=\Omega$$ để có được quy tắc bổ sung.
+Nếu $$\mu_0(B)<\infty$$ thì cả hai số hạng trong phân hoạch đều hữu hạn theo tính đơn điệu. Trừ $$\mu_0(A\cap B)$$ khỏi hai vế cho công thức hiệu. Thay $$B=\Omega$$, ta thu được công thức cho phần bù.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Sự phụ gia và sự bao gồm hữu hạn – từ)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính dưới cộng và công thức bao hàm–loại trừ hữu hạn)</p>
 
 1. Đối với một chuỗi $$(A_n)_{n\ge1}$$ trong $$\mathcal A$$ với $$U=\bigcup_{n\ge1}A_n\in\mathcal A$$, $$\mu_0(U)\le\sum_{n\ge1}\mu_0(A_n)$$.
-2. Nếu $$A_1,\ldots,A_m\in\mathcal A$$ có tiền độ đo hữu hạn, thì
+2. Nếu $$A_1,\ldots,A_m\in\mathcal A$$ có pre-measure hữu hạn, thì
 
    $$
    \mu_0\!\left(\bigcup_{i=1}^m A_i\right)
@@ -395,32 +394,32 @@ Nếu $$\mu_0(B)<\infty$$, cả hai số hạng trong phân hủy rời nhau đ�
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy để $$D_1=A_1$$ và $$D_n=A_n\setminus\bigcup_{i<n}A_i$$ cho $$n\ge2$$. Mỗi $$D_n$$ đều trong đại số. Các mảnh là đôi rời nhau, có hợp $$U$$, và thỏa mãn $$D_n\subseteq A_n$$. Do đó,
+Đặt $$D_1=A_1$$ và $$D_n=A_n\setminus\bigcup_{i<n}A_i$$ với $$n\ge2$$. Mỗi $$D_n$$ thuộc đại số; các tập này đôi một rời nhau, có hợp bằng $$U$$ và thỏa mãn $$D_n\subseteq A_n$$. Do đó,
 
 $$
 \mu_0(U)=\sum_{n=1}^{\infty}\mu_0(D_n)
 \le\sum_{n=1}^{\infty}\mu_0(A_n).
 $$
 
-Đối với sự bao gồm  – từ trừ hữu hạn, chia các hợp thành các tế bào theo thành viên trong $$A_1,\ldots,A_m$$. Các tế bào được chỉ mục bởi một bộ khác rỗng $$J$$ là
+Để chứng minh công thức bao hàm–loại trừ hữu hạn, phân hoạch hợp thành các phần theo việc mỗi phần thuộc những tập nào trong $$A_1,\ldots,A_m$$. Với mỗi tập chỉ số khác rỗng $$J$$, đặt
 
 $$
 C_J=\left(\bigcap_{j\in J}A_j\right)\setminus\bigcup_{i\notin J}A_i,
 $$
 
-nơi hợp trên một tập hợp chỉ số trống là trống. Mỗi tế bào thuộc về đại số. Mỗi giao được chỉ mục bằng $$I$$ là sự hợp không hợp nhất của các tế bào đó với $$J\supseteq I$$. Do đó, sau khi mở rộng bên phải bằng tính phụ gia hữu hạn, hệ số $$\mu_0(C_J)$$ cho $$r=\# J$$ là
+Quy ước hợp trên tập chỉ số rỗng là tập rỗng. Mỗi phần $$C_J$$ thuộc đại số. Với mỗi $$I\ne\varnothing$$, giao $$\bigcap_{i\in I}A_i$$ là hợp rời nhau của các $$C_J$$ sao cho $$J\supseteq I$$. Sau khi khai triển tổng ở vế phải bằng tính cộng hữu hạn, hệ số của $$\mu_0(C_J)$$ với $$r=\#J$$ là
 
 $$
 \sum_{k=1}^r(-1)^{k-1}\binom rk=1-(1-1)^r=1.
 $$
 
-Tất cả khối lượng liên quan đều có giới hạn bởi sự đơn vị và tính phụ phụ. Mặt phải do đó là tổng khối lượng của các tế bào rời nhau, đó là khối lượng của sự hợp nhất.
+Các độ đo xuất hiện đều hữu hạn theo giả thiết và tính đơn điệu. Vì hệ số của mỗi $$\mu_0(C_J)$$ bằng $$1$$, vế phải bằng tổng độ đo của các phần rời nhau $$C_J$$, tức là độ đo của hợp các tập ban đầu.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính liên tục của tiền độ đo)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính liên tục của pre-measure)</p>
 
 1. **Từ dưới.** Nếu $$A_n\uparrow A$$ với $$A_n,A\in\mathcal A$$, thì $$\mu_0(A_n)\uparrow\mu_0(A)$$.
 2. **Từ trên.** Nếu $$A_n\downarrow A$$ với $$A_n,A\in\mathcal A$$ và $$\mu_0(A_1)<\infty$$, thì $$\mu_0(A_n)\downarrow\mu_0(A)$$.
@@ -430,7 +429,7 @@ Tất cả khối lượng liên quan đều có giới hạn bởi sự đơn v
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy để $$D_1=A_1$$ và $$D_n=A_n\setminus A_{n-1}$$ cho $$n\ge2$$. Các bước tăng là cặp rời nhau, sự hợp nhất của chúng là $$A$$ và $$A_m=\bigsqcup_{n=1}^m D_n$$. Vì vậy,
+Đặt $$D_1=A_1$$ và $$D_n=A_n\setminus A_{n-1}$$ với $$n\ge2$$. Các tập $$D_n$$ đôi một rời nhau, hợp của chúng là $$A$$, và $$A_m=\bigsqcup_{n=1}^mD_n$$. Do đó,
 
 $$
 \begin{aligned}
@@ -441,9 +440,9 @@ $$
 \end{aligned}
 $$
 
-Điều này sử dụng một loạt các thuật ngữ không âm tính và cũng bao gồm trường hợp giới hạn vô hạn.
+Đẳng thức này theo tính cộng của chuỗi số hạng không âm và vẫn đúng khi giới hạn là vô hạn.
 
-Đối với một chuỗi giảm, đặt $$B_n=A_1\setminus A_n$$. Rồi $$B_n\uparrow A_1\setminus A$$. Sự liên tục từ dưới cho phép sự hội tụ của khối lượng của chúng. Bởi vì khối lượng của $$A_1$$ là hữu hạn, quy tắc khác biệt tạo ra
+Với dãy giảm, đặt $$B_n=A_1\setminus A_n$$. Khi đó $$B_n\uparrow A_1\setminus A$$. Tính liên tục từ dưới cho biết độ đo của $$B_n$$ hội tụ về độ đo của $$A_1\setminus A$$. Vì $$\mu_0(A_1)<\infty$$, áp dụng công thức hiệu ta được
 
 $$
 \begin{aligned}
@@ -457,20 +456,20 @@ $$
 
 </details>
 
-Đối với độ đo đếm trên $$\mathbb N$$, đuôi $$A_n=\{n,n+1,\ldots\}$$ giảm xuống còn $$\varnothing$$. Mỗi đuôi có khối lượng vô hạn, trong khi giới hạn đặt có khối lượng không. Nguyên lý từ trên sẽ đòi hỏi phải trừ hai khối lượng vô hạn trong ví dụ này.
+Xét độ đo đếm trên $$\mathbb N$$. Dãy đuôi $$A_n=\{n,n+1,\ldots\}$$ giảm về $$\varnothing$$. Mỗi đuôi có độ đo vô hạn, trong khi giao của chúng có độ đo bằng không. Ví dụ này cho thấy điều kiện $$\mu_0(A_1)<\infty$$ là cần thiết trong tính liên tục từ trên.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính cộng hữu hạn và tính liên tục từ dưới)</p>
 
-Để $$m:\mathcal A\to[0,\infty]$$ đáp ứng $$m(\varnothing)=0$$ và độ gia tăng hữu hạn. Nếu $$m(A_n)\to m(A)$$ bất cứ khi nào $$A_n\uparrow A$$ với $$A_n,A\in\mathcal A$$, thì $$m$$ là một độ đo tiên quyết.
+Cho $$m:\mathcal A\to[0,\infty]$$ thỏa mãn $$m(\varnothing)=0$$ và tính cộng hữu hạn. Nếu $$m(A_n)\to m(A)$$ mỗi khi $$A_n\uparrow A$$ với $$A_n,A\in\mathcal A$$, thì $$m$$ là một pre-measure.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy lấy bộ $$D_n\in\mathcal A$$ rời nhau đôi với bộ $$D$$ thuộc về bộ $$\mathcal A$$. Hãy viết $$F_m=\bigsqcup_{n=1}^mD_n$$. Sau đó là $$F_m\in\mathcal A$$ và $$F_m\uparrow D$$,
+Lấy các tập $$D_n\in\mathcal A$$ đôi một rời nhau sao cho $$D=\bigcup_{n=1}^{\infty}D_n\in\mathcal A$$. Đặt $$F_m=\bigsqcup_{n=1}^mD_n$$. Khi đó $$F_m\in\mathcal A$$ và $$F_m\uparrow D$$, nên
 
 $$
 m(D)=\lim_{m\to\infty}m(F_m)
@@ -478,17 +477,17 @@ m(D)=\lim_{m\to\infty}m(F_m)
 =\sum_{n=1}^{\infty}m(D_n).
 $$
 
-Đây là điều kiện tính toán-đồng độ trên đại số.
+Đẳng thức này chính là tính cộng đếm được cần có của pre-measure trên đại số.
 
 </details>
 
-**Ví dụ.** Trên đại số của các tập con hữu hạn và có phần bù hữu hạn của $$\mathbb N$$, gán khối lượng 0 cho mỗi bộ hữu hạn và một cho mỗi bộ có phần bù hữu hạn. Điều này là hữu hạn cộng thêm: một họ rời nhau hữu hạn chứa tối đa một thành viên có phần bù hữu hạn, và sự hợp nhất của nó là có phần bù hữu hạn chính xác khi một thành viên như vậy xảy ra. Tuy nhiên, số hữu hạn đặt $$\{1,\ldots,n\}$$ tăng lên $$\mathbb N$$, do đó khối lượng của chúng vẫn ở mức không trong khi hợp có khối lượng một. Do đó, chức năng này không phải là một độ đo tiên quyết.
+**Ví dụ.** Xét đại số gồm các tập hữu hạn và các tập có phần bù hữu hạn trong $$\mathbb N$$. Gán độ đo $$0$$ cho tập hữu hạn và $$1$$ cho tập có phần bù hữu hạn. Hàm này cộng tính hữu hạn: trong một họ hữu hạn các tập đôi một rời nhau, nhiều nhất một tập có phần bù hữu hạn; hợp của họ có phần bù hữu hạn khi và chỉ khi có một tập như vậy. Tuy nhiên, dãy $$\{1,\ldots,n\}$$ tăng lên $$\mathbb N$$, nhưng độ đo của từng tập trong dãy bằng $$0$$ còn độ đo của hợp bằng $$1$$. Vì thế, hàm này không phải là pre-measure.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (\(\sigma\) - kết thúc trên một đại số)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính \(\sigma\)-hữu hạn trên đại số)</p>
 
-Một độ đo tiên quyết $$\mu_0$$ là **$$\sigma$$ kết thúc trên $$\mathcal A$$** nếu có một chuỗi $$(E_n)_{n\ge1}$$ trong $$\mathcal A$$ đáp ứng các điều kiện sau:
+Pre-measure $$\mu_0$$ được gọi là **$$\sigma$$-hữu hạn trên $$\mathcal A$$** nếu tồn tại dãy $$(E_n)_{n\ge1}$$ trong $$\mathcal A$$ thỏa mãn:
 
 1. $$\Omega=\displaystyle\bigcup_{n=1}^{\infty}E_n$$.
 
@@ -496,7 +495,7 @@ Một độ đo tiên quyết $$\mu_0$$ là **$$\sigma$$ kết thúc trên $$\ma
 
 </div>
 
-Với một tấm che phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Sau đó là $$F_n\uparrow\Omega$$, và phụ gia số cho $$\mu_0(F_n)\le\sum_{j=1}^{n}\mu_0(E_j)<\infty$$. Thay vào đó, đặt $$D_1=F_1$$ và $$D_n=F_n\setminus F_{n-1}$$ cho $$n\ge2$$. Các bộ này tạo thành một lớp phủ rời nhau và có tính trước hữu hạn bởi sự đơn điệu. Ngược lại, cả hai lớp đều là một lớp phủ đếm được bởi các bộ đại số khối lượng hữu hạn. Đây là tài sản được sử dụng để chứng minh tính duy nhất sau khi xây dựng phần mở rộng.
+Với một phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Khi đó $$F_n\uparrow\Omega$$ và tính dưới cộng cho $$\mu_0(F_n)\le\sum_{j=1}^n\mu_0(E_j)<\infty$$. Đặt tiếp $$D_1=F_1$$ và $$D_n=F_n\setminus F_{n-1}$$ với $$n\ge2$$. Các tập $$D_n$$ đôi một rời nhau, phủ $$\Omega$$ và có độ đo hữu hạn theo tính đơn điệu. Ngược lại, mọi phủ đếm được của $$\Omega$$ bởi các tập đại số có độ đo hữu hạn đều chứng tỏ tính $$\sigma$$-hữu hạn. Điều kiện này sẽ được dùng để chứng minh tính duy nhất của phần mở rộng.
 
 ## Độ đo ngoài {#outer-measure}
 
@@ -504,11 +503,11 @@ Với một tấm che phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Sau �
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo ngoài)</p>
 
-Một **độ đo ngoài** trên $$\Omega$$ là một hàm $$\mu^\ast:\mathcal P(\Omega)\to[0,\infty]$$ đáp ứng các nguyên tắc sau:
+**Độ đo ngoài** trên $$\Omega$$ là hàm $$\mu^\ast:\mathcal P(\Omega)\to[0,\infty]$$ thỏa mãn các điều kiện sau:
 
 1. **Tập rỗng.** $$\mu^\ast(\varnothing)=0$$.
 2. **Tính đơn điệu.** Đối với tất cả $$A,B\subseteq\Omega$$, $$A\subseteq B\ \Longrightarrow\ \mu^\ast(A)\le\mu^\ast(B)$$.
-3. **Nồng độ phụ gia đáng tính.** Đối với mỗi chuỗi $$(A_n)_{n\ge1}$$ của các tập con thuộc của $$\Omega$$,
+3. **Tính dưới cộng đếm được.** Với mọi dãy $$(A_n)_{n\ge1}$$ gồm các tập con của $$\Omega$$,
 
    $$
    \mu^\ast\!\left(\bigcup_{n=1}^{\infty}A_n\right)
@@ -517,7 +516,7 @@ Một **độ đo ngoài** trên $$\Omega$$ là một hàm $$\mu^\ast:\mathcal P
 
 </div>
 
-Khu vực là toàn bộ tập lũy thừa. Sự phụ gia tính được áp dụng cho các chuỗi tùy tiện, bao gồm cả các chuỗi rời nhau.
+Miền xác định của $$\mu^\ast$$ là toàn bộ tập lũy thừa $$\mathcal P(\Omega)$$. Tính dưới cộng đếm được áp dụng cho mọi dãy tập, không nhất thiết là dãy rời nhau.
 
 <div class="math-statement" markdown="block">
 
@@ -525,20 +524,20 @@ Khu vực là toàn bộ tập lũy thừa. Sự phụ gia tính được áp d�
 
 Cho $$\mu^\ast$$ là một độ đo ngoài cho $$\Omega$$.
 
-1. **Sự phụ gia hạn hữu hạn.** Đối với bất kỳ $$A_1,\ldots,A_m\subseteq\Omega$$, $$\mu^\ast(\bigcup_{i=1}^m A_i)\le\sum_{i=1}^m\mu^\ast(A_i)$$ nào.
-2. **Bộ không có mặt ngoài.** Mỗi tập con của một tập có độ đo không ngoại là không ngoại, và mỗi hợp có tính toán của các tập có độ đo không ngoại là không ngoại.
-3. **Thêm hoặc loại bỏ một bộ không bên ngoài.** Nếu là $$\mu^\ast(N)=0$$, thì cho mỗi $$E\subseteq\Omega$$, $$\mu^\ast(E\setminus N)=\mu^\ast(E)=\mu^\ast(E\cup N)$$.
+1. **Tính dưới cộng hữu hạn.** Với mọi $$A_1,\ldots,A_m\subseteq\Omega$$, $$\mu^\ast(\bigcup_{i=1}^m A_i)\le\sum_{i=1}^m\mu^\ast(A_i)$$.
+2. **Tập có độ đo ngoài bằng không.** Mọi tập con của một tập có độ đo ngoài bằng không cũng có độ đo ngoài bằng không. Hợp đếm được của các tập có độ đo ngoài bằng không cũng có độ đo ngoài bằng không.
+3. **Thêm hoặc bỏ tập có độ đo ngoài bằng không.** Nếu $$\mu^\ast(N)=0$$ thì với mọi $$E\subseteq\Omega$$, $$\mu^\ast(E\setminus N)=\mu^\ast(E)=\mu^\ast(E\cup N)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đặt các tập rỗng cho một họ hữu hạn và áp dụng tính toán phụ gia. Các thuật ngữ được thêm vào có thước đo bên ngoài là không.
+Bổ sung các tập rỗng vào họ hữu hạn rồi áp dụng tính dưới cộng đếm được. Các số hạng được thêm vào có độ đo ngoài bằng không.
 
-Nếu $$A\subseteq N$$ và $$\mu^\ast(N)=0$$, tính đơn vị sẽ là $$0\le\mu^\ast(A)\le\mu^\ast(N)=0$$. Nếu mỗi $$N_j$$ là không bên ngoài, phụ gia tính được cho là $$\mu^\ast(\bigcup_j N_j)\le\sum_j\mu^\ast(N_j)=0$$.
+Nếu $$A\subseteq N$$ và $$\mu^\ast(N)=0$$ thì tính đơn điệu cho $$0\le\mu^\ast(A)\le\mu^\ast(N)=0$$. Nếu mỗi $$N_j$$ có độ đo ngoài bằng không thì tính dưới cộng đếm được cho $$\mu^\ast(\bigcup_jN_j)\le\sum_j\mu^\ast(N_j)=0$$.
 
-Các sự bao gồm $$E\setminus N\subseteq E\subseteq E\cup N$$ cho một hướng của mỗi bình đẳng. Đối với các hướng dẫn khác, sử dụng cách phân hủy $$E=(E\setminus N)\cup(E\cap N)$$. Kể từ $$E\cap N\subseteq N$$, lập luận set null ở trên sẽ đưa ra $$\mu^\ast(E\cap N)=0$$. Kết quả của việc
+Các bao hàm $$E\setminus N\subseteq E\subseteq E\cup N$$ cùng tính đơn điệu cho một chiều của mỗi đẳng thức. Với chiều ngược lại, phân hoạch $$E=(E\setminus N)\cup(E\cap N)$$. Vì $$E\cap N\subseteq N$$ nên $$\mu^\ast(E\cap N)=0$$. Tính dưới cộng suy ra
 
 $$
 \begin{aligned}
@@ -555,7 +554,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo trong cảm sinh bởi một độ đo)</p>
 
-Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo. **đo lường nội bộ** của bộ $$E\subseteq\Omega$$ là tối đa khối lượng của các bộ đo được chứa trong nó:
+Cho $$(\Omega,\mathcal F,\mu)$$ là một không gian đo. **Độ đo trong** của tập $$E\subseteq\Omega$$ là supremum độ đo của các tập đo được nằm trong $$E$$:
 
 $$
 \mu_\ast(E)
@@ -564,25 +563,25 @@ $$
 
 </div>
 
-Tập rỗng luôn là một tập con được chấp nhận. Nếu $$E\in\mathcal F$$, thì $$E$$ chính nó là chấp nhận và mỗi $$A$$ chấp nhận được có $$\mu(A)\le\mu(E)$$. Do đó, $$\mu_\ast(E)=\mu(E)$$ cho phép đo $$E$$.
+Tập rỗng luôn là tập đo được nằm trong $$E$$. Nếu $$E\in\mathcal F$$ thì chính $$E$$ là một trong các tập được xét, còn mọi tập đo được $$A\subseteq E$$ thỏa mãn $$\mu(A)\le\mu(E)$$. Vì vậy, $$\mu_\ast(E)=\mu(E)$$ với mọi $$E\in\mathcal F$$.
 
-Đối với cùng một không gian đo, phép đo bên ngoài được tạo bởi $$\mu$$ có thể được viết bằng cách sử dụng các bộ thay thế đo được:
+Trên cùng không gian đo, độ đo ngoài cảm sinh bởi $$\mu$$ được xác định bằng các tập đo được chứa $$E$$:
 
 $$
 \mu^\ast_{\mathcal F}(E)
 =\inf\{\mu(B):B\in\mathcal F,\ E\subseteq B\}.
 $$
 
-Một bộ siêu đo là một lớp phủ bao gồm một bộ. Ngược lại, sự kết hợp của bất kỳ lớp phủ đo đếm được nào đo được được, chứa $$E$$, và có khả năng đo giá cao nhất của lớp phủ. Do đó, số lượng nhỏ trên các bộ thay thế có thể đo bằng với số lượng nhỏ trên các lớp phủ có thể đo được.
+Mỗi tập đo được chứa $$E$$ là một lớp phủ đo được của $$E$$. Ngược lại, hợp của một lớp phủ đo được đếm được cũng là tập đo được, chứa $$E$$ và có độ đo không lớn hơn tổng độ đo của lớp phủ. Do đó, infimum trên các tập đo được chứa $$E$$ bằng infimum trên các lớp phủ đo được đếm được của $$E$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các tính chất của đo lường bên trong được tạo ra)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các tính chất của độ đo trong cảm sinh)</p>
 
 Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo.
 
-1. **Tự bình thường và đơn thuần.** $$\mu_\ast(\varnothing)=0$$ và $$E\subseteq F\ \Longrightarrow\ \mu_\ast(E)\le\mu_\ast(F)$$.
-2. **Nồng độ phụ gia đáng kể trên các bộ rời nhau.** Nếu các bộ $$E_j\subseteq\Omega$$ không hợp đôi, thì
+1. **Giá trị trên tập rỗng và tính đơn điệu.** $$\mu_\ast(\varnothing)=0$$ và $$E\subseteq F\ \Longrightarrow\ \mu_\ast(E)\le\mu_\ast(F)$$.
+2. **Tính dưới cộng trên các tập rời nhau.** Nếu các tập $$E_j\subseteq\Omega$$ đôi một rời nhau thì
 
    $$
    \mu_\ast\!\left(\bigcup_{j=1}^{\infty}E_j\right)
@@ -597,7 +596,7 @@ Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo.
 
    với cả hai bên bằng $$\mu(E)$$ nếu $$E\in\mathcal F$$.
 
-4. **Hoàn thành danh tính trong một không gian đo hữu hạn.** Nếu là $$\mu(\Omega)<\infty$$, thì
+4. **Đẳng thức đối ngẫu trong không gian đo hữu hạn.** Nếu $$\mu(\Omega)<\infty$$ thì
 
    $$
    \mu_\ast(E)=\mu(\Omega)-\mu^\ast_{\mathcal F}(E^c).
@@ -608,9 +607,9 @@ Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo.
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-tập con chỉ có thể đo được của $$\varnothing$$ là $$\varnothing$$ chính nó. Nếu $$E\subseteq F$$, mỗi tập con đo được của $$E$$ cũng là một tập con đo được của $$F$$. Lấy hai điểm tối cao cho ra được sự bất đẳng thức.
+Tập đo được duy nhất nằm trong $$\varnothing$$ là chính $$\varnothing$$. Nếu $$E\subseteq F$$ thì mọi tập đo được nằm trong $$E$$ cũng nằm trong $$F$$. Lấy supremum trong định nghĩa suy ra tính đơn điệu.
 
-Xây dựng $$m\ge1$$. Đối với $$j=1,\ldots,m$$, chọn $$A_j\subseteq E_j$$ đo lường. $$A_j$$ là đôi cách phân phối, vì vậy
+Lấy $$m\ge1$$. Với mỗi $$j=1,\ldots,m$$, chọn tập đo được $$A_j\subseteq E_j$$. Vì các $$E_j$$ đôi một rời nhau nên các $$A_j$$ cũng đôi một rời nhau, do đó
 
 $$
 \mu_\ast\!\left(\bigcup_{j=1}^{\infty}E_j\right)
@@ -618,11 +617,11 @@ $$
 =\sum_{j=1}^m\mu(A_j).
 $$
 
-Hãy nắm quyền tối cao trên những lựa chọn độc lập của $$A_j$$. Tối cao của tổng hữu hạn là tổng của tối cao cá nhân: tối cao hữu hạn có thể được mỗi người ước tính một cách tùy tiện, và nếu một tối cao vô hạn thuật ngữ của nó có thể được làm cho một cách tùy tiện lớn. Sự bất đẳng thức kết quả là đúng cho mỗi $$m$$. Việc chiếm quyền tối cao trên $$m$$ cho phép hợp đếm được.
+Lấy supremum độc lập trên từng lựa chọn $$A_j$$. Supremum của tổng hữu hạn bằng tổng các supremum: nếu các supremum đều hữu hạn, ta có thể chọn từng $$A_j$$ để đạt gần supremum tùy ý; nếu một supremum vô hạn thì tổng cũng lớn tùy ý. Bất đẳng thức thu được đúng với mọi $$m$$. Cho $$m\to\infty$$ suy ra bất đẳng thức cho hợp đếm được.
 
-Đối với mỗi bộ đo $$A\subseteq E\subseteq B$$ với bộ đo $$B$$, tính đơn vị của $$\mu$$ sẽ tạo ra $$\mu(A)\le\mu(B)$$. Hãy lấy số cao nhất trên $$A$$ rồi số thấp hơn $$B$$. Khi $$E$$ đo được, lấy $$A=B=E$$ chứng minh sự bình đẳng.
+Với các tập đo được $$A\subseteq E\subseteq B$$, tính đơn điệu của $$\mu$$ cho $$\mu(A)\le\mu(B)$$. Lấy supremum theo $$A$$ và infimum theo $$B$$ suy ra $$\mu_\ast(E)\le\mu^\ast_{\mathcal F}(E)$$. Nếu $$E$$ đo được, chọn $$A=B=E$$ để được đẳng thức.
 
-Ánh xạ $$A\mapsto A^c$$ là một sự kết hợp từ các tập con đo được $$E$$ đến các tập con đo được $$E^c$$. Vì $$\mu(\Omega)$$ là hữu hạn, $$\mu(A)=\mu(\Omega)-\mu(A^c)$$. Vì vậy,
+Phép lấy phần bù tạo tương ứng một-một giữa các tập đo được $$A\subseteq E$$ và các tập đo được $$A^c\supseteq E^c$$. Vì $$\mu(\Omega)<\infty$$ nên $$\mu(A)=\mu(\Omega)-\mu(A^c)$$. Do đó,
 
 $$
 \begin{aligned}
@@ -636,7 +635,7 @@ $$
 
 </details>
 
-Giả sử ta biết khối lượng nào để gán cho các tập hợp đơn giản, chẳng hạn như khoảng, và muốn lấy lại khối lượng của tất cả các tập hợp mà chúng tạo ra. **Sự tồn tại** hỏi liệu các giá trị được quy định có mở rộng đến một độ đo hay không. **Sự độc đáo** hỏi liệu hai phần mở rộng nào cũng đồng ý không. Chứng minh tồn tại bắt đầu bằng một phép tính trước trên đại số. Chứng minh về sự độc đáo có thể bắt đầu bằng sự đồng thuận về một họ nhỏ hơn đóng đối với giao.
+Giả sử ta đã xác định độ đo cho một số tập đơn giản, chẳng hạn các khoảng, và muốn mở rộng độ đo đó lên các tập được sinh bởi chúng. Bài toán tồn tại hỏi liệu có phần mở rộng như vậy hay không; bài toán duy nhất hỏi liệu phần mở rộng đó có duy nhất hay không. Chứng minh tồn tại thường bắt đầu từ một pre-measure trên đại số. Chứng minh tính duy nhất thường khai thác sự trùng khớp trên một họ nhỏ hơn đóng dưới giao.
 
 ## Định lý Carathéodory {#carathéodory-theorem}
 
@@ -644,48 +643,48 @@ Giả sử ta biết khối lượng nào để gán cho các tập hợp đơn 
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Mở rộng độ đo theo Carathéodory)</p>
 
-Mỗi biện pháp trước trên $$\mathcal A$$ có một độ đo tích cực mở rộng đến $$\sigma(\mathcal A)$$. Nếu $$\Omega$$ được bao gồm bởi nhiều thành viên của $$\mathcal A$$ có tiền định hạn, thì việc mở rộng trên $$\sigma(\mathcal A)$$ là duy nhất.
+Mọi pre-measure trên $$\mathcal A$$ đều có thể được mở rộng thành một độ đo dương trên $$\sigma(\mathcal A)$$. Nếu $$\Omega$$ có thể được phủ bởi một dãy tập thuộc $$\mathcal A$$ có pre-measure hữu hạn thì phần mở rộng trên $$\sigma(\mathcal A)$$ là duy nhất.
 
 </div>
 
-Để xây dựng một độ đo ngoài từ biện pháp trước $$\mu_0$$, cho mỗi $$E\subseteq\Omega$$, xác định
+Ta xây dựng độ đo ngoài từ pre-measure $$\mu_0$$ như sau: với mỗi $$E\subseteq\Omega$$, đặt
 
 $$
 \mu^\ast(E)=\inf\left\{\sum_{n=1}^{\infty}\mu_0(A_n)
 :\ A_n\in\mathcal A,\ E\subseteq\bigcup_{n=1}^{\infty} A_n\right\}.
 $$
 
-Những tấm bìa luôn tồn tại vì $$\Omega\in\mathcal A$$. Tập rỗng có thể được bao phủ với chi phí không. Nếu $$E\subseteq F$$, mỗi trang bìa của $$F$$ cũng bao gồm $$E$$, do đó $$\mu^\ast(E)\le\mu^\ast(F)$$.
+Lớp phủ luôn tồn tại vì $$\Omega\in\mathcal A$$. Tập rỗng có lớp phủ với tổng chi phí bằng không. Nếu $$E\subseteq F$$ thì mọi lớp phủ của $$F$$ cũng phủ $$E$$, nên $$\mu^\ast(E)\le\mu^\ast(F)$$.
 
-Để chứng minh tính phụ gia tính toán cho bộ $$E_j$$, đủ để xem xét trường hợp $$\sum_j\mu^\ast(E_j)<\infty$$. Đối với $$\varepsilon>0$$, chọn một lớp phủ đại số của mỗi $$E_j$$ chi phí tối đa là $$\mu^\ast(E_j)+\varepsilon 2^{-j}$$, với $$j\ge1$$. Cùng nhau, chúng tạo thành một lớp phủ đáng kể của hợp. Do đó
+Để chứng minh tính dưới cộng đếm được với các tập $$E_j$$, chỉ cần xét trường hợp $$\sum_j\mu^\ast(E_j)<\infty$$. Với $$\varepsilon>0$$, chọn lớp phủ của mỗi $$E_j$$ bằng các tập thuộc đại số sao cho tổng chi phí không vượt quá $$\mu^\ast(E_j)+\varepsilon 2^{-j}$$. Gộp các lớp phủ này lại, ta được một lớp phủ đếm được của hợp. Vì vậy,
 
 $$
 \mu^\ast\left(\bigcup_{j=1}^{\infty} E_j\right)
 \le\sum_{j=1}^{\infty}\mu^\ast(E_j)+\varepsilon.
 $$
 
-Để $$\varepsilon\downarrow0$$ Ta đã chứng minh rằng $$\mu^\ast$$ là một độ đo ngoài.
+Cho $$\varepsilon\downarrow0$$. Khi đó, $$\mu^\ast$$ thỏa mãn tính dưới cộng đếm được và do đó là một độ đo ngoài.
 
-Đối với $$A\in\mathcal A$$, chỉ riêng trang bìa gồm $$A$$ cho thấy $$\mu^\ast(A)\le\mu_0(A)$$. Đối với bất đẳng thức ngược lại, hãy để $$B_n\in\mathcal A$$ bao gồm $$A$$ và xác định
+Với $$A\in\mathcal A$$, lớp phủ chỉ gồm $$A$$ cho $$\mu^\ast(A)\le\mu_0(A)$$. Để chứng minh chiều ngược lại, lấy một lớp phủ $$B_n\in\mathcal A$$ của $$A$$ và đặt
 
 $$
 C_n=(A\cap B_n)\setminus\bigcup_{j<n} B_j.
 $$
 
-Các $$C_n$$ là tập hợp đại số rời nhau, $$C_n\subseteq B_n$$, và sự hợp nhất của họ là $$A$$. Sử dụng tính toán phụ gia và đơn vị tính trên đại số:
+Các $$C_n$$ thuộc đại số, đôi một rời nhau, thỏa mãn $$C_n\subseteq B_n$$ và có hợp bằng $$A$$. Theo tính cộng đếm được của $$\mu_0$$ và tính đơn điệu,
 
 $$
 \mu_0(A)=\sum_{n=1}^{\infty}\mu_0(C_n)
 \le\sum_{n=1}^{\infty}\mu_0(B_n).
 $$
 
-Lấy số lượng tối thiểu trên tất cả các trang bìa sẽ đưa ra $$\mu_0(A)\le\mu^\ast(A)$$, vì vậy hai giá trị đồng ý, bao gồm cả khi chúng vô hạn.
+Lấy infimum trên mọi lớp phủ suy ra $$\mu_0(A)\le\mu^\ast(A)$$. Vậy $$\mu_0(A)=\mu^\ast(A)$$, kể cả khi giá trị chung là vô hạn.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập đo được theo Carathéodory)</p>
 
-Với một độ đo ngoài $$\mu^\ast$$, **Các tập đo được carathéodory** của nó tạo thành gia đình $$\mathcal M_{\mu^\ast}$$. Một bộ $$M$$ thuộc họ này nếu nó đáp ứng các điều kiện sau:
+Với độ đo ngoài $$\mu^\ast$$, họ **các tập đo được theo Carathéodory**, ký hiệu $$\mathcal M_{\mu^\ast}$$, gồm những tập $$M\subseteq\Omega$$ thỏa mãn điều kiện sau:
 
 1. $$M\subseteq\Omega$$.
 
@@ -698,7 +697,7 @@ Với một độ đo ngoài $$\mu^\ast$$, **Các tập đo được carathéodo
 
 </div>
 
-Sự phụ thuộc đã cho ra sự bất đẳng thức từ trái sang phải. Đối với $$M\in\mathcal A$$, chia bất kỳ phủ sóng đại số nào $$A_n$$ của $$E$$ thành $$A_n\cap M$$ và $$A_n\setminus M$$. Các khoản này bao gồm các phần tương ứng của $$E$$. Sự gia tăng hữu hạn cho
+Tính dưới cộng đếm được luôn cho bất đẳng thức từ trái sang phải trong (1). Để chứng minh chiều ngược lại khi $$M\in\mathcal A$$, lấy một lớp phủ $$A_n$$ của $$E$$ bằng các tập thuộc đại số và phân hoạch mỗi $$A_n$$ thành $$A_n\cap M$$ và $$A_n\setminus M$$. Các phần này lần lượt phủ $$E\cap M$$ và $$E\setminus M$$. Tính dưới cộng đếm được cho
 
 $$
 \mu^\ast(E\cap M)+\mu^\ast(E\setminus M)
@@ -707,12 +706,12 @@ $$
 =\sum_{n=1}^{\infty}\mu_0(A_n).
 $$
 
-Lấy số infimum chứng minh sự bất đẳng thức ngược ở (1). Do đó, tất cả các thành viên của đại số ban đầu đáp ứng tiêu chí.
+Lấy infimum trên mọi lớp phủ của $$E$$ suy ra chiều ngược lại trong (1). Vậy mọi tập thuộc đại số ban đầu đều đo được theo Carathéodory.
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nguyên tắc này là đúng với $$\Omega$$ và đối xứng trong sự bổ sung. Nếu $$M,N$$ đáp ứng, chia $$E$$ bằng $$M$$ và sau đó chia $$E\setminus M$$ bằng $$N$$. Điều này cho
+Điều kiện Carathéodory đúng với $$\Omega$$ và bất biến qua phép lấy phần bù. Nếu $$M,N$$ thỏa mãn điều kiện này, trước hết phân hoạch $$E$$ theo $$M$$, rồi phân hoạch $$E\setminus M$$ theo $$N$$. Khi đó,
 
 $$
 \mu^\ast(E)=\mu^\ast(E\cap M)
@@ -720,9 +719,9 @@ $$
 +\mu^\ast(E\setminus(M\cup N)).
 $$
 
-Hai bộ đầu tiên có hợp $$E\cap(M\cup N)$$. Theo phụ gia tính bên phải là ít nhất $$\mu^\ast(E\cap(M\cup N))+\mu^\ast(E\setminus(M\cup N))$$. Sự bất đẳng thức ngược lại là sự phụ gia. Do đó, các hợp hữu hạn thỏa mãn (1), và cũng như những giao và sự khác biệt hữu hạn.
+Hai tập đầu có hợp bằng $$E\cap(M\cup N)$$. Tính dưới cộng cho biết tổng độ đo của ba phần không nhỏ hơn $$\mu^\ast(E\cap(M\cup N))+\mu^\ast(E\setminus(M\cup N))$$; chiều ngược lại cũng theo tính dưới cộng. Vì vậy, $$M\cup N$$ thỏa mãn (1). Kết hợp với tính đóng dưới phần bù, ta được tính đóng dưới giao và hiệu hữu hạn.
 
-Đối với chuỗi rời nhau $$M_j$$ thỏa mãn (1), hãy cho $$M=\bigcup_{j=1}^{\infty}M_j$$. Lần lặp lại chia bằng các bộ $$n$$ đầu tiên cho ra
+Cho $$M_j$$ là dãy các tập đôi một rời nhau thỏa mãn (1), và đặt $$M=\bigcup_{j=1}^{\infty}M_j$$. Lặp lại phép phân hoạch theo $$n$$ tập đầu tiên, ta được
 
 $$
 \begin{aligned}
@@ -733,44 +732,44 @@ $$
 \end{aligned}
 $$
 
-Hãy để $$n\to\infty$$ và sử dụng phụ gia trên $$E\cap M$$ để có được bất đẳng thức ngược ở (1). Do đó $$M$$ đo được. Đối với một chuỗi chung của các tập hợp đo được, trừ ra từ mỗi tập hợp sự hợp của người tiền nhiệm của nó. Điều này tạo ra một chuỗi đo lường rời nhau với cùng một hợp, chứng minh bao đóng trong tất cả các hợp đếm được.
+Cho $$n\to\infty$$ và dùng tính dưới cộng trên $$E\cap M$$, ta thu được chiều ngược lại của (1). Vậy $$M$$ đo được. Với một dãy bất kỳ các tập đo được, lấy hiệu của mỗi tập với hợp các tập đứng trước nó để thu được một dãy tập đo được đôi một rời nhau có cùng hợp. Do đó, họ các tập đo được đóng dưới hợp đếm được.
 
-Cuối cùng, hãy lấy $$E=M$$ trong sự bất đẳng thức được hiển thị. Điều này cho ra $$\mu^\ast(M)\ge\sum_j\mu^\ast(M_j)$$, trong khi phụ gia tính cho ra trái. Do đó, việc hạn chế $$\mu^\ast$$ đối với các tập đo được của nó là một sự bổ sung đáng kể.
+Cuối cùng, thay $$E=M$$ vào (1) suy ra $$\mu^\ast(M)\ge\sum_j\mu^\ast(M_j)$$; chiều ngược lại theo tính dưới cộng. Vì thế, $$\mu^\ast$$ hạn chế trên họ các tập đo được là một độ đo dương.
 
 </details>
 
-Các tập hợp có thể đo chứa $$\mathcal A$$ và tạo thành một đại số $$\sigma$$. Do đó, chúng chứa $$\sigma(\mathcal A)$$. Việc hạn chế $$\mu^\ast$$ đến $$\sigma(\mathcal A)$$ cho phép mở rộng hứa hẹn. Không có giả định về độ hữu hạn được sử dụng để xây dựng nó.
+Các tập đo được theo Carathéodory tạo thành một $$\sigma$$-đại số chứa $$\mathcal A$$, nên chứa $$\sigma(\mathcal A)$$. Hạn chế $$\mu^\ast$$ trên $$\sigma(\mathcal A)$$ cho ta phần mở rộng cần tìm. Phần xây dựng này không đòi hỏi giả thiết hữu hạn.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự độc đáo từ các máy phát điện khối lượng hữu hạn)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính duy nhất trên một họ sinh \(\sigma\)-hữu hạn)</p>
 
-Cho $$\mathcal P$$ là một hệ thống $$\pi$$ và cho $$\mu,\nu$$ là những độ đo dương về $$\sigma(\mathcal P)$$ đồng ý về $$\mathcal P$$. Nếu $$\Omega=\bigcup_{j=1}^{\infty}P_j$$ cho bộ $$P_j\in\mathcal P$$ với $$\mu(P_j)=\nu(P_j)<\infty$$, thì $$\mu=\nu$$ trên $$\sigma(\mathcal P)$$. Đối với các biện pháp hữu hạn, thỏa thuận về $$\mathcal P$$ và sự bình đẳng khối lượng tổng thể cũng đủ.
+Cho $$\mathcal P$$ là một $$\pi-system$$ và $$\mu,\nu$$ là hai độ đo dương trên $$\sigma(\mathcal P)$$ trùng nhau trên $$\mathcal P$$. Nếu tồn tại dãy $$P_j\in\mathcal P$$ sao cho $$\Omega=\bigcup_{j=1}^{\infty}P_j$$ và $$\mu(P_j)=\nu(P_j)<\infty$$ với mọi $$j$$, thì $$\mu=\nu$$ trên $$\sigma(\mathcal P)$$. Trong trường hợp hai độ đo hữu hạn, chỉ cần chúng trùng nhau trên $$\mathcal P$$ và $$\mu(\Omega)=\nu(\Omega)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử là $$\mu(\Omega)=\nu(\Omega)<\infty$$. Để $$\mathcal E=\{A\in\sigma(\mathcal P):\mu(A)=\nu(A)\}$$ Sự bình đẳng khối lượng tổng cộng đặt $$\Omega$$ vào $$\mathcal E$$. Đối với bất kỳ $$A\in\mathcal E$$, tính hữu hạn cho phép trừ:
+Trước hết, giả sử $$\mu(\Omega)=\nu(\Omega)<\infty$$ và đặt $$\mathcal E=\{A\in\sigma(\mathcal P):\mu(A)=\nu(A)\}$$. Đẳng thức độ đo toàn không gian cho $$\Omega\in\mathcal E$$. Với mọi $$A\in\mathcal E$$, tính hữu hạn cho phép lấy phần bù:
 
 $$
 \mu(A^c)=\mu(\Omega)-\mu(A)
 =\nu(\Omega)-\nu(A)=\nu(A^c).
 $$
 
-Đối với chuỗi rời nhau $$A_n\in\mathcal E$$, tính thêm tính toán cho
+Với dãy các tập đôi một rời nhau $$A_n\in\mathcal E$$, tính cộng đếm được cho
 
 $$
 \mu\left(\bigcup_n A_n\right)=\sum_n\mu(A_n)
 =\sum_n\nu(A_n)=\nu\left(\bigcup_n A_n\right).
 $$
 
-Do đó, $$\mathcal E$$ là một hệ thống $$\lambda$$ chứa $$\mathcal P$$. Định lý của Dynkin cho thấy nó chứa $$\sigma(\mathcal P)$$.
+Vậy $$\mathcal E$$ là một $$\lambda-system$$ chứa $$\mathcal P$$. Theo định lý $$\pi$$–$$\lambda$$ của Dynkin, $$\mathcal E$$ chứa $$\sigma(\mathcal P)$$; do đó hai độ đo trùng nhau trên $$\sigma(\mathcal P)$$.
 
-Đối với số cố định $$j$$, xác định các biện pháp hữu hạn bằng $$\mu_j(A)=\mu(A\cap P_j)$$ và $$\nu_j(A)=\nu(A\cap P_j)$$. Đây là các biện pháp vì giao thông với $$P_j$$ giữ cho các hợp không hợp nhất. Tổng khối lượng của chúng đồng ý. Đối với mỗi $$A\in\mathcal P$$, bộ $$A\cap P_j$$ cũng là trong $$\mathcal P$$, vì vậy $$\mu_j$$ và $$\nu_j$$ đồng ý ở đó. Vụ trường hợp hữu hạn cho $$\mu_j(A)=\nu_j(A)$$ cho mỗi $$A\in\sigma(\mathcal P)$$.
+Với mỗi $$j$$ cố định, đặt $$\mu_j(A)=\mu(A\cap P_j)$$ và $$\nu_j(A)=\nu(A\cap P_j)$$. Đây là các độ đo hữu hạn vì $$\mu(P_j)=\nu(P_j)<\infty$$. Chúng có cùng độ đo toàn không gian. Với mỗi $$A\in\mathcal P$$, ta có $$A\cap P_j\in\mathcal P$$ vì $$\mathcal P$$ đóng dưới giao; do đó $$\mu_j(A)=\nu_j(A)$$. Áp dụng trường hợp hữu hạn, suy ra $$\mu_j(A)=\nu_j(A)$$ với mọi $$A\in\sigma(\mathcal P)$$.
 
-Pháo khóa bằng cách đặt $$D_j=P_j\setminus\bigcup_{k<j}P_k$$. Đối với mỗi thiết bị đo $$A$$, bộ $$A\cap D_j$$ được chứa trong $$P_j$$. Sử dụng sự bình đẳng địa phương cho bộ này sẽ mang lại $$\mu(A\cap D_j)=\nu(A\cap D_j)$$. Kết hợp khối lượng của các mảnh rời nhau của $$A$$ sản lượng
+Đặt $$D_j=P_j\setminus\bigcup_{k<j}P_k$$. Các tập $$D_j$$ đôi một rời nhau và có hợp bằng $$\Omega$$. Với mỗi $$A\in\sigma(\mathcal P)$$, tập $$A\cap D_j$$ nằm trong $$P_j$$. Kết quả vừa chứng minh cho $$\mu(A\cap D_j)=\nu(A\cap D_j)$$. Cộng độ đo trên các mảnh rời nhau của $$A$$, ta được
 
 $$
 \mu(A)=\sum_{j=1}^{\infty}\mu(A\cap D_j)
@@ -779,7 +778,7 @@ $$
 
 </details>
 
-Một đại số là một hệ thống $$\pi$$. Sử dụng định lý này với $$\mathcal P=\mathcal A$$ chứng minh điều khoản độc đáo trong định lý mở rộng. Mức phủ khối lượng hữu hạn là điều kiện của **$$\sigma$$ kết thúc trên đại số ban đầu**. Nó cho phép ta định vị chứng minh nơi sự khác biệt về khối lượng được xác định.
+Mọi đại số đều là một $$\pi-system$$. Áp dụng định lý này với $$\mathcal P=\mathcal A$$ suy ra tính duy nhất trong định lý mở rộng Carathéodory khi pre-measure $$\sigma$$-hữu hạn trên đại số ban đầu. Điều kiện $$\sigma$$-hữu hạn cho phép áp dụng kết quả duy nhất trên từng phần có độ đo hữu hạn.
 
 ## Tài liệu tham khảo {#references}
 

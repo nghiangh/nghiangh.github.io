@@ -9,46 +9,55 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Giả sử ta tung đồng xu hai lần và chỉ ghi số lần xuất hiện mặt ngửa. Hai kết quả $$HT$$ và $$TH$$ cho cùng một số, nên xác suất của chúng cùng đóng góp vào xác suất của giá trị đó. Biến ngẫu nhiên xác định đại lượng được ghi nhận, còn phân phối của nó mô tả cách gán xác suất cho các giá trị. Sự phân biệt này cũng giải thích điều xảy ra khi ta áp dụng một hàm lên biến ngẫu nhiên.
+Giả sử ta tung một đồng xu hai lần và chỉ ghi lại số lần xuất hiện mặt ngửa. Ký hiệu $$H$$ là mặt ngửa và $$T$$ là mặt sấp. Hai kết quả $$HT$$ và $$TH$$ đều cho giá trị $$1$$, nên xác suất để có đúng một mặt ngửa bằng tổng xác suất của hai kết quả này. **Biến ngẫu nhiên** cho biết giá trị nào được ghi nhận từ mỗi kết quả của phép thử. **Phân phối** của biến ngẫu nhiên cho biết xác suất được gán cho các giá trị đó như thế nào. Ta sẽ dùng sự phân biệt này để tìm phân phối của một biến mới khi áp dụng một hàm lên biến ban đầu.
 
-Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất, $$\mathcal B(\mathbb R)$$ là $$\sigma$$-đại số Borel và $$\lambda$$ là độ đo Lebesgue trên $$\mathbb R$$.
+Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất. Ký hiệu $$\mathcal B(\mathbb R)$$ chỉ $$\sigma$$-đại số Borel trên $$\mathbb R$$, còn $$\lambda$$ chỉ độ đo Lebesgue trên $$\mathbb R$$. Ký hiệu a.s. (almost surely) nghĩa là điều kiện đang xét đúng với xác suất $$1$$.
 
-## Biến ngẫu nhiên và phân phối của chúng {#random-variables-and-their-laws}
+## Biến ngẫu nhiên và phân phối {#random-variables-and-their-laws}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Biến ngẫu nhiên giá trị thực)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Biến ngẫu nhiên nhận giá trị thực)</p>
 
-Một **biến ngẫu nhiên giá trị thực** là một ánh xạ đo được $$X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R))$$. Viết bằng ký hiệu, ta có
+Một **biến ngẫu nhiên nhận giá trị thực** là một ánh xạ đo được $$X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R))$$. Cụ thể, với mọi $$B\in\mathcal B(\mathbb R)$$, ta có
 
 $$
-X^{-1}(B)=\{\omega\in\Omega:X(\omega)\in B\}\in\mathcal F
-\qquad\text{for every } B\in\mathcal B(\mathbb R).
+X^{-1}(B)=\{\omega\in\Omega:X(\omega)\in B\}\in\mathcal F.
 $$
 
-Ta viết $$\{X\in B\}$$ cho hình ảnh ngược này.
+Ta viết gọn nghịch ảnh này là $$\{X\in B\}$$.
 
 </div>
 
-Sự đo lường đảm bảo rằng các biến cố như $$\{X\le x\}$$ và $$\{a<X\le b\}$$ có thể được gán xác suất. Trên thực tế, nó là đủ để kiểm tra rằng $$\{X\le t\}\in\mathcal F$$ cho mỗi lý tưởng $$t$$. Các nửa đường $$(-\infty,t]$$ với các điểm cuối hợp lý tạo ra $$\mathcal B(\mathbb R)$$. Các tập hợp có hình ảnh ngược nằm trong $$\mathcal F$$ tạo thành một đại số $$\sigma$$, bởi vì hình ảnh ngược bảo tồn bổ sung và hợp đếm được. Thử nghiệm máy phát điện sau đó cho phép đo lường. Xem [Không gian đo được]({{ '/vi/writing/probability/measurable-space/#measurable-functions' | relative_url }}).
+Nhờ tính đo được của $$X$$, các tập như $$\{X\le x\}$$ và $$\{a<X\le b\}$$ thuộc $$\mathcal F$$, nên có thể tính xác suất của chúng. Để kiểm tra tính đo được, chỉ cần chứng minh $$\{X\le t\}\in\mathcal F$$ với mọi số hữu tỉ $$t$$. Thật vậy, họ các tập con của $$\mathbb R$$ có nghịch ảnh thuộc $$\mathcal F$$ là một $$\sigma$$-đại số vì phép lấy nghịch ảnh bảo toàn phần bù và hợp đếm được. Nếu họ này chứa các nửa đường thẳng $$(-\infty,t]$$ với $$t$$ hữu tỉ thì nó cũng chứa $$\mathcal B(\mathbb R)$$, vì các nửa đường thẳng đó sinh ra $$\sigma$$-đại số Borel. Xem thêm bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/#measurable-functions' | relative_url }}).
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối)</p>
 
-**phân phối** của $$X$$ là độ đo xác suất ảnh $$\mu_X=X_*\mathbb P$$ trên $$\mathcal B(\mathbb R)$$, được đưa ra bởi
+**Phân phối** của $$X$$ là độ đo ảnh $$\mu_X=X_*\mathbb P$$ trên $$\mathcal B(\mathbb R)$$, được xác định bởi
 
 $$
 \mu_X(B)=\mathbb P(X\in B),\qquad B\in\mathcal B(\mathbb R).
 $$
 
-Ta viết $$X\stackrel d=Y$$ nếu là $$\mu_X=\mu_Y$$.
+Ta viết $$X\stackrel d=Y$$ khi $$\mu_X=\mu_Y$$ và nói rằng $$X$$ và $$Y$$ có cùng phân phối.
 
 </div>
 
-Phân phối là một thước đo xác suất vì hình ảnh ngược của $$\mathbb R$$ là $$\Omega$$ và hình ảnh ngược giữ cho các hợp rời nhau. Định nghĩa của nó cũng tách biệt sự bình đẳng trong phân phối từ sự bình đẳng về kết quả. Trong một cú ném công bằng, chỉ số đầu và chỉ số đuôi đều gán xác suất $$1/2$$ cho mỗi lần $$0$$ và $$1$$, mặc dù giá trị của chúng khác nhau trên mọi kết quả.
+Nghịch ảnh của $$\mathbb R$$ là $$\Omega$$, nên $$\mu_X(\mathbb R)=1$$. Phép lấy nghịch ảnh bảo toàn các hợp rời nhau, nên tính cộng đếm được của $$\mathbb P$$ cho tính cộng đếm được của $$\mu_X$$. Do đó, $$\mu_X$$ là một độ đo xác suất.
 
-Trong hai lần ném công bằng độc lập, bốn kết quả đều có khả năng tương tự. Nếu $$X$$ đếm đầu, thì $$\mu_X(\{0\})=1/4$$, $$\mu_X(\{1\})=1/2$$ và $$\mu_X(\{2\})=1/4$$. Ví dụ: $$\mathbb P(0<X\le2)=3/4$$.
+Cùng phân phối chỉ nói về xác suất của các giá trị. Chẳng hạn, trong một lần tung đồng xu cân đối, hàm chỉ thị của biến cố mặt ngửa và hàm chỉ thị của biến cố mặt sấp đều nhận $$0$$ và $$1$$ với xác suất $$1/2$$. Tại mỗi kết quả, một hàm nhận $$1$$ và hàm kia nhận $$0$$.
+
+Khi tung đồng xu cân đối hai lần độc lập, bốn kết quả có cùng xác suất. Nếu $$X$$ đếm số mặt ngửa thì
+
+$$
+\mu_X(\{0\})=\frac14,\qquad
+\mu_X(\{1\})=\frac12,\qquad
+\mu_X(\{2\})=\frac14.
+$$
+
+Chẳng hạn, $$\mathbb P(0<X\le2)=3/4$$.
 
 ## Hàm phân phối tích lũy {#cumulative-distribution-function}
 
@@ -56,7 +65,7 @@ Trong hai lần ném công bằng độc lập, bốn kết quả đều có kh�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm phân phối tích lũy)</p>
 
-Số **hàm phân phối tích lũy** (CDF) của $$X$$ là
+**Hàm phân phối tích lũy** (CDF) của $$X$$ cho biết xác suất để $$X$$ không vượt quá từng ngưỡng $$x$$. Ta định nghĩa
 
 $$
 F_X(x)=\mathbb P(X\le x)=\mu_X((-\infty,x]),\qquad x\in\mathbb R.
@@ -66,33 +75,33 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các đặc tính và tính duy nhất của CDF)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính chất của CDF và tính duy nhất của phân phối)</p>
 
-Các hàm $$F_X$$ là không giảm và liên tục bên phải, với giới hạn $$0$$ ở $$-\infty$$ và $$1$$ tại $$+\infty$$. Viết $$F_X(x^-)=\lim_{t\uparrow x}F_X(t)$$, ta có
+Hàm $$F_X$$ không giảm, liên tục phải, có giới hạn bằng $$0$$ tại $$-\infty$$ và bằng $$1$$ tại $$+\infty$$. Ký hiệu giới hạn trái tại $$x$$ là $$F_X(x^-)=\lim_{t\uparrow x}F_X(t)$$. Với mọi $$a<b$$ và $$x\in\mathbb R$$, ta có
 
 $$
 \mathbb P(a<X\le b)=F_X(b)-F_X(a),\qquad
-\mathbb P(X=x)=F_X(x)-F_X(x^-)
+\mathbb P(X=x)=F_X(x)-F_X(x^-).
 $$
 
-cho $$a<b$$ và $$x\in\mathbb R$$. CDF xác định phân phối $$\mu_X$$ một cách độc đáo.
+Hàm $$F_X$$ xác định duy nhất phân phối $$\mu_X$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$a<b$$, sự kiện $$\{X\le a\}$$ được chứa trong $$\{X\le b\}$$. Điều này cho ra sự đơn điệu và, bằng cách trừ khả năng của sự kiện nhỏ hơn, công thức cho $$\{a<X\le b\}$$.
+Nếu $$a<b$$ thì $$\{X\le a\}\subseteq\{X\le b\}$$. Do đó, $$F_X$$ không giảm. Lấy hiệu hai biến cố rồi tính xác suất, ta được công thức cho $$\mathbb P(a<X\le b)$$.
 
-Nếu $$x_n\downarrow x$$, các biến cố $$\{X\le x_n\}$$ giảm xuống còn $$\{X\le x\}$$. Sự liên tục từ trên cho phép sự liên tục đúng đắn. Nếu $$t_n\uparrow x$$ với $$t_n<x$$, các biến cố $$\{X\le t_n\}$$ tăng lên $$\{X<x\}$$. Do đó $$F_X(x^-)=\mathbb P(X<x)$$, và trừ điều này từ $$F_X(x)$$ cho ra khối lượng điểm.
+Nếu $$x_n\downarrow x$$ thì các biến cố $$\{X\le x_n\}$$ giảm dần về $$\{X\le x\}$$. Tính liên tục từ trên của xác suất cho thấy $$F_X$$ liên tục phải. Nếu $$t_n\uparrow x$$ với $$t_n<x$$ thì các biến cố $$\{X\le t_n\}$$ tăng dần đến $$\{X<x\}$$. Tính liên tục từ dưới cho $$F_X(x^-)=\mathbb P(X<x)$$. Lấy $$F_X(x)$$ trừ xác suất này, ta được $$\mathbb P(X=x)$$.
 
-Các biến cố $$\{X\le n\}$$ tăng lên $$\Omega$$ và các biến cố $$\{X\le -n\}$$ giảm xuống còn trống bởi vì $$X$$ được đánh giá thực. Sự liên tục của xác suất và tính đơn giản của $$F_X$$ đưa ra hai giới hạn.
+Vì $$X$$ nhận giá trị thực, các biến cố $$\{X\le n\}$$ tăng dần đến $$\Omega$$, còn các biến cố $$\{X\le -n\}$$ giảm dần về tập rỗng. Từ tính liên tục của xác suất và tính đơn điệu của $$F_X$$, ta suy ra các giới hạn tại $$+\infty$$ và $$-\infty$$.
 
-Nếu hai phân phối có cùng một CDF, họ đồng ý về mỗi nửa đường $$(-\infty,x]$$. Những nửa đường này được đóng đối với giao hữu hạn và tạo ra đại số Borel $$\sigma$$. Tiến lý độc đáo cho các biện pháp hữu hạn trên một hệ thống tạo ra $$\pi$$ cung cấp sự bình đẳng trên mỗi tập hợp Borel.
+Hai phân phối có cùng CDF thì trùng nhau trên mọi nửa đường thẳng $$(-\infty,x]$$. Họ các nửa đường thẳng này là một $$\pi$$-system sinh ra $$\mathcal B(\mathbb R)$$. Theo định lý về tính duy nhất của độ đo hữu hạn trên một $$\pi$$-system sinh, hai phân phối trùng nhau trên mọi tập Borel.
 
 </details>
 
-Ví dụ về hai cú ném,
+Với ví dụ đếm số mặt ngửa sau hai lần tung, hàm phân phối tích lũy là
 
 $$
 F_X(x)=
@@ -104,116 +113,145 @@ F_X(x)=
 \end{cases}
 $$
 
-Sự nhảy vọt ở $$x=1$$ là $$3/4-1/4=1/2$$, xác suất chính xác của một đầu.
+Bước nhảy tại $$x=1$$ có độ lớn $$3/4-1/4=1/2$$, đúng bằng xác suất xuất hiện một mặt ngửa.
 
 ## Mật độ và độ đo tham chiếu {#densities-and-reference-measures}
 
-Một phân phối chỉ định xác suất trực tiếp cho các tập hợp. Một mật độ đại diện cho phân phối đó bằng cách tích hợp một hàm với một độ đo tham chiếu được chọn. Lượng đo Lebesgue sử dụng chiều dài như là tham chiếu, trong khi số đo sử dụng số điểm.
+Để biểu diễn một phân phối bằng mật độ, ta chọn một **độ đo tham chiếu** rồi tích phân mật độ theo độ đo đó. Trên đường thẳng thực, độ đo Lebesgue đo độ dài của các khoảng. Trên một tập đếm được, độ đo đếm cho biết số phần tử của mỗi tập con.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục tuyệt đối và mật độ)</p>
 
-Trên không gian đo được $$(S,\mathcal S)$$, độ đo $$\nu$$ **liên tục tuyệt đối** đối với độ đo tham chiếu $$m$$, ký hiệu $$\nu\ll m$$, nếu
+Trên không gian đo được $$(S,\mathcal S)$$, độ đo $$\nu$$ **liên tục tuyệt đối đối với** độ đo $$m$$, ký hiệu $$\nu\ll m$$, nếu với mọi $$A\in\mathcal S$$,
 
 $$
-m(A)=0\implies\nu(A)=0
-\qquad\text{for every }A\in\mathcal S.
+m(A)=0\implies\nu(A)=0.
 $$
 
-Một **mật độ** của $$\nu$$ đối với $$m$$ là một hàm đo không âm $$f$$ như vậy
+Một **mật độ** của $$\nu$$ đối với $$m$$ là một hàm đo được không âm $$f$$ thỏa mãn
 
 $$
-\nu(A)=\int_A f\,dm
-\qquad\text{for every } A\in\mathcal S.
+\nu(A)=\int_A f\,dm,\qquad A\in\mathcal S.
 $$
 
-Khi $$\nu$$ là phân phối của một biến ngẫu nhiên giá trị thực và $$m=\lambda$$, ta gọi $$f_X$$ là **hàm mật độ xác suất** (PDF). Khi phân phối được tập trung vào một bộ tính $$D$$, mật độ trên $$D$$ đối với biện pháp tính là **hàm khối xác suất** (PMF) $$p_X(t)=\mathbb P(X=t)$$.
+Khi $$\nu=\mu_X$$ và $$m=\lambda$$, ta gọi mật độ $$f_X$$ là **hàm mật độ xác suất** (PDF). Nếu phân phối của $$X$$ tập trung trên một tập đếm được $$D$$, mật độ theo độ đo đếm trên $$D$$ là **hàm khối xác suất** (PMF), ký hiệu $$p_X(t)=\mathbb P(X=t)$$.
 
 </div>
 
-Đối với một bộ đếm $$D$$ với $$\mathbb P(X\in D)=1$$, tính thêm đếm là $$\mathbb P(X\in B)=\sum_{t\in D\cap B}p_X(t)$$. Đặc biệt là $$F_X(x)=\sum_{t\in D,\ t\le x}p_X(t)$$. Với biện pháp Lebesgue thay vì độ đo đếm, một PDF phải đáp ứng $$f_X\ge0$$ và $$\int_{\mathbb R}f_X\,d\lambda=1$$. Ngược lại, mỗi phép đo không âm $$f$$ với phần integral $$1$$ xác định một thước đo xác suất bằng $$B\mapsto\int_B f\,d\lambda$$. Sự gia tăng tính toán được phát sinh từ sự gia tăng của bộ tích hợp trên các bộ rời nhau.
+Nếu $$D$$ đếm được và $$\mathbb P(X\in D)=1$$ thì tính cộng đếm được cho
+
+$$
+\mathbb P(X\in B)=\sum_{t\in D\cap B}p_X(t),\qquad
+F_X(x)=\sum_{\substack{t\in D\\t\le x}}p_X(t).
+$$
+
+Nếu $$X$$ có mật độ theo độ đo Lebesgue, thì $$f_X\ge0$$ và $$\int_{\mathbb R}f_X\,d\lambda=1$$. Ngược lại, mỗi hàm đo được không âm $$f$$ có tích phân bằng $$1$$ xác định một độ đo xác suất qua công thức $$B\mapsto\int_B f\,d\lambda$$. Tính cộng đếm được ở đây là tính cộng của tích phân trên các tập đôi một rời nhau.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất của mật độ xác suất)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất của mật độ)</p>
 
-Nếu $$\nu$$ là một thước đo xác suất và $$m$$ là một thước đo tham chiếu hữu hạn $$\sigma$$ trên cùng không gian đo, thì $$\nu$$ có mật độ so với $$m$$ nếu và chỉ khi $$\nu\ll m$$. Hai phiên bản của mật độ đều đồng ý $$m$$ gần như ở mọi nơi. Đặc biệt, $$X$$ có một Lebesgue PDF nếu và chỉ khi $$\mu_X\ll\lambda$$.
+Cho $$\nu$$ là một độ đo xác suất và $$m$$ là một độ đo $$\sigma$$-hữu hạn trên cùng một không gian đo được. Độ đo $$\nu$$ có mật độ đối với $$m$$ khi và chỉ khi $$\nu\ll m$$. Hai mật độ bất kỳ của $$\nu$$ đối với $$m$$ chỉ có thể khác nhau trên một tập có độ đo $$m$$ bằng không. Đặc biệt, $$X$$ có mật độ theo độ đo Lebesgue khi và chỉ khi $$\mu_X\ll\lambda$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$f$$ đại diện cho $$\nu$$ và $$m(A)=0$$, thì $$\nu(A)=\int_A f\,dm=0$$ bằng thuộc tính tích hợp set null.
+Nếu $$f$$ là mật độ của $$\nu$$ đối với $$m$$ và $$m(A)=0$$ thì $$\nu(A)=\int_A f\,dm=0$$, vì tích phân của một hàm không âm trên một tập có độ đo bằng không luôn bằng $$0$$.
 
-Nếu $$\nu\ll m$$, định lý Radon – Nikodym cho ra dẫn xả có thể đo không âm $$d\nu/dm$$ đại diện cho $$\nu$$. Các giả thuyết của nó áp dụng bởi vì $$m$$ là $$\sigma$$ kết thúc và $$\nu$$ là hữu hạn. Xem [Dịch vụ ngẫu nhiên · Cụ thể liên tục và mật độ chức năng](https://randomservices.org/random/foundations/Density.html).
+Nếu $$\nu\ll m$$, ta áp dụng định lý Radon–Nikodym vì $$m$$ là $$\sigma$$-hữu hạn và $$\nu$$ hữu hạn. Đạo hàm Radon–Nikodym $$d\nu/dm$$ là một hàm đo được không âm và là mật độ cần tìm.
 
-Nếu $$f,g$$ là hai mật độ, cả hai đều khả tích vì mỗi chúng đều có phần integral $$1$$. Đối với $$A=\{f>g\}$$, ta có $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. Integrand là tích cực trên $$A$$, vì vậy tiêu chí không khả tích mang lại $$m(A)=0$$. Thay đổi $$f$$ và $$g$$ sẽ mang lại $$m(\{g>f\})=0$$. Như vậy $$f=g$$ hầu chắc.
+Cho $$f$$ và $$g$$ là hai mật độ của $$\nu$$ đối với $$m$$. Cả hai đều khả tích vì mỗi hàm có tích phân bằng $$1$$. Đặt $$A=\{f>g\}$$. Khi đó
+
+$$
+\int_A(f-g)\,dm=\nu(A)-\nu(A)=0.
+$$
+
+Vì $$f-g$$ dương trên $$A$$, đẳng thức này buộc $$m(A)=0$$. Đổi vai trò của $$f$$ và $$g$$ cho $$m(\{g>f\})=0$$. Vậy $$f$$ và $$g$$ chỉ có thể khác nhau trên một tập có độ đo $$m$$ bằng không.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Khôi phục xác suất từ độ dày đặc)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Tính xác suất từ mật độ)</p>
 
-Nếu $$X$$ có PDF $$f_X$$, thì
+Nếu $$X$$ có mật độ xác suất $$f_X$$ thì các công thức sau đúng với mọi $$x\in\mathbb R$$ và $$a<b$$.
 
 $$
 F_X(x)=\int_{-\infty}^{x}f_X(t)\,dt,\qquad
-F_X(b)-F_X(a)=\int_a^b f_X(t)\,dt
+F_X(b)-F_X(a)=\int_a^b f_X(t)\,dt.
 $$
 
-cho $$a<b$$. Các hàm $$F_X$$ là hoàn toàn liên tục trên mọi khoảng giới hạn và $$F_X'=f_X$$ Lebesgue - hầu như ở khắp mọi nơi. Ở một điểm mà phiên bản được chọn của $$f_X$$ là liên tục, $$F_X'(x)=f_X(x)$$.
+Hàm $$F_X$$ liên tục tuyệt đối trên mỗi khoảng bị chặn. Đẳng thức $$F_X'=f_X$$ đúng ngoài một tập có độ đo Lebesgue bằng không. Tại mỗi điểm $$x$$ mà mật độ $$f_X$$ đang xét liên tục, ta có $$F_X'(x)=f_X(x)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đưa biểu hiện mật độ vào $$(-\infty,x]$$ và $$(a,b]$$. Điểm cuối có thước Lebesgue bằng không, vì vậy việc bao gồm chúng không ảnh hưởng đến các tích hợp.
+Áp dụng công thức mật độ cho các tập $$(-\infty,x]$$ và $$(a,b]$$, ta được hai đẳng thức tích phân. Việc thêm hay bỏ đầu mút không làm thay đổi giá trị tích phân vì mỗi điểm có độ đo Lebesgue bằng không.
 
-Trên bất kỳ khoảng nào có giới hạn, $$F_X$$ là một liên tục cộng với một phần không xác định của Lebesgue của hàm khả tích $$f_X$$. Các định lý cơ bản cho tích phân Lebesgue cung cấp sự liên tục tuyệt đối và bình đẳng của phái sinh với $$f_X$$ gần như ở mọi nơi.
+Trên một khoảng bị chặn, có thể viết $$F_X$$ dưới dạng tổng của một hằng số và tích phân Lebesgue của $$f_X$$ từ một mốc cố định đến $$x$$. Định lý cơ bản của giải tích đối với tích phân Lebesgue cho tính liên tục tuyệt đối và đẳng thức $$F_X'=f_X$$ ngoài một tập có độ đo Lebesgue bằng không.
 
-Nếu $$f_X$$ là liên tục ở $$x$$, thì đối với $$h\ne0$$, tỷ lệ $$(F_X(x+h)-F_X(x))/h$$ là trung bình của $$f_X$$ trong khoảng giữa $$x$$ và $$x+h$$. Sự khác biệt tuyệt đối giữa trung bình này và $$f_X(x)$$ bị chặn bởi mức tối cao của $$\lvert f_X(t)-f_X(x)\rvert$$ trên khoảng đó, có xu hướng đến 0 như $$h\to0$$.
+Nếu $$f_X$$ liên tục tại $$x$$ thì với $$h\ne0$$, thương sai phân
+
+$$
+\frac{F_X(x+h)-F_X(x)}{h}
+$$
+
+là giá trị trung bình của $$f_X$$ trên khoảng có hai đầu mút $$x$$ và $$x+h$$. Trị tuyệt đối của hiệu giữa giá trị trung bình này và $$f_X(x)$$ không vượt quá cận trên đúng của $$\lvert f_X(t)-f_X(x)\rvert$$ trên khoảng đó. Nhờ tính liên tục tại $$x$$, cận này tiến về không khi $$h\to0$$.
 
 </details>
 
-Đối với $$U\sim\operatorname{Unif}(0,1)$$, mật độ là $$\mathbf 1_{(0,1)}$$. Kết hợp cho $$F_U(x)=0$$ cho $$x\le0$$, $$F_U(x)=x$$ cho $$0<x<1$$, và $$F_U(x)=1$$ cho $$x\ge1$$. Ví dụ, $$\mathbb P(1/4<U\le3/4)=1/2$$, trong khi $$\mathbb P(U=1/2)=0$$. Một giá trị mật độ mô tả xác suất cho mỗi đơn vị chiều dài. Nó có thể vượt quá $$1$$, như nó làm cho phân phối đồng nhất về $$(0,1/2)$$ với mật độ $$2$$ trong khoảng đó.
+Nếu $$U\sim\operatorname{Unif}(0,1)$$ thì mật độ của $$U$$ là $$\mathbf 1_{(0,1)}$$. Tích phân mật độ cho $$F_U(x)=0$$ khi $$x\le0$$, $$F_U(x)=x$$ khi $$0<x<1$$ và $$F_U(x)=1$$ khi $$x\ge1$$. Chẳng hạn, $$\mathbb P(1/4<U\le3/4)=1/2$$ và $$\mathbb P(U=1/2)=0$$. Xác suất của một khoảng là tích phân của mật độ trên khoảng đó, nên giá trị mật độ có thể lớn hơn $$1$$. Phân phối đều trên $$(0,1/2)$$ có mật độ bằng $$2$$ trong khoảng này.
 
-Một bước nhảy trong CDF loại trừ mật độ Lebesgue, vì một đơn vị có thước Lebesgue bằng không. Một CDF liên tục cũng có thể không có mật độ. Ví dụ, phân phối Cantor, gán xác suất $$1$$ cho tập hợp Cantor của Lebesgue đo bằng không và gán xác suất bằng không cho mỗi đơn vị. Sự liên tục tuyệt đối của phân phối là điều kiện đảm bảo một PDF.
+Nếu CDF có bước nhảy tại một điểm thì điểm đó có xác suất dương, nên phân phối không thể có mật độ theo độ đo Lebesgue. Ngay cả khi CDF liên tục, mật độ vẫn có thể không tồn tại. Chẳng hạn, phân phối Cantor gán xác suất $$0$$ cho từng điểm nhưng gán xác suất $$1$$ cho tập Cantor, một tập có độ đo Lebesgue bằng không. Điều kiện cần và đủ để có mật độ là phân phối liên tục tuyệt đối đối với độ đo Lebesgue.
 
-## Kỳ vọng, mômen và phương sai {#expectation-moments-and-variance}
+## Kỳ vọng, moment và phương sai {#expectation-moments-and-variance}
 
-Phân phối mô tả tất cả các xác suất của một biến ngẫu nhiên. Sự mong đợi và mômen của nó tóm tắt phân phối bằng cách trung bình các giá trị của các hàm được chọn, chẳng hạn như $$x$$, $$x^2$$ và các quyền cao hơn là $$x$$.
+Từ phân phối của $$X$$, ta có thể tính kỳ vọng của $$X$$ hoặc của các hàm như $$X^2$$ và các lũy thừa bậc cao hơn. Những đại lượng này tóm tắt các đặc trưng của phân phối, chẳng hạn như giá trị trung bình và mức độ phân tán.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng)</p>
 
-**kỳ vọng** của $$X$$ là phần integral Lebesgue của nó về khả năng,
+**Kỳ vọng** của $$X$$ là tích phân Lebesgue của $$X$$ đối với độ đo xác suất $$\mathbb P$$.
 
 $$
 \mathbb E[X]=\int_\Omega X\,d\mathbb P.
 $$
 
-Đối với $$X\ge0$$, kỳ vọng được định nghĩa trong $$[0,\infty]$$. Đối với một biến ngẫu nhiên có dấu $$X$$, nó là $$\mathbb E[X^+]-\mathbb E[X^-]$$ khi ít nhất một số hạng là hữu hạn, nơi $$X^+=\max(X,0)$$ và $$X^-=\max(-X,0)$$. Nếu cả hai số hạng là vô hạn, kỳ vọng là không xác định. Sự kỳ vọng là hoàn chỉnh chính xác khi $$\mathbb E[\lvert X\rvert]<\infty$$. Trong trường hợp đó $$X$$ là **hợp nhất**, và $$\mathbb E[X]$$ là **trung bình**.
+Nếu $$X\ge0$$ thì kỳ vọng luôn xác định và nhận giá trị trong $$[0,\infty]$$. Với biến ngẫu nhiên nhận giá trị thực bất kỳ, đặt $$X^+=\max(X,0)$$ và $$X^-=\max(-X,0)$$. Khi ít nhất một trong hai kỳ vọng ở vế phải hữu hạn, ta đặt
+
+$$
+\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-].
+$$
+
+Nếu cả hai kỳ vọng đều vô hạn thì $$\mathbb E[X]$$ không xác định. Kỳ vọng hữu hạn khi và chỉ khi $$\mathbb E[\lvert X\rvert]<\infty$$. Khi đó, ta nói $$X$$ **khả tích** và gọi $$\mathbb E[X]$$ là **giá trị trung bình** của $$X$$.
 
 </div>
 
-Độ tuyến tính của khả tích Lebesgue cho ra $$\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y]$$ cho các biến ngẫu nhiên khả tích $$X,Y$$ trên cùng không gian xác suất và các định vị $$a,b\in\mathbb R$$. Monotonicity đưa ra $$\mathbb E[X]\le\mathbb E[Y]$$ nếu $$X\le Y$$ hầu chắc chắn và cả hai đều khả tích. Đặc biệt, $$\mathbb E[c]=c$$ đối với một liên tục $$c$$, và $$\mathbb E[\mathbf 1_A]=\mathbb P(A)$$ đối với một sự kiện $$A$$.
+Với hai biến ngẫu nhiên khả tích $$X,Y$$ trên cùng một không gian xác suất và hai hằng số $$a,b\in\mathbb R$$, tính tuyến tính của tích phân Lebesgue cho
+
+$$
+\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y].
+$$
+
+Theo tính đơn điệu, nếu $$X\le Y$$ a.s. thì $$\mathbb E[X]\le\mathbb E[Y]$$. Với hằng số $$c$$, ta có $$\mathbb E[c]=c$$. Với biến cố $$A$$, kỳ vọng của hàm chỉ thị bằng xác suất của biến cố đó, tức là $$\mathbb E[\mathbf 1_A]=\mathbb P(A)$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính kỳ vọng từ phân phối)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính kỳ vọng theo phân phối)</p>
 
-Đối với một Borel có thể đo $$h:\mathbb R\to\mathbb R$$, nếu $$h(X)\ge0$$ hầu chắc chắn hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$, thì
+Cho $$h:\mathbb R\to\mathbb R$$ là một hàm đo được Borel. Nếu $$h(X)\ge0$$ a.s. hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$ thì
 
 $$
-\mathbb E[h(X)]=\int_{\mathbb R} h(t)\,d\mu_X(t).
+\mathbb E[h(X)]=\int_{\mathbb R}h(t)\,d\mu_X(t).
 $$
 
-Đặc biệt, trong trường hợp riêng biệt với $$\mathbb P(X\in D)=1$$ cho một số $$D$$, hoặc trong trường hợp với PDF $$f_X$$, tương ứng,
+Nếu $$X$$ nhận giá trị trong một tập đếm được $$D$$ với xác suất $$1$$, ta có công thức tổng. Nếu $$X$$ có mật độ $$f_X$$, ta có công thức tích phân theo mật độ.
 
 $$
 \mathbb E[h(X)]=\sum_{t\in D}h(t)p_X(t),
@@ -226,42 +264,53 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Theo định nghĩa, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. Phân phối là đẩy về phía trước $$X_*\mathbb P$$, vì vậy [Công thức đẩy về phía trước cho tích hợp Lebesgue]({{ '/vi/writing/probability/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}) cho tích phân chống lại $$\mu_X$$.
+Theo định nghĩa, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. Vì $$\mu_X=X_*\mathbb P$$, công thức đổi biến qua độ đo ảnh cho đẳng thức với tích phân của $$h$$ theo $$\mu_X$$. Xem [Đổi biến qua độ đo ảnh]({{ '/vi/writing/probability/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}).
 
-Đối với chỉ số $$h=\mathbf 1_B$$, tổng phân biệt và phần tích PDF giảm xuống thành công thức tương ứng cho $$\mu_X(B)$$. Độ tuyến tính hữu hạn mở rộng mỗi công thức đến các hàm đơn giản không âm. Gần gần một hàm đo không âm từ dưới bằng các hàm đơn giản và áp dụng sự hội tụ đơn điệu đưa ra trường hợp không âm.
+Khi $$h$$ là hàm chỉ thị của tập Borel $$B$$, cả công thức tổng trong trường hợp rời rạc và công thức tích phân trong trường hợp có mật độ đều thu về cách tính $$\mu_X(B)$$. Tính tuyến tính mở rộng kết quả sang các hàm đơn giản không âm. Xấp xỉ một hàm đo được không âm bằng một dãy hàm đơn giản tăng dần rồi áp dụng định lý hội tụ đơn điệu, ta được kết quả cho mọi hàm đo được không âm.
 
-Nếu $$h(X)\ge0$$ hầu chắc chắn, phần âm của nó đóng góp bằng không. Đối với $$h(X)$$ khả tích, áp dụng các danh tính không âm cho $$h^+$$ và $$h^-$$ và trừ giá trị hữu hạn của chúng. Lấy $$h(t)=t$$ cho ra công thức cho trung bình khi $$X$$ là hợp nhất.
+Nếu $$h(X)\ge0$$ a.s. thì phần âm có tích phân bằng không. Nếu $$h(X)$$ khả tích, áp dụng công thức cho hai phần không âm $$h^+$$ và $$h^-$$ rồi lấy hiệu hai tích phân hữu hạn. Chọn $$h(t)=t$$ thì ta được công thức tính $$\mathbb E[X]$$ khi $$X$$ khả tích.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Những mômen)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Moment)</p>
 
-Đối với một số nguyên $$k\ge1$$, **Mômen tuyệt đối của lệnh $$k$$** là $$\mathbb E[\lvert X\rvert^k]\in[0,\infty]$$. Khi số lượng này là hữu hạn, **thời gian thô của trật tự $$k$$** là $$m_k=\mathbb E[X^k]$$. **Khoảng thời gian trung tâm của lệnh $$k$$** là $$c_k=\mathbb E[(X-m_1)^k]$$. Nó đo một sức mạnh của sự lệch từ trung bình.
+Cho số nguyên $$k\ge1$$. **Moment tuyệt đối bậc** $$k$$ là $$\mathbb E[\lvert X\rvert^k]\in[0,\infty]$$. Khi đại lượng này hữu hạn, đặt $$m_1=\mathbb E[X]$$. **Moment thô bậc** $$k$$ và **moment trung tâm bậc** $$k$$ lần lượt là
+
+$$
+m_k=\mathbb E[X^k],\qquad c_k=\mathbb E[(X-m_1)^k].
+$$
+
+Moment thô lấy mốc $$0$$, còn moment trung tâm lấy mốc là giá trị trung bình $$m_1$$.
 
 </div>
 
-Ví dụ:
+Chẳng hạn, khi các moment tương ứng hữu hạn, ta có
 
 $$
 m_1=\mathbb E[X],\qquad m_2=\mathbb E[X^2],\qquad
 c_1=0,\qquad c_2=\mathbb E[(X-m_1)^2].
 $$
 
-Nếu $$\mathbb E[\lvert X\rvert^k]<\infty$$ và $$1\le j\le k$$, thì $$\mathbb E[\lvert X\rvert^j]<\infty$$. Thật vậy, cho $$\lvert x\rvert\le1$$ ta có $$\lvert x\rvert^j\le1$$, và cho $$\lvert x\rvert>1$$ ta có $$\lvert x\rvert^j\le\lvert x\rvert^k$$. Việc đưa ra kỳ vọng trong $$\lvert X\rvert^j\le1+\lvert X\rvert^k$$ chứng minh tuyên bố. Đặc biệt là $$m_1$$ tồn tại, và đường dẫn $$\lvert X-m_1\rvert^k\le 2^{k-1}(\lvert X\rvert^k+\lvert m_1\rvert^k)$$ cũng cho phép tính kết thúc của mômen trung tâm. Những mômen nguyên chất cung cấp sức mạnh được đo từ 0 trong khi những mômen trung tâm cung cấp sức mạnh được đo từ trung bình.
+Nếu $$\mathbb E[\lvert X\rvert^k]<\infty$$ và $$1\le j\le k$$ thì $$\mathbb E[\lvert X\rvert^j]<\infty$$. Thật vậy, với $$\lvert x\rvert\le1$$ thì $$\lvert x\rvert^j\le1$$. Với $$\lvert x\rvert>1$$ thì $$\lvert x\rvert^j\le\lvert x\rvert^k$$. Do đó, lấy kỳ vọng trong bất đẳng thức $$\lvert X\rvert^j\le1+\lvert X\rvert^k$$ cho thấy mọi moment tuyệt đối bậc không quá $$k$$ đều hữu hạn. Đặc biệt, $$m_1$$ hữu hạn. Moment trung tâm bậc $$k$$ cũng hữu hạn nhờ bất đẳng thức
+
+$$
+\lvert X-m_1\rvert^k
+\le2^{k-1}\bigl(\lvert X\rvert^k+\lvert m_1\rvert^k\bigr).
+$$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Sự biến động và lệch chuẩn)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phương sai và độ lệch chuẩn)</p>
 
-Đối với một $$X$$ khả tích với trung bình $$m_1$$, **sự khác biệt** là sự lệch bình quân bình phương từ trung bình,
+Với biến ngẫu nhiên khả tích $$X$$ có giá trị trung bình $$m_1$$, **phương sai** là kỳ vọng của bình phương độ lệch khỏi $$m_1$$.
 
 $$
 \operatorname{Var}(X)=\mathbb E[(X-m_1)^2].
 $$
 
-Nó là mômen trung tâm thứ hai, với giá trị $$+\infty$$ được phép nếu sự lệch vuông có phần tích cực vô hạn. **Phản độ chuẩn** là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Lấy gốc vuông đặt nó vào các đơn vị giống như $$X$$.
+Đây là moment trung tâm bậc hai, có thể bằng $$+\infty$$. **Độ lệch chuẩn** là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Nhờ lấy căn bậc hai, độ lệch chuẩn có cùng đơn vị đo với $$X$$.
 
 </div>
 
@@ -269,21 +318,21 @@ Nó là mômen trung tâm thứ hai, với giá trị $$+\infty$$ được phép
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tính chất cơ bản của phương sai)</p>
 
-Nếu $$\mathbb E[X^2]<\infty$$, thì
+Nếu $$\mathbb E[X^2]<\infty$$ thì với mọi $$a,b\in\mathbb R$$,
 
 $$
 \operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2,\qquad
-\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)
+\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
 $$
 
-cho bất kỳ $$a,b\in\mathbb R$$ nào. Hơn nữa, $$\operatorname{Var}(X)=0$$ nếu và chỉ khi $$X=\mathbb E[X]$$ hầu chắc chắn.
+Hơn nữa, $$\operatorname{Var}(X)=0$$ khi và chỉ khi $$X=\mathbb E[X]$$ a.s.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Một mômen bậc hai hữu hạn đảm bảo rằng $$X$$ và $$(X-m_1)^2$$ khả tích bởi giới hạn giây ở trên. Nổi rộng vuông và sử dụng tính tuyến tính cho
+Các bất đẳng thức về moment ở trên cho thấy $$X$$ và $$(X-m_1)^2$$ đều khả tích khi moment bậc hai hữu hạn. Khai triển bình phương rồi lấy kỳ vọng, ta được
 
 $$
 \begin{aligned}
@@ -293,52 +342,70 @@ $$
 \end{aligned}
 $$
 
-Đối với $$Y=aX+b$$, tính tuyến tính là $$\mathbb E[Y]=am_1+b$$. Do đó là $$Y-\mathbb E[Y]=a(X-m_1)$$. Phép hai bên và lấy kỳ vọng để có được công thức quy mô.
+Đặt $$Y=aX+b$$. Tính tuyến tính cho $$\mathbb E[Y]=am_1+b$$, nên $$Y-\mathbb E[Y]=a(X-m_1)$$. Bình phương hai vế rồi lấy kỳ vọng, ta được công thức cho $$\operatorname{Var}(aX+b)$$.
 
-Sự lệch vuông không âm. Sự mong đợi của nó là không chính xác khi nó biến mất hầu chắc chắn bởi tiêu chí không tích hợp. Điều này tương đương với $$X=m_1$$ hầu chắc chắn.
+Bình phương $$(X-m_1)^2$$ không âm. Kỳ vọng của nó bằng không khi và chỉ khi $$(X-m_1)^2=0$$ a.s., hay tương đương, khi $$X=m_1$$ a.s.
 
 </details>
 
-Nếu $$0<\sigma_X<\infty$$, biến tiêu chuẩn hóa $$Z=(X-m_1)/\sigma_X$$ có trung bình bằng không và sự biến đổi là một. Mômen của nó $$\mathbb E[Z^k]=c_k/\sigma_X^k$$, khi hữu hạn, là **mômen chuẩn hóa** của $$X$$. Đặc biệt, $$c_3/\sigma_X^3$$ là **Tâm lý**, và $$c_4/\sigma_X^4$$ là **cục**.
+Nếu $$0<\sigma_X<\infty$$, biến chuẩn hóa $$Z=(X-m_1)/\sigma_X$$ có kỳ vọng bằng $$0$$ và phương sai bằng $$1$$. Khi hữu hạn, các moment $$\mathbb E[Z^k]=c_k/\sigma_X^k$$ được gọi là **moment chuẩn hóa** của $$X$$. Moment chuẩn hóa bậc ba $$c_3/\sigma_X^3$$ là **hệ số bất đối xứng** (skewness), còn moment chuẩn hóa bậc bốn $$c_4/\sigma_X^4$$ là **độ nhọn** (kurtosis).
 
 <details class="math-proof" markdown="block">
-<summary>Ví dụ: Khoảng thời gian của một biến đồng nhất</summary>
+<summary>Ví dụ về moment của phân phối đều</summary>
 
-Đối với $$U\sim\operatorname{Unif}(0,1)$$, PDF bằng $$1$$ trên $$(0,1)$$. Đối với mỗi số nguyên $$k\ge1$$,
+Cho $$U\sim\operatorname{Unif}(0,1)$$. Mật độ của $$U$$ bằng $$1$$ trên $$(0,1)$$, nên với mọi số nguyên $$k\ge1$$,
 
 $$
 m_k=\mathbb E[U^k]=\int_0^1 u^k\,du=\frac1{k+1}.
 $$
 
-Đặc biệt là $$m_1=1/2$$ và $$m_2=1/3$$, do đó là $$\operatorname{Var}(U)=1/3-(1/2)^2=1/12$$. Đối với các mômen trung tâm cao hơn, thay thế $$v=u-1/2$$ để có được $$c_k=\int_{-1/2}^{1/2}v^k\,dv$$. Các tích hợp không giống nhau hủy bỏ ở khoảng cách đối xứng này, do đó $$c_3=0$$. Trong giây thứ tư, integrand là bằng nhau, vì vậy $$c_4=2\int_0^{1/2}v^4\,dv=1/80$$.
+Cụ thể, $$m_1=1/2$$ và $$m_2=1/3$$, nên $$\operatorname{Var}(U)=1/3-(1/2)^2=1/12$$. Để tính moment trung tâm, đổi biến $$v=u-1/2$$. Khi đó
+
+$$
+c_k=\int_{-1/2}^{1/2}v^k\,dv.
+$$
+
+Với $$k=3$$, hàm dưới dấu tích phân là hàm lẻ trên một khoảng đối xứng, nên $$c_3=0$$. Với $$k=4$$, hàm dưới dấu tích phân là hàm chẵn, do đó $$c_4=2\int_0^{1/2}v^4\,dv=1/80$$.
 
 </details>
 
-Một trung bình hữu hạn đơn độc cho phép sự khác biệt vô hạn. Ví dụ, mật độ $$f_X(x)=\alpha x^{-\alpha-1}\mathbf 1_{[1,\infty)}(x)$$ với $$\alpha>1$$ tích hợp thành một. Mômen hoàn toàn của nó $$k$$ là $$\alpha\int_1^\infty x^{k-\alpha-1}\,dx$$. Các tích điện là hữu hạn chính xác khi $$k<\alpha$$. Nếu $$1<\alpha\le2$$, trung bình là hữu hạn và mômen thứ hai là vô hạn. Trong trường hợp đó sự khác biệt cũng là vô hạn, vì tính hữu hạn của $$\mathbb E[(X-m_1)^2]$$ sẽ làm cho $$\mathbb E[X^2]$$ hữu hạn bằng $$X^2\le2(X-m_1)^2+2m_1^2$$.
+Kỳ vọng có thể hữu hạn trong khi phương sai vô hạn. Chẳng hạn, với $$\alpha>1$$, hàm
+
+$$
+f_X(x)=\alpha x^{-\alpha-1}\mathbf 1_{[1,\infty)}(x)
+$$
+
+được hiểu là bằng $$0$$ khi $$x<1$$ và có tích phân bằng $$1$$. Moment tuyệt đối bậc $$k$$ là
+
+$$
+\mathbb E[\lvert X\rvert^k]=\alpha\int_1^\infty x^{k-\alpha-1}\,dx,
+$$
+
+hữu hạn khi và chỉ khi $$k<\alpha$$. Vì vậy, nếu $$1<\alpha\le2$$ thì $$m_1$$ hữu hạn nhưng $$\mathbb E[X^2]=+\infty$$. Phương sai cũng vô hạn, vì nếu $$\mathbb E[(X-m_1)^2]$$ hữu hạn thì bất đẳng thức $$X^2\le2(X-m_1)^2+2m_1^2$$ sẽ kéo theo moment bậc hai hữu hạn.
 
 ## Biến đổi một biến ngẫu nhiên {#transforming-a-random-variable}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân phối của biến sau phép biến đổi)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân phối sau phép biến đổi)</p>
 
-Cho $$g:\mathbb R\to\mathbb R$$ là Borel đo được và đặt $$Y=g(X)$$. Vậy $$Y$$ là một biến ngẫu nhiên với phân phối $$\mu_Y=g_*\mu_X$$. Đặc biệt, đối với tất cả bộ Borel $$B$$ và tất cả bộ $$y\in\mathbb R$$,
+Cho $$g:\mathbb R\to\mathbb R$$ là hàm đo được Borel và đặt $$Y=g(X)$$. Khi đó, $$Y$$ là một biến ngẫu nhiên có phân phối $$\mu_Y=g_*\mu_X$$. Với mọi tập Borel $$B$$ và mọi $$y\in\mathbb R$$,
 
 $$
 \mu_Y(B)=\mu_X(g^{-1}(B)),\qquad
 F_Y(y)=\mathbb P(g(X)\le y).
 $$
 
-Nếu $$X$$ có Lebesgue PDF $$f_X$$, thì
+Nếu $$X$$ có mật độ $$f_X$$ theo độ đo Lebesgue thì
 
 $$
 F_Y(y)=\int_{\{x:g(x)\le y\}}f_X(x)\,dx.
 $$
 
-Nếu phân phối $$X$$ tập trung vào một tập đếm được $$D$$ với PMF $$p_X$$, thì
+Nếu phân phối của $$X$$ tập trung trên một tập đếm được $$D$$ với hàm khối xác suất $$p_X$$ thì
 
 $$
-p_Y(y)=\sum_{\substack{x\in D\\ g(x)=y}}p_X(x).
+p_Y(y)=\sum_{\substack{x\in D\\g(x)=y}}p_X(x).
 $$
 
 </div>
@@ -346,33 +413,39 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hình ngược $$Y^{-1}(B)=X^{-1}(g^{-1}(B))$$ là ở $$\mathcal F$$ bởi vì cả hai ánh xạ đều đo được. Thi suất của nó là $$\mu_X(g^{-1}(B))$$ theo định nghĩa của $$\mu_X$$, chứng minh công thức đẩy về phía trước.
+Với tập Borel $$B$$, ta có
 
-Để $$B=(-\infty,y]$$ Hình ngược của nó là $$\{x:g(x)\le y\}$$. Nếu $$X$$ có một PDF, sử dụng đại diện mật độ của nó trên bộ đó.
+$$
+Y^{-1}(B)=X^{-1}(g^{-1}(B))\in\mathcal F
+$$
 
-Trong trường hợp đếm được, lấy $$B=\{y\}$$. Sự kiện $$\{Y=y\}$$ bao gồm, cho đến một sự kiện không có giá trị, các biến cố rời nhau $$\{X=x\}$$ trên các chỉ số được hiển thị. Thêm các xác suất của chúng để có được công thức PMF.
+vì $$X$$ và $$g$$ đều đo được. Theo định nghĩa của $$\mu_X$$, xác suất của nghịch ảnh này bằng $$\mu_X(g^{-1}(B))$$, đúng với công thức độ đo ảnh.
+
+Chọn $$B=(-\infty,y]$$. Khi đó, nghịch ảnh của $$B$$ qua $$g$$ là $$\{x:g(x)\le y\}$$. Nếu $$X$$ có mật độ thì tích phân mật độ của $$X$$ trên tập này cho $$F_Y(y)$$.
+
+Trong trường hợp rời rạc, chọn $$B=\{y\}$$. Trên biến cố $$\{X\in D\}$$ có xác suất $$1$$, biến cố $$\{Y=y\}$$ là hợp rời nhau của các biến cố $$\{X=x\}$$ với $$x\in D$$ và $$g(x)=y$$. Cộng xác suất của các biến cố đó, ta được công thức cho $$p_Y(y)$$.
 
 </details>
 
-Ví dụ, để $$X$$ đếm đầu trong hai cú ném công bằng và để $$Y=(X-1)^2$$. Một đầu chính xác cho $$Y=0$$ với xác suất $$1/2$$. Cả hai đầu 0 và hai đầu đều là $$Y=1$$, do đó là $$\mathbb P(Y=1)=1/4+1/4=1/2$$.
+Chẳng hạn, cho $$X$$ là số mặt ngửa sau hai lần tung đồng xu cân đối độc lập và đặt $$Y=(X-1)^2$$. Có đúng một mặt ngửa thì $$Y=0$$, với xác suất $$1/2$$. Nếu có hai mặt ngửa hoặc cả hai lần đều ra mặt sấp thì $$Y=1$$, nên $$\mathbb P(Y=1)=1/4+1/4=1/2$$.
 
-Các dấu hiệu $$g^{-1}(B)$$ ở đây chỉ định một hình ảnh ngược, do đó phương pháp này áp dụng cho bất kỳ loại đo $$g$$. Nếu $$g$$ là một âm thanh đơn giản trong khoảng chứa $$X$$ hầu chắc chắn, và $$y$$ là trong hình ảnh của nó, đặt $$x_y=g^{-1}(y)$$. Đối với một khoảng tăng $$g$$, sự bất đẳng thức $$g(X)\le y$$ tương đương với $$X\le x_y$$ trong khoảng đó. Đối với $$g$$ giảm, nó tương đương với $$X\ge x_y$$. Do đó các công thức CDF trên hình ảnh là
+Ký hiệu $$g^{-1}(B)$$ chỉ nghịch ảnh của tập $$B$$, nên công thức độ đo ảnh áp dụng cho mọi hàm đo được $$g$$. Nếu $$g$$ đơn điệu nghiêm ngặt trên một khoảng chứa $$X$$ với xác suất $$1$$, ta còn có thể dùng hàm ngược trên khoảng này. Với $$y$$ thuộc ảnh của khoảng qua $$g$$, đặt $$x_y=g^{-1}(y)$$. Khi $$g$$ tăng nghiêm ngặt, điều kiện $$g(X)\le y$$ tương đương với $$X\le x_y$$ trên khoảng đang xét. Khi $$g$$ giảm nghiêm ngặt, điều kiện tương ứng là $$X\ge x_y$$. Vì vậy,
 
 $$
 F_Y(y)=
 \begin{cases}
-F_X(x_y),&g\text{ increasing},\\
-1-F_X(x_y^-),&g\text{ decreasing}.
+F_X(x_y),&g\text{ tăng nghiêm ngặt},\\
+1-F_X(x_y^-),&g\text{ giảm nghiêm ngặt}.
 \end{cases}
 $$
 
-Biên bên trái trong trường hợp giảm giữ bất kỳ xác suất nào ở $$X=x_y$$. Nếu $$X$$ có một Lebesgue PDF, thì $$F_X(x_y^-)=F_X(x_y)$$.
+Ở trường hợp giảm, ta lấy phần bù của biến cố $$\{X<x_y\}$$ để tính $$\mathbb P(X\ge x_y)$$. Dùng giới hạn trái vì giá trị $$X=x_y$$ vẫn thỏa điều kiện. Nếu $$X$$ có mật độ theo độ đo Lebesgue thì $$F_X(x_y^-)=F_X(x_y)$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Thay đổi biến một chiều cho PDF)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đổi biến một chiều để tính mật độ)</p>
 
-Giả sử $$X$$ có PDF $$f_X$$ và $$\mathbb P(X\in I)=1$$ cho khoảng mở $$I$$. Giả sử $$g:I\to J$$ là một đợt phân biệt liên tục trên khoảng trống mở $$J$$ và $$g'(x)\ne0$$ trên $$I$$. Đặt $$Y=g(X)$$ vào $$\{X\in I\}$$ và $$Y=0$$ ở nơi khác, và viết $$h=g^{-1}$$ vào $$J$$. Một PDF của $$Y$$ là
+Giả sử $$X$$ có mật độ $$f_X$$ và $$\mathbb P(X\in I)=1$$ với một khoảng mở $$I$$. Cho $$g:I\to J$$ là một song ánh khả vi liên tục lên khoảng mở $$J$$, với $$g'(x)\ne0$$ trên $$I$$. Đặt $$Y=g(X)$$ trên biến cố $$\{X\in I\}$$ và $$Y=0$$ bên ngoài biến cố này. Ký hiệu hàm ngược trên $$J$$ là $$h=g^{-1}$$. Một mật độ của $$Y$$ được cho bởi
 
 $$
 f_Y(y)=
@@ -388,33 +461,53 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các định lý hàm ngược cho $$h'(y)=1/g'(h(y))$$. Các dẫn xuất $$g'$$ có dấu hiệu liên tục trên khoảng $$I$$, do đó $$g$$ và $$h$$ là một âm thanh nghiêm ngặt.
+Theo định lý hàm ngược, $$h'(y)=1/g'(h(y))$$. Vì $$g'$$ liên tục và không triệt tiêu trên khoảng $$I$$, đạo hàm này có dấu không đổi. Do đó, $$g$$ và $$h$$ đều đơn điệu nghiêm ngặt.
 
-Đối với bất kỳ bộ Borel $$B$$, bắt đầu từ $$\mathbb P(Y\in B)=\int_{g^{-1}(B\cap J)} f_X(x)\,dx$$. Thay thế $$x=h(y)$$ trong tích phân này. Để rõ ràng hơn, nhân tố $$\lvert h'(y)\rvert$$ đến từ độ dài khoảng cách. Nếu $$c<d$$ là trong $$J$$, hình ảnh dưới $$h$$ của $$(c,d]$$ có chiều dài $$\lvert h(d)-h(c)\rvert=\int_c^d\lvert h'(y)\rvert\,dy$$. Giá trị tuyệt đối tính toán cho cả hai thứ tự của hai điểm cuối.
+Với tập Borel $$B$$, vì $$X\in I$$ với xác suất $$1$$, ta có
 
-Do đó, biện pháp $$A\mapsto\lambda(h(A))$$ đối với $$J$$ và biện pháp $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ đồng ý về những khoảng bán mở này. Cả hai đều có kết thúc trên các khoảng nhỏ của $$J$$ và đồng ý về một sự kiệt sức đếm được bằng khoảng mở nửa. Sự độc đáo của các biện pháp trên một hệ thống sản xuất $$\pi$$ cho phép bình đẳng cho mỗi Borel $$A\subseteq J$$.
+$$
+\mathbb P(Y\in B)=\int_{g^{-1}(B\cap J)} f_X(x)\,dx.
+$$
 
-Sử dụng sự bình đẳng này trước tiên cho các chỉ số của tập hợp Borel và sau đó cho các hàm không âm bằng cách gần gũi đơn giản. Được áp dụng cho $$y\mapsto\mathbf 1_{B\cap J}(y)f_X(h(y))$$, nó cho
+Ta đổi biến $$x=h(y)$$ để đưa tích phân về miền $$B\cap J$$. Thừa số $$\lvert h'(y)\rvert$$ xuất hiện do sự thay đổi độ dài. Cụ thể, với $$c<d$$ thuộc $$J$$, độ dài của ảnh của $$(c,d]$$ qua $$h$$ là
+
+$$
+\lambda\bigl(h((c,d])\bigr)
+=\lvert h(d)-h(c)\rvert
+=\int_c^d \lvert h'(y)\rvert\,dy.
+$$
+
+Trị tuyệt đối bảo đảm công thức đúng cho cả hàm tăng và hàm giảm.
+
+Do đó, hai độ đo trên $$J$$ xác định bởi $$A\mapsto\lambda(h(A))$$ và $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ trùng nhau trên các khoảng nửa mở dạng $$(c,d]$$. Cả hai hữu hạn trên các khoảng con compact của $$J$$. Ta có thể phủ $$J$$ bằng một dãy tăng các khoảng nửa mở có bao đóng compact nằm trong $$J$$. Áp dụng định lý về tính duy nhất của độ đo trên một $$\pi$$-system sinh, ta suy ra hai độ đo trùng nhau trên mọi tập Borel trong $$J$$.
+
+Đẳng thức giữa hai độ đo cho công thức đổi biến đối với hàm chỉ thị của tập Borel. Dùng tính tuyến tính và xấp xỉ tăng bằng hàm đơn giản, ta mở rộng công thức cho các hàm đo được không âm. Áp dụng cho hàm
+
+$$
+y\mapsto\mathbf 1_{B\cap J}(y)f_X(h(y)),
+$$
+
+ta thu được
 
 $$
 \mathbb P(Y\in B)
 =\int_{B\cap J} f_X(h(y))\,\lvert h'(y)\rvert\,dy.
 $$
 
-Điều này chứng minh công thức mật độ trên mọi tập Borel.
+Đẳng thức đúng với mọi tập Borel $$B$$, nên hàm đã nêu là một mật độ của $$Y$$.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Ví dụ: Một sự chuyển đổi affine</summary>
+<summary>Ví dụ về phép biến đổi affine</summary>
 
-Đối với $$Y=a+bX$$ với $$b\ne0$$, ngược lại là $$h(y)=(y-a)/b$$ và $$\lvert h'(y)\rvert=1/\lvert b\rvert$$. Vì vậy
+Cho $$Y=a+bX$$ với $$b\ne0$$. Hàm ngược là $$h(y)=(y-a)/b$$ và $$\lvert h'(y)\rvert=1/\lvert b\rvert$$, nên
 
 $$
-f_Y(y)=\frac1{\lvert b\rvert}\,f_X\!\left(\frac{y-a}{b}\right)
+f_Y(y)=\frac1{\lvert b\rvert}\,f_X\!\left(\frac{y-a}{b}\right).
 $$
 
-Ví dụ, lấy $$X\sim\operatorname{Unif}(0,1)$$ và $$Y=3-2X$$. Khoảng mới là $$(1,3)$$. Độ dày là bằng với $$1/2$$ ở đó và tích hợp với $$1$$. Ta có thể kiểm tra biển bằng phương pháp CDF. Đối với $$1<y<3$$,
+Chẳng hạn, nếu $$X\sim\operatorname{Unif}(0,1)$$ và $$Y=3-2X$$ thì $$Y$$ nhận giá trị trong $$(1,3)$$ với xác suất $$1$$. Mật độ bằng $$1/2$$ trên khoảng này và có tích phân bằng $$1$$. Để kiểm tra bằng CDF, lưu ý rằng phép biến đổi là hàm giảm. Do đó, với $$1<y<3$$,
 
 $$
 F_Y(y)=\mathbb P\!\left(X\ge\frac{3-y}{2}\right)
@@ -425,58 +518,75 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mật độ từ nhiều nhánh nghịch đảo)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mật độ qua nhiều nhánh nghịch đảo)</p>
 
-Giả sử $$X$$ có một PDF và hầu chắc chắn thuộc về sự hợp của các khoảng trống không nối đôi $$I_j$$, với số chỉ số hữu hạn hoặc đếm được nhiều $$j$$. Cho $$g$$ là Borel đo lường. Trên mỗi $$I_j$$ giả định rằng hạn chế của nó $$g_j$$ liên tục phân biệt và lập ánh xạ bijectively trên một khoảng trống mở $$J_j$$, với phái sinh không bao giờ biến mất ở đó. Hãy viết $$h_j=g_j^{-1}$$. Đối với $$Y=g(X)$$, một PDF là
+Giả sử $$X$$ có mật độ $$f_X$$ và thuộc hợp của một họ hữu hạn hoặc đếm được các khoảng mở đôi một rời nhau $$I_j$$ với xác suất $$1$$. Cho $$g$$ là hàm đo được Borel. Trên mỗi $$I_j$$, giả sử hàm hạn chế $$g_j$$ của $$g$$ là một song ánh khả vi liên tục lên khoảng mở $$J_j$$, với đạo hàm không triệt tiêu trên $$I_j$$. Ký hiệu $$h_j=g_j^{-1}$$. Khi đó, $$Y=g(X)$$ có mật độ
 
 $$
 f_Y(y)=\sum_{j:\,y\in J_j} f_X(h_j(y))\,\lvert h_j'(y)\rvert,
 $$
 
-với tổng trống bằng không.
+với quy ước tổng rỗng bằng không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Phân hủy $$\{Y\in B\}$$ bằng các biến cố rời nhau $$\{X\in I_j\}$$. Vì sự hợp nhất của họ có xác suất một, xác suất $$\{Y\in B\}$$ là tổng của $$\int_{g_j^{-1}(B\cap J_j)} f_X(x)\,dx$$ trên các chi nhánh.
+Các biến cố $$\{X\in I_j\}$$ đôi một rời nhau và hợp của chúng có xác suất $$1$$. Tách biến cố $$\{Y\in B\}$$ theo các biến cố này, ta được
 
-Nguyên lý thay thế cho một giao dịch trơn tru đơn lẻ áp dụng riêng cho mỗi nhánh, đưa ra $$\int_{B\cap J_j} f_X(h_j(y))\lvert h_j'(y)\rvert\,dy$$. Mỗi chi nhánh đóng góp phần xác suất của mình trên $$B$$.
+$$
+\mathbb P(Y\in B)
+=\sum_j\int_{g_j^{-1}(B\cap J_j)} f_X(x)\,dx.
+$$
 
-Những đóng góp này không âm tính và có thể được tổng hợp dưới tích phân bằng sự hội tụ đơn điệu. Điều này mang lại mật độ được nêu, ngay cả khi một số hình ảnh nhánh chồng chéo.
+Đổi biến riêng trên mỗi nhánh bằng $$x=h_j(y)$$, ta viết được số hạng ứng với $$j$$ dưới dạng
+
+$$
+\int_{B\cap J_j}f_X(h_j(y))\,\lvert h_j'(y)\rvert\,dy.
+$$
+
+Mỗi số hạng không âm, nên định lý hội tụ đơn điệu cho phép đưa tổng theo $$j$$ vào trong tích phân trên $$B$$. Ta thu được công thức mật độ ở trên. Tại những điểm thuộc ảnh của nhiều nhánh, mật độ là tổng đóng góp của các nhánh đó.
 
 </details>
 
 <details class="math-proof" markdown="block">
-<summary>Ví dụ: Phân tính một biến đồng nhất trên khoảng không đối xứng</summary>
+<summary>Ví dụ về bình phương một biến phân phối đều trên khoảng không đối xứng</summary>
 
-Để $$X\sim\operatorname{Unif}(-1,2)$$ và $$Y=X^2$$. Độ dày của $$X$$ là $$1/3$$ trên $$(-1,2)$$. Sự kiện $$X=0$$ là không hiệu quả, vì vậy ta có thể sử dụng các chi nhánh trên $$(-1,0)$$ và $$(0,2)$$. Các ngược của chúng là $$-\sqrt y$$ cho $$0<y<1$$ và $$\sqrt y$$ cho $$0<y<4$$, tương ứng. Trên cả hai nhánh, độ lớn dẫn xuất là $$1/(2\sqrt y)$$. Vì vậy, một phiên bản của PDF là
+Cho $$X\sim\operatorname{Unif}(-1,2)$$ và $$Y=X^2$$. Mật độ của $$X$$ bằng $$1/3$$ trên $$(-1,2)$$. Vì $$\mathbb P(X=0)=0$$, ta xét hai nhánh trên $$(-1,0)$$ và $$(0,2)$$. Hàm ngược của nhánh âm là $$-\sqrt y$$ khi $$0<y<1$$. Hàm ngược của nhánh dương là $$\sqrt y$$ khi $$0<y<4$$. Trị tuyệt đối của đạo hàm hai hàm ngược đều bằng $$1/(2\sqrt y)$$. Vì vậy, một mật độ của $$Y$$ là
 
 $$
 f_Y(y)=
 \begin{cases}
 1/(3\sqrt y),&0<y<1,\\
 1/(6\sqrt y),&1<y<4,\\
-0,&\text{otherwise}.
+0,&\text{các trường hợp còn lại}.
 \end{cases}
 $$
 
-Đối với $$0<y<1$$ cả hai hình ảnh trước đều đóng góp, trong khi đối với $$1<y<4$$ chỉ có hình ảnh trước tích cực nằm trong khoảng ban đầu. Để kiểm tra, đối với $$y\ge0$$, phương pháp CDF giao nhau $$[-\sqrt y,\sqrt y]$$ và $$(-1,2)$$ và chia chiều dài kết quả bằng $$3$$. Điều này cho $$2\sqrt y/3$$ cho $$0<y<1$$ và $$(1+\sqrt y)/3$$ cho $$1\le y<4$$, với $$F_Y(y)=0$$ cho $$y\le0$$ và $$F_Y(y)=1$$ cho $$y\ge4$$. Các công thức gặp nhau liên tục tại các điểm cuối. Các dẫn xuất của chúng phục hồi PDF trên cả hai khoảng mở.
+Khi $$0<y<1$$, cả hai nghiệm của phương trình $$x^2=y$$ đều thuộc $$(-1,2)$$. Khi $$1<y<4$$, chỉ nghiệm dương thuộc khoảng này. Để kiểm tra bằng CDF, với $$y\ge0$$ ta lấy độ dài phần giao của $$[-\sqrt y,\sqrt y]$$ với $$(-1,2)$$ rồi chia cho $$3$$. Kết quả là
+
+$$
+F_Y(y)=
+\begin{cases}
+0,&y\le0,\\
+2\sqrt y/3,&0<y<1,\\
+(1+\sqrt y)/3,&1\le y<4,\\
+1,&y\ge4.
+\end{cases}
+$$
+
+Hàm này liên tục tại các điểm nối. Lấy đạo hàm trên $$(0,1)$$ và $$(1,4)$$, ta thu lại mật độ tương ứng.
 
 </details>
 
-Để $$X\sim\operatorname{Unif}(-1,1)$$ và $$Y=\max\{0,X\}$$. Toàn bộ khoảng $$(-1,0]$$ được gửi đến không, do đó $$\mathbb P(Y=0)=1/2$$. Trên $$(0,1)$$ ánh xạ là danh tính và phân phối có mật độ $$1/2$$. Đối với bất kỳ bộ Borel $$B$$ nào,
+Cuối cùng, xét $$X\sim\operatorname{Unif}(-1,1)$$ và $$Y=\max\{0,X\}$$. Phép biến đổi đưa cả khoảng $$(-1,0]$$ về $$0$$, nên $$\mathbb P(Y=0)=1/2$$. Trên $$(0,1)$$, phép biến đổi giữ nguyên giá trị của $$X$$, nên phần phân phối trên khoảng này có mật độ $$1/2$$. Với mọi tập Borel $$B$$,
 
 $$
 \mu_Y(B)=\tfrac12\mathbf 1_B(0)+\tfrac12\lambda(B\cap(0,1)).
 $$
 
-CDF là $$0$$ cho $$y<0$$, $$(1+y)/2$$ cho $$0\le y<1$$, và $$1$$ cho $$y\ge1$$. Các dẫn xuất trên $$(0,1)$$ phục hồi phần liên tục, trong khi nhảy ở không chiếm khối lượng còn lại. Công thức đẩy mạnh chung nắm bắt cả hai đóng góp. Phân phối đầy đủ không có PDF về biện pháp Lebesgue vì nó gán khối lượng tích cực cho một đơn vị.
-
-## Đọc thêm {#further-reading}
-
-[Kỳ vọng]({{ '/vi/writing/probability/expectation/' | relative_url }}) phát triển các tính chất tích hợp của hàm trung bình, tính tương quan, tương quan và tạo ra. Phần [Các bất đẳng thức xác suất]({{ '/vi/writing/probability/expectation/#probability-inequalities' | relative_url }}) của nó chứng minh ranh giới Markov, Chebyshev và Hoeffding và kết nối chúng với sự hội tụ của các biến ngẫu nhiên.
+CDF bằng $$0$$ khi $$y<0$$, bằng $$(1+y)/2$$ khi $$0\le y<1$$ và bằng $$1$$ khi $$y\ge1$$. Đạo hàm trên $$(0,1)$$ cho mật độ của phần liên tục, còn bước nhảy tại $$0$$ cho xác suất tập trung tại điểm này. Công thức độ đo ảnh mô tả được cả hai phần. Vì $$\mu_Y(\{0\})>0$$ nhưng $$\lambda(\{0\})=0$$, toàn bộ phân phối của $$Y$$ không có mật độ theo độ đo Lebesgue.
 
 ## Tài liệu tham khảo {#references}
 

@@ -9,113 +9,117 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Trong bài [Kỳ vọng]{{ '/vi/writing/probability/expectation/' | relative_url }}, kỳ vọng lấy trung bình một biến ngẫu nhiên trên toàn bộ không gian xác suất. Kỳ vọng có điều kiện lấy trung bình dựa trên thông tin có được sau một quan sát. Chẳng hạn, nếu gieo hai con xúc xắc và biết số chấm của con thứ nhất, kỳ vọng của tổng sẽ thay đổi theo số chấm đó. Trước khi biết kết quả của con thứ nhất, kỳ vọng có điều kiện này tự nó là một biến ngẫu nhiên.
+Kỳ vọng của một biến ngẫu nhiên là giá trị trung bình tính trên toàn bộ không gian xác suất. Kỳ vọng có điều kiện là giá trị trung bình khi đã biết một phần thông tin. Chẳng hạn, khi gieo hai con xúc xắc, kỳ vọng của tổng số chấm thay đổi theo số chấm của con thứ nhất. Trước khi biết kết quả của con thứ nhất, chính kỳ vọng có điều kiện này là một biến ngẫu nhiên. Xem bài [Kỳ vọng]({{ '/vi/writing/probability/expectation/' | relative_url }}).
 
-Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất, và $$Y$$ ký hiệu một biến ngẫu nhiên giá trị thực khả tích nếu không có lưu ý khác.
+Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất và $$Y$$ là biến ngẫu nhiên nhận giá trị thực, khả tích, trừ khi có ghi chú khác. Ký hiệu a.s. nghĩa là mệnh đề đúng với xác suất một.
 
-## Lấy điều kiện theo biến cố hoặc phân hoạch {#conditioning-on-an-event-or-a-partition}
+## Điều kiện hóa theo biến cố hoặc phân hoạch {#conditioning-on-an-event-or-a-partition}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng có điều kiện theo một biến cố)</p>
 
-Đối với một sự kiện $$A\in\mathcal F$$ với $$\mathbb P(A)>0$$, kỳ vọng có điều kiện của $$Y$$ cho $$A$$ là số
+Cho biến cố $$A\in\mathcal F$$ có $$\mathbb P(A)>0$$. Kỳ vọng của $$Y$$ khi biết $$A$$ xảy ra là số
 
 $$
 \mathbb E[Y\mid A]
 =\frac{\mathbb E[Y\mathbf 1_A]}{\mathbb P(A)}.
 $$
 
-Đó là kỳ vọng theo độ đo xác suất điều kiện $$B\mapsto\mathbb P(B\cap A)/\mathbb P(A)$$.
+Đây là kỳ vọng theo độ đo xác suất có điều kiện $$B\mapsto\mathbb P(B\cap A)/\mathbb P(A)$$.
 
 </div>
 
-Máy số tích hợp $$Y$$ trên $$A$$. Chia bằng $$\mathbb P(A)$$ chuẩn hóa xác suất về sự kiện đó lên một. Đặc biệt là $$\mathbb E[\mathbf 1_B\mid A]=\mathbb P(B\mid A)$$.
+Tử số là tích phân của $$Y$$ trên $$A$$. Chia cho $$\mathbb P(A)$$ để chuẩn hóa sao cho biến cố đang xét có xác suất bằng một theo độ đo mới. Đặc biệt, với mọi biến cố $$B$$, ta có $$\mathbb E[\mathbf 1_B\mid A]=\mathbb P(B\mid A)$$.
 
-Bây giờ hãy để $$A_1,A_2,\ldots$$ là một phân hoạch hữu hạn hoặc đếm được của $$\Omega$$ thành các biến cố đo được. Nếu quan sát cho ta biết tế bào nào xảy ra, trung bình điều kiện trên mỗi tế bào xác suất tích cực $$A_j$$ là $$\mathbb E[Y\mid A_j]$$. Đặt các phương tiện này lại với nhau thành một biến ngẫu nhiên,
+Cho $$A_1,A_2,\ldots$$ là một phân hoạch hữu hạn hoặc đếm được của $$\Omega$$ thành các biến cố đo được. Nếu quan sát chỉ cho biết phần nào của phân hoạch đã xảy ra, giá trị trung bình trên mỗi phần $$A_j$$ có xác suất dương là $$\mathbb E[Y\mid A_j]$$. Gộp các giá trị này thành một biến ngẫu nhiên, ta được
 
 $$
 Z=\sum_{j:\,\mathbb P(A_j)>0}\mathbb E[Y\mid A_j]\mathbf 1_{A_j}.
 $$
 
-Giá trị 0 trên các tế bào không là lựa chọn phiên bản. Đường $$\mathbb E[\lvert Z\rvert]\le\mathbb E[\lvert Y\rvert]$$ tiếp theo là nhân trung bình tuyệt đối trên mỗi tế bào bằng xác suất và tổng số của nó. Ở mỗi tế bào, $$\mathbb E[Z\mathbf 1_{A_j}]=\mathbb E[Y\mathbf 1_{A_j}]$$. Sự bình đẳng tương tự được giữ trên bất kỳ sự kết hợp của các tế bào bằng cách tính thêm số lượng của phần nguyên tố. Tính chất trung bình này mở rộng đến thông tin chung.
+Trên các phần có xác suất bằng không, ta chọn giá trị của $$Z$$ bằng không. Áp dụng bất đẳng thức tam giác cho tích phân trên từng phần rồi cộng theo các phần, ta được $$\mathbb E[\lvert Z\rvert]\le\mathbb E[\lvert Y\rvert]$$. Trên mỗi phần của phân hoạch, ta có
 
-## Lấy điều kiện theo một sigma-đại số {#conditioning-on-a-sigma-algebra}
+$$
+\mathbb E[Z\mathbf 1_{A_j}]=\mathbb E[Y\mathbf 1_{A_j}].
+$$ Theo tính cộng đếm được của tích phân, đẳng thức này cũng đúng trên mọi hợp các phần của phân hoạch. Đây là tính chất sẽ được dùng để định nghĩa kỳ vọng có điều kiện theo một họ thông tin tổng quát.
 
-Một số số đại số $$\mathcal G\subseteq\mathcal F$$ của sub-$$\sigma$$ đại diện cho các biến cố có kết quả được biết đến từ thông tin có sẵn. Đối với phân hoạch trên, $$\mathcal G$$ bao gồm tất cả các hiệp hội của tế bào, và một biến $$\mathcal G$$ có thể đo là liên tục trên mỗi tế bào.
+## Điều kiện hóa theo một $$\sigma$$-đại số {#conditioning-on-a-sigma-algebra}
+
+Một $$\sigma$$-đại số con $$\mathcal G\subseteq\mathcal F$$ biểu diễn những biến cố mà thông tin hiện có cho phép ta xác định chúng có xảy ra hay không. Với phân hoạch ở trên, $$\mathcal G$$ gồm mọi hợp các phần của phân hoạch. Một biến ngẫu nhiên đo được theo $$\mathcal G$$ có giá trị không đổi trên mỗi phần.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng có điều kiện theo thông tin đã biết)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng có điều kiện theo một sigma-đại số)</p>
 
-Một **kỳ vọng có điều kiện** của $$Y$$ theo $$\mathcal G$$ là biến ngẫu nhiên khả tích $$\mathcal G$$, đo được đối với $$Z$$, thỏa mãn
+**Kỳ vọng có điều kiện** của $$Y$$ theo $$\mathcal G$$ là một biến ngẫu nhiên khả tích $$Z$$, đo được theo $$\mathcal G$$, thỏa mãn
 
 $$
 \int_A Z\,d\mathbb P=\int_A Y\,d\mathbb P
-\qquad\text{for every }A\in\mathcal G.
+\qquad\forall A\in\mathcal G.
 $$
 
-Ta viết $$Z=\mathbb E[Y\mid\mathcal G]$$.
+Ta ký hiệu $$Z=\mathbb E[Y\mid\mathcal G]$$.
 
 </div>
 
-Tính đo lường có nghĩa là giá trị của $$Z$$ có thể được xác định từ các thông tin có sẵn. Điều kiện tích hợp có nghĩa là $$Z$$ giữ lại trung bình của $$Y$$ cho mọi sự kiện được quan sát từ thông tin đó.
+Tính đo được có nghĩa là giá trị của $$Z$$ chỉ phụ thuộc vào thông tin mà $$\mathcal G$$ cung cấp. Điều kiện về tích phân cho thấy $$Z$$ bảo toàn giá trị trung bình của $$Y$$ trên mỗi biến cố có xác suất dương trong $$\mathcal G$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất hầu chắc chắn)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất theo nghĩa a.s.)</p>
 
-Đối với mỗi $$Y$$ khả tích và mỗi đại số sub-$$\sigma$$ $$\mathcal G\subseteq\mathcal F$$, kỳ vọng có điều kiện $$\mathbb E[Y\mid\mathcal G]$$ tồn tại và độc đáo cho đến khi hầu chắc chắn bằng nhau.
+Với mọi $$Y$$ khả tích và mọi $$\sigma$$-đại số con $$\mathcal G\subseteq\mathcal F$$, kỳ vọng có điều kiện $$\mathbb E[Y\mid\mathcal G]$$ tồn tại, và hai phiên bản bất kỳ đều bằng nhau a.s.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Ở $$(\Omega,\mathcal G)$$, đặt $$\nu_+(A)=\int_A Y^+\,d\mathbb P$$ và $$\nu_-(A)=\int_A Y^-\,d\mathbb P$$. Sự cộng thêm của tích phân không âm trên các tập hợp rời nhau làm cho các độ đo dương hữu hạn này, và thuộc tính tập hợp nulli làm cho cả hai hoàn toàn liên tục đối với $$\mathbb P$$ giới hạn ở $$\mathcal G$$. Định lý Radon – Nikodym cho sự mật độ đo được không âm $$\mathcal G$$ $$Z_+$$ và $$Z_-$$. Mỗi loại đều khả tích, vì tổng số của nó trên $$\Omega$$ bằng với khối lượng tổng của biện pháp tương ứng. Do đó, sự khác biệt $$Z=Z_+-Z_-$$ đáp ứng điều kiện xác định.
+Trên $$(\Omega,\mathcal G)$$, đặt $$\nu_+(A)=\int_A Y^+\,d\mathbb P$$ và $$\nu_-(A)=\int_A Y^-\,d\mathbb P$$. Tính cộng đếm được của tích phân không âm trên các tập rời nhau cho thấy đây là hai độ đo dương hữu hạn. Tích phân trên một biến cố có xác suất bằng không cũng bằng không, nên hai độ đo này liên tục tuyệt đối đối với $$\mathbb P$$ khi giới hạn trên $$\mathcal G$$. Định lý Radon–Nikodym cho các mật độ không âm $$Z_+$$ và $$Z_-$$ đo được theo $$\mathcal G$$. Mỗi mật độ đều khả tích vì tích phân trên $$\Omega$$ bằng khối lượng toàn phần của độ đo tương ứng. Lấy hiệu, ta được $$Z=Z_+-Z_-$$ thỏa điều kiện tích phân trong định nghĩa.
 
-Nếu $$Z_1$$ và $$Z_2$$ đều đáp ứng điều kiện, thì $$A=\{Z_1>Z_2\}\in\mathcal G$$ và $$\int_A(Z_1-Z_2)\,d\mathbb P=0$$ Integrand là tích cực trên $$A$$, do đó $$\mathbb P(A)=0$$. Việc trao đổi $$Z_1$$ và $$Z_2$$ cũng mang lại $$\mathbb P(Z_2>Z_1)=0$$.
+Giả sử $$Z_1$$ và $$Z_2$$ đều thỏa định nghĩa. Khi đó, $$A=\{Z_1>Z_2\}\in\mathcal G$$ và $$\int_A(Z_1-Z_2)\,d\mathbb P=0$$. Vì hàm dưới dấu tích phân dương trên $$A$$, ta có $$\mathbb P(A)=0$$. Đổi vai trò của $$Z_1$$ và $$Z_2$$, ta cũng có $$\mathbb P(Z_2>Z_1)=0$$. Do đó, hai biến bằng nhau a.s.
 
 </details>
 
-Mỗi đại diện đáp ứng định nghĩa được gọi là **phiên bản**. Tất cả các bản sắc giữa những kỳ vọng có điều kiện dưới đây được hiểu hầu chắc chắn.
+Mỗi biến ngẫu nhiên thỏa định nghĩa được gọi là một **phiên bản** của kỳ vọng có điều kiện. Các đẳng thức giữa những kỳ vọng có điều kiện trong phần còn lại đều được hiểu theo nghĩa a.s.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Kiểm tra đối với các biến quan sát được)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Đặc trưng bằng các biến kiểm tra đo được)</p>
 
-Một biến $$\mathcal G$$ có thể khả tích và $$Z$$ là phiên bản của $$\mathbb E[Y\mid\mathcal G]$$ nếu và chỉ khi
+Cho $$Z$$ là một biến ngẫu nhiên khả tích, đo được theo $$\mathcal G$$. Khi đó, $$Z$$ là một phiên bản của $$\mathbb E[Y\mid\mathcal G]$$ khi và chỉ khi
 
 $$
 \mathbb E[HZ]=\mathbb E[HY]
 $$
 
-cho mỗi biến ngẫu nhiên $$\mathcal G$$ có thể đo được với giới hạn $$H$$.
+với mọi biến ngẫu nhiên bị chặn $$H$$ đo được theo $$\mathcal G$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Lấy $$H=\mathbf 1_A$$ lấy lại danh tính xác định cho mỗi $$A\in\mathcal G$$. Ngược lại, danh tính đó mở rộng bằng đường thẳng đến đơn giản $$H$$. Khoảng một đường biên $$H$$ theo hướng điểm bằng các hàm đo $$\mathcal G$$ đơn giản với đường biên chung trong giá trị tuyệt đối. Các sản phẩm được thống trị bởi một số lần liên tục $$\lvert Y\rvert$$ hoặc $$\lvert Z\rvert$$, vì vậy sự hội tụ bị chặn trội cho đẳng thức.
+Chọn $$H=\mathbf 1_A$$ với $$A\in\mathcal G$$, ta thu lại đẳng thức trong định nghĩa. Ngược lại, tính tuyến tính mở rộng đẳng thức đó sang các biến đơn giản $$H$$ đo được theo $$\mathcal G$$. Xấp xỉ biến bị chặn $$H$$ bằng một dãy biến đơn giản đo được theo $$\mathcal G$$, hội tụ tại từng điểm và cùng bị chặn về trị tuyệt đối bởi một hằng số. Khi nhân với $$Y$$ hoặc $$Z$$, các tích bị chặn tương ứng bởi một hằng số nhân với $$\lvert Y\rvert$$ hoặc $$\lvert Z\rvert$$. Áp dụng định lý hội tụ bị chặn trội, ta được đẳng thức cần chứng minh.
 
 </details>
 
-## Lấy điều kiện theo một biến ngẫu nhiên {#conditioning-on-a-random-variable}
+## Điều kiện hóa theo một biến ngẫu nhiên {#conditioning-on-a-random-variable}
 
-Đối với quan sát giá trị thực $$X$$, các biến cố có sẵn là dạng $$\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\mathbb R)\}$$. Hãy viết $$\mathbb E[Y\mid X]=\mathbb E[Y\mid\sigma(X)]$$. Bằng phương pháp yếu tố hóa Doob – Dynkin, một biến giá trị thực $$\sigma(X)$$ có thể được đo lường có thể được viết như một hàm Borel của $$X$$. Vì vậy, ta có thể chọn một chức năng Borel $$m$$ với
+Với biến quan sát $$X$$ nhận giá trị thực, các biến cố xác định được từ $$X$$ tạo thành $$\sigma(X)=\{X^{-1}(B):B\in\mathcal B(\mathbb R)\}$$. Ta viết $$\mathbb E[Y\mid X]=\mathbb E[Y\mid\sigma(X)]$$. Theo bổ đề Doob–Dynkin, mỗi biến ngẫu nhiên nhận giá trị thực và đo được theo $$\sigma(X)$$ có thể biểu diễn dưới dạng một hàm Borel của $$X$$. Vì vậy, ta có thể chọn một hàm Borel $$m$$ sao cho
 
 $$
 \mathbb E[Y\mid X]=m(X),\qquad m(x)=\mathbb E[Y\mid X=x].
 $$
 
-Phụng chức năng $$m$$ được gọi là **hàm hồi quy** của $$Y$$ trên $$X$$. Để xem tính nhân tố hóa, hãy để $$Z$$ là một biến giá trị thực $$\sigma(X)$$. Đối với mỗi $$q$$ hợp lý, chọn một bộ Borel $$B_q$$ với $$\{Z\le q\}=X^{-1}(B_q)$$. Các hàm $$x\mapsto\inf\{q\in\mathbb Q:x\in B_q\}$$ đo được bởi vì các bộ cấp dưới nghiêm ngặt của nó là các hợp đếm được của $$B_q$$. Ở $$x=X(\omega)$$, nó sẽ là $$Z(\omega)$$. Thay thế bất kỳ giá trị vô hạn bằng không cho ra một hàm Borel giá trị thực với cùng thành phần với $$X$$.
+Hàm $$m$$ được gọi là **hàm hồi quy** của $$Y$$ theo $$X$$. Để xây dựng hàm biểu diễn, cho $$Z$$ nhận giá trị thực và đo được theo $$\sigma(X)$$. Với mỗi số hữu tỉ $$q$$, chọn một tập Borel $$B_q$$ sao cho $$\{Z\le q\}=X^{-1}(B_q)$$. Hàm $$x\mapsto\inf\{q\in\mathbb Q:x\in B_q\}$$ đo được vì với mỗi ngưỡng thực $$a$$, tập các điểm mà giá trị của hàm nhỏ hơn $$a$$ là hợp đếm được của các $$B_q$$ với chỉ số nhỏ hơn $$a$$. Tại $$x=X(\omega)$$, hàm nhận giá trị $$Z(\omega)$$. Thay mọi giá trị vô hạn bằng không, ta được một hàm Borel nhận giá trị thực vẫn biểu diễn được $$Z$$ khi hợp thành với $$X$$.
 
-Các giá trị của $$m$$ được xác định lên đến các tập hợp xác suất bằng không theo phân phối $$X$$. Đặc biệt, khi $$X$$ có mật độ, xác suất của mỗi singleton là không. Một mật độ điều kiện sau đó cung cấp một cách để chọn một phiên bản của $$m(x)$$ mà không chia bằng $$\mathbb P(X=x)$$.
+Hàm $$m$$ được xác định duy nhất ngoài một tập có độ đo bằng không theo phân phối của $$X$$. Nếu $$X$$ có mật độ thì mỗi giá trị quan sát riêng lẻ đều có xác suất bằng không. Khi đó, ta có thể dùng mật độ có điều kiện để chọn một phiên bản của $$m(x)$$ mà không cần chia cho $$\mathbb P(X=x)$$.
 
 ## Phân phối có điều kiện {#conditional-distributions}
 
-Chức năng hồi quy ghi lại một số cho mỗi quan sát. Một phân phối có điều kiện ghi lại toàn bộ phân phối của $$Y$$ sau khi quan sát $$X=x$$. Nếu $$\mathbb P(X=x)>0$$, khả năng của nó về một tập hợp Borel $$B$$ là $$\mathbb P(Y\in B,X=x)/\mathbb P(X=x)$$. Đối với một quan sát liên tục, bản sắc xác định sử dụng các bộ quan sát có thể và sau đó lấy lại phân phối như một chức năng của $$x$$.
+Hàm hồi quy gán cho mỗi giá trị quan sát một giá trị trung bình. Phân phối có điều kiện mô tả đầy đủ phân phối của $$Y$$ khi quan sát được $$X=x$$. Nếu $$\mathbb P(X=x)>0$$, xác suất có điều kiện của một tập Borel $$B$$ bằng $$\mathbb P(Y\in B,X=x)/\mathbb P(X=x)$$. Với biến quan sát liên tục, ta đặc trưng phân phối có điều kiện theo từng $$x$$ thông qua một đẳng thức tích phân trên các tập giá trị quan sát.
 
 ### Phân phối và hàm phân phối tích lũy có điều kiện {#conditional-law-and-conditional-cdf}
 
@@ -123,61 +127,63 @@ Chức năng hồi quy ghi lại một số cho mỗi quan sát. Một phân ph�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối có điều kiện theo một biến ngẫu nhiên)</p>
 
-Viết $$\mu_X$$ cho phân phối của giá trị thực $$X$$. Một **phân phối theo điều kiện chính quy** của giá trị thực $$Y$$ được cho là $$X$$ là hạt nhân xác suất $$K$$. Điều này có nghĩa là $$K(x,\cdot)$$ là một thước đo xác suất trên $$\mathcal B(\mathbb R)$$ cho mỗi $$x$$, và $$x\mapsto K(x,B)$$ là Borel đo được cho mỗi bộ Borel $$B$$. Nó phải thỏa mãn
+Ký hiệu $$\mu_X$$ là phân phối của biến ngẫu nhiên nhận giá trị thực $$X$$. Một **phân phối có điều kiện chính quy** của biến ngẫu nhiên nhận giá trị thực $$Y$$ theo $$X$$ là một hạt nhân xác suất $$K$$. Cụ thể, $$K(x,\cdot)$$ là độ đo xác suất trên $$\mathcal B(\mathbb R)$$ với mỗi $$x$$, còn hàm $$x\mapsto K(x,B)$$ đo được Borel với mỗi tập Borel $$B$$. Hạt nhân này phải thỏa mãn
 
 $$
 \mathbb P(X\in A,Y\in B)=\int_A K(x,B)\,\mu_X(dx)
-\qquad\text{for all Borel }A,B.
+\qquad\forall A,B\in\mathcal B(\mathbb R).
 $$
 
-Ta viết $$K(x,B)=\mathbb P(Y\in B\mid X=x)$$. Hàm phân phối tích lũy có điều kiện của nó là $$F_{Y\mid X}(y\mid x)=K(x,(-\infty,y])$$.
+Ta viết $$K(x,B)=\mathbb P(Y\in B\mid X=x)$$. Hàm phân phối tích lũy có điều kiện (CDF có điều kiện) là $$F_{Y\mid X}(y\mid x)=K(x,(-\infty,y])$$.
 
 </div>
 
-Đối với một cố định $$B$$, danh tính xác định nói rằng $$K(X,B)$$ là phiên bản của $$\mathbb E[\mathbf 1_{\{Y\in B\}}\mid X]$$. Nếu $$x$$ là một nguyên tử của $$\mu_X$$, đặt $$A=\{x\}$$ cho tỷ lệ bình thường ở trên. Nói chung, thay đổi hạt nhân trên một bộ quan sát $$\mu_X$$ không giữ lại danh tính xác định.
+Với $$B$$ cố định, đẳng thức trong định nghĩa cho thấy $$K(X,B)$$ là một phiên bản của $$\mathbb E[\mathbf 1_{\{Y\in B\}}\mid X]$$. Nếu $$x$$ là một điểm có khối lượng dương theo $$\mu_X$$, chọn $$A=\{x\}$$ cho ta công thức tỉ số ở trên. Trên một tập quan sát có độ đo $$\mu_X$$ bằng không, có thể chọn một hạt nhân thay thế mà đẳng thức tích phân vẫn đúng.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Sự tồn tại và tính duy nhất của phân phối có điều kiện)</p>
 
-Đối với giá trị thực $$X$$ và $$Y$$, một phân phối điều kiện chính quy của $$Y$$ cho $$X$$ tồn tại. Nếu $$K_1,K_2$$ là hai phiên bản, thì $$K_1(x,\cdot)=K_2(x,\cdot)$$ ngoài một bộ số không có $$\mu_X$$.
+Với $$X$$ và $$Y$$ nhận giá trị thực, phân phối có điều kiện chính quy của $$Y$$ theo $$X$$ tồn tại. Nếu $$K_1,K_2$$ là hai phiên bản thì tồn tại một tập Borel $$N$$ có $$\mu_X(N)=0$$ sao cho $$K_1(x,\cdot)=K_2(x,\cdot)$$ với mọi $$x\notin N$$. Cùng một tập ngoại lệ $$N$$ dùng được cho mọi tập Borel mà hai độ đo được áp dụng lên.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi tính hợp lý $$q$$, chọn một hàm Borel $$u_q$$ như vậy là $$u_q(X)=\mathbb E[\mathbf 1_{\{Y\le q\}}\mid X]$$ hầu chắc chắn. Những kỳ vọng có điều kiện duy trì trật tự và đi lại với giới hạn đơn giản của các chỉ số. Đối với một chuỗi các biến cố ngày càng tăng, điều này theo sau bằng cách lấy giới hạn ngày càng tăng của xác suất có điều kiện và áp dụng sự hội tụ đơn sắc cho mỗi sự kiện quan sát được. Các chuỗi giảm đi theo sau đó là việc bổ sung. Do đó, bên ngoài một bộ Borel đơn $$\mu_X$$-không, các hàm $$u_q(x)$$ nằm trong $$[0,1]$$, không giảm ở số lý $$q$$, có xu hướng đến $$0$$ và $$1$$ ở hai đầu, và thỏa mãn $$u_q(x)=\lim_{n\to\infty}u_{q+1/n}(x)$$ cho mỗi số lý $$q$$. Mức hợp ngoại lệ là một hợp đếm được vì các điều kiện chỉ sử dụng ngưỡng hợp lý và chuỗi được chỉ định.
+Với mỗi số hữu tỉ $$q$$, chọn một hàm Borel $$u_q$$ sao cho $$u_q(X)=\mathbb E[\mathbf 1_{\{Y\le q\}}\mid X]$$ a.s. Kỳ vọng có điều kiện bảo toàn thứ tự và đổi được với giới hạn đơn điệu của các hàm chỉ thị. Đối với dãy biến cố tăng, lấy giới hạn tăng của các xác suất có điều kiện rồi áp dụng định lý hội tụ đơn điệu cho tích phân trên mỗi biến cố quan sát được. Đối với dãy giảm, áp dụng kết quả này cho các biến cố bù.
 
-Đối với mỗi bộ $$x$$ bên ngoài bộ đó, định nghĩa là $$F_x(y)=\inf\{u_q(x):q\in\mathbb Q,\ q>y\}$$. Điều này không giảm và liên tục: nếu $$y_n\downarrow y$$, mỗi số lý tưởng $$q>y$$ cuối cùng sẽ thỏa mãn $$q>y_n$$, điều này giới hạn mức $$F_x(y_n)$$ trên bằng $$u_q(x)$$. Lấy con số infimum sẽ cho phép tiếp tục đúng. Các giới hạn điểm cuối là $$0$$ và $$1$$, và mối quan hệ sử dụng $$q+1/n$$ mang lại $$F_x(q)=u_q(x)$$ tại mỗi điểm hợp lý $$q$$. Do đó, $$F_x$$ xác định một độ đo xác suất $$K(x,\cdot)$$. Trong tập hợp đặc biệt lấy khối lượng điểm ở 0
+Do đó, ngoài một tập Borel có độ đo $$\mu_X$$ bằng không, các giá trị $$u_q(x)$$ nằm trong $$[0,1]$$, không giảm theo ngưỡng hữu tỉ $$q$$, tiến về $$0$$ khi ngưỡng tiến về âm vô hạn và tiến về $$1$$ khi ngưỡng tiến về dương vô hạn. Ta còn có $$u_q(x)=\lim_{n\to\infty}u_{q+1/n}(x)$$ với mỗi số hữu tỉ $$q$$. Vì chỉ xét các ngưỡng hữu tỉ và các dãy đã chọn, có thể gộp mọi tập ngoại lệ thành một hợp đếm được.
 
-Đối với nửa đường hợp lý $$B=(-\infty,q]$$, ánh xạ $$x\mapsto K(x,B)$$ đo được và danh tính tích hợp cần thiết được giữ bởi cấu trúc. Các bộ $$B$$ mà ánh xạ đo được chứa những nửa đường và được đóng đối với các sự bổ sung và hợp rời nhau đếm được, do đó tính đo lường mở rộng đến mọi tập Borel bằng định lý $$\pi$$ – $$\lambda$$. Đối với mỗi cố định $$A$$, hai mặt của danh tính tích hợp là các biện pháp hữu hạn trong $$B$$ đồng ý về nửa đường hợp lý. Do đó, họ đồng ý về mọi tập Borel.
+Với mỗi $$x$$ nằm ngoài tập ngoại lệ, đặt $$F_x(y)=\inf\{u_q(x):q\in\mathbb Q,\ q>y\}$$. Hàm này không giảm. Để thấy nó liên tục phải, xét $$y_n\downarrow y$$. Với mỗi số hữu tỉ $$q>y$$, ta có $$q>y_n$$ khi chỉ số đủ lớn, nên giới hạn của $$F_x(y_n)$$ không vượt quá $$u_q(x)$$. Lấy cận dưới đúng theo các ngưỡng hữu tỉ này, kết hợp với tính không giảm, ta được tính liên tục phải. Các giới hạn ở hai đầu lần lượt là $$0$$ và $$1$$. Dùng dãy ngưỡng $$q+1/n$$ cho $$F_x(q)=u_q(x)$$ tại mỗi số hữu tỉ $$q$$. Vậy $$F_x$$ là hàm phân phối tích lũy của một độ đo xác suất $$K(x,\cdot)$$. Trên tập ngoại lệ, ta chọn độ đo tập trung tại điểm không.
 
-Để độc đáo, mỗi trong hai hạt nhân cho một phiên bản xác suất điều kiện tương tự trên mỗi nửa đường hợp lý. Xóa hợp đếm được của các tập có độ đo không hạn xích ứng. Đối với mỗi $$x$$ còn lại, hai phép đo xác suất đồng ý trên tất cả các đường nửa hợp lý, do đó trên tất cả các tập hợp Borel.
+Với nửa đường thẳng $$B=(-\infty,q]$$ và $$q$$ hữu tỉ, hàm $$x\mapsto K(x,B)$$ đo được và đẳng thức tích phân đúng theo cách xây dựng. Họ các tập $$B$$ mà hàm này đo được chứa các nửa đường thẳng trên và đóng dưới phép lấy phần bù và hợp đếm được của các tập đôi một rời nhau. Định lý $$\pi$$–$$\lambda$$ cho thấy hàm đo được với mọi tập Borel. Với mỗi $$A$$ cố định, hai vế của đẳng thức tích phân là hai độ đo hữu hạn theo $$B$$. Chúng trùng nhau trên các nửa đường thẳng có đầu mút hữu tỉ, nên trùng nhau trên mọi tập Borel.
+
+Để chứng minh tính duy nhất, nhận xét rằng trên mỗi nửa đường thẳng có đầu mút hữu tỉ, hai hạt nhân cho hai phiên bản của cùng một xác suất có điều kiện. Bỏ hợp đếm được của các tập có độ đo biên bằng không tương ứng. Với mỗi $$x$$ còn lại, hai độ đo trùng nhau trên mọi nửa đường thẳng có đầu mút hữu tỉ, do đó trùng nhau trên toàn bộ sigma-đại số Borel.
 
 </details>
 
-### Các hàm khối xác suất và mật độ có điều kiện {#conditional-masses-and-densities}
+### Hàm khối xác suất và hàm mật độ có điều kiện {#conditional-masses-and-densities}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mật độ có điều kiện từ mật độ đồng thời)</p>
 
-Giả sử $$(X,Y)$$ có mật độ chung $$f(x,y)$$ đối với một sản phẩm $$\nu\otimes\eta$$ của các biện pháp Borel hoàn chỉnh $$\sigma$$. Hãy viết $$f_X(x)=\int_{\mathbb R}f(x,y)\,\eta(dy)$$. Ở mỗi $$x$$ với $$0<f_X(x)<\infty$$, mật độ điều kiện của $$Y$$ so với $$\eta$$ là
+Giả sử $$(X,Y)$$ có mật độ đồng thời $$f(x,y)$$ đối với độ đo tích $$\nu\otimes\eta$$ của hai độ đo Borel $$\sigma$$-hữu hạn. Đặt $$f_X(x)=\int_{\mathbb R}f(x,y)\,\eta(dy)$$. Tại mỗi $$x$$ thỏa $$0<f_X(x)<\infty$$, mật độ có điều kiện của $$Y$$ theo độ đo tham chiếu $$\eta$$ là
 
 $$
 f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)},\qquad
 K(x,B)=\int_B f_{Y\mid X}(y\mid x)\,\eta(dy).
 $$
 
-Điều này bao gồm PDF có điều kiện cho các biện pháp tham chiếu Lebesgue và PMF có điều kiện khi các biến lấy giá trị trong tập hợp tính toán với phép tính.
+Với độ đo tham chiếu Lebesgue, công thức cho hàm mật độ xác suất có điều kiện (PDF). Khi các biến nhận giá trị trong những tập đếm được và độ đo tham chiếu là độ đo đếm, công thức cho hàm khối xác suất có điều kiện (PMF).
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi tỷ lệ $$x$$ được định nghĩa, mật độ điều kiện là không âm và tích hợp với một theo định nghĩa của $$f_X$$. Ở nơi khác chọn một thước đo xác suất cố định cho $$K(x,\cdot)$$. Những quan sát đó có khối lượng không dưới $$\mu_X$$, vì $$f_X$$ là mật độ biên với một tích phân. Ánh xạ $$x\mapsto K(x,B)$$ có thể đo bằng định lý của Tonelli. Từ năm $$\mu_X(dx)=f_X(x)\nu(dx)$$, ta có
+Tại mỗi $$x$$ mà tỉ số xác định, mật độ có điều kiện không âm và có tích phân bằng một theo định nghĩa của $$f_X$$. Tại các điểm còn lại, chọn một độ đo xác suất cố định cho $$K(x,\cdot)$$. Tập các điểm này có độ đo $$\mu_X$$ bằng không vì $$f_X$$ là mật độ biên có tích phân bằng một. Theo định lý Tonelli, hàm $$x\mapsto K(x,B)$$ đo được. Do $$\mu_X(dx)=f_X(x)\nu(dx)$$, ta có
 
 $$
 \int_A K(x,B)\,\mu_X(dx)
@@ -185,47 +191,47 @@ $$
 =\mathbb P(X\in A,Y\in B).
 $$
 
-Sự bình đẳng đầu tiên cũng giữ vững trên bộ bỏ qua bởi vì nó đóng góp không cho cả hai bên của Tonelli. Do đó hạt nhân có các tích phân xác định của một phân phối điều kiện.
+Đẳng thức thứ nhất vẫn đúng khi tích phân trên phần đã bỏ qua, vì phần đó có độ đo $$\mu_X$$ bằng không, và theo Tonelli nó cũng không đóng góp vào tích phân của mật độ đồng thời. Vậy hạt nhân thỏa điều kiện tích phân của phân phối có điều kiện.
 
 </details>
 
-Trong trường hợp riêng biệt, công thức là $$p_{Y\mid X}(y\mid x)=p_{X,Y}(x,y)/p_X(x)$$ cho $$p_X(x)>0$$. Đối với cố định $$x$$, cộng khối lượng có điều kiện lên giá trị tối đa là $$y$$ tạo ra CDF có điều kiện. Với một PDF có điều kiện, tích hợp mật độ trên $$(-\infty,y]$$.
+Trong trường hợp rời rạc, ta có $$p_{Y\mid X}(y\mid x)=p_{X,Y}(x,y)/p_X(x)$$ khi $$p_X(x)>0$$. Với $$x$$ cố định, cộng các xác suất có điều kiện tại các giá trị không vượt quá $$y$$ để được CDF có điều kiện. Khi có mật độ theo độ đo Lebesgue, ta tích phân mật độ trên $$(-\infty,y]$$.
 
 ### Xác suất toàn phần, công thức Bayes và tính độc lập {#total-probability-bayes-rule-and-independence}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Trộn các phân phối có điều kiện và đảo ngược điều kiện)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính phân phối biên và đổi chiều điều kiện)</p>
 
-Phân phối $$Y$$ là hỗn hợp
+Phân phối biên của $$Y$$ thu được bằng cách lấy trung bình các phân phối có điều kiện theo phân phối của $$X$$.
 
 $$
 \mu_Y(B)=\int_{\mathbb R}K(x,B)\,\mu_X(dx).
 $$
 
-Nếu mật độ điều kiện $$f_{Y\mid X}$$ có sẵn như ở trên, người ta có thể chọn mật độ biên và mật độ điều kiện ngược như
+Nếu có mật độ có điều kiện $$f_{Y\mid X}$$ như trên, ta tính mật độ biên của $$Y$$ và mật độ có điều kiện của $$X$$ theo $$Y$$ bằng các công thức
 
 $$
 \begin{aligned}
 f_Y(y)&=\int_{\mathbb R} f_{Y\mid X}(y\mid u) f_X(u)\,\nu(du),\\
 f_{X\mid Y}(x\mid y)&=
 \frac{f_{Y\mid X}(y\mid x)f_X(x)}{f_Y(y)}
-\qquad\text{when }0<f_Y(y)<\infty.
+\qquad\text{khi }0<f_Y(y)<\infty.
 \end{aligned}
 $$
 
-Trong danh tính đầu tiên, integrand được coi là không khi tỷ lệ mật độ điều kiện ban đầu không được xác định.
+Trong đẳng thức thứ nhất, quy ước biểu thức dưới dấu tích phân bằng không tại các điểm mà tỉ số dùng để định nghĩa mật độ có điều kiện không xác định.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Lấy $$A=\mathbb R$$ trong bản sắc hạt nhân đưa ra công thức hỗn hợp, đó là phân phối xác suất tổng thể. Trong thiết lập với mật độ, thay thế mật độ điều kiện vào công thức này và sử dụng Tonelli để xác định $$f_Y$$. Số nhân của công thức thứ hai là mật độ khớp ban đầu gần như ở mọi nơi dưới $$\nu\otimes\eta$$. Tiêu chuẩn hóa nó ở $$x$$ tại một cố định $$y$$ cung cấp mật độ điều kiện ngược bằng cách áp dụng cùng định lý mật độ điều kiện với $$X$$ và $$Y$$ được trao đổi.
+Chọn $$A=\mathbb R$$ trong đẳng thức đặc trưng của hạt nhân, ta được công thức xác suất toàn phần. Khi có mật độ, thay biểu thức mật độ có điều kiện vào công thức này rồi dùng Tonelli để xác định $$f_Y$$. Tử số của công thức thứ hai bằng mật độ đồng thời ban đầu ngoài một tập có độ đo $$\nu\otimes\eta$$ bằng không. Áp dụng định lý về mật độ có điều kiện với $$X$$ và $$Y$$ đổi vai trò, ta chuẩn hóa tử số theo $$x$$ tại mỗi $$y$$ cố định sao cho điều kiện về mật độ biên được thỏa mãn.
 
 </details>
 
-Quy tắc Bayes cũng áp dụng khi quan sát là một sự kiện $$E\in\mathcal F$$ với $$\mathbb P(E)>0$$. Chọn hàm Borel $$\ell_E$$ như là $$\ell_E(X)=\mathbb E[\mathbf 1_E\mid X]$$. Phân phối điều kiện của $$X$$ cho $$E$$ sau đó là
+Công thức Bayes cũng áp dụng khi ta quan sát thấy biến cố $$E\in\mathcal F$$ xảy ra và $$\mathbb P(E)>0$$. Chọn hàm Borel $$\ell_E$$ sao cho $$\ell_E(X)=\mathbb E[\mathbf 1_E\mid X]$$. Khi đó, phân phối của $$X$$ khi biết $$E$$ xảy ra được xác định bởi
 
 $$
 \mathbb P(X\in A\mid E)
@@ -233,46 +239,54 @@ $$
        {\int_{\mathbb R} \ell_E(x)\,\mu_X(dx)}.
 $$
 
-Định nghĩa danh tính cho $$\mathbb P(E,X\in A)$$ trong số và $$\mathbb P(E)$$ trong tên gọi. Do đó, phân phối sau được đạt bằng cách cân nặng phân phối trước $$\mu_X$$ bằng khả năng $$\ell_E$$ và tái chuẩn hóa.
+Đẳng thức trong định nghĩa cho $$\mathbb P(E,X\in A)$$ ở tử số và $$\mathbb P(E)$$ ở mẫu số. Như vậy, ta nhân phân phối tiên nghiệm $$\mu_X$$ với hàm hợp lý $$\ell_E$$ rồi chuẩn hóa để được phân phối hậu nghiệm.
 
-Sự độc lập là đúng khi $$K(x,\cdot)=\mu_Y$$ cho $$\mu_X$$ - gần như mỗi $$x$$. Nếu $$X$$ và $$Y$$ là độc lập, hạt nhân liên tục $$K(x,\cdot)=\mu_Y$$ đáp ứng với bản sắc xác định, vì vậy mọi phiên bản đều đồng ý với nó hầu chắc. Ngược lại, thay thế hạt nhân này vào danh tính tạo ra $$\mathbb P(X\in A,Y\in B)=\mu_X(A)\mu_Y(B)$$ cho tất cả các hình chữ nhật Borel, đó là độc lập.
+Hai biến độc lập khi và chỉ khi $$K(x,\cdot)=\mu_Y$$ với mọi $$x$$ ngoài một tập có độ đo $$\mu_X$$ bằng không. Nếu $$X$$ và $$Y$$ độc lập thì hạt nhân không đổi $$K(x,\cdot)=\mu_Y$$ thỏa đẳng thức trong định nghĩa. Theo tính duy nhất, mọi phiên bản đều trùng với hạt nhân này ngoài một tập có độ đo biên bằng không. Ngược lại, thay hạt nhân này vào đẳng thức, ta được $$\mathbb P(X\in A,Y\in B)=\mu_X(A)\mu_Y(B)$$ với mọi hình chữ nhật Borel. Đây chính là điều kiện độc lập.
 
 ### Tính kỳ vọng từ phân phối có điều kiện {#computing-expectation-from-the-conditional-law}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tích phân có điều kiện và hàm hồi quy)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tích phân theo phân phối có điều kiện và hàm hồi quy)</p>
 
-Đối với một hàm Borel $$h:\mathbb R^2\to\mathbb R$$ với $$h(X,Y)$$ khả tích, một phiên bản của kỳ vọng có điều kiện được lấy bằng cách đánh giá tại $$X$$ hàm
+Cho hàm Borel $$h:\mathbb R^2\to\mathbb R$$ sao cho $$h(X,Y)$$ khả tích. Để thu được một phiên bản của kỳ vọng có điều kiện $$\mathbb E[h(X,Y)\mid X]$$, ta tính giá trị tại $$X$$ của hàm
 
 $$
 m_h(x)=\int_{\mathbb R}h(x,y)\,K(x,dy).
 $$
 
-Các tích hợp hoàn toàn hội tụ cho $$\mu_X$$-hầu như mỗi $$x$$, và $$m_h$$ có thể được đặt lên không ở nơi khác. Đặc biệt, đối với $$h(x,y)=y$$, điều này đưa ra hàm hồi quy $$m(x)$$. Với PMF điều kiện, $$m(x)=\sum_y y\,p_{Y\mid X}(y\mid x)$$. Với một giấy tờ có điều kiện Lebesgue PDF, $$m(x)=\int_{\mathbb R}y f_{Y\mid X}(y\mid x)\,dy$$.
+Tích phân hội tụ tuyệt đối với mọi $$x$$ ngoài một tập có độ đo $$\mu_X$$ bằng không. Trên tập ngoại lệ, ta có thể đặt $$m_h$$ bằng không. Chọn $$h(x,y)=y$$, ta thu được hàm hồi quy $$m(x)$$. Nếu có hàm khối xác suất có điều kiện thì $$m(x)=\sum_y y\,p_{Y\mid X}(y\mid x)$$. Nếu có mật độ có điều kiện theo độ đo Lebesgue thì $$m(x)=\int_{\mathbb R}y f_{Y\mid X}(y\mid x)\,dy$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với một chỉ số của hình chữ nhật Borel, bản sắc phân phối có điều kiện cung cấp công thức tích hợp có điều kiện trực tiếp. Bộ sưu tập của bộ Borel $$D\subseteq\mathbb R^2$$ mà $$x\mapsto\int\mathbf 1_D(x,y)K(x,dy)$$ có thể đo là một hệ thống Dynkin chứa các hình chữ nhật, vì vậy nó chứa mọi tập Borel. Đối với mỗi Borel $$A$$, tích hợp hàm này trên $$A$$ xác định một thước đo hữu hạn trong $$D$$ bằng sự hội tụ đơn điệu. Nó đồng ý với hình chữ nhật với $$D\mapsto\mathbb P((X,Y)\in D,X\in A)$$, vì vậy hai thước đo đồng ý trên mỗi bộ Borel.
+Với hàm chỉ thị của một hình chữ nhật Borel, đẳng thức đặc trưng của phân phối có điều kiện trực tiếp cho công thức tích phân. Họ các tập Borel $$D\subseteq\mathbb R^2$$ mà hàm $$x\mapsto\int\mathbf 1_D(x,y)K(x,dy)$$ đo được là một $$\lambda$$-system chứa các hình chữ nhật Borel, nên nó chứa mọi tập Borel. Với mỗi tập Borel $$A$$ cố định, tích phân của hàm này trên $$A$$ theo độ đo $$\mu_X$$ xác định một độ đo hữu hạn theo $$D$$ nhờ định lý hội tụ đơn điệu. Độ đo này trùng với $$D\mapsto\mathbb P((X,Y)\in D,X\in A)$$ trên các hình chữ nhật Borel, nên hai độ đo trùng nhau trên mọi tập Borel.
 
-Điều này chứng minh sự xác định toàn diện của các chỉ số. Sự hội tụ tuyến tính và đơn tông mở rộng nó đến các hàm không âm. Việc áp dụng nó cho $$\lvert h\rvert$$ mang lại khả năng khả tích tuyệt đối cho gần như mỗi $$x$$ và khả năng khả tích của $$m_h(X)$$. Khi trừ các danh tính cho các phần tích cực và âm của $$h$$ sau đó đưa ra $$\mathbb E[m_h(X)\mathbf 1_{\{X\in A\}}]=\mathbb E[h(X,Y)\mathbf 1_{\{X\in A\}}]$$ cho mỗi Borel $$A$$, theo yêu cầu.
+Như vậy, đẳng thức tích phân đúng cho các hàm chỉ thị. Tính tuyến tính và định lý hội tụ đơn điệu mở rộng đẳng thức sang các hàm không âm. Áp dụng cho $$\lvert h\rvert$$, ta suy ra tích phân theo hạt nhân hội tụ tuyệt đối tại các điểm $$x$$ ngoài một tập có độ đo $$\mu_X$$ bằng không, và $$m_h(X)$$ khả tích. Lấy hiệu hai đẳng thức cho phần dương và phần âm của $$h$$, ta được
+
+$$
+\mathbb E[m_h(X)\mathbf 1_{\{X\in A\}}]
+=\mathbb E[h(X,Y)\mathbf 1_{\{X\in A\}}],
+\qquad A\in\mathcal B(\mathbb R).
+$$
+
+Đây là đẳng thức trong định nghĩa kỳ vọng có điều kiện theo $$\sigma(X)$$.
 
 </details>
 
-Khi $$\mathbb P(X=x)>0$$, quy tắc tích hợp này phù hợp với công thức sự kiện $$m(x)=\mathbb E[Y\mathbf 1_{\{X=x\}}]/\mathbb P(X=x)$$.
+Khi $$\mathbb P(X=x)>0$$, công thức tích phân cho cùng kết quả với công thức điều kiện hóa theo biến cố, tức là $$m(x)=\mathbb E[Y\mathbf 1_{\{X=x\}}]/\mathbb P(X=x)$$.
 
-Với hai xúc xích tự do, hãy để $$X$$ là điểm đầu tiên và $$Y$$ tổng số của chúng. Với $$X=x$$, điểm thứ hai vẫn có trung bình $$7/2$$, do đó $$m(x)=x+7/2$$ cho $$x=1,\ldots,6$$.
+Xét hai con xúc xắc cân đối được gieo độc lập. Gọi $$X$$ là số chấm của con thứ nhất và $$Y$$ là tổng số chấm. Khi biết $$X=x$$, số chấm của con thứ hai vẫn có kỳ vọng $$7/2$$. Vì vậy, $$m(x)=x+7/2$$ với $$x=1,\ldots,6$$.
 
 ## Các tính chất cơ bản {#basic-properties}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính tuyến tính, thứ tự và kỳ vọng toàn phần)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính tuyến tính, tính đơn điệu và công thức kỳ vọng toàn phần)</p>
 
-Đối với các định vị khả tích $$Y,W$$ và số cố định thực $$a,b$$,
+Với $$Y,W$$ khả tích và hai hằng số thực $$a,b$$, ta có
 
 $$
 \begin{aligned}
@@ -288,42 +302,42 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự tuyến tính tiếp theo là kiểm tra các tích hợp xác định cho sự kết hợp tuyến tính và sử dụng độc đáo. Nếu $$Y\ge0$$, một kỳ vọng có điều kiện ứng cử viên âm tính đối với một tập hợp xác suất tích cực sẽ có phần integral âm tính đối với tập hợp âm tính đo được $$\mathcal G$$, mâu thuẫn với bản sắc định nghĩa. Đưa số tích cực vào $$W-Y$$ để lấy tính chất đặt hàng. Việc áp dụng thứ tự và tính tuyến tính cho $$-\lvert Y\rvert\le Y\le\lvert Y\rvert$$ đưa ra giá trị tuyệt đối bị giới hạn.
+Để chứng minh tính tuyến tính, kiểm tra đẳng thức tích phân cho tổ hợp tuyến tính rồi áp dụng tính duy nhất. Nếu $$Y\ge0$$ mà một phiên bản của kỳ vọng có điều kiện âm trên một biến cố có xác suất dương, tích phân của nó trên tập nhận giá trị âm sẽ âm. Tập này thuộc $$\mathcal G$$, trong khi tích phân của $$Y$$ trên tập đó không âm, mâu thuẫn với định nghĩa. Áp dụng tính không âm cho $$W-Y$$ để suy ra tính đơn điệu. Kết hợp tính đơn điệu và tính tuyến tính với $$-\lvert Y\rvert\le Y\le\lvert Y\rvert$$, ta được bất đẳng thức về trị tuyệt đối.
 
-Lấy $$A=\Omega$$ trong danh tính xác định cho ra luật kỳ vọng tổng thể.
+Chọn $$A=\Omega$$ trong đẳng thức của định nghĩa, ta được công thức kỳ vọng toàn phần.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nhân tử đã biết và thông tin độc lập)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đưa thừa số đã biết ra ngoài và điều kiện hóa theo thông tin độc lập)</p>
 
-Nếu $$H$$ là $$\mathcal G$$ đo được và $$HY$$ khả tích, thì
+Nếu $$H$$ đo được theo $$\mathcal G$$ và $$HY$$ khả tích thì
 
 $$
 \mathbb E[HY\mid\mathcal G]=H\mathbb E[Y\mid\mathcal G].
 $$
 
-Đặc biệt, $$\mathbb E[Y\mid\mathcal G]=Y$$ nếu $$Y$$ là $$\mathcal G$$ đo được. Nếu $$Y$$ độc lập với $$\mathcal G$$, nghĩa là $$\sigma(Y)$$ và $$\mathcal G$$ độc lập, thì $$\mathbb E[Y\mid\mathcal G]=\mathbb E[Y]$$.
+Đặc biệt, $$\mathbb E[Y\mid\mathcal G]=Y$$ nếu $$Y$$ đo được theo $$\mathcal G$$. Nếu $$Y$$ độc lập với $$\mathcal G$$, tức là $$\sigma(Y)$$ và $$\mathcal G$$ độc lập, thì $$\mathbb E[Y\mid\mathcal G]=\mathbb E[Y]$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với giới hạn $$H$$, áp dụng danh tính thử nghiệm có thể quan sát được với $$H\mathbf 1_A$$. Điều này cho thấy rằng $$H\mathbb E[Y\mid\mathcal G]$$ có các tích hợp cần thiết trên mỗi $$A\in\mathcal G$$.
+Khi $$H$$ bị chặn, lấy $$H\mathbf 1_A$$ làm biến kiểm tra trong đặc trưng của kỳ vọng có điều kiện. Với mỗi $$A\in\mathcal G$$, điều này cho thấy $$H\mathbb E[Y\mid\mathcal G]$$ và $$HY$$ có cùng tích phân trên $$A$$.
 
-Đối với một chiếc $$H$$ không giới hạn, áp dụng danh tính thử nghiệm đó cho $$\lvert H\rvert\wedge n$$ và biến $$\lvert Y\rvert$$. Giá trị tuyệt đối bị ràng buộc và sự hội tụ đơn điệu là $$\mathbb E[\lvert H\mathbb E[Y\mid\mathcal G]\rvert]\le\mathbb E[\lvert HY\rvert]<\infty$$. Bây giờ cắt giảm $$H$$ giữa $$-n$$ và $$n$$ và đi đến giới hạn trong các tích hợp xác định bằng cách hội tụ bị chặn trội.
+Khi $$H$$ không bị chặn, áp dụng đặc trưng đó với biến kiểm tra $$\lvert H\rvert\wedge n$$ và biến cần lấy kỳ vọng có điều kiện $$\lvert Y\rvert$$. Bất đẳng thức về trị tuyệt đối và định lý hội tụ đơn điệu cho $$\mathbb E[\lvert H\mathbb E[Y\mid\mathcal G]\rvert]\le\mathbb E[\lvert HY\rvert]<\infty$$. Tiếp theo, cắt $$H$$ về đoạn có hai đầu mút $$-n$$ và $$n$$. Áp dụng định lý hội tụ bị chặn trội cho các tích phân trong định nghĩa khi ngưỡng cắt tiến ra vô hạn.
 
-Một $$\mathcal G$$ đo được $$Y$$ đã đáp ứng các tích tích tự xác định của nó. Trong trường hợp độc lập, $$\mathbb E[Y\mathbf 1_A]=\mathbb E[Y]\mathbb P(A)$$ cho mỗi $$A\in\mathcal G$$, vì vậy định vị $$\mathbb E[Y]$$ đáp ứng được định nghĩa.
+Nếu $$Y$$ đo được theo $$\mathcal G$$ thì chính $$Y$$ thỏa điều kiện trong định nghĩa. Trong trường hợp độc lập, $$\mathbb E[Y\mathbf 1_A]=\mathbb E[Y]\mathbb P(A)$$ với mỗi $$A\in\mathcal G$$, nên biến ngẫu nhiên hằng $$\mathbb E[Y]$$ thỏa định nghĩa.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tài sản tháp)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính chất tháp)</p>
 
-Nếu $$\mathcal H\subseteq\mathcal G\subseteq\mathcal F$$ là $$\sigma$$-đại số, thì
+Cho các $$\sigma$$-đại số $$\mathcal H\subseteq\mathcal G\subseteq\mathcal F$$. Khi đó,
 
 $$
 \begin{aligned}
@@ -337,43 +351,43 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi $$A\in\mathcal H$$, tích hợp của $$\mathbb E[Y\mid\mathcal G]$$ trên $$A$$ bằng với $$Y$$ bởi vì $$A$$ cũng thuộc về $$\mathcal G$$. Do đó, việc điều kiện biến bên trong trên $$\mathcal H$$ tạo ra một biến $$\mathcal H$$ đo được với các tích hợp xác định của $$\mathbb E[Y\mid\mathcal H]$$. Sự xác định khác xảy ra bởi vì một biến $$\mathcal H$$ có thể đo được đã là $$\mathcal G$$.
+Với mọi $$A\in\mathcal H$$, tích phân của $$\mathbb E[Y\mid\mathcal G]$$ trên $$A$$ bằng tích phân của $$Y$$ trên cùng biến cố, vì $$A$$ cũng thuộc $$\mathcal G$$. Lấy kỳ vọng có điều kiện của biến ở bước trong theo $$\mathcal H$$, ta được một biến đo được theo $$\mathcal H$$ có các tích phân đặc trưng của $$\mathbb E[Y\mid\mathcal H]$$. Đẳng thức còn lại suy ra vì biến đo được theo $$\mathcal H$$ cũng đo được theo $$\mathcal G$$.
 
 </details>
 
 ### Xác suất có điều kiện {#conditional-probability}
 
-Đối với $$A\in\mathcal F$$, định nghĩa là $$\mathbb P(A\mid\mathcal G)=\mathbb E[\mathbf 1_A\mid\mathcal G]$$. Tính chất thứ tự đặt biến này giữa 0 và 1 hầu chắc chắn. Tổng kỳ vọng cho
+Với $$A\in\mathcal F$$, đặt $$\mathbb P(A\mid\mathcal G)=\mathbb E[\mathbf 1_A\mid\mathcal G]$$. Theo tính đơn điệu, biến ngẫu nhiên này nằm trong đoạn từ không đến một a.s. Công thức kỳ vọng toàn phần cho
 
 $$
 \mathbb P(A)=\mathbb E[\mathbb P(A\mid\mathcal G)].
 $$
 
-Đối với một họ rời nhau đếm được cố định $$(A_j)$$, xác suất điều kiện tăng hầu chắc chắn. Thật vậy, số lượng phần hữu hạn tăng lên bằng tích cực, và sự hội tụ đơn điệu cho thấy giới hạn của chúng có các tích hợp xác định của $$\mathbb P(\bigcup_j A_j\mid\mathcal G)$$ trên tất cả các biến cố trong $$\mathcal G$$.
+Với một họ cố định gồm các biến cố đôi một rời nhau $$(A_j)$$, xác suất có điều kiện có tính cộng đếm được a.s. Thật vậy, các tổng riêng tăng dần do từng số hạng không âm. Theo định lý hội tụ đơn điệu, giới hạn của chúng thỏa đẳng thức tích phân đặc trưng của $$\mathbb P(\bigcup_j A_j\mid\mathcal G)$$ trên mọi biến cố thuộc $$\mathcal G$$.
 
-## Kỳ vọng có điều kiện dùng để dự đoán {#conditional-expectation-as-a-predictor}
+## Kỳ vọng có điều kiện trong bài toán dự đoán {#conditional-expectation-as-a-predictor}
 
-Khi $$Y\in L^2$$, kỳ vọng có điều kiện kết nối với [không gian của các hàm khả tích vuông]({{ '/vi/writing/probability/normed-space/' | relative_url }}). Ta đo lường lỗi của một dự đoán $$U$$ bằng $$\mathbb E[(Y-U)^2]$$, và hạn chế sự chú ý đến các dự đoán có thể được tính từ $$\mathcal G$$.
+Khi $$Y\in L^2$$, ta đo sai số của dự đoán $$U$$ bằng sai số bình phương trung bình $$\mathbb E[(Y-U)^2]$$ và chỉ xét những dự đoán xác định được từ $$\mathcal G$$. Bài toán này có cách diễn giải hình học trong không gian các hàm khả tích bình phương. Xem [Không gian định chuẩn]({{ '/vi/writing/probability/normed-space/' | relative_url }}).
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Dự đoán tốt nhất theo sai số bình phương trung bình)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Dự đoán tối ưu theo sai số bình phương trung bình)</p>
 
-Giả sử $$Y\in L^2$$ và đặt $$Z=\mathbb E[Y\mid\mathcal G]$$. Sau đó là $$Z\in L^2$$, và cho mỗi $$\mathcal G$$ đo được $$U\in L^2$$,
+Giả sử $$Y\in L^2$$ và đặt $$Z=\mathbb E[Y\mid\mathcal G]$$. Khi đó, $$Z\in L^2$$ và với mọi $$U\in L^2$$ đo được theo $$\mathcal G$$, ta có
 
 $$
 \mathbb E[(Y-Z)U]=0,\qquad
 \mathbb E[(Y-U)^2]=\mathbb E[(Y-Z)^2]+\mathbb E[(Z-U)^2].
 $$
 
-Do đó $$Z$$ tối thiểu hóa sai số bình phương trung bình một cách độc đáo đến gần như bằng nhau chắc chắn. Tương đương, nó là sự chiếu thẳng thắn của $$Y$$ lên các biến có thể đo bằng khả tích vuông $$\mathcal G$$.
+Vậy $$Z$$ là dự đoán duy nhất làm nhỏ nhất sai số bình phương trung bình, đến sai khác trên một biến cố có xác suất bằng không. Tương đương, $$Z$$ là hình chiếu trực giao của $$Y$$ lên không gian các biến ngẫu nhiên khả tích bình phương và đo được theo $$\mathcal G$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Để xác minh khả năng khả tích vuông của $$Z$$, thử nghiệm với biến có giới hạn $$H_n=Z\mathbf 1_{\{\lvert Z\rvert\le n\}}$$. Các nhận dạng kiểm tra quan sát và Cauchy  –  Schwarz cho
+Để chứng minh $$Z$$ khả tích bình phương, dùng biến bị chặn $$H_n=Z\mathbf 1_{\{\lvert Z\rvert\le n\}}$$ làm biến kiểm tra. Đặc trưng bằng biến kiểm tra và bất đẳng thức Cauchy–Schwarz cho
 
 $$
 \mathbb E[Z^2\mathbf 1_{\{\lvert Z\rvert\le n\}}]
@@ -382,19 +396,19 @@ $$
    \sqrt{\mathbb E[Z^2\mathbf 1_{\{\lvert Z\rvert\le n\}}]}.
 $$
 
-Nếu mômen thứ hai bị cắt ngắn là tích cực, chia bằng gốc vuông của nó và vuông kết quả. Nếu nó là không, cùng một ranh giới trên giữ trực tiếp. Sự hội tụ đơn điệu mang lại $$\mathbb E[Z^2]\le\mathbb E[Y^2]$$.
+Nếu moment bậc hai của biến đã cắt dương, chia hai vế cho căn bậc hai của nó rồi bình phương. Nếu moment này bằng không thì cận trên vẫn đúng. Cho ngưỡng cắt tăng ra vô hạn và dùng định lý hội tụ đơn điệu, ta được $$\mathbb E[Z^2]\le\mathbb E[Y^2]$$.
 
-Đối với bất kỳ $$\mathcal G$$ nào có thể đo được là $$U\in L^2$$, Cauchy – Schwarz đảm bảo rằng $$UY$$ và $$UZ$$ khả tích. Quy tắc yếu tố được biết và tổng kỳ vọng cho ra $$\mathbb E[UY]=\mathbb E[UZ]$$. Do đó, số dư $$Y-Z$$ là thẳng thắn với tất cả các $$U$$ như vậy, bao gồm $$Z-U$$. Việc mở rộng $$Y-U=(Y-Z)+(Z-U)$$ và đưa ra kỳ vọng cho phép sự phân hủy lỗi bởi vì thời gian chéo của nó biến mất. Tiêu đề cuối cùng biến mất chính xác khi $$U=Z$$ hầu chắc chắn.
+Với mỗi $$U\in L^2$$ đo được theo $$\mathcal G$$, bất đẳng thức Cauchy–Schwarz bảo đảm $$UY$$ và $$UZ$$ khả tích. Đưa thừa số đã biết ra ngoài kỳ vọng có điều kiện rồi dùng công thức kỳ vọng toàn phần, ta được $$\mathbb E[UY]=\mathbb E[UZ]$$. Vậy phần dư $$Y-Z$$ trực giao với mọi $$U$$ như vậy, kể cả $$Z-U$$. Bình phương hai vế trong $$Y-U=(Y-Z)+(Z-U)$$ rồi lấy kỳ vọng. Số hạng chéo bằng không nhờ tính trực giao, nên ta được công thức phân rã sai số. Số hạng cuối cùng bằng không khi và chỉ khi $$U=Z$$ a.s.
 
 </details>
 
-Khi $$\mathcal G=\sigma(X)$$, các dự đoán được phép là hàm của $$X$$. Nếu $$X,Y\in L^2$$ và $$\operatorname{Var}(X)>0$$, các dự báo tốt nhất trong số các hàm afine của $$X$$ là
+Khi $$\mathcal G=\sigma(X)$$, các dự đoán được xét là các hàm của $$X$$. Nếu $$X,Y\in L^2$$ và $$\operatorname{Var}(X)>0$$, dự đoán tốt nhất trong lớp các hàm affine của $$X$$ là
 
 $$
 \mathbb E[Y]+\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}(X-\mathbb E[X]).
 $$
 
-Thật vậy, đối với một độ nghiêng cố định $$b$$, việc chặn tối ưu làm cho lỗi trung bình là không. Hầm lẫn vuông trung bình kết quả là $$\operatorname{Var}(Y)-2b\operatorname{Cov}(X,Y)+b^2\operatorname{Var}(X)$$, được giảm thiểu ở độ nghiêng hiển thị. Nếu hàm hồi quy là tương tự, nó trùng với dự đoán tốt nhất tương tự.
+Với mỗi hệ số góc $$b$$ cố định, hệ số chặn tối ưu làm cho sai số có kỳ vọng bằng không. Sai số bình phương trung bình khi đó là $$\operatorname{Var}(Y)-2b\operatorname{Cov}(X,Y)+b^2\operatorname{Var}(X)$$. Đây là một biểu thức bậc hai theo $$b$$ và đạt cực tiểu tại hệ số góc trong công thức trên. Nếu hàm hồi quy là hàm affine thì nó trùng với dự đoán affine tối ưu này.
 
 ## Phương sai và hiệp phương sai có điều kiện {#conditional-variance-and-covariance}
 
@@ -402,7 +416,7 @@ Thật vậy, đối với một độ nghiêng cố định $$b$$, việc chặ
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phương sai và hiệp phương sai có điều kiện)</p>
 
-Đối với $$Y,W\in L^2$$, hãy cho $$m_Y=\mathbb E[Y\mid\mathcal G]$$ và $$m_W=\mathbb E[W\mid\mathcal G]$$. Định nghĩa
+Với $$Y,W\in L^2$$, đặt $$m_Y=\mathbb E[Y\mid\mathcal G]$$ và $$m_W=\mathbb E[W\mid\mathcal G]$$. Ta định nghĩa
 
 $$
 \begin{aligned}
@@ -413,15 +427,15 @@ $$
 \end{aligned}
 $$
 
-Đây là $$\mathcal G$$ biến ngẫu nhiên đo được.
+Cả hai đại lượng đều là biến ngẫu nhiên đo được theo $$\mathcal G$$.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Công thức phương sai và hiệp phương sai toàn phần)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Công thức phương sai toàn phần và hiệp phương sai toàn phần)</p>
 
-Đối với $$Y,W\in L^2$$,
+Với $$Y,W\in L^2$$, ta có
 
 $$
 \begin{aligned}
@@ -443,26 +457,32 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tăng sản phẩm trong định nghĩa của sự hợp tác điều kiện. Tất cả các thuật ngữ khả tích bởi Cauchy Schwarz và khả năng khả tích vuông của các phương tiện điều kiện. Quy tắc yếu tố được biết là $$\mathbb E[Ym_W\mid\mathcal G]=m_Ym_W$$ và $$\mathbb E[Wm_Y\mid\mathcal G]=m_Ym_W$$. Khóa còn lại $$m_Ym_W$$ đã được quan sát, vì vậy sự mở rộng giảm xuống còn $$\mathbb E[YW\mid\mathcal G]-m_Ym_W$$. Lấy $$W=Y$$ cho ra công thức biến thể có điều kiện.
+Khai triển tích trong định nghĩa hiệp phương sai có điều kiện. Các số hạng đều khả tích nhờ Cauchy–Schwarz và tính khả tích bình phương của các kỳ vọng có điều kiện. Đưa những thừa số đo được theo $$\mathcal G$$ ra ngoài, ta có $$\mathbb E[Ym_W\mid\mathcal G]=m_Ym_W$$ và $$\mathbb E[Wm_Y\mid\mathcal G]=m_Ym_W$$. Số hạng $$m_Ym_W$$ đo được theo $$\mathcal G$$, nên kỳ vọng có điều kiện của nó bằng chính nó. Rút gọn, ta được $$\mathbb E[YW\mid\mathcal G]-m_Ym_W$$. Chọn $$W=Y$$ cho công thức phương sai có điều kiện.
 
-Việc đưa ra kỳ vọng sẽ cho ra $$\mathbb E[\operatorname{Cov}(Y,W\mid\mathcal G)]=\mathbb E[YW]-\mathbb E[m_Ym_W]$$. Vì $$\mathbb E[m_Y]=\mathbb E[Y]$$ và $$\mathbb E[m_W]=\mathbb E[W]$$, trừ các sản phẩm của phương tiện biến sự khác biệt này thành $$\operatorname{Cov}(Y,W)-\operatorname{Cov}(m_Y,m_W)$$. Lấy $$W=Y$$ cho ra công thức sự biến đổi tổng thể.
+Lấy kỳ vọng, ta được $$\mathbb E[\operatorname{Cov}(Y,W\mid\mathcal G)]=\mathbb E[YW]-\mathbb E[m_Ym_W]$$. Do $$\mathbb E[m_Y]=\mathbb E[Y]$$ và $$\mathbb E[m_W]=\mathbb E[W]$$, khi thêm rồi bớt tích của hai kỳ vọng, ta viết được hiệu ở vế phải thành $$\operatorname{Cov}(Y,W)-\operatorname{Cov}(m_Y,m_W)$$. Chọn $$W=Y$$ cho công thức phương sai toàn phần.
 
 </details>
 
-Sự khác biệt tổng thể tách biệt sự khác biệt trong các luật điều kiện từ sự khác biệt của các phương tiện của chúng. Hầm lẫn vuông trung bình tối thiểu ở trên là sự biến đổi điều kiện dự kiến, $$\mathbb E[\operatorname{Var}(Y\mid\mathcal G)]$$.
+Công thức phương sai toàn phần tách mức độ phân tán trong từng phân phối có điều kiện khỏi mức độ thay đổi giữa các giá trị trung bình có điều kiện. Sai số bình phương trung bình nhỏ nhất trong bài toán dự đoán ở trên bằng kỳ vọng của phương sai có điều kiện, tức là $$\mathbb E[\operatorname{Var}(Y\mid\mathcal G)]$$.
 
-### Một ví dụ liên tục {#a-continuous-example}
+### Ví dụ với phân phối liên tục {#a-continuous-example}
 
-Giả sử mật độ chung của $$(X,Y)$$ bằng $$2$$ trên $$0<y<x<1$$ và không ở nơi khác. Thêm vào $$y$$ sẽ tạo ra $$f_X(x)=2x$$ cho $$0<x<1$$. Độ dày đặc điều kiện của $$Y$$ cho $$X=x$$ sau đó là $$1/x$$ trên $$(0,x)$$. Công thức hỗn hợp phục hồi $$f_Y(y)=\int_y^1 (1/x)(2x)\,dx=2(1-y)$$ cho $$0<y<1$$. Quy tắc Bayes cho $$f_{X\mid Y}(x\mid y)=1/(1-y)$$ trên $$(y,1)$$.
+Giả sử mật độ đồng thời của $$(X,Y)$$ bằng $$2$$ trên miền $$0<y<x<1$$ và bằng không ở ngoài miền này. Tích phân theo $$y$$ cho $$f_X(x)=2x$$ khi $$0<x<1$$. Khi đó, mật độ có điều kiện của $$Y$$ khi biết $$X=x$$ là $$1/x$$ trên $$(0,x)$$. Để tính mật độ biên của $$Y$$, tích phân tích của mật độ có điều kiện và mật độ biên của $$X$$. Với $$0<y<1$$, điều kiện $$y<x$$ cho cận dưới của tích phân.
 
-Sử dụng phân phối định thống nhất điều kiện của $$Y$$ về $$(0,x)$$ cho
+$$
+f_Y(y)=\int_y^1 \frac{1}{x}(2x)\,dx=2(1-y).
+$$
+
+Đổi chiều điều kiện bằng công thức Bayes, ta thu được $$f_{X\mid Y}(x\mid y)=1/(1-y)$$ trên $$(y,1)$$.
+
+Vì phân phối có điều kiện của $$Y$$ là phân phối đều trên $$(0,x)$$ khi biết giá trị $$X=x$$, ta có
 
 $$
 \mathbb E[Y\mid X]=\frac X2,\qquad
 \operatorname{Var}(Y\mid X)=\frac{X^2}{12}.
 $$
 
-Các mômen biên là $$\mathbb E[X]=\int_0^1 2x^2\,dx=2/3$$ và $$\mathbb E[X^2]=\int_0^1 2x^3\,dx=1/2$$, tạo ra $$\operatorname{Var}(X)=1/18$$. Tổng dự kiến là $$\mathbb E[Y]=1/3$$. Sự phân hủy biến thể cho
+Hai moment đầu của phân phối biên của $$X$$ là $$\mathbb E[X]=\int_0^1 2x^2\,dx=2/3$$ và $$\mathbb E[X^2]=\int_0^1 2x^3\,dx=1/2$$, nên $$\operatorname{Var}(X)=1/18$$. Theo công thức kỳ vọng toàn phần, $$\mathbb E[Y]=1/3$$. Áp dụng công thức phương sai toàn phần, ta được
 
 $$
 \operatorname{Var}(Y)

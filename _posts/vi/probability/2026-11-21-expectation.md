@@ -9,7 +9,7 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất. Mọi biến ngẫu nhiên đều nhận giá trị thực nếu không có lưu ý khác. Ký hiệu $$\mu_X=\mathbb P\circ X^{-1}$$ là phân phối của $$X$$, $$F_X(x)=\mathbb P(X\le x)$$ là hàm phân phối tích lũy của nó và $$\mathbf 1_A$$ là hàm chỉ thị của biến cố $$A$$.
+Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất. Các biến ngẫu nhiên đều nhận giá trị thực, trừ khi có ghi chú khác. Ta dùng $$\mu_X=\mathbb P\circ X^{-1}$$ cho phân phối của $$X$$, $$F_X(x)=\mathbb P(X\le x)$$ cho hàm phân phối tích lũy (CDF) và $$\mathbf 1_A$$ cho hàm chỉ thị của biến cố $$A$$. Ký hiệu a.s. nghĩa là mệnh đề đúng với xác suất một (almost surely).
 
 ## Kỳ vọng dưới dạng tích phân Lebesgue {#expectation-as-a-lebesgue-integral}
 
@@ -17,27 +17,27 @@ Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác s
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng và tính khả tích)</p>
 
-Nếu $$X\ge0$$ hầu chắc chắn, kỳ vọng của nó là [tích phân Lebesgue]{{ '/vi/writing/probability/lebesgue-integral/' | relative_url }} $$\mathbb E[X]=\int_\Omega X\,d\mathbb P\in[0,\infty]$$. Với biến nhận giá trị có dấu, đặt $$X^+=\max(X,0)$$ và $$X^-=\max(-X,0)$$. Định nghĩa
+Nếu $$X\ge0$$ a.s. thì kỳ vọng của biến ngẫu nhiên là tích phân Lebesgue $$\mathbb E[X]=\int_\Omega X\,d\mathbb P\in[0,\infty]$$. Đối với biến ngẫu nhiên nhận giá trị thực bất kỳ, đặt $$X^+=\max(X,0)$$ và $$X^-=\max(-X,0)$$. Ta định nghĩa
 
 $$
 \mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]
 $$
 
-khi ít nhất một trong hai số hạng hữu hạn. Nếu cả hai số hạng đều vô hạn thì kỳ vọng không xác định. Kỳ vọng là số thực hữu hạn khi và chỉ khi $$\mathbb E[\lvert X\rvert]<\infty$$. Khi đó $$X\in L^1(\mathbb P)$$, và kỳ vọng còn được gọi là trung bình của biến ngẫu nhiên.
+khi ít nhất một trong hai số hạng hữu hạn. Nếu cả hai số hạng đều vô hạn thì kỳ vọng không xác định. Kỳ vọng là một số thực hữu hạn khi và chỉ khi $$\mathbb E[\lvert X\rvert]<\infty$$. Khi đó, $$X\in L^1(\mathbb P)$$ và kỳ vọng còn được gọi là giá trị trung bình. Xem thêm bài [Tích phân Lebesgue]({{ '/vi/writing/probability/lebesgue-integral/' | relative_url }}).
 
 </div>
 
-Việc xây dựng diễn ra trong ba bước:
+Ta xây dựng kỳ vọng theo ba bước, bắt đầu từ hàm chỉ thị.
 
-1. Đối với $$A\in\mathcal F$$, đặt $$\mathbb E[\mathbf 1_A]=\mathbb P(A)$$. Đối với biến đơn giản không âm $$S=\sum_{j=1}^{m}a_j\mathbf 1_{A_j}$$ trên các biến cố rời nhau, đặt $$\mathbb E[S]=\sum_{j=1}^{m}a_j\mathbb P(A_j)$$.
-2. Với $$X$$ không âm, lấy supremum của $$\mathbb E[S]$$ trên tất cả các hàm đơn giản $$S$$ thỏa mãn $$0\le S\le X$$. Một dãy hàm đơn giản tăng xấp xỉ $$S_n\uparrow X$$ cho $$\mathbb E[X]=\lim_n\mathbb E[S_n]$$.
-3. Với biến nhận giá trị có dấu, dùng $$X=X^+-X^-$$ và $$\lvert X\rvert=X^++X^-$$. Đẳng thức thứ hai cho thấy kỳ vọng hữu hạn đòi hỏi cả hai phần đều khả tích.
+1. Với $$A\in\mathcal F$$, đặt $$\mathbb E[\mathbf 1_A]=\mathbb P(A)$$. Với biến ngẫu nhiên đơn giản không âm $$S=\sum_{j=1}^{m}a_j\mathbf 1_{A_j}$$, trong đó các biến cố $$A_j$$ đôi một rời nhau, đặt $$\mathbb E[S]=\sum_{j=1}^{m}a_j\mathbb P(A_j)$$.
+2. Với biến ngẫu nhiên không âm $$X$$, lấy cận trên đúng của $$\mathbb E[S]$$ trên mọi biến ngẫu nhiên đơn giản $$S$$ thỏa $$0\le S\le X$$. Nếu xấp xỉ từ dưới bằng một dãy $$S_n\uparrow X$$ thì $$\mathbb E[X]=\lim_n\mathbb E[S_n]$$.
+3. Với biến ngẫu nhiên có dấu, viết $$X=X^+-X^-$$. Vì $$\lvert X\rvert=X^++X^-$$, kỳ vọng hữu hạn khi cả phần dương lẫn phần âm đều khả tích.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính tuyến tính, thứ tự và dấu bằng)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tính tuyến tính, tính đơn điệu và điều kiện xảy ra dấu bằng)</p>
 
-Đối với các biến khả tích $$X,Y$$ và $$a,b\in\mathbb R$$,
+Với $$X,Y$$ khả tích và $$a,b\in\mathbb R$$, ta có
 
 $$
 \mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y],
@@ -45,22 +45,22 @@ $$
 \lvert\mathbb E[X]\rvert\le\mathbb E[\lvert X\rvert].
 $$
 
-Nếu $$X\le Y$$ hầu chắc chắn thì $$\mathbb E[X]\le\mathbb E[Y]$$. Theo giả định thứ tự này, sự bằng nhau của các kỳ vọng thực hiện chính xác khi $$X=Y$$ hầu chắc chắn. Những kỳ vọng chỉ phụ thuộc vào lớp tương đương hầu chắc chắn.
+Nếu $$X\le Y$$ a.s. thì $$\mathbb E[X]\le\mathbb E[Y]$$. Dưới giả thiết thứ tự này, hai kỳ vọng bằng nhau khi và chỉ khi $$X=Y$$ a.s. Nói chung, kỳ vọng chỉ phụ thuộc vào lớp tương đương theo quan hệ bằng nhau a.s.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự khả tích của $$aX+bY$$ theo sau từ $$\lvert aX+bY\rvert\le\lvert a\rvert\lvert X\rvert+\lvert b\rvert\lvert Y\rvert$$. Sự khả tích Lebesgue mang lại tính tuyến tính. Sử dụng tính đơn giản của tích phân cho $$-\lvert X\rvert\le X\le\lvert X\rvert$$ để có bị chặn giá trị tuyệt đối.
+Bất đẳng thức $$\lvert aX+bY\rvert\le\lvert a\rvert\lvert X\rvert+\lvert b\rvert\lvert Y\rvert$$ cho thấy $$aX+bY$$ khả tích. Tính tuyến tính của tích phân Lebesgue cho đẳng thức thứ nhất. Áp dụng tính đơn điệu của tích phân cho $$-\lvert X\rvert\le X\le\lvert X\rvert$$, ta được cận trên của trị tuyệt đối của kỳ vọng.
 
-Nếu $$Z\ge0$$ và $$\mathbb E[Z]=0$$, thì $$Z\ge m^{-1}\mathbf 1_{\{Z\ge1/m\}}$$ cho mỗi số nguyên $$m\ge1$$. Do đó là $$\mathbb P(Z\ge1/m)=0$$. Đoàn hợp nhất của họ là $$\{Z>0\}$$, nên $$Z=0$$ hầu chắc chắn.
+Giả sử $$Z\ge0$$ và $$\mathbb E[Z]=0$$. Với mỗi số nguyên $$m\ge1$$, ta có $$Z\ge m^{-1}\mathbf 1_{\{Z\ge1/m\}}$$, nên $$\mathbb P(Z\ge1/m)=0$$. Hợp đếm được của các biến cố này là $$\{Z>0\}$$, do đó $$Z=0$$ a.s.
 
-Lấy tiêu chí kỳ vọng không đối với biến không âm cho $$Z=Y-X$$ để đạt được tiêu chuẩn bình đẳng. Các tích hợp của các biến đồng ý hầu chắc chắn là bằng nhau bởi vì sửa đổi một tích phân trên một sự kiện không có để lại tích hợp không thay đổi.
+Áp dụng kết quả vừa chứng minh cho biến ngẫu nhiên không âm $$Z=Y-X$$, ta được điều kiện xảy ra dấu bằng. Việc thay đổi hàm dưới dấu tích phân trên một biến cố có xác suất bằng không không làm đổi tích phân, nên các biến ngẫu nhiên bằng nhau a.s. có cùng kỳ vọng.
 
 </details>
 
-Ví dụ, nếu $$X$$ có mật độ Cauchy tiêu chuẩn là $$[\pi(1+x^2)]^{-1}$$, thì $$\int_0^\infty x/[\pi(1+x^2)]\,dx=\infty$$, do đó cả $$\mathbb E[X^+]$$ và $$\mathbb E[X^-]$$ đều vô hạn. Các khả tích trên mỗi khoảng đối xứng $$[-R,R]$$ là không, trong khi kỳ vọng là không xác định. Nếu một $$X$$ khả tích có cùng phân phối với $$-X$$, đối xứng sẽ mang lại $$\mathbb E[X]=-\mathbb E[X]=0$$.
+Chẳng hạn, nếu $$X$$ có mật độ Cauchy chuẩn $$[\pi(1+x^2)]^{-1}$$ thì $$\int_0^\infty x/[\pi(1+x^2)]\,dx=\infty$$. Do tính đối xứng, cả $$\mathbb E[X^+]$$ và $$\mathbb E[X^-]$$ đều vô hạn. Tích phân của $$x$$ theo mật độ trên mỗi khoảng đối xứng $$[-R,R]$$ bằng không, nhưng kỳ vọng không xác định. Một biến khả tích $$X$$ có cùng phân phối với $$-X$$ thì thỏa $$\mathbb E[X]=-\mathbb E[X]=0$$.
 
 ## Tính kỳ vọng từ phân phối {#computing-expectation-from-a-distribution}
 
@@ -68,7 +68,7 @@ Ví dụ, nếu $$X$$ có mật độ Cauchy tiêu chuẩn là $$[\pi(1+x^2)]^{-
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tích phân theo phân phối của biến ngẫu nhiên)</p>
 
-Nếu $$h$$ là Borel đo được và $$h(X)\ge0$$ hầu chắc chắn hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$, thì
+Cho $$h$$ là hàm đo được Borel. Nếu $$h(X)\ge0$$ a.s. hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$ thì
 
 $$
 \mathbb E[h(X)]
@@ -76,39 +76,47 @@ $$
 =\int_{\mathbb R}h(x)\,dF_X(x).
 $$
 
-Nếu $$X$$ có một tập giá đếm được $$D$$ với PMF $$p_X$$, tích phân là $$\sum_{x\in D}h(x)p_X(x)$$. Nếu $$X$$ có mật độ Lebesgue $$f_X$$, nó là $$\int_{\mathbb R}h(x)f_X(x)\,dx$$.
+Nếu $$X$$ nhận giá trị trong một tập đếm được $$D$$ với xác suất một và có hàm khối xác suất $$p_X$$, ta dùng công thức tổng. Nếu $$X$$ có mật độ Lebesgue $$f_X$$, ta dùng công thức tích phân theo mật độ. Hai biểu thức tương ứng là
+
+$$
+\sum_{x\in D}h(x)p_X(x),
+\qquad
+\int_{\mathbb R}h(x)f_X(x)\,dx.
+$$
+
+Ký hiệu $$dF_X$$ chỉ tích phân theo độ đo do hàm phân phối $$F_X$$ xác định.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$h=\mathbf 1_B$$, cả hai bên đều bằng $$\mathbb P(X\in B)$$ theo định nghĩa của phân phối ảnh. Hình tuyến tính hữu hạn cho nhận dạng cho đơn giản không âm $$h$$. Sự tiếp cận đơn giản ngày càng tăng và sự hội tụ đơn điệu cung cấp trường hợp không âm. Đưa vào trường hợp này cho $$h^+$$ và $$h^-$$ và trừ khi $$h(X)$$ khả tích. Các công thức tổng và PDF sử dụng mật độ $$\mu_X$$ đối với độ đo đếm trên $$D$$ hoặc đo Lebesgue, tương ứng.
+Với hàm chỉ thị $$h=\mathbf 1_B$$, hai vế đều bằng $$\mathbb P(X\in B)$$ theo định nghĩa của độ đo ảnh. Tính tuyến tính mở rộng đẳng thức sang các hàm đơn giản không âm $$h$$. Xấp xỉ hàm đo được không âm bằng một dãy hàm đơn giản tăng dần rồi áp dụng định lý hội tụ đơn điệu, ta được trường hợp tổng quát cho hàm không âm. Áp dụng kết quả cho $$h^+$$ và $$h^-$$ rồi lấy hiệu khi $$h(X)$$ khả tích. Nếu $$h(X)\ge0$$ a.s. thì phần âm có tích phân bằng không. Công thức tổng và công thức tích phân dùng mật độ của $$\mu_X$$ theo độ đo đếm trên $$D$$ hoặc theo độ đo Lebesgue, tương ứng.
 
 </details>
 
-Sự đồng tính này cũng áp dụng cho các biến ngẫu nhiên được phân phối đồng thời: khả tích $$h(x,y)$$ đối với phân phối đồng thời $$\mu_{X,Y}$$. Nếu $$X,Y$$ là độc lập, phân phối này là $$\mu_X\otimes\mu_Y$$. Đối với các khả tích $$u(X)$$ và $$v(Y)$$, Tonelli đầu tiên đưa ra $$\mathbb E[\lvert u(X)v(Y)\rvert]=\mathbb E[\lvert u(X)\rvert]\mathbb E[\lvert v(Y)\rvert]<\infty$$. Fubini sau đó cho $$\mathbb E[u(X)v(Y)]=\mathbb E[u(X)]\mathbb E[v(Y)]$$.
+Công thức này cũng áp dụng khi xét nhiều biến ngẫu nhiên. Để tính $$\mathbb E[h(X,Y)]$$, ta tích phân $$h(x,y)$$ theo phân phối đồng thời $$\mu_{X,Y}$$. Nếu $$X,Y$$ độc lập thì phân phối này là $$\mu_X\otimes\mu_Y$$. Khi $$u(X)$$ và $$v(Y)$$ khả tích, định lý Tonelli cho $$\mathbb E[\lvert u(X)v(Y)\rvert]=\mathbb E[\lvert u(X)\rvert]\mathbb E[\lvert v(Y)\rvert]<\infty$$. Sau đó, định lý Fubini cho $$\mathbb E[u(X)v(Y)]=\mathbb E[u(X)]\mathbb E[v(Y)]$$.
 
-### Công thức xác suất đuôi và mômen {#tail-formulas-and-moments}
+### Công thức xác suất đuôi và moment {#tail-formulas-and-moments}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Kết hợp đuôi và tổng đuôi)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Tích phân và tổng theo xác suất đuôi)</p>
 
-Đối với $$X\ge0$$ và $$r>0$$,
+Với $$X\ge0$$ và $$r>0$$, ta có
 
 $$
 \mathbb E[X^r]=r\int_0^\infty t^{r-1}\mathbb P(X>t)\,dt.
 $$
 
-Đối với một bộ phận được hợp nhất ký $$X$$,
+Nếu $$X$$ khả tích thì
 
 $$
 \mathbb E[X]=\int_0^\infty\mathbb P(X>t)\,dt
 -\int_0^\infty\mathbb P(X<-t)\,dt.
 $$
 
-Nếu $$N$$ lấy các giá trị trong $$\{0,1,\ldots\}$$, thì
+Nếu $$N$$ nhận giá trị trong $$\{0,1,\ldots\}$$ thì
 
 $$
 \mathbb E[N^r]=\sum_{k=0}^{\infty}\bigl((k+1)^r-k^r\bigr)\mathbb P(N>k).
@@ -119,76 +127,82 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với mỗi $$x\ge0$$, $$x^r=\int_0^\infty r t^{r-1}\mathbf 1_{\{x>t\}}\,dt$$. Thay thế $$X$$ cho $$x$$ và áp dụng Tonelli để thay đổi hai tích hợp không âm.
+Với mỗi $$x\ge0$$, ta có $$x^r=\int_0^\infty r t^{r-1}\mathbf 1_{\{x>t\}}\,dt$$. Thay $$X$$ vào vị trí $$x$$ rồi áp dụng định lý Tonelli để đổi thứ tự hai tích phân không âm.
 
-Sử dụng kết quả với $$r=1$$ đến $$X^+$$ và $$X^-$$. Đối với $$t\ge0$$, các biến cố đuôi tương ứng là $$\{X>t\}$$ và $$\{X<-t\}$$.
+Áp dụng công thức với $$r=1$$ cho $$X^+$$ và $$X^-$$. Với $$t\ge0$$, các biến cố đuôi tương ứng là $$\{X>t\}$$ và $$\{X<-t\}$$.
 
-Đối với một số nguyên $$n\ge0$$, tổng số $$((k+1)^r-k^r)\mathbf 1_{\{n>k\}}$$ trên $$k\ge0$$ kính thiên văn là $$n^r$$. Hãy lấy kỳ vọng bằng cách sử dụng sự hội tụ đơn giản của các tổng phụ không âm.
+Với số nguyên $$n\ge0$$, tổng của $$((k+1)^r-k^r)\mathbf 1_{\{n>k\}}$$ theo $$k\ge0$$ bằng $$n^r$$ vì các số hạng liên tiếp triệt tiêu nhau. Lấy kỳ vọng và áp dụng định lý hội tụ đơn điệu cho các tổng riêng không âm.
 
 </details>
 
-Các mômen **thô** và **trung tâm** của trật tự số nguyên $$k$$ là $$m_k=\mathbb E[X^k]$$ và $$c_k=\mathbb E[(X-\mathbb E[X])^k]$$ khi mômen tuyệt đối của trật tự đó là hữu hạn. Trên không gian xác suất, Jensen áp dụng cho $$t\mapsto t^{q/p}$$ cho $$1\le q\le p$$ đưa ra $$\lVert X\rVert_q\le\lVert X\rVert_p$$. Do đó, một mômen tuyệt đối cao hơn hữu hạn cũng đảm bảo tính hữu hạn của các mômen nguyên chất và trung tâm thấp hơn. Nếu $$N$$ là hình học trên $$\{1,2,\ldots\}$$ với xác suất thành công $$p\in(0,1]$$, thì $$\mathbb P(N>k)=(1-p)^k$$ và trường hợp $$r=1$$ của tổng đuôi sẽ đưa ra $$\mathbb E[N]=1/p$$. Nếu $$X$$ có đuôi Pareto $$\mathbb P(X>t)=t^{-\alpha}$$ cho $$t\ge1$$ và $$\mathbb P(X\ge1)=1$$, thì $$\mathbb E[X^r]=\alpha/(\alpha-r)$$ cho $$0<r<\alpha$$ và là vô hạn cho $$r\ge\alpha$$.
+Khi moment tuyệt đối bậc nguyên $$k$$ hữu hạn, **moment thô** và **moment trung tâm** cùng bậc lần lượt là $$m_k=\mathbb E[X^k]$$ và $$c_k=\mathbb E[(X-\mathbb E[X])^k]$$. Trên không gian xác suất, áp dụng Jensen cho hàm lõm $$t\mapsto t^{q/p}$$ khi $$1\le q\le p$$ cho ta $$\lVert X\rVert_q\le\lVert X\rVert_p$$. Vì vậy, moment tuyệt đối bậc cao hữu hạn kéo theo các moment thô và moment trung tâm bậc thấp hơn cũng hữu hạn.
+
+Với $$N$$ có phân phối hình học trên $$\{1,2,\ldots\}$$ và xác suất thành công $$p\in(0,1]$$, ta có $$\mathbb P(N>k)=(1-p)^k$$. Công thức tổng theo xác suất đuôi với $$r=1$$ cho $$\mathbb E[N]=1/p$$.
+
+Nếu $$X$$ có đuôi Pareto $$\mathbb P(X>t)=t^{-\alpha}$$ khi $$t\ge1$$ và $$\mathbb P(X\ge1)=1$$ thì $$\mathbb E[X^r]=\alpha/(\alpha-r)$$ khi $$0<r<\alpha$$. Moment này vô hạn khi $$r\ge\alpha$$.
 
 ### Biểu diễn bằng hàm phân vị {#quantile-representation}
 
-Đối với $$0<u<1$$, hãy cho $$Q_X(u)=\inf\{x:F_X(x)\ge u\}$$. Sự liên tục và đơn vị của $$F_X$$ chính xác cho $$Q_X(u)\le x$$ khi $$u\le F_X(x)$$. Do đó nếu $$U$$ là đồng nhất trên $$(0,1)$$, $$\mathbb P(Q_X(U)\le x)=F_X(x)$$. Định phân phối về danh tính cho
+Với $$0<u<1$$, đặt $$Q_X(u)=\inf\{x:F_X(x)\ge u\}$$. Tính không giảm và tính liên tục phải của $$F_X$$ cho thấy $$Q_X(u)\le x$$ khi và chỉ khi $$u\le F_X(x)$$. Nếu $$U$$ có phân phối đều trên $$(0,1)$$ thì $$\mathbb P(Q_X(U)\le x)=F_X(x)$$. Do đó, $$Q_X(U)$$ có cùng phân phối với $$X$$ và ta có
 
 $$
 \mathbb E[h(X)]=\int_0^1 h(Q_X(u))\,du
 $$
 
-theo các giả định tương tự như trên. Công thức này hoạt động cho các phân phối riêng biệt, liên tục và hỗn hợp.
+với cùng giả thiết về $$h$$ như trong định lý tính kỳ vọng theo phân phối. Công thức này áp dụng cho cả phân phối rời rạc, liên tục và hỗn hợp.
 
-## Đổi thứ tự giữa kỳ vọng với giới hạn, tổng và tích phân {#passing-expectation-through-limits-sums-and-integrals}
+## Đổi thứ tự lấy kỳ vọng với giới hạn, tổng và tích phân {#passing-expectation-through-limits-sums-and-integrals}
 
-Tất cả các giới hạn và bất đẳng thức trong các tuyên bố sau có thể đúng hầu chắc chắn. Các chứng minh là kết quả tích hợp Lebesgue tương ứng được áp dụng cho $$\mathbb P$$. Xem [Lebesgue toàn bộ]({{ '/vi/writing/probability/lebesgue-integral/#interchanging-limits-sums-and-integrals' | relative_url }}) cho các chứng minh lý thuyết đo lường của họ.
+Các giới hạn và bất đẳng thức trong bảng dưới đây chỉ cần đúng a.s. Các kết quả đều suy ra từ những định lý tương ứng về tích phân Lebesgue, áp dụng cho độ đo $$\mathbb P$$. Xem phần [Đổi thứ tự giới hạn, tổng và tích phân]({{ '/vi/writing/probability/lebesgue-integral/#interchanging-limits-sums-and-integrals' | relative_url }}).
 
 | Kết quả | Giả thiết | Kết luận |
 |---|---|---|
-| Hội tụ đơn điệu | $$0\le X_n\uparrow X$$ | $$\mathbb E[X_n]\uparrow\mathbb E[X]$$, cho phép vô hạn |
+| Hội tụ đơn điệu | $$0\le X_n\uparrow X$$ | $$\mathbb E[X_n]\uparrow\mathbb E[X]$$, có thể bằng vô hạn |
 | Bổ đề Fatou | $$X_n\ge0$$ | $$\mathbb E[\liminf_n X_n]\le\liminf_n\mathbb E[X_n]$$ |
-| Sự hội tụ bị chặn trội | $$X_n\to X$$ và $$\lvert X_n\rvert\le G$$ đối với khoảng $$G\in L^1$$ | $$\mathbb E[\lvert X_n-X\rvert]\to0$$ và $$\mathbb E[X_n]\to\mathbb E[X]$$ |
-| Sự hội tụ giới hạn | $$X_n\to X$$ và $$\lvert X_n\rvert\le C<\infty$$ cho một định lượng cố định $$C$$ | Kết luận hội tụ bị chặn trội, kể từ $$\mathbb E[C]=C$$ |
+| Hội tụ bị chặn trội | $$X_n\to X$$ và $$\lvert X_n\rvert\le G$$ với $$G\in L^1$$ | $$\mathbb E[\lvert X_n-X\rvert]\to0$$ và $$\mathbb E[X_n]\to\mathbb E[X]$$ |
+| Hội tụ bị chặn | $$X_n\to X$$ và $$\lvert X_n\rvert\le C<\infty$$, trong đó $$C$$ là hằng số | Cùng kết luận với định lý hội tụ bị chặn trội vì $$\mathbb E[C]=C$$ |
 
-Trong trường hợp giảm, nếu $$X_n\downarrow X$$ với $$X_n\ge0$$ và $$\mathbb E[X_1]<\infty$$, áp dụng sự hội tụ đơn sắc cho $$X_1-X_n\uparrow X_1-X$$ và trừ từ $$\mathbb E[X_1]$$. Đây là $$\mathbb E[X_n]\downarrow\mathbb E[X]$$.
+Nếu $$X_n\downarrow X$$ với $$X_n\ge0$$ và $$\mathbb E[X_1]<\infty$$, áp dụng định lý hội tụ đơn điệu cho $$X_1-X_n\uparrow X_1-X$$ rồi lấy $$\mathbb E[X_1]$$ trừ đi các kỳ vọng tương ứng. Ta được $$\mathbb E[X_n]\downarrow\mathbb E[X]$$.
 
-Đối với một chuỗi không âm $$Z_n$$, sự hội tụ đơn điệu của tổng phân tích mang lại $$\mathbb E[\sum_n Z_n]=\sum_n\mathbb E[Z_n]$$. Đối với chữ ký $$Z_n$$, điều kiện đầy đủ là $$\sum_n\mathbb E[\lvert Z_n\rvert]<\infty$$. Việc áp dụng công thức không âm cho $$\lvert Z_n\rvert$$ cho thấy rằng tổng số các giá trị tuyệt đối là hữu hạn hầu chắc chắn và khả tích. Nó thống trị tất cả các tổng phân tích được ký kết, vì vậy sự hội tụ bị chặn trội mang lại cùng một sự trao đổi. Tương tự như vậy, đối với hàm $$w(t,\omega)$$ có thể đo được chung trên một sản phẩm có biện pháp $$\sigma$$ kết thúc là $$\nu$$,
+Với dãy biến ngẫu nhiên không âm $$Z_n$$, áp dụng định lý hội tụ đơn điệu cho các tổng riêng, ta được $$\mathbb E[\sum_n Z_n]=\sum_n\mathbb E[Z_n]$$. Khi các $$Z_n$$ có dấu, điều kiện $$\sum_n\mathbb E[\lvert Z_n\rvert]<\infty$$ là đủ để đổi thứ tự lấy tổng và kỳ vọng. Thật vậy, công thức cho $$\lvert Z_n\rvert$$ cho thấy tổng các trị tuyệt đối hữu hạn a.s. và khả tích. Tổng này chặn trị tuyệt đối của mọi tổng riêng, nên định lý hội tụ bị chặn trội cho phép lấy giới hạn dưới dấu kỳ vọng.
+
+Tương tự, nếu $$w(t,\omega)$$ đo được trên không gian tích và $$\nu$$ là một độ đo $$\sigma$$-hữu hạn thì
 
 $$
 \mathbb E\left[\int w(t,\omega)\,\nu(dt)\right]
 =\int \mathbb E[w(t,\cdot)]\,\nu(dt)
 $$
 
-Tonelli nếu $$w\ge0$$ hoặc Fubini nếu $$\int\mathbb E[\lvert w(t,\cdot)\rvert]\,\nu(dt)<\infty$$.
+theo định lý Tonelli khi $$w\ge0$$, hoặc theo định lý Fubini khi $$\int\mathbb E[\lvert w(t,\cdot)\rvert]\,\nu(dt)<\infty$$.
 
-Những giả thuyết này quan trọng. Trên $$(0,1]$$ với xác suất đồng nhất, $$X_n=n\mathbf 1_{(0,1/n]}$$ có xu hướng là không ở mọi kết quả và có $$\mathbb E[X_n]=1$$ cho mỗi $$n$$. Xem [Hội tụ của biến ngẫu nhiên]({{ '/vi/writing/probability/convergence-of-random-variables/#uniform-integrability-and-convergence-in-mean' | relative_url }}) cho tiêu chí hội nhập thống nhất phục hồi sự hội tụ của kỳ vọng từ sự hội tụ trong xác suất.
+Chẳng hạn, trên $$(0,1]$$ với độ đo xác suất đều, dãy $$X_n=n\mathbf 1_{(0,1/n]}$$ tiến về không tại mọi điểm nhưng $$\mathbb E[X_n]=1$$ với mọi $$n$$. Tiêu chuẩn khả tích đều cho biết khi nào hội tụ theo xác suất kéo theo hội tụ của kỳ vọng. Xem phần [Tính khả tích đều và hội tụ theo trung bình]({{ '/vi/writing/probability/convergence-of-random-variables/#uniform-integrability-and-convergence-in-mean' | relative_url }}).
 
 ## Tính lồi và bất đẳng thức Jensen {#convexity-and-jensens-inequality}
 
-Một hàm $$g:I\to\mathbb R$$ trên khoảng $$I$$ là **tròn** nếu cho mỗi $$x,y\in I$$ và mỗi $$\alpha\in[0,1]$$,
+Hàm $$g:I\to\mathbb R$$ trên khoảng $$I$$ được gọi là **lồi** nếu với mọi $$x,y\in I$$ và $$\alpha\in[0,1]$$, ta có
 
 $$
 g\bigl(\alpha x+(1-\alpha)y\bigr)
 \le \alpha g(x)+(1-\alpha)g(y).
 $$
 
-Nó là **Trông phẳng** nếu sự bất đẳng thức là nghiêm ngặt bất cứ khi nào $$x\ne y$$ và $$0<\alpha<1$$. Về mặt địa hình, biểu đồ của $$g$$ nằm dưới hợp âm nối với $$(x,g(x))$$ và $$(y,g(y))$$.
+Hàm $$g$$ **lồi nghiêm ngặt** nếu bất đẳng thức là nghiêm mỗi khi $$x\ne y$$ và $$0<\alpha<1$$. Về hình học, đồ thị của $$g$$ nằm dưới hoặc trùng với dây cung nối $$(x,g(x))$$ và $$(y,g(y))$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bất đẳng thức Jensen)</p>
 
-Cho $$X$$ là khả tích với các giá trị trong khoảng $$I$$. Nếu $$g:I\to\mathbb R$$ là tròn và $$g(X)$$ khả tích, thì
+Cho $$X$$ khả tích và nhận giá trị trong khoảng $$I$$. Nếu $$g:I\to\mathbb R$$ lồi và $$g(X)$$ khả tích thì
 
 $$
 g(\mathbb E[X])\le\mathbb E[g(X)].
 $$
 
-Đối với một hố $$g$$ bất đẳng thức đảo ngược.
+Nếu $$g$$ lõm thì bất đẳng thức đổi chiều.
 
 </div>
 
-Hãy nhớ rằng $$g$$ là tròn nếu đối với tất cả $$x,y\in I$$ và $$\alpha\in[0,1]$$,
+Nhắc lại, $$g$$ lồi nếu với mọi $$x,y\in I$$ và $$\alpha\in[0,1]$$, ta có
 
 $$
 g\bigl(\alpha x+(1-\alpha)y\bigr)
@@ -198,13 +212,13 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Để $$\overline x_n=(x_1+\cdots+x_n)/n$$ Xem nó như là trung bình của điểm $$n-1$$ đầu tiên kết hợp với điểm cuối cùng, sử dụng trọng lượng $$(n-1)/n$$ và $$1/n$$.
+Đặt $$\overline x_n=(x_1+\cdots+x_n)/n$$. Ta viết trung bình này thành tổ hợp lồi của trung bình của $$n-1$$ điểm đầu và điểm cuối, với trọng số lần lượt là $$(n-1)/n$$ và $$1/n$$.
 
 $$
 \overline x_n=\frac{n-1}{n}\overline x_{n-1}+\frac1n x_n.
 $$
 
-Định nghĩa hai điểm và kết quả induction
+Áp dụng định nghĩa hàm lồi cho hai điểm rồi quy nạp theo số điểm, ta được
 
 $$
 \begin{aligned}
@@ -215,7 +229,7 @@ g(\overline x_n)
 \end{aligned}
 $$
 
-Nếu $$X$$ lấy các giá trị $$x_1,\ldots,x_n$$ với xác suất $$p_1,\ldots,p_n$$, kỳ vọng của nó là một trung bình trọng lượng. Cùng induction sử dụng trọng lượng $$1-p_n$$ và $$p_n$$ ở bước cuối cùng và thay thế $$\overline x_{n-1}$$ bằng $$\sum_{i<n}p_i x_i/(1-p_n)$$. Giảm không trọng lượng, và nếu một trọng lượng bằng một sự bất đẳng thức là một sự bình đẳng. Vì vậy
+Nếu $$X$$ nhận các giá trị $$x_1,\ldots,x_n$$ với xác suất tương ứng $$p_1,\ldots,p_n$$ thì kỳ vọng là một trung bình có trọng số. Ta quy nạp theo cách trên, dùng $$1-p_n$$ và $$p_n$$ làm hai trọng số ở bước cuối, đồng thời thay $$\overline x_{n-1}$$ bằng trung bình có trọng số $$\sum_{i<n}p_i x_i/(1-p_n)$$. Ta bỏ các trọng số bằng không. Nếu chỉ có một trọng số bằng một thì hai vế bằng nhau. Kết quả là
 
 $$
 g(\mathbb E[X])
@@ -224,9 +238,9 @@ g(\mathbb E[X])
 =\mathbb E[g(X)].
 $$
 
-Nếu $$X$$ là không đổi hầu chắc chắn, sự bình đẳng là ngay lập tức. Nếu không trung bình của nó nằm trong nội bộ của $$I$$. Đặt một điểm bên trong $$c$$. Khoảng $$X$$ bằng giá trị hữu hạn $$X_n$$ bằng cách cắt nó ở khoảng cách $$n$$ từ $$c$$ và tròn hướng đến $$c$$ trên một lưới khoảng cách $$1/n$$ tập trung vào $$c$$. Giữ bất kỳ điểm cuối nào trong $$I$$ không thay đổi khi $$X$$ bằng chúng. Sau đó $$X_n\to X$$ hầu chắc chắn và $$X_n$$ nằm giữa $$X$$ và $$c$$. Do đó $$\lvert X_n\rvert\le\lvert X\rvert+\lvert c\rvert$$ và, qua độ ngập lưỡng, $$g(X_n)\le H=\max\{g(X),g(c)\}$$.
+Nếu $$X$$ là hằng số a.s. thì hai vế bằng nhau. Trong trường hợp còn lại, kỳ vọng của $$X$$ nằm ở phần trong của $$I$$. Chọn một điểm $$c$$ trong phần trong của khoảng. Để xấp xỉ $$X$$ bằng biến nhận hữu hạn giá trị $$X_n$$, trước hết cắt phần giá trị của $$X$$ vượt ra ngoài đoạn $$[c-n,c+n]$$ về hai đầu mút của đoạn, rồi làm tròn về phía $$c$$ trên lưới có bước $$1/n$$ và tâm $$c$$. Giữ nguyên giá trị tại các đầu mút thuộc $$I$$ nếu $$X$$ nhận đúng giá trị ở đó. Khi ấy, $$X_n\to X$$ a.s. và $$X_n$$ luôn nằm giữa $$X$$ và $$c$$. Do đó, $$\lvert X_n\rvert\le\lvert X\rvert+\lvert c\rvert$$. Tính lồi còn cho $$g(X_n)\le H=\max\{g(X),g(c)\}$$.
 
-Sự hội tụ bị chặn trội mang lại $$\mathbb E[X_n]\to\mathbb E[X]$$. Một hàm ngọc hữu hạn là liên tục trong nội bộ khoảng cách của nó, do đó $$g(\mathbb E[X_n])\to g(\mathbb E[X])$$ và $$g(X_n)\to g(X)$$ hầu chắc chắn. Lấy câu hỏi của Fatou cho $$H-g(X_n)\ge0$$ sẽ là $$\limsup_n\mathbb E[g(X_n)]\le\mathbb E[g(X)]$$. Sự bất đẳng thức có giá trị hữu hạn bây giờ cho
+Định lý hội tụ bị chặn trội cho $$\mathbb E[X_n]\to\mathbb E[X]$$. Hàm lồi nhận giá trị hữu hạn liên tục trên phần trong của khoảng xác định, nên $$g(\mathbb E[X_n])\to g(\mathbb E[X])$$ và $$g(X_n)\to g(X)$$ a.s. Ở các đầu mút thuộc khoảng, giới hạn sau vẫn đúng vì phép xấp xỉ giữ nguyên giá trị tại đó. Áp dụng bổ đề Fatou cho $$H-g(X_n)\ge0$$, ta có $$\limsup_n\mathbb E[g(X_n)]\le\mathbb E[g(X)]$$. Kết hợp với bất đẳng thức cho biến nhận hữu hạn giá trị, ta được
 
 $$
 g(\mathbb E[X])
@@ -234,31 +248,31 @@ g(\mathbb E[X])
 \le \mathbb E[g(X)].
 $$
 
-Nếu $$g$$ là ngọc thẳng và $$X$$ không liên tục, các biến cố $$A=\{X\le\mathbb E[X]\}$$ và $$A^c$$ đều có xác suất tích cực. Các phương tiện của $$X$$ theo hai độ đo xác suất hạn chế khác nhau, bởi vì trung bình trên $$A^c$$ là nghiêm ngặt lớn hơn $$\mathbb E[X]$$. Lấy sự ngưng tụ hai điểm nghiêm ngặt cho hai phương tiện này với trọng lượng $$\mathbb P(A)$$ và $$\mathbb P(A^c)$$, sau đó áp dụng Jensen trong mỗi sự kiện. Điều này làm cho sự bất đẳng thức tổng thể nghiêm ngặt. Đối với concave $$g$$, áp dụng kết quả convex cho $$-g$$.
+Giả sử $$g$$ lồi nghiêm ngặt và $$X$$ không phải hằng số a.s. Hai biến cố $$A=\{X\le\mathbb E[X]\}$$ và $$A^c$$ đều có xác suất dương. Kỳ vọng của $$X$$ khi giới hạn không gian xác suất vào từng biến cố này là hai số khác nhau, vì kỳ vọng trên $$A^c$$ lớn hơn hẳn $$\mathbb E[X]$$. Áp dụng tính lồi nghiêm ngặt cho hai kỳ vọng đó với trọng số $$\mathbb P(A)$$ và $$\mathbb P(A^c)$$ rồi áp dụng Jensen trên mỗi biến cố, ta được bất đẳng thức nghiêm. Nếu $$g$$ lõm, áp dụng kết quả cho hàm lồi $$-g$$.
 
 </details>
 
-Ví dụ, nếu $$X$$ lấy các giá trị $$1,2,3$$ với xác suất tương đương và $$g(x)=x^2$$, thì bình phương trung bình sẽ là $$g(\mathbb E[X])=2^2=4$$, trong khi trung bình của các bình phương sẽ là $$\mathbb E[g(X)]=(1+4+9)/3=14/3$$.
+Chẳng hạn, cho $$X$$ nhận ba giá trị $$1,2,3$$ với xác suất bằng nhau và đặt $$g(x)=x^2$$. Bình phương của trung bình là $$g(\mathbb E[X])=2^2=4$$, còn trung bình của các bình phương là $$\mathbb E[g(X)]=(1+4+9)/3=14/3$$.
 
-Sự bất đẳng thức của Jensen cũng đúng với một vectơ ngẫu nhiên khả tích $$\boldsymbol X$$ lấy các giá trị trong một miền ngập khi $$g$$ ngập trên miền đó, $$\mathbb E[\boldsymbol X]$$ nằm bên trong và $$g(\boldsymbol X)$$ khả tích. Trong trường hợp scalar, chọn $$g(x)=\lvert x\rvert^p$$ cho $$p\ge1$$ sẽ mang lại $$\lvert\mathbb E[X]\rvert^p\le\mathbb E[\lvert X\rvert^p]$$. Chọn hàm hố $$g(x)=\log x$$ sẽ cho $$\mathbb E[\log X]\le\log\mathbb E[X]$$ cho $$X>0$$ với cả hai kỳ vọng đều kết thúc. Đối với một biến tích cực được phân phối đồng đều trên nhiều giá trị hữu hạn, việc tăng tỷ lệ bất đẳng thức sau này so sánh các phương tiện hình học và toán học của chúng.
+Jensen cũng áp dụng cho vectơ ngẫu nhiên khả tích $$\boldsymbol X$$ nhận giá trị trong một miền lồi, nếu $$g$$ lồi trên miền đó, $$\mathbb E[\boldsymbol X]$$ nằm trong phần trong của miền và $$g(\boldsymbol X)$$ khả tích. Trong trường hợp một chiều, chọn $$g(x)=\lvert x\rvert^p$$ với $$p\ge1$$ để có $$\lvert\mathbb E[X]\rvert^p\le\mathbb E[\lvert X\rvert^p]$$. Chọn hàm lõm $$g(x)=\log x$$, ta được $$\mathbb E[\log X]\le\log\mathbb E[X]$$ khi $$X>0$$ và cả hai kỳ vọng hữu hạn. Nếu biến ngẫu nhiên dương nhận hữu hạn giá trị với xác suất bằng nhau, lấy hàm mũ hai vế cho thấy trung bình nhân không vượt quá trung bình cộng.
 
 ## Phương sai và phép chuẩn hóa {#variance-and-standardization}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Sự biến động và lệch chuẩn)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phương sai và độ lệch chuẩn)</p>
 
-Đối với $$X\in L^1$$ với trung bình $$m=\mathbb E[X]$$, sự khác biệt là $$\operatorname{Var}(X)=\mathbb E[(X-m)^2]$$, với $$+\infty$$ được phép. Phản độ tiêu chuẩn là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Sự khác biệt là hữu hạn chính xác khi $$X\in L^2$$.
+Với $$X\in L^1$$ có kỳ vọng $$m=\mathbb E[X]$$, phương sai là $$\operatorname{Var}(X)=\mathbb E[(X-m)^2]$$ và có thể bằng $$+\infty$$. Độ lệch chuẩn là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Phương sai hữu hạn khi và chỉ khi $$X\in L^2$$.
 
 </div>
 
-Để kiểm tra tính hữu hạn, ranh giới $$(X-m)^2\le 2X^2+2m^2$$ và $$X^2\le2(X-m)^2+2m^2$$ cho cả hai hướng. Nếu $$X\in L^2$$, thì $$X\in L^1$$ bởi Cauchy – Schwarz với hàm liên tục $$1$$.
+Hai bất đẳng thức $$(X-m)^2\le 2X^2+2m^2$$ và $$X^2\le2(X-m)^2+2m^2$$ cho thấy tính hữu hạn của hai moment bậc hai tương ứng là tương đương. Mặt khác, nếu $$X\in L^2$$ thì $$X\in L^1$$ theo bất đẳng thức Cauchy–Schwarz với hàm hằng $$1$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các danh tính biến thể và dự đoán vĩnh viễn tốt nhất)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Các công thức phương sai và hằng số dự đoán tối ưu)</p>
 
-Đối với $$X\in L^2$$, $$a,b,c\in\mathbb R$$ và $$m=\mathbb E[X]$$,
+Với $$X\in L^2$$, $$a,b,c\in\mathbb R$$ và $$m=\mathbb E[X]$$, ta có
 
 $$
 \begin{aligned}
@@ -268,34 +282,34 @@ $$
 \end{aligned}
 $$
 
-Hằng số duy nhất giảm thiểu lỗi bình phương trung bình là $$c=m$$. Ngoài ra, $$\operatorname{Var}(X)=0$$ nếu và chỉ khi $$X=m$$ hầu chắc chắn.
+Hằng số duy nhất làm sai số bình phương trung bình nhỏ nhất là $$c=m$$. Ngoài ra, $$\operatorname{Var}(X)=0$$ khi và chỉ khi $$X=m$$ a.s.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy viết $$X-c=(X-m)+(m-c)$$. Phân bằng và trung bình loại bỏ thuật ngữ chéo vì $$\mathbb E[X-m]=0$$. Điều này cho phép nhận dạng thứ ba, cho phép nhận dạng đầu tiên khi lấy $$c=0$$. Trung tâm $$aX+b$$ cung cấp $$a(X-m)$$, và lấy mômen thứ hai mang lại phân phối quy mô. Trầm lẫn vuông trên các định vị được giảm thiểu ở $$c=m$$, và tiêu chí không tích hợp cho $$(X-m)^2$$ cung cấp yêu cầu cuối cùng.
+Viết $$X-c=(X-m)+(m-c)$$. Khi bình phương rồi lấy kỳ vọng, số hạng chéo bằng không vì $$\mathbb E[X-m]=0$$. Ta được đẳng thức thứ ba. Chọn $$c=0$$ trong đẳng thức này cho đẳng thức thứ nhất. Trừ kỳ vọng khỏi $$aX+b$$, ta được $$a(X-m)$$. Lấy moment bậc hai cho công thức phương sai sau phép biến đổi. Sai số bình phương trung bình đạt giá trị nhỏ nhất tại $$c=m$$. Vì $$(X-m)^2$$ không âm, kỳ vọng của nó bằng không đúng khi nó bằng không a.s.
 
 </details>
 
-Đối với $$0<\sigma_X<\infty$$, **điểm tiêu chuẩn** $$Z=(X-m)/\sigma_X$$ có $$\mathbb E[Z]=0$$ và $$\operatorname{Var}(Z)=1$$. Đối với $$Y=aX+b$$ với $$a\ne0$$, điểm tiêu chuẩn của $$Y$$ là $$\operatorname{sgn}(a)Z$$. Những mômen chuẩn hóa của thứ ba và thứ tư, khi kết thúc, là sự ngơ và kurtosis. Cục cortosis dư thừa là $$\mathbb E[Z^4]-3$$.
+Khi $$0<\sigma_X<\infty$$, biến chuẩn hóa $$Z=(X-m)/\sigma_X$$ thỏa $$\mathbb E[Z]=0$$ và $$\operatorname{Var}(Z)=1$$. Với $$Y=aX+b$$ và $$a\ne0$$, biến chuẩn hóa tương ứng của $$Y$$ là $$\operatorname{sgn}(a)Z$$. Khi hữu hạn, moment chuẩn hóa bậc ba là hệ số bất đối xứng (skewness), còn moment chuẩn hóa bậc bốn là độ nhọn (kurtosis). Độ nhọn dư (excess kurtosis) là $$\mathbb E[Z^4]-3$$.
 
-Đối với chỉ số $$B=\mathbf 1_A$$, ta có $$B^2=B$$, vì vậy $$\operatorname{Var}(B)=p(1-p)$$ với $$p=\mathbb P(A)$$. Đối với $$U\sim\operatorname{Unif}(a,b)$$ với $$a<b$$, tích hợp đối với mật độ liên tục trên $$(a,b)$$ tạo ra $$\mathbb E[U]=(a+b)/2$$ và $$\mathbb E[U^2]=(a^2+ab+b^2)/3$$. Khi trừ lảng của trung bình sẽ là $$\operatorname{Var}(U)=(b-a)^2/12$$.
+Với hàm chỉ thị $$B=\mathbf 1_A$$, ta có $$B^2=B$$, nên $$\operatorname{Var}(B)=p(1-p)$$ với $$p=\mathbb P(A)$$. Nếu $$U\sim\operatorname{Unif}(a,b)$$ và $$a<b$$, tích phân theo mật độ hằng trên $$(a,b)$$ cho $$\mathbb E[U]=(a+b)/2$$ và $$\mathbb E[U^2]=(a^2+ab+b^2)/3$$. Lấy moment bậc hai trừ bình phương kỳ vọng, ta được $$\operatorname{Var}(U)=(b-a)^2/12$$.
 
 ## Hiệp phương sai và tương quan {#covariance-and-correlation}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hiệp phương sai và tương quan)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hiệp phương sai và hệ số tương quan)</p>
 
-Đối với $$X,Y\in L^2$$, hãy cho $$m_X=\mathbb E[X]$$ và $$m_Y=\mathbb E[Y]$$. Định nghĩa
+Với $$X,Y\in L^2$$, đặt $$m_X=\mathbb E[X]$$ và $$m_Y=\mathbb E[Y]$$. Ta định nghĩa
 
 $$
 \operatorname{Cov}(X,Y)=\mathbb E[(X-m_X)(Y-m_Y)].
 $$
 
-Nếu cả hai biến thể đều tích cực, xác định mối tương quan
+Nếu cả hai phương sai đều dương, hệ số tương quan được định nghĩa bởi
 
 $$
 \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}.
@@ -303,7 +317,7 @@ $$
 
 </div>
 
-Sản phẩm của các biến trung tâm khả tích bởi Cauchy  – Schwarz. Tăng lên là $$\operatorname{Cov}(X,Y)=\mathbb E[XY]-m_Xm_Y$$. Covariance là đối xứng, hai tuyến và không thay đổi bằng cách thêm các định vị vào các lập luận. Thật vậy, tập trung là tuyến tính, nhân là chuyển đổi, và mỗi thuật ngữ trong sự mở rộng hàng tỉ là khả tích. Đặc biệt là $$\operatorname{Cov}(X,X)=\operatorname{Var}(X)$$ và
+Theo Cauchy–Schwarz, tích của hai biến sau khi trừ kỳ vọng là khả tích. Khai triển tích cho $$\operatorname{Cov}(X,Y)=\mathbb E[XY]-m_Xm_Y$$. Hiệp phương sai có tính đối xứng, song tuyến tính và không đổi khi cộng hằng số vào mỗi biến. Các tính chất này suy ra từ tính tuyến tính của phép trừ kỳ vọng, tính giao hoán của phép nhân và tính khả tích của từng số hạng khi khai triển. Đặc biệt, $$\operatorname{Cov}(X,X)=\operatorname{Var}(X)$$ và
 
 $$
 \begin{aligned}
@@ -315,37 +329,42 @@ $$
 \end{aligned}
 $$
 
-Các biến độc lập trong $$L^2$$ có sự tương thích bằng không theo công thức kỳ vọng sản phẩm. Nếu $$X_i$$ không liên quan đôi với sự biến động chung $$\sigma^2$$, sự biến động của trung bình của chúng là $$\sigma^2/n$$. Đối với các biến cố $$A,B$$, danh tính $$\mathbf 1_A\mathbf 1_B=\mathbf 1_{A\cap B}$$ cho $$\operatorname{Cov}(\mathbf 1_A,\mathbf 1_B)=\mathbb P(A\cap B)-\mathbb P(A)\mathbb P(B)$$.
+Hai biến độc lập trong $$L^2$$ có hiệp phương sai bằng không theo công thức kỳ vọng của tích. Nếu các $$X_i$$ đôi một không tương quan và có cùng phương sai $$\sigma^2$$ thì phương sai của trung bình của chúng là $$\sigma^2/n$$. Với hai biến cố $$A,B$$, đẳng thức $$\mathbf 1_A\mathbf 1_B=\mathbf 1_{A\cap B}$$ cho
 
-Sự đồng hóa không có thể xảy ra cũng trong tình trạng phụ thuộc. Đối với $$X\sim\operatorname{Unif}(-1,1)$$ và $$Y=X^2$$, đối xứng cho ra $$\mathbb E[X]=\mathbb E[X^3]=0$$. Do đó, $$\operatorname{Cov}(X,Y)=0$$ mặc dù $$Y$$ là một hàm không liên tục của $$X$$. Ví dụ, sự kiện $$\{Y\le1/4\}=\{\lvert X\rvert\le1/2\}$$ có xác suất $$1/2$$ và không thể độc lập với bản thân.
+$$
+\operatorname{Cov}(\mathbf 1_A,\mathbf 1_B)
+=\mathbb P(A\cap B)-\mathbb P(A)\mathbb P(B).
+$$
 
-### Các cận tương quan và ma trận hiệp phương sai {#correlation-bounds-and-the-covariance-matrix}
+Hiệp phương sai cũng có thể bằng không khi hai biến phụ thuộc. Chẳng hạn, nếu $$X\sim\operatorname{Unif}(-1,1)$$ và $$Y=X^2$$ thì tính đối xứng cho $$\mathbb E[X]=\mathbb E[X^3]=0$$. Do đó, $$\operatorname{Cov}(X,Y)=0$$ dù $$Y$$ là một hàm không hằng của $$X$$. Cụ thể, biến cố $$\{Y\le1/4\}=\{\lvert X\rvert\le1/2\}$$ có xác suất $$1/2$$, nên không thể độc lập với chính nó.
 
-Cauchy – Schwarz áp dụng cho các biến trung tâm đưa ra
+### Cận của hệ số tương quan và ma trận hiệp phương sai {#correlation-bounds-and-the-covariance-matrix}
+
+Áp dụng Cauchy–Schwarz cho hai biến đã trừ kỳ vọng, ta được
 
 $$
 \lvert\operatorname{Cov}(X,Y)\rvert\le\sigma_X\sigma_Y,\qquad
 -1\le\rho_{X,Y}\le1
 $$
 
-khi mối tương quan được xác định. Sự bình đẳng trong giá trị tuyệt đối tương đương với $$Y-m_Y=b(X-m_X)$$ hầu chắc chắn cho một định lượng không bằng 0 $$b$$, bởi điều kiện bình đẳng ở Cauchy  –  Schwarz. Chứng chỉ của nó là dấu hiệu tương quan. Sự tương quan là sự khác nhau của hai điểm tiêu chuẩn. Đối với $$a,c\ne0$$, $$\rho_{aX+b,\,cY+d}=\operatorname{sgn}(ac)\rho_{X,Y}$$.
+khi hệ số tương quan xác định. Theo điều kiện xảy ra dấu bằng của Cauchy–Schwarz, trị tuyệt đối của hệ số tương quan bằng một khi và chỉ khi $$Y-m_Y=b(X-m_X)$$ a.s. với một hằng số $$b$$ khác không. Dấu của $$b$$ là dấu của hệ số tương quan. Hệ số tương quan là hiệp phương sai của hai biến đã chuẩn hóa. Với $$a,c\ne0$$, ta có $$\rho_{aX+b,\,cY+d}=\operatorname{sgn}(ac)\rho_{X,Y}$$.
 
-Đối với một vectơ ngẫu nhiên $$\boldsymbol X\in\mathbb R^d$$ với các phối hợp khả tích vuông, matrix covariance là
+Với vectơ ngẫu nhiên $$\boldsymbol X\in\mathbb R^d$$ có các tọa độ khả tích bình phương, ma trận hiệp phương sai là
 
 $$
 \Sigma=\mathbb E[(\boldsymbol X-\boldsymbol m)(\boldsymbol X-\boldsymbol m)^\top],
 \qquad \boldsymbol m=\mathbb E[\boldsymbol X].
 $$
 
-Nó là một phân định tích cực đối xứng vì $$v^\top\Sigma v=\operatorname{Var}(v^\top\boldsymbol X)\ge0$$ cho mỗi số $$v$$. Trung tâm trước một ánh xạ thân $$A\boldsymbol X+b$$ cho ra $$A(\boldsymbol X-\boldsymbol m)$$, do đó, matrix tính hợp lệ của nó là $$A\Sigma A^\top$$.
+Ma trận này đối xứng và nửa xác định dương vì $$v^\top\Sigma v=\operatorname{Var}(v^\top\boldsymbol X)\ge0$$ với mọi vectơ cố định $$v$$. Vectơ $$A\boldsymbol X+b$$ sau khi trừ kỳ vọng bằng $$A(\boldsymbol X-\boldsymbol m)$$, nên ma trận hiệp phương sai của nó là $$A\Sigma A^\top$$.
 
-<!-- ### Tự đoán tốt nhất về tinh thần
+<!-- ### Dự đoán affine tốt nhất
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Dự đoán bình phương tối thiểu từ một biến)</p>
 
-Nếu $$X,Y\in L^2$$ và $$\sigma_X^2>0$$, các hệ số độc đáo giảm thiểu $$\mathbb E[(Y-a-bX)^2]$$ là
+Nếu $$X,Y\in L^2$$ và $$\sigma_X^2>0$$ thì các hệ số duy nhất làm nhỏ nhất $$\mathbb E[(Y-a-bX)^2]$$ là
 
 $$
 b_*=\frac{\operatorname{Cov}(X,Y)}{\sigma_X^2},
@@ -353,14 +372,14 @@ b_*=\frac{\operatorname{Cov}(X,Y)}{\sigma_X^2},
 a_*=m_Y-b_*m_X.
 $$
 
-Hầm lỗi tối thiểu là $$\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2$$, bằng với $$\sigma_Y^2(1-\rho_{X,Y}^2)$$ khi $$\sigma_Y>0$$.
+Sai số nhỏ nhất là $$\sigma_Y^2-\operatorname{Cov}(X,Y)^2/\sigma_X^2$$. Nếu $$\sigma_Y>0$$ thì có thể viết lại sai số này thành $$\sigma_Y^2(1-\rho_{X,Y}^2)$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đặt $$X_c=X-m_X$$, $$Y_c=Y-m_Y$$ và $$C=\operatorname{Cov}(X,Y)$$. Hình lỗi là $$Y_c-bX_c+(m_Y-a-bm_X)$$. Vì từ trung tâm có nghĩa là không,
+Đặt $$X_c=X-m_X$$, $$Y_c=Y-m_Y$$ và $$C=\operatorname{Cov}(X,Y)$$. Viết sai số dưới dạng $$Y_c-bX_c+(m_Y-a-bm_X)$$. Vì phần đã trừ kỳ vọng có trung bình bằng không, ta được
 
 $$
 \begin{aligned}
@@ -371,72 +390,72 @@ $$
 \end{aligned}
 $$
 
-Cả hai hình vuông đều biến mất ở $$a_*,b_*$$. Ở máy giảm thiểu, dư lượng có trung bình bằng không và tính hợp lệ bằng không với $$X$$, kể từ khi $$\operatorname{Cov}(X,Y-a_*-b_*X)=C-b_*\sigma_X^2=0$$.
+Cả hai bình phương đồng thời bằng không chỉ tại $$a_*,b_*$$. Tại điểm cực tiểu, phần dư có kỳ vọng bằng không và có hiệp phương sai bằng không với $$X$$, vì $$\operatorname{Cov}(X,Y-a_*-b_*X)=C-b_*\sigma_X^2=0$$.
 
 </details> -->
 
 ## Các hàm sinh {#generating-functions}
 
-Các hàm tạo là các công cụ đặc biệt để thao túng mật độ phức tạp của các hàm xác suất tích lũy. Ta sẽ thấy lợi thế của các hàm này trong chứng minh về định lý giới hạn trung tâm hoặc xây dựng các phân phối hữu ích khác nhau trong thống kê. Tại một số điểm đặc biệt như $$0$$ hoặc $$1$$, tạo hàm có thể xây dựng mômen hoặc đo xác suất của các biến ngẫu nhiên, đó là lý do cho tên gọi **tạo ra**.
+Các hàm sinh và hàm đặc trưng biểu diễn thông tin về phân phối dưới dạng hàm số. Với hàm sinh xác suất, đạo hàm tại $$0$$ cho phép tính xác suất, còn giới hạn của đạo hàm khi tiến đến $$1$$ từ bên trái cho phép tính moment giai thừa. Với tổng các biến độc lập, các hàm sinh và hàm đặc trưng có thể được tính bằng tích các hàm tương ứng của từng số hạng. Tính chất đó được dùng khi xây dựng phân phối của tổng và khi chứng minh định lý giới hạn trung tâm.
 
 ### Hàm sinh xác suất {#probability-generating-function}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tức năng tạo xác suất - PGF)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm sinh xác suất, ký hiệu PGF)</p>
 
-Đối với biến $$N$$ lấy giá trị trong $$\{0,1,\ldots\}$$, với $$p_j=\mathbb P(N=j)$$, xác định
+Cho biến ngẫu nhiên $$N$$ nhận giá trị trong $$\{0,1,\ldots\}$$ và đặt $$p_j=\mathbb P(N=j)$$. Hàm sinh xác suất của $$N$$ được định nghĩa bởi
 
 $$
 G_N(z)=\mathbb E[z^N]=\sum_{j=0}^{\infty}p_j z^j,\qquad \lvert z\rvert\le1,
 $$
 
-với $$z^0=1$$, bao gồm $$z=0$$.
+với quy ước $$z^0=1$$, kể cả tại $$z=0$$.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Khả năng khôi phục từ PGF)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính xác suất từ hàm sinh xác suất)</p>
 
-Cho $$N$$ là một biến số ngẫu nhiên có giá trị toàn không âm với PGF $$G_N$$. Sau đó cho mỗi số nguyên $$k\ge0$$,
+Cho $$N$$ là biến ngẫu nhiên nhận giá trị nguyên không âm và có hàm sinh xác suất $$G_N$$. Với mọi số nguyên $$k\ge0$$,
 
 $$
 \mathbb P(N=k)=\frac{G_N^{(k)}(0)}{k!},
 $$
 
-ở đây là $$G_N^{(0)}=G_N$$. Đặc biệt, PGF xác định hàm khối xác suất của $$N$$.
+trong đó $$G_N^{(0)}=G_N$$. Do đó, hàm sinh xác suất xác định hàm khối xác suất của $$N$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trong sự kiện $$\{N=j\}$$, biến $$z^N$$ bằng $$z^j$$. Lấy trọng lượng kỳ vọng mà giá trị bằng $$p_j=\mathbb P(N=j)$$. Do đó, $$p_j$$ là hệ số của $$z^j$$ trong $$G_N(z)$$.
+Trên biến cố $$\{N=j\}$$, biến $$z^N$$ bằng $$z^j$$. Khi lấy kỳ vọng, giá trị này được nhân với xác suất $$p_j=\mathbb P(N=j)$$. Do đó, $$p_j$$ chính là hệ số của $$z^j$$ trong khai triển của $$G_N(z)$$.
 
-Dòng tương thích tuyệt đối cho $$\lvert z\rvert\le1$$ kể từ $$\sum_j p_j=1$$, và nó có thể được phân biệt từ một thuật ngữ cho $$\lvert z\rvert<1$$. Đối với $$k=0$$, đánh giá trực tiếp ở 0 sẽ mang lại $$G_N(0)=p_0$$. Đối với $$k\ge1$$, phân biệt các series $$k$$ lần. Các thuật ngữ $$p_jz^j$$ với $$j<k$$ biến mất vì mức độ của họ là thấp hơn $$k$$.
+Chuỗi hội tụ tuyệt đối khi $$\lvert z\rvert\le1$$ vì $$\sum_j p_j=1$$. Trong miền $$\lvert z\rvert<1$$, ta có thể lấy đạo hàm từng số hạng. Với $$k=0$$, thay trực tiếp giá trị không vào hàm, ta được $$G_N(0)=p_0$$. Với $$k\ge1$$, lấy đạo hàm bậc $$k$$ của chuỗi. Các số hạng $$p_jz^j$$ với $$j<k$$ mất đi vì bậc của chúng nhỏ hơn $$k$$.
 
-Thuật ngữ $$p_kz^k$$ trở thành vĩnh viễn $$k!p_k$$.
+Số hạng $$p_kz^k$$ trở thành hằng số $$k!p_k$$.
 
-Mỗi thuật ngữ với $$j>k$$ vẫn có một nhân tố $$z^{j-k}$$, vì vậy nó biến mất khi đánh giá ở $$z=0$$.
+Mỗi số hạng với $$j>k$$ vẫn chứa thừa số $$z^{j-k}$$, nên bằng không tại $$z=0$$.
 
-Do đó, nếu đánh giá ở mức không sẽ có $$G_N^{(k)}(0)=k!p_k$$. Chia bằng $$k!$$ cho ra xác suất được nêu.
+Do đó, thế không vào đạo hàm cho $$G_N^{(k)}(0)=k!p_k$$. Chia hai vế cho $$k!$$, ta được xác suất cần tìm.
 
 </details>
 
-Ví dụ, nếu $$G_N(z)=0.2+0.5z+0.3z^2$$, thì $$G_N(0)=0.2$$, $$G_N'(0)=0.5$$ và $$G_N''(0)=0.6$$. Chia giá trị cuối cùng bằng $$2!$$ sẽ là $$\mathbb P(N=2)=0.3$$.
+Chẳng hạn, nếu $$G_N(z)=0.2+0.5z+0.3z^2$$ thì $$G_N(0)=0.2$$, $$G_N'(0)=0.5$$ và $$G_N''(0)=0.6$$. Chia giá trị cuối cho $$2!$$, ta được $$\mathbb P(N=2)=0.3$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mômen giai thừa từ hàm sinh xác suất)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính moment giai thừa từ hàm sinh xác suất)</p>
 
-Cho $$N$$ là một biến số ngẫu nhiên có giá trị toàn không âm. Đối với mỗi số nguyên $$k\ge1$$, xác định $$(N)_k=N(N-1)\cdots(N-k+1)$$, là không khi $$N<k$$. Vậy thì
+Cho $$N$$ là biến ngẫu nhiên nhận giá trị nguyên không âm. Với mỗi số nguyên $$k\ge1$$, đặt $$(N)_k=N(N-1)\cdots(N-k+1)$$. Tích này bằng không khi $$N<k$$. Khi đó,
 
 $$
 G_N^{(k)}(1^-)=\mathbb E[(N)_k],
 $$
 
-nơi $$G_N^{(k)}(1^-)$$ là giới hạn của $$G_N^{(k)}(z)$$ như $$z\uparrow1$$, và giới hạn có thể vô hạn. Nếu $$\mathbb E[N^2]<\infty$$, thì
+trong đó $$G_N^{(k)}(1^-)$$ là giới hạn của $$G_N^{(k)}(z)$$ khi $$z\uparrow1$$. Giới hạn có thể bằng vô hạn. Nếu $$\mathbb E[N^2]<\infty$$ thì
 
 $$
 \mathbb E[N]=G_N'(1^-),
@@ -449,21 +468,21 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$0<z<1$$, phân biệt các dòng điện $$k$$ lần cho
+Với $$0<z<1$$, lấy đạo hàm bậc $$k$$ của chuỗi lũy thừa, ta được
 
 $$
 G_N^{(k)}(z)=\sum_{j=k}^{\infty}(j)_k p_j z^{j-k}.
 $$
 
-Mỗi tổng hợp không âm và tăng lên $$(j)_k p_j$$ như $$z\uparrow1$$. Sự hội tụ đơn điệu mang lại $$G_N^{(k)}(1^-)=\sum_{j\ge k}(j)_k p_j=\mathbb E[(N)_k]$$. Công thức trung bình sử dụng $$(N)_1=N$$. Công thức biến số theo sau từ $$N^2=(N)_2+N$$ và $$\operatorname{Var}(N)=\mathbb E[N^2]-\mathbb E[N]^2$$.
+Mỗi số hạng không âm và tăng đến $$(j)_k p_j$$ khi $$z\uparrow1$$. Theo định lý hội tụ đơn điệu, $$G_N^{(k)}(1^-)=\sum_{j\ge k}(j)_k p_j=\mathbb E[(N)_k]$$. Công thức kỳ vọng dùng đẳng thức $$(N)_1=N$$. Công thức phương sai suy ra từ $$N^2=(N)_2+N$$ và $$\operatorname{Var}(N)=\mathbb E[N^2]-\mathbb E[N]^2$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (PGF của một số biến độc lập)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh xác suất của tổng các biến độc lập)</p>
 
-Cho $$N_1,\ldots,N_m$$ là các biến ngẫu nhiên có giá trị toàn số không âm độc lập. Đối với $$S_m=\sum_{j=1}^m N_j$$ và $$\lvert z\rvert\le1$$,
+Cho $$N_1,\ldots,N_m$$ là các biến ngẫu nhiên độc lập nhận giá trị nguyên không âm. Với $$S_m=\sum_{j=1}^m N_j$$ và $$\lvert z\rvert\le1$$, ta có
 
 $$
 G_{S_m}(z)=\prod_{j=1}^{m}G_{N_j}(z).
@@ -474,15 +493,15 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Định dạng $$z^{S_m}=\prod_{j=1}^m z^{N_j}$$ biến một tổng thành sản phẩm. Sự độc lập cho phép ta tính đến kỳ vọng của nó, đưa ra $$G_{S_m}(z)=\prod_{j=1}^m\mathbb E[z^{N_j}]$$.
+Đẳng thức $$z^{S_m}=\prod_{j=1}^m z^{N_j}$$ chuyển phép cộng ở số mũ thành phép nhân. Do các số hạng độc lập, kỳ vọng của tích bằng tích các kỳ vọng, nên $$G_{S_m}(z)=\prod_{j=1}^m\mathbb E[z^{N_j}]$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (PGF của một tổng ngẫu nhiên)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh xác suất của tổng có số lượng số hạng ngẫu nhiên)</p>
 
-Cho $$N_1,N_2,\ldots$$ là biến ngẫu nhiên có giá trị toàn số không âm IID và hãy để $$K$$ là một biến ngẫu nhiên có giá trị toàn số không âm độc lập với chuỗi. Đối với $$S=\sum_{j=1}^K N_j$$, với $$S=0$$ khi $$K=0$$,
+Cho $$N_1,N_2,\ldots$$ là các biến ngẫu nhiên độc lập cùng phân phối, nhận giá trị nguyên không âm. Cho $$K$$ là một biến ngẫu nhiên nhận giá trị nguyên không âm và độc lập với dãy trên. Với $$S=\sum_{j=1}^K N_j$$, quy ước $$S=0$$ khi $$K=0$$. Khi đó,
 
 $$
 G_S(z)=G_K\bigl(G_{N_1}(z)\bigr),\qquad \lvert z\rvert\le1.
@@ -493,30 +512,30 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Ở $$\{K=k\}$$, tổng có chính xác $$k$$ điều khoản. Bằng cách độc lập của $$K$$ và các tổng hợp, sự kiện đó đóng góp vào kỳ vọng là $$\mathbb P(K=k)G_{N_1}(z)^k$$ bởi định lý tổng cố. Kết hợp trên $$k$$ cho PGF của $$K$$ được đánh giá là $$G_{N_1}(z)$$. Thử nghiệm này có giá trị từ $$\lvert G_{N_1}(z)\rvert\le1$$ cho $$\lvert z\rvert\le1$$.
+Trên biến cố $$\{K=k\}$$, tổng có đúng $$k$$ số hạng. Vì $$K$$ độc lập với dãy các số hạng, phần đóng góp của biến cố này vào kỳ vọng là $$\mathbb P(K=k)G_{N_1}(z)^k$$ theo công thức cho tổng có số hạng cố định. Cộng theo $$k$$, ta được hàm sinh xác suất của $$K$$ tính tại $$G_{N_1}(z)$$. Phép thế này hợp lệ vì $$\lvert G_{N_1}(z)\rvert\le1$$ khi $$\lvert z\rvert\le1$$.
 
 </details>
 
-<!-- | Phân phối pháp | PGF | Tương đương | Sự khác biệt |
+<!-- | Phân phối | PGF | Kỳ vọng | Phương sai |
 |---|---|---|---|
-| Bernoulli$$(p)$$ | $$1-p+pz$$ | $$p$$ | $$p(1-p)$$ |
-| Binomial$$(n,p)$$ | $$(1-p+pz)^n$$ | $$np$$ | $$np(1-p)$$ |
-| Cá nuôi $$(\lambda)$$ | $$e^{\lambda(z-1)}$$ | $$\lambda$$ | $$\lambda$$ |
-| Đường số $$(p)$$ trên $$\{0,1,\ldots\}$$ | $$p/[1-(1-p)z]$$ | $$(1-p)/p$$ | $$(1-p)/p^2$$ |
+| Bernoulli $$(p)$$ | $$1-p+pz$$ | $$p$$ | $$p(1-p)$$ |
+| Nhị thức $$(n,p)$$ | $$(1-p+pz)^n$$ | $$np$$ | $$np(1-p)$$ |
+| Poisson $$(\lambda)$$ | $$e^{\lambda(z-1)}$$ | $$\lambda$$ | $$\lambda$$ |
+| Hình học $$(p)$$ trên $$\{0,1,\ldots\}$$ | $$p/[1-(1-p)z]$$ | $$(1-p)/p$$ | $$(1-p)/p^2$$ |
 
-Dòng nhị phân tiếp theo bằng cách nhân các PGF của biến Bernoulli độc lập. Đối với hàng Poisson, thay thế PMF để có được $$e^{-\lambda}\sum_{j\ge0}(\lambda z)^j/j!=e^{\lambda(z-1)}$$. Hai mômen yếu tố đầu tiên của nó là $$\lambda$$ và $$\lambda^2$$. Dòng hình học theo sau từ chuỗi hình học với $$0<p\le1$$ và đếm thất bại trước thành công đầu tiên. Bội một Poisson PGF bằng Poisson PGF khác thêm các tham số của chúng, vì vậy tổng số biến Poisson độc lập là Poisson. -->
+Công thức cho phân phối nhị thức suy ra bằng cách nhân các PGF của các biến Bernoulli độc lập. Với phân phối Poisson, thay hàm khối xác suất vào chuỗi để được $$e^{-\lambda}\sum_{j\ge0}(\lambda z)^j/j!=e^{\lambda(z-1)}$$. Hai moment giai thừa đầu tiên là $$\lambda$$ và $$\lambda^2$$. Công thức cho phân phối hình học suy ra từ tổng cấp số nhân với $$0<p\le1$$, khi biến ngẫu nhiên đếm số lần thất bại trước lần thành công đầu tiên. Tích của hai PGF Poisson là PGF Poisson có tham số bằng tổng hai tham số ban đầu. Do đó, tổng các biến Poisson độc lập vẫn có phân phối Poisson. -->
 
-### Hàm sinh mômen {#moment-generating-function}
+### Hàm sinh moment {#moment-generating-function}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm sinh mômen)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm sinh moment, ký hiệu MGF)</p>
 
-Đối với giá trị thực $$X$$, định nghĩa $$M_X(t)=\mathbb E[e^{tX}]$$ cho giá trị thực $$t$$, cho phép giá trị $$+\infty$$. Kết quả mômen và tính duy nhất thông thường cho rằng $$M_X(t)<\infty$$ trên một khoảng mở chứa không.
+Với biến ngẫu nhiên nhận giá trị thực $$X$$, đặt $$M_X(t)=\mathbb E[e^{tX}]$$ với $$t$$ thực. Giá trị này có thể bằng $$+\infty$$. Các định lý về đạo hàm và tính duy nhất dưới đây giả sử $$M_X(t)<\infty$$ trên một khoảng mở chứa điểm không.
 
 </div>
 
-Sự kỳ vọng có thể được tính toán từ phân phối $$X$$. Với hàm khối $$p_X$$ trên một bộ đếm $$D$$ hoặc mật độ Lebesgue $$f_X$$, tương ứng, các công thức là
+Có thể tính kỳ vọng này theo phân phối của $$X$$. Với hàm khối xác suất $$p_X$$ trên tập đếm được $$D$$ hoặc mật độ Lebesgue $$f_X$$, các công thức tương ứng là
 
 $$
 M_X(t)=\sum_{x\in D}e^{tx}p_X(x),
@@ -526,9 +545,9 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Lấy lại những mômen từ cuộc chiến tranh)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính moment từ hàm sinh moment)</p>
 
-Cho $$X$$ là đánh giá thực và giả sử rằng $$M_X(-\delta)$$ và $$M_X(\delta)$$ là hữu hạn cho khoảng $$\delta>0$$. Vậy mỗi mômen tuyệt đối của $$X$$ là hữu hạn. Đối với mỗi số nguyên $$k\ge0$$ và $$\lvert t\rvert<\delta$$,
+Cho $$X$$ nhận giá trị thực. Giả sử $$M_X(-\delta)$$ và $$M_X(\delta)$$ hữu hạn với một $$\delta>0$$. Khi đó, mọi moment tuyệt đối của $$X$$ đều hữu hạn. Với mọi số nguyên $$k\ge0$$ và $$\lvert t\rvert<\delta$$,
 
 $$
 M_X^{(k)}(t)=\mathbb E[X^k e^{tX}],
@@ -536,7 +555,7 @@ M_X^{(k)}(t)=\mathbb E[X^k e^{tX}],
 M_X^{(k)}(0)=\mathbb E[X^k].
 $$
 
-Trong cùng khoảng, chuỗi năng lượng của MGF là
+Trên cùng khoảng đó, hàm sinh moment có khai triển chuỗi lũy thừa
 
 $$
 M_X(t)=\sum_{k=0}^{\infty}\frac{\mathbb E[X^k]}{k!}\,t^k.
@@ -547,14 +566,14 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các giả định cuối cùng cho
+Từ giả thiết tại hai đầu mút, ta có
 
 $$
 \mathbb E[e^{\delta\lvert X\rvert}]
 \le M_X(\delta)+M_X(-\delta)<\infty.
 $$
 
-Trong bất kỳ khoảng cách đóng $$\lvert t\rvert\le r<\delta$$ và cho mỗi $$k$$, dẫn xuất của integrand đáp ứng
+Trên mỗi đoạn $$\lvert t\rvert\le r<\delta$$ và với mỗi $$k$$, đạo hàm của hàm dưới dấu kỳ vọng thỏa mãn
 
 $$
 \left\lvert\frac{d^k}{dt^k}e^{tX}\right\rvert
@@ -562,63 +581,63 @@ $$
 \le C_{k,r}e^{\delta\lvert X\rvert},
 $$
 
-vì $$u^k e^{-(\delta-r)u}$$ bị chặn trên $$u\ge0$$. Điều này giới hạn mỗi mômen tuyệt đối bằng cách lấy $$t=0$$. Nó cũng biện minh cho sự phân biệt lặp đi lặp lại dưới kỳ vọng bằng sự hội tụ bị chặn trội. Thay thế $$t=0$$ biến yếu tố còn lại $$e^{tX}$$ thành $$1$$, cho phép công thức mômen.
+vì $$u^k e^{-(\delta-r)u}$$ bị chặn trên $$u\ge0$$. Chọn $$t=0$$ cho thấy mọi moment tuyệt đối đều hữu hạn. Cận này cũng cho phép áp dụng định lý hội tụ bị chặn trội khi lấy đạo hàm nhiều lần dưới dấu kỳ vọng. Thế $$t=0$$, thừa số $$e^{tX}$$ bằng $$1$$, nên thu được công thức tính moment.
 
-Đối với loạt, mở rộng $$e^{tX}=\sum_{k\ge0}(tX)^k/k!$$. Tổng số các giá trị tuyệt đối là $$e^{\lvert t\rvert\lvert X\rvert}\le e^{\delta\lvert X\rvert}$$. Do đó, ta có thể tích hợp các chuỗi từ từ để có được hệ số $$\mathbb E[X^k]/k!$$ của $$t^k$$. Như với PGF, lấy phái sinh thứ $$k$$ ở mức không nhân số này bằng $$k!$$. Kết quả ở đây là mômen thô $$\mathbb E[X^k]$$.
+Để có khai triển chuỗi, viết $$e^{tX}=\sum_{k\ge0}(tX)^k/k!$$. Tổng các trị tuyệt đối của số hạng là $$e^{\lvert t\rvert\lvert X\rvert}\le e^{\delta\lvert X\rvert}$$. Vì cận này khả tích, ta có thể lấy kỳ vọng từng số hạng. Hệ số của $$t^k$$ là $$\mathbb E[X^k]/k!$$. Đạo hàm bậc $$k$$ tại không nhân hệ số đó với $$k!$$, cho ta moment thô $$\mathbb E[X^k]$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh mômen của biến đổi affine)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh moment của phép biến đổi affine)</p>
 
-Hãy để $$Y=aX+b$$ cho các định vị thực $$a,b$$. Với mỗi $$t$$ người thật,
+Đặt $$Y=aX+b$$, trong đó $$a,b$$ là các hằng số thực. Với mọi $$t$$ thực, ta có
 
 $$
 M_Y(t)=e^{bt}M_X(at).
 $$
 
-Đặc biệt, $$M_Y(t)$$ là hữu hạn bất cứ khi nào $$M_X(at)$$ là hữu hạn.
+Đặc biệt, $$M_Y(t)$$ hữu hạn khi $$M_X(at)$$ hữu hạn.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy viết $$e^{tY}=e^{bt}e^{atX}$$ và ghi lại những mong đợi. Các yếu tố $$e^{bt}$$ là xác định.
+Viết $$e^{tY}=e^{bt}e^{atX}$$ rồi lấy kỳ vọng. Thừa số $$e^{bt}$$ là một hằng số nên đưa được ra ngoài dấu kỳ vọng.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh mômen của tổng các biến độc lập)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh moment của tổng các biến độc lập)</p>
 
-Cho $$X_1,\ldots,X_n$$ là độc lập, và đặt $$S_n=\sum_{j=1}^nX_j$$. Đối với mỗi $$t$$ thực tại mà tất cả các MGF cá nhân là hữu hạn,
+Cho $$X_1,\ldots,X_n$$ độc lập và đặt $$S_n=\sum_{j=1}^nX_j$$. Tại mỗi $$t$$ thực mà tất cả các hàm sinh moment thành phần đều hữu hạn, ta có
 
 $$
 M_{S_n}(t)=\prod_{j=1}^n M_{X_j}(t).
 $$
 
-Nếu các biến là IID, sản phẩm là $$M_{X_1}(t)^n$$.
+Nếu các biến độc lập và cùng phân phối thì tích này bằng $$M_{X_1}(t)^n$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tự phát tổng cho ra $$e^{tS_n}=\prod_{j=1}^n e^{tX_j}$$. Các yếu tố là độc lập, vì vậy kỳ vọng của sản phẩm của họ là sản phẩm của kỳ vọng của họ.
+Hàm mũ biến tổng thành tích $$e^{tS_n}=\prod_{j=1}^n e^{tX_j}$$. Các thừa số độc lập, nên kỳ vọng của tích bằng tích các kỳ vọng.
 
 </details>
 
-Đối với một số nguyên có giá trị không âm $$N$$, $$M_N(t)=G_N(e^t)$$ bất cứ khi nào chuỗi PGF hội tụ ở $$e^t$$.
+Với biến ngẫu nhiên $$N$$ nhận giá trị nguyên không âm, $$M_N(t)=G_N(e^t)$$ mỗi khi chuỗi của PGF hội tụ tại $$e^t$$.
 
-**chức năng tạo cumulant** là $$K_X(t)=\log M_X(t)$$ ở $$t$$ thực, nơi $$M_X(t)<\infty$$.
+**Hàm sinh cumulant** là $$K_X(t)=\log M_X(t)$$, được xác định tại các giá trị thực $$t$$ mà $$M_X(t)<\infty$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính kỳ vọng và phương sai từ hàm sinh cumulant)</p>
 
-Nếu $$M_X$$ là hữu hạn trong một khoảng trống mở chứa không, thì
+Nếu $$M_X$$ hữu hạn trên một khoảng mở chứa không thì
 
 $$
 K_X'(0)=\mathbb E[X],
@@ -626,14 +645,14 @@ K_X'(0)=\mathbb E[X],
 K_X''(0)=\operatorname{Var}(X).
 $$
 
-Đối với tổng số các biến độc lập, các hàm tạo cumulant cộng lại bất cứ nơi nào tất cả chúng đều hữu hạn.
+Với tổng các biến độc lập, hàm sinh cumulant của tổng bằng tổng các hàm sinh cumulant thành phần tại mọi điểm mà chúng đều hữu hạn.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự phân biệt số logaritm cho
+Lấy đạo hàm của logarit, ta được
 
 $$
 K_X'(t)=\frac{M_X'(t)}{M_X(t)},
@@ -641,45 +660,45 @@ K_X'(t)=\frac{M_X'(t)}{M_X(t)},
 K_X''(t)=\frac{M_X''(t)}{M_X(t)}-\left(\frac{M_X'(t)}{M_X(t)}\right)^2.
 $$
 
-Ở 0, $$M_X(0)=1$$, $$M_X'(0)=\mathbb E[X]$$ và $$M_X''(0)=\mathbb E[X^2]$$. Do đó, phái sinh thứ hai là $$\mathbb E[X^2]-\mathbb E[X]^2=\operatorname{Var}(X)$$. Đối với các tổng hợp độc lập, lấy logarithm của sản phẩm của MGF cho ra tổng số các hàm tạo khối.
+Tại không, ta có $$M_X(0)=1$$, $$M_X'(0)=\mathbb E[X]$$ và $$M_X''(0)=\mathbb E[X^2]$$. Vì vậy, đạo hàm bậc hai tại không bằng $$\mathbb E[X^2]-\mathbb E[X]^2=\operatorname{Var}(X)$$. Với các số hạng độc lập, lấy logarit của tích các hàm sinh moment cho ta tổng các hàm sinh cumulant.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính duy nhất của các chức năng tạo ra thời gian)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính duy nhất của phân phối từ hàm sinh moment)</p>
 
-Nếu $$M_X(t)=M_Y(t)<\infty$$ trên một khoảng trống chứa 0, thì $$X$$ và $$Y$$ có cùng phân phối.
+Nếu $$M_X(t)=M_Y(t)<\infty$$ trên một khoảng mở chứa không thì $$X$$ và $$Y$$ có cùng phân phối.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Chọn $$\delta>0$$ để cả hai MGF đều kết thúc ở $$-\delta$$ và $$\delta$$. Các mở rộng phức tạp của chúng $$z\mapsto\mathbb E[e^{zX}]$$ và $$z\mapsto\mathbb E[e^{zY}]$$ được phân tích trên dải $$\lvert\operatorname{Re}z\rvert<\delta$$ bằng sự thống trị theo tỷ lệ biểu diễn địa phương. Họ đồng ý về khoảng thực xung quanh không, vì vậy định lý danh tính cho sự bình đẳng trong suốt dải. Đánh giá tại $$z=it$$ cho sự bình đẳng của các hàm đặc trưng cho mỗi $$t$$ thực. [Định lý độc đáo cho các hàm đặc trưng]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}) sau đó cho phép phân phối bình đẳng.
+Chọn $$\delta>0$$ sao cho hai hàm sinh moment đều hữu hạn tại $$-\delta$$ và $$\delta$$. Các hàm mở rộng sang biến phức $$z\mapsto\mathbb E[e^{zX}]$$ và $$z\mapsto\mathbb E[e^{zY}]$$ giải tích trên dải $$\lvert\operatorname{Re}z\rvert<\delta$$ nhờ cận mũ khả tích trên mỗi miền con compact. Hai hàm trùng nhau trên một khoảng thực chứa không, nên định lý đồng nhất cho thấy chúng trùng nhau trên toàn bộ dải. Thế $$z=it$$, ta được hai hàm đặc trưng bằng nhau với mọi $$t$$ thực. Định lý duy nhất của hàm đặc trưng suy ra hai phân phối bằng nhau. Xem phần [Hàm đặc trưng và cách xác định phân phối]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
 
 </details>
 
-Đối với một biến số theo tỷ lệ $$\lambda>0$$, tích hợp đối với mật độ của nó.
+Với biến ngẫu nhiên có phân phối mũ với tham số tốc độ $$\lambda>0$$, tích phân theo mật độ cho
 
 $$
 M_X(t)=\lambda\int_0^\infty e^{-(\lambda-t)x}\,dx
 =\frac{\lambda}{\lambda-t}\qquad (t<\lambda).
 $$
 
-Việc phân biệt cho ra $$M_X'(t)=\lambda/(\lambda-t)^2$$ và $$M_X''(t)=2\lambda/(\lambda-t)^3$$. Ở $$t=0$$, những kết quả này là $$\mathbb E[X]=1/\lambda$$ và $$\mathbb E[X^2]=2/\lambda^2$$. Do đó $$\operatorname{Var}(X)=1/\lambda^2$$.
+Lấy đạo hàm, ta được $$M_X'(t)=\lambda/(\lambda-t)^2$$ và $$M_X''(t)=2\lambda/(\lambda-t)^3$$. Thế $$t=0$$, ta có $$\mathbb E[X]=1/\lambda$$ và $$\mathbb E[X^2]=2/\lambda^2$$. Do đó, $$\operatorname{Var}(X)=1/\lambda^2$$.
 
-Đối với biến bình thường $$X\sim\mathcal N(m,\sigma^2)$$ với $$\sigma>0$$, hãy viết $$X=m+\sigma Z$$ cho chuẩn bình thường $$Z$$. Định dạng $$\sigma tz-z^2/2=-(z-\sigma t)^2/2+\sigma^2t^2/2$$ làm giảm tích phân thành mật độ bình thường tiêu chuẩn bị chuyển đổi, tạo ra $$M_X(t)=\exp(mt+\sigma^2t^2/2)$$ cho tất cả $$t$$ thực.
+Cho $$X\sim\mathcal N(m,\sigma^2)$$ với $$\sigma>0$$. Viết $$X=m+\sigma Z$$, trong đó $$Z$$ có phân phối chuẩn tắc. Hoàn thành bình phương bằng đẳng thức $$\sigma tz-z^2/2=-(z-\sigma t)^2/2+\sigma^2t^2/2$$, ta đưa tích phân về tích phân của một mật độ chuẩn dịch chuyển và thu được $$M_X(t)=\exp(mt+\sigma^2t^2/2)$$ với mọi $$t$$ thực.
 
-Một biến có thể có tất cả các mômen nguyên số và vẫn thiếu một MGF hữu hạn trên bất kỳ khoảng mở nào về không. Đối với $$X=e^Z$$ với tiêu chuẩn bình thường $$Z$$, $$\mathbb E[X^k]=\mathbb E[e^{kZ}]=e^{k^2/2}$$. Đối với bất kỳ $$t>0$$ nào, tích hợp cho $$\mathbb E[e^{tX}]$$ tương xứng với $$\exp(te^z-z^2/2)$$, vẫn ở trên một định vị tích cực cho tất cả các $$z$$ đủ lớn. Do đó $$M_X(t)=+\infty$$ cho $$t>0$$.
+Một biến ngẫu nhiên có thể có moment hữu hạn ở mọi bậc nguyên mà hàm sinh moment không hữu hạn trên bất kỳ khoảng mở nào chứa không. Chẳng hạn, cho $$X=e^Z$$ với $$Z$$ có phân phối chuẩn tắc. Khi đó, $$\mathbb E[X^k]=\mathbb E[e^{kZ}]=e^{k^2/2}$$. Với mọi $$t>0$$, hàm dưới dấu tích phân khi tính $$\mathbb E[e^{tX}]$$ tỉ lệ với $$\exp(te^z-z^2/2)$$. Biểu thức này lớn hơn một hằng số dương khi $$z$$ đủ lớn. Do đó, $$M_X(t)=+\infty$$ với mọi $$t>0$$.
 
-### Hàm đặc trưng và việc xác định phân phối {#characteristic-functions-and-identification-of-laws}
+### Hàm đặc trưng và cách xác định phân phối {#characteristic-functions-and-identification-of-laws}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm đặc trưng)</p>
 
-Đối với bất kỳ giá trị thực nào $$X$$, xác định
+Với biến ngẫu nhiên nhận giá trị thực $$X$$, ta định nghĩa
 
 $$
 \varphi_X(t)=\mathbb E[e^{itX}]
@@ -693,7 +712,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tính chất cơ bản của hàm đặc trưng)</p>
 
-Mỗi biến ngẫu nhiên giá trị thực đều có một hàm đặc trưng. Nó là liên tục đồng nhất trên $$\mathbb R$$ và đáp ứng
+Mọi biến ngẫu nhiên nhận giá trị thực đều có hàm đặc trưng. Hàm này liên tục đều trên $$\mathbb R$$ và thỏa mãn
 
 $$
 \varphi_X(0)=1,\qquad
@@ -706,24 +725,24 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự kỳ vọng tồn tại bởi vì $$\lvert e^{itX}\rvert=1$$. Thay thế $$t=0$$ cho nhận dạng đầu tiên, bất đẳng thức tam giác cho kỳ vọng cho ranh giới, và $$e^{-itX}=\overline{e^{itX}}$$ cho đối xứng kết hợp. Để chứng minh tính liên tục đồng nhất, sử dụng
+Kỳ vọng luôn tồn tại vì $$\lvert e^{itX}\rvert=1$$. Thế $$t=0$$ cho đẳng thức thứ nhất. Bất đẳng thức tam giác cho cận về môđun, còn $$e^{-itX}=\overline{e^{itX}}$$ cho tính đối xứng liên hợp. Để chứng minh tính liên tục đều, dùng đánh giá
 
 $$
 \sup_{t\in\mathbb R}\lvert\varphi_X(t+h)-\varphi_X(t)\rvert
 \le \mathbb E[\lvert e^{ihX}-1\rvert]\longrightarrow0
 $$
 
-là $$h\to0$$ bởi sự hội tụ bị chặn trội, kể từ $$\lvert e^{ihX}-1\rvert\le2$$.
+khi $$h\to0$$ theo định lý hội tụ bị chặn trội, vì $$\lvert e^{ihX}-1\rvert\le2$$.
 
 </details>
 
-Nếu $$X$$ có mật độ Lebesgue $$f_X$$, lấy kỳ vọng đối với phân phối đưa ra $$\varphi_X(t)=\int_{\mathbb R}e^{itx}f_X(x)\,dx$$. Nếu $$X$$ là phân biệt, đây là $$\sum_x e^{itx}\mathbb P(X=x)$$ trên hỗ trợ.
+Nếu $$X$$ có mật độ Lebesgue $$f_X$$ thì lấy kỳ vọng theo phân phối cho $$\varphi_X(t)=\int_{\mathbb R}e^{itx}f_X(x)\,dx$$. Nếu $$X$$ rời rạc, công thức trở thành $$\sum_x e^{itx}\mathbb P(X=x)$$, với tổng lấy trên các giá trị có xác suất dương.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Khôi phục các mômen từ hàm đặc trưng)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính moment từ hàm đặc trưng)</p>
 
-Cho $$k\ge1$$ là một số nguyên. Nếu $$\mathbb E[\lvert X\rvert^k]<\infty$$, thì $$\varphi_X$$ có các phái sinh liên tục thông qua thứ tự $$k$$. Đối với mỗi $$0\le j\le k$$,
+Cho $$k\ge1$$ là một số nguyên. Nếu $$\mathbb E[\lvert X\rvert^k]<\infty$$ thì $$\varphi_X$$ có đạo hàm liên tục đến bậc $$k$$. Với mọi $$0\le j\le k$$, ta có
 
 $$
 \varphi_X^{(j)}(t)=\mathbb E[(iX)^j e^{itX}],
@@ -736,17 +755,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Mỗi phái sinh của integrand giới thiệu một nhân $$iX$$. Đối với $$1\le j\le k$$, tỷ lệ chênh lệch để phân biệt các bộ khả tích thứ tự-$$j-1$$ bị chặn trong giá trị tuyệt đối bởi $$\lvert X\rvert^j$$, kể từ khi $$\lvert e^{ihX}-1\rvert\le\lvert hX\rvert$$. Sự ràng buộc này khả tích theo giả thuyết mômen. Sự hội tụ bị chặn trội cho phép mỗi sự phân biệt và cũng cung cấp tính liên tục của phái sinh kết quả. Tại $$t=0$$, $$e^{itX}=1$$, do đó dẫn xuất trở thành $$i^j\mathbb E[X^j]$$.
+Mỗi lần lấy đạo hàm, hàm dưới dấu kỳ vọng có thêm thừa số $$iX$$. Với $$1\le j\le k$$, trị tuyệt đối của thương sai phân khi lấy đạo hàm của biểu thức bậc $$j-1$$ bị chặn bởi $$\lvert X\rvert^j$$, vì $$\lvert e^{ihX}-1\rvert\le\lvert hX\rvert$$. Cận này khả tích theo giả thiết về moment. Định lý hội tụ bị chặn trội cho phép lấy từng đạo hàm và cũng cho tính liên tục của đạo hàm thu được. Tại $$t=0$$, ta có $$e^{itX}=1$$, nên đạo hàm bằng $$i^j\mathbb E[X^j]$$.
 
 </details>
 
-Ví dụ, nếu $$X$$ lấy $$-1$$ và $$1$$ với xác suất tương đương, thì $$\varphi_X(t)=(e^{-it}+e^{it})/2=\cos t$$. Do đó $$\mathbb E[X]=\varphi_X'(0)/i=0$$ và $$\mathbb E[X^2]=-\varphi_X''(0)=1$$, cho ra $$\operatorname{Var}(X)=1$$.
+Chẳng hạn, nếu $$X$$ nhận hai giá trị $$-1$$ và $$1$$ với xác suất bằng nhau thì $$\varphi_X(t)=(e^{-it}+e^{it})/2=\cos t$$. Do đó, $$\mathbb E[X]=\varphi_X'(0)/i=0$$ và $$\mathbb E[X^2]=-\varphi_X''(0)=1$$, suy ra $$\operatorname{Var}(X)=1$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm đặc trưng của biến đổi affine)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm đặc trưng của phép biến đổi affine)</p>
 
-Nếu $$Y=aX+b$$ cho các định vị thực $$a,b$$, thì cho mỗi $$t$$ thực,
+Nếu $$Y=aX+b$$ với $$a,b$$ là các hằng số thực thì với mọi $$t$$ thực,
 
 $$
 \varphi_Y(t)=e^{itb}\varphi_X(at).
@@ -757,7 +776,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Từ $$e^{it(aX+b)}=e^{itb}e^{i(at)X}$$, việc đưa ra kỳ vọng cho ra công thức.
+Vì $$e^{it(aX+b)}=e^{itb}e^{i(at)X}$$, lấy kỳ vọng hai vế cho công thức cần chứng minh.
 
 </details>
 
@@ -765,41 +784,41 @@ Từ $$e^{it(aX+b)}=e^{itb}e^{i(at)X}$$, việc đưa ra kỳ vọng cho ra côn
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm đặc trưng của tổng các biến độc lập)</p>
 
-Hãy để $$X_1,\ldots,X_n$$ độc lập và $$S_n=\sum_{j=1}^nX_j$$. Vậy là cho mỗi $$t$$ người thật,
+Cho $$X_1,\ldots,X_n$$ độc lập và đặt $$S_n=\sum_{j=1}^nX_j$$. Với mọi $$t$$ thực, ta có
 
 $$
 \varphi_{S_n}(t)=\prod_{j=1}^n\varphi_{X_j}(t).
 $$
 
-Đối với các biến IID, điều này giảm xuống còn $$\varphi_{S_n}(t)=\varphi_{X_1}(t)^n$$.
+Nếu các biến còn cùng phân phối thì công thức rút gọn thành $$\varphi_{S_n}(t)=\varphi_{X_1}(t)^n$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy viết $$e^{itS_n}=\prod_{j=1}^n e^{itX_j}$$. Các yếu tố bị chặn và độc lập, do đó kỳ vọng của sản phẩm là sản phẩm của kỳ vọng của họ.
+Viết $$e^{itS_n}=\prod_{j=1}^n e^{itX_j}$$. Các thừa số bị chặn và độc lập, nên kỳ vọng của tích bằng tích các kỳ vọng.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính riêng của các hàm đặc trưng)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính duy nhất của phân phối từ hàm đặc trưng)</p>
 
-Nếu $$\varphi_X(t)=\varphi_Y(t)$$ cho mỗi $$t$$ thực, thì $$X$$ và $$Y$$ có cùng một phân phối.
+Nếu $$\varphi_X(t)=\varphi_Y(t)$$ với mọi $$t$$ thực thì $$X$$ và $$Y$$ có cùng phân phối.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Hãy lấy một biến bình thường tiêu chuẩn độc lập $$Z$$ và $$s>0$$. Bằng cách điều kiện trên giá trị của $$X$$, phân phối của $$X+sZ$$ có mật độ $$f_{X,s}(x)=\mathbb E[g_s(x-X)]$$, trong khi $$g_s$$ là mật độ $$sZ$$. Công thức Fourier cho một Gaussian là
+Lấy biến chuẩn tắc $$Z$$ độc lập với $$X$$ và $$Y$$, rồi chọn $$s>0$$. Tính theo từng giá trị của $$X$$ cho thấy $$X+sZ$$ có mật độ $$f_{X,s}(x)=\mathbb E[g_s(x-X)]$$, trong đó $$g_s$$ là mật độ của $$sZ$$. Công thức Fourier cho mật độ Gauss là
 
 $$
 g_s(y)=\frac{1}{2\pi}\int_{\mathbb R}e^{-ity}e^{-s^2t^2/2}\,dt.
 $$
 
-Vì $$e^{-s^2t^2/2}$$ khả tích, Fubini cho ra $$f_{X,s}(x)=(2\pi)^{-1}\int e^{-itx}e^{-s^2t^2/2}\varphi_X(t)\,dt$$. Khả năng tương tự với $$Y$$ đồng ý khi các hàm đặc trưng của chúng trùng nhau. Đối với bất kỳ liên tục $$h$$ bị giới hạn, hãy cho phép $$s\downarrow0$$ trong $$\mathbb E[h(X+sZ)]=\mathbb E[h(Y+sZ)]$$ sử dụng sự hội tụ bị chặn trội. Những kỳ vọng của tất cả các chức năng thử nghiệm như vậy đồng ý, vì vậy phân phối đồng ý.
+Vì $$e^{-s^2t^2/2}$$ khả tích, định lý Fubini cho $$f_{X,s}(x)=(2\pi)^{-1}\int e^{-itx}e^{-s^2t^2/2}\varphi_X(t)\,dt$$. Tính tương tự với $$Y$$ cho cùng mật độ khi hai hàm đặc trưng trùng nhau. Với mọi hàm liên tục bị chặn $$h$$, cho $$s\downarrow0$$ trong đẳng thức $$\mathbb E[h(X+sZ)]=\mathbb E[h(Y+sZ)]$$ và áp dụng định lý hội tụ bị chặn trội. Hai phân phối ban đầu cho cùng kỳ vọng đối với mọi hàm liên tục bị chặn, nên chúng trùng nhau.
 
 </details>
 
@@ -807,7 +826,7 @@ Vì $$e^{-s^2t^2/2}$$ khả tích, Fubini cho ra $$f_{X,s}(x)=(2\pi)^{-1}\int e^
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm đặc trưng đồng thời)</p>
 
-Đối với một cặp biến ngẫu nhiên giá trị thực $$(X,Y)$$ trên cùng không gian xác suất, hàm đặc trưng chung của nó là
+Cho cặp biến ngẫu nhiên nhận giá trị thực $$(X,Y)$$ trên cùng một không gian xác suất. Hàm đặc trưng đồng thời của cặp này là
 
 $$
 \varphi_{X,Y}(s,t)=\mathbb E[e^{i(sX+tY)}],
@@ -820,7 +839,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm đặc trưng đồng thời và tính độc lập)</p>
 
-Các hàm đặc trưng chung xác định phân phối đồng thời và đáp ứng
+Hàm đặc trưng đồng thời xác định duy nhất phân phối đồng thời và thỏa mãn
 
 $$
 \varphi_X(t)=\varphi_{X,Y}(t,0),\qquad
@@ -828,16 +847,16 @@ $$
 \varphi_{aX+bY}(t)=\varphi_{X,Y}(at,bt).
 $$
 
-Các biến $$X,Y$$ là độc lập nếu và chỉ khi $$\varphi_{X,Y}(s,t)=\varphi_X(s)\varphi_Y(t)$$ cho mỗi $$(s,t)\in\mathbb R^2$$.
+Hai biến $$X,Y$$ độc lập khi và chỉ khi $$\varphi_{X,Y}(s,t)=\varphi_X(s)\varphi_Y(t)$$ với mọi $$(s,t)\in\mathbb R^2$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các danh tính kết hợp biên và tuyến tính sau đó là sự thay thế trong biến đổi chung. Để độc đáo, chứng minh thanh thản Gaussian mở rộng đến $$\mathbb R^2$$ bằng cách sử dụng tiếng ồn Gaussian độc lập ở hai tọa độ. Độ dày làm trơn và công thức Fourier của nó là sản phẩm của các công thức một chiều, vì vậy chuyển đổi khớp bằng nhau mang lại các phân phối làm trơn bằng bằng bằng Fubini. Việc để thang đo tiếng ồn có xu hướng là không cho thấy rằng tất cả các chức năng thử nghiệm liên tục bị giới hạn đều có những kỳ vọng tương tự theo hai phân phối ban đầu.
+Thay các đối số tương ứng vào hàm đặc trưng đồng thời, ta được các công thức cho phân phối biên và tổ hợp tuyến tính. Để chứng minh tính duy nhất, mở rộng lập luận làm trơn bằng nhiễu Gauss sang $$\mathbb R^2$$, dùng nhiễu độc lập ở hai tọa độ. Mật độ làm trơn và công thức Fourier của nó đều là tích của các biểu thức một chiều. Theo Fubini, nếu hai hàm đặc trưng đồng thời bằng nhau thì hai phân phối sau khi làm trơn cũng bằng nhau. Cho độ lớn của nhiễu tiến về không, ta thấy mọi hàm liên tục bị chặn đều có cùng kỳ vọng dưới hai phân phối ban đầu.
 
-Nếu $$X,Y$$ là độc lập, kỳ vọng của $$e^{isX}e^{itY}$$ yếu tố. Ngược lại, nếu nó tính đến cho mỗi cặp, phân phối đồng thời có cùng sự biến đổi như sản phẩm của hai phân phối biên của nó. Sự độc đáo sau đó xác định phân phối đồng thời với sản phẩm đó, đó là độc lập.
+Nếu $$X,Y$$ độc lập thì kỳ vọng của $$e^{isX}e^{itY}$$ tách thành tích. Ngược lại, nếu tính chất này đúng với mọi cặp đối số, hàm đặc trưng đồng thời trùng với hàm đặc trưng của tích hai phân phối biên. Theo tính duy nhất, phân phối đồng thời bằng tích hai phân phối biên, nên hai biến độc lập.
 
 </details>
 
@@ -845,40 +864,40 @@ Nếu $$X,Y$$ là độc lập, kỳ vọng của $$e^{isX}e^{itY}$$ yếu tố.
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý liên tục Lévy)</p>
 
-Nếu $$X_n\xrightarrow{d}X$$, thì $$\varphi_{X_n}(t)\to\varphi_X(t)$$ cho mỗi $$t$$ thực. Ngược lại, giả sử $$\varphi_{X_n}(t)\to\varphi(t)$$ cho mỗi $$t$$ và $$\varphi$$ thực là liên tục ở 0 Sau đó $$\varphi$$ là hàm đặc trưng của một phân phối xác suất và các phân phối của $$X_n$$ hội tụ yếu với phân phối đó.
+Nếu $$X_n\xrightarrow{d}X$$ thì $$\varphi_{X_n}(t)\to\varphi_X(t)$$ với mọi $$t$$ thực. Ngược lại, giả sử $$\varphi_{X_n}(t)\to\varphi(t)$$ với mọi $$t$$ thực và $$\varphi$$ liên tục tại không. Khi đó, $$\varphi$$ là hàm đặc trưng của một phân phối xác suất và các phân phối của $$X_n$$ hội tụ yếu đến phân phối đó.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với hướng về phía trước, áp dụng các dấu hiệu [kiểm tra liên tục giới hạn]({{ '/vi/writing/probability/convergence-of-random-variables/#equivalent-tests-for-weak-convergence' | relative_url }}) đến $$\cos(tx)$$ và $$\sin(tx)$$.
+Ở chiều thuận, dùng tiêu chuẩn hội tụ yếu theo các hàm liên tục bị chặn cho $$\cos(tx)$$ và $$\sin(tx)$$. Xem [Các tiêu chuẩn tương đương của hội tụ yếu]({{ '/vi/writing/probability/convergence-of-random-variables/#equivalent-tests-for-weak-convergence' | relative_url }}).
 
-Đối với mặt ngược lại, viết $$\varphi_n=\varphi_{X_n}$$. Đối với bất kỳ $$h>0$$ nào, tích hợp các phần thực của các hàm đặc trưng trên $$[-h,h]$$. Fubini cho
+Ở chiều ngược lại, đặt $$\varphi_n=\varphi_{X_n}$$. Với $$h>0$$, lấy tích phân phần thực của các hàm đặc trưng trên $$[-h,h]$$. Theo Fubini,
 
 $$
 \frac{1}{2h}\int_{-h}^{h}(1-\operatorname{Re}\varphi_n(t))\,dt
 =\mathbb E\left[1-\frac{\sin(hX_n)}{hX_n}\right],
 $$
 
-với $$\sin u/u$$ được định nghĩa là $$1$$ tại $$u=0$$. Integrand bên trong kỳ vọng là không âm, và nó ít nhất là $$1/2$$ trên $$\{\lvert X_n\rvert\ge2/h\}$$. Vì vậy
+trong đó $$\sin u/u$$ được quy ước bằng $$1$$ tại $$u=0$$. Hàm dưới dấu kỳ vọng không âm và có giá trị ít nhất $$1/2$$ trên biến cố $$\{\lvert X_n\rvert\ge2/h\}$$. Do đó,
 
 $$
 \mathbb P(\lvert X_n\rvert\ge2/h)
 \le\frac1h\int_{-h}^{h}(1-\operatorname{Re}\varphi_n(t))\,dt.
 $$
 
-Sự hội tụ theo điểm và sự hội tụ bị chặn trội hãy vượt qua giới hạn bên phải cho cố định $$h$$. Vì $$\varphi(0)=1$$ và $$\varphi$$ là liên tục ở mức không, đường biên kết quả có xu hướng đến không như $$h\downarrow0$$. Việc mở rộng giới hạn trên $$\lvert X_n\rvert$$ cho bất kỳ phân phối ban đầu hữu hạn nào cho thấy rằng chuỗi các phân phối là chặt chẽ.
+Giữ $$h$$ cố định. Hội tụ điểm và định lý hội tụ bị chặn trội cho phép lấy giới hạn ở vế phải. Vì $$\varphi(0)=1$$ và $$\varphi$$ liên tục tại không, cận thu được tiến về không khi $$h\downarrow0$$. Tăng ngưỡng chặn $$\lvert X_n\rvert$$ để bao quát thêm hữu hạn phân phối đầu dãy, ta suy ra dãy phân phối có tính chặt.
 
-Theo định lý lựa chọn của Helly, mỗi hậu quả của các phân phối chặt chẽ này có một hậu quả tiếp theo tụ tụi lại yếu đến một phân phối xác suất. Khối hướng về phía trước cho thấy rằng mỗi giới hạn như vậy có hàm đặc trưng $$\varphi$$. Sự độc đáo làm cho tất cả các giới hạn sau cùng là phân phối tương tự, vì vậy chuỗi ban đầu hội tụ yếu với nó.
+Theo định lý chọn Helly, từ mỗi dãy con của dãy phân phối chặt này, có thể trích một dãy con hội tụ yếu về một phân phối xác suất. Theo chiều thuận, hàm đặc trưng của mọi giới hạn như vậy đều bằng $$\varphi$$. Tính duy nhất cho thấy mọi giới hạn dãy con đều là cùng một phân phối, nên cả dãy hội tụ yếu đến phân phối đó.
 
 </details>
 
-Định lý liên tục của Lévy biến một giới hạn của các hàm đặc trưng thành một giới hạn trong phân phối. Đây là bước được sử dụng trong các chứng minh chức năng đặc điểm của định lý giới hạn trung tâm.
+Định lý liên tục Lévy cho phép suy ra hội tụ theo phân phối từ sự hội tụ của các hàm đặc trưng khi giới hạn liên tục tại không. Đây là bước dùng trong các chứng minh định lý giới hạn trung tâm bằng hàm đặc trưng.
 
 ## Các bất đẳng thức xác suất {#probability-inequalities}
 
-Những bất đẳng thức này buộc khả năng của một sự lệch lớn bằng cách sử dụng số lượng như trung bình, biến thể hoặc phạm vi của mỗi tổng hợp. Ta bắt đầu với một đường biên cho một biến ngẫu nhiên không âm và sau đó áp dụng nó cho các lệch vuông và biểu thức.
+Các bất đẳng thức dưới đây chặn xác suất của độ lệch lớn bằng những đại lượng như kỳ vọng, phương sai hoặc độ rộng miền giá trị của từng số hạng. Ta bắt đầu với cận cho một biến ngẫu nhiên không âm, rồi áp dụng cận đó cho lũy thừa và hàm mũ của độ lệch.
 
 ### Bất đẳng thức Markov {#markovs-inequality}
 
@@ -886,7 +905,7 @@ Những bất đẳng thức này buộc khả năng của một sự lệch l�
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bất đẳng thức Markov)</p>
 
-Nếu $$Z\ge0$$ hầu chắc chắn, $$\mathbb E[Z]<\infty$$ và $$t>0$$, thì
+Nếu $$Z\ge0$$ a.s., $$\mathbb E[Z]<\infty$$ và $$t>0$$ thì
 
 $$
 \mathbb P(Z\ge t)\le\frac{\mathbb E[Z]}{t}.
@@ -897,17 +916,17 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trên $$\{Z\ge t\}$$ ta có $$t\le Z$$. Trên bổ sung của nó ta có $$0\le Z$$ hầu chắc chắn. Vì vậy,
+Trên biến cố $$\{Z\ge t\}$$, ta có $$t\le Z$$. Trên phần bù của biến cố đó, $$0\le Z$$ a.s. Do đó,
 
 $$
 t\mathbf 1_{\{Z\ge t\}}\le Z\quad\text{almost surely}.
 $$
 
-Việc đưa ra kỳ vọng sẽ cho ra $$t\mathbb P(Z\ge t)\le\mathbb E[Z]$$. Chia bằng $$t$$.
+Lấy kỳ vọng cho $$t\mathbb P(Z\ge t)\le\mathbb E[Z]$$. Chia hai vế cho $$t$$, ta được bất đẳng thức cần chứng minh.
 
 </details>
 
-Đối với giá trị thực $$X$$ và giá trị cố định $$c\in\mathbb R$$, áp dụng bất đẳng thức Markov với $$Z=\lvert X-c\rvert^p$$ cho bất kỳ $$p>0$$ nào với $$\mathbb E[\lvert X-c\rvert^p]<\infty$$. Đối với $$\varepsilon>0$$,
+Cho $$X$$ nhận giá trị thực và cố định $$c\in\mathbb R$$. Áp dụng Markov cho $$Z=\lvert X-c\rvert^p$$ với $$p>0$$ và $$\mathbb E[\lvert X-c\rvert^p]<\infty$$. Với $$\varepsilon>0$$, ta được
 
 $$
 \mathbb P(\lvert X-c\rvert\ge\varepsilon)
@@ -915,13 +934,13 @@ $$
 \le\frac{\mathbb E[\lvert X-c\rvert^p]}{\varepsilon^p}.
 $$
 
-Nói chung hơn, nếu $$g$$ không âm và không giảm với $$g(t)>0$$ và $$\mathbb E[g(X)]<\infty$$, thì $$\{X\ge t\}\subseteq\{g(X)\ge g(t)\}$$. Markov áp dụng cho $$g(X)$$ giới hạn xác suất đầu tiên bằng $$\mathbb E[g(X)]/g(t)$$. Lấy $$g(x)=e^{sx}$$ cho $$s>0$$ đưa ra đường Markov thoả thuận
+Tổng quát hơn, nếu $$g$$ không âm và không giảm, $$g(t)>0$$ và $$\mathbb E[g(X)]<\infty$$, thì $$\{X\ge t\}\subseteq\{g(X)\ge g(t)\}$$. Áp dụng Markov cho $$g(X)$$, ta chặn được xác suất của biến cố thứ nhất bởi $$\mathbb E[g(X)]/g(t)$$. Chọn $$g(x)=e^{sx}$$ với $$s>0$$ cho cận Markov dạng mũ
 
 $$
 \mathbb P(X\ge t)\le e^{-st}M_X(s).
 $$
 
-Số tối thiểu trên số tích cực $$s$$ mà MGF là hữu hạn là một kết nối Chernoff. Sự bất đẳng thức của Hoeffding dưới đây sử dụng cách tiếp cận này với các tổng kết bị chặn tập trung và một giới hạn trên rõ ràng về MGF của họ.
+Lấy cận dưới đúng trên các $$s$$ dương mà hàm sinh moment hữu hạn, ta được cận Chernoff. Bất đẳng thức Hoeffding dùng cách này cho tổng các biến bị chặn sau khi trừ kỳ vọng, kết hợp với một cận tường minh của từng hàm sinh moment.
 
 ### Bất đẳng thức Chebyshev {#chebyshevs-inequality}
 
@@ -929,7 +948,7 @@ Số tối thiểu trên số tích cực $$s$$ mà MGF là hữu hạn là mộ
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bất đẳng thức Chebyshev)</p>
 
-Nếu $$\mathbb E[X^2]<\infty$$ và $$\mu=\mathbb E[X]$$, thì cho mỗi $$\varepsilon>0$$,
+Nếu $$\mathbb E[X^2]<\infty$$ và $$\mu=\mathbb E[X]$$ thì với mọi $$\varepsilon>0$$,
 
 $$
 \mathbb P(\lvert X-\mu\rvert\ge\varepsilon)
@@ -941,13 +960,13 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sử dụng mômen liên kết từ bất đẳng thức Markov với $$c=\mu$$ và $$p=2$$. Số là $$\mathbb E[(X-\mu)^2]=\operatorname{Var}(X)$$.
+Dùng hệ quả của bất đẳng thức Markov với $$c=\mu$$ và $$p=2$$. Tử số của cận là $$\mathbb E[(X-\mu)^2]=\operatorname{Var}(X)$$.
 
 </details>
 
-Khi $$\sigma_X>0$$, đặt $$\varepsilon=k\sigma_X$$ cho $$\mathbb P(\lvert X-\mu\rvert\ge k\sigma_X)\le1/k^2$$ cho $$k>0$$. Đối với $$k\ge1$$ giới hạn này có thể đạt được: lấy một biến trung tâm đặt xác suất $$1/(2k^2)$$ tại mỗi trong số $$-k$$ và $$k$$ và gán khối lượng còn lại đến 0. Sự khác biệt của nó là $$1$$ và khả năng lệch tuyệt đối ít nhất là $$k$$ là $$1/k^2$$.
+Khi $$\sigma_X>0$$, chọn $$\varepsilon=k\sigma_X$$ để được $$\mathbb P(\lvert X-\mu\rvert\ge k\sigma_X)\le1/k^2$$ với $$k>0$$. Với $$k\ge1$$, cận có thể đạt được. Xét biến ngẫu nhiên có kỳ vọng bằng không, gán xác suất $$1/(2k^2)$$ cho mỗi giá trị $$-k$$ và $$k$$, rồi gán phần xác suất còn lại cho giá trị không. Phương sai của biến này bằng $$1$$ và xác suất để độ lệch tuyệt đối ít nhất bằng $$k$$ là $$1/k^2$$.
 
-Đối với các quan sát độc lập $$X_1,\ldots,X_n$$ với cùng một trung bình $$\mu$$ và biến thể $$\sigma^2<\infty$$, hãy cho $$M_n=n^{-1}\sum_{i=1}^n X_i$$. Sự độc lập làm cho các tính độ chéo trở thành không, vì vậy
+Cho $$X_1,\ldots,X_n$$ là các quan sát độc lập có cùng kỳ vọng $$\mu$$ và phương sai $$\sigma^2<\infty$$. Đặt $$M_n=n^{-1}\sum_{i=1}^n X_i$$. Do tính độc lập, hiệp phương sai giữa hai quan sát khác nhau bằng không. Vì vậy,
 
 $$
 \mathbb E[M_n]=\mu,\qquad
@@ -958,13 +977,13 @@ $$
 
 ### Bất đẳng thức Hoeffding {#hoeffdings-inequality}
 
-Đối với một biến ngẫu nhiên có giới hạn ta có thể áp dụng bất đẳng thức của Markov cho một số biểu thức. Lêmma sau này kiểm soát kỳ vọng của nó bằng cách sử dụng chiều rộng khoảng chứa biến.
+Với biến ngẫu nhiên bị chặn, ta có thể áp dụng bất đẳng thức Markov cho hàm mũ của độ lệch. Bổ đề dưới đây chặn kỳ vọng của hàm mũ đó theo độ rộng của khoảng chứa biến ngẫu nhiên.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="lemma">Bổ đề</span> (Bổ đề Hoeffding)</p>
 
-Nếu $$a\le X\le b$$ hầu chắc chắn, thì cho mỗi $$s\in\mathbb R$$,
+Nếu $$a\le X\le b$$ a.s. thì với mọi $$s\in\mathbb R$$,
 
 $$
 \mathbb E[e^{s(X-\mathbb E[X])}]
@@ -976,21 +995,21 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$a=b$$, biến trung tâm là không hầu chắc chắn và cả hai bên đều bằng $$1$$. Nếu không, đặt $$Y=(X-a)/(b-a)$$, $$q=\mathbb E[Y]$$ và $$u=s(b-a)$$. Sau đó là $$0\le Y\le1$$ và $$s(X-\mathbb E[X])=u(Y-q)$$.
+Nếu $$a=b$$, biến sau khi trừ kỳ vọng bằng không a.s. và cả hai vế đều bằng $$1$$. Nếu $$a<b$$, đặt $$Y=(X-a)/(b-a)$$, $$q=\mathbb E[Y]$$ và $$u=s(b-a)$$. Khi đó, $$0\le Y\le1$$ a.s. và $$s(X-\mathbb E[X])=u(Y-q)$$.
 
-Sự trộn nhịp của $$y\mapsto e^{uy}$$ trên $$[0,1]$$ tạo ra $$e^{uY}\le(1-Y)+Ye^u$$. Sau khi đưa ra kỳ vọng và tập trung, ta có được
+Tính lồi của $$y\mapsto e^{uy}$$ trên $$[0,1]$$ cho $$e^{uY}\le(1-Y)+Ye^u$$. Lấy kỳ vọng rồi nhân với $$e^{-uq}$$, ta được
 
 $$
 \mathbb E[e^{u(Y-q)}]\le e^{-uq}(1-q+qe^u).
 $$
 
-Bộ $$h(u)=\log(1-q+qe^u)-uq$$ và $$r(u)=qe^u/(1-q+qe^u)$$. Ta có $$h(0)=h'(0)=0$$ và
+Đặt $$h(u)=\log(1-q+qe^u)-uq$$ và $$r(u)=qe^u/(1-q+qe^u)$$. Ta có $$h(0)=h'(0)=0$$ và
 
 $$
 h''(u)=r(u)(1-r(u))\le\frac14
 $$
 
-Vì $$r(u)\in[0,1]$$. Các định lý của Taylor tại $$0$$ cho $$h(u)\le u^2/8$$. Việc đặt và thay thế $$u=s(b-a)$$ chứng minh sự kết thúc.
+vì $$r(u)\in[0,1]$$. Khai triển Taylor tại $$0$$ cho $$h(u)\le u^2/8$$. Lấy hàm mũ hai vế rồi thay $$u=s(b-a)$$, ta được cận cần chứng minh.
 
 </details>
 
@@ -998,7 +1017,7 @@ Vì $$r(u)\in[0,1]$$. Các định lý của Taylor tại $$0$$ cho $$h(u)\le u^
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bất đẳng thức Hoeffding)</p>
 
-Hãy để $$X_1,\ldots,X_n$$ độc lập và thỏa mãn $$a_i\le X_i\le b_i$$ hầu chắc chắn cho các giới hạn xác định $$a_i,b_i$$. Hãy viết $$S_n=\sum_{i=1}^n X_i$$ và $$V=\sum_{i=1}^n(b_i-a_i)^2$$. Nếu $$V>0$$, thì cho mỗi $$t>0$$,
+Cho $$X_1,\ldots,X_n$$ độc lập và thỏa $$a_i\le X_i\le b_i$$ a.s., trong đó $$a_i,b_i$$ là các cận cố định. Đặt $$S_n=\sum_{i=1}^n X_i$$ và $$V=\sum_{i=1}^n(b_i-a_i)^2$$. Nếu $$V>0$$ thì với mọi $$t>0$$,
 
 $$
 \begin{aligned}
@@ -1009,21 +1028,21 @@ $$
 \end{aligned}
 $$
 
-Nếu $$V=0$$, thì $$S_n$$ là liên tục hầu chắc chắn và cả hai xác suất lệch đều là không.
+Nếu $$V=0$$ thì $$S_n$$ là hằng số a.s. và với mỗi $$t>0$$, cả hai xác suất đuôi đều bằng không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đối với $$s>0$$, bất đẳng thức Markov áp dụng cho $$e^{s(S_n-\mathbb E[S_n])}$$ cho
+Với $$s>0$$, áp dụng bất đẳng thức Markov cho $$e^{s(S_n-\mathbb E[S_n])}$$, ta có
 
 $$
 \mathbb P(S_n-\mathbb E[S_n]\ge t)
 \le e^{-st}\,\mathbb E[e^{s(S_n-\mathbb E[S_n])}].
 $$
 
-Sự độc lập là yếu tố của sự mong đợi trong một sản phẩm. Sử dụng phương pháp của Hoeffding cho mỗi yếu tố sẽ
+Tính độc lập cho phép tách kỳ vọng của tích thành tích các kỳ vọng. Áp dụng bổ đề Hoeffding cho từng thừa số, ta được
 
 $$
 \mathbb E[e^{s(S_n-\mathbb E[S_n])}]
@@ -1031,22 +1050,22 @@ $$
 \le \exp\left(\frac{s^2V}{8}\right).
 $$
 
-Tỷ lệ biểu diễn trong đường biên kết quả là $$-st+s^2V/8$$. Nguồn phái sinh của nó là $$-t+sV/4$$, do đó mức tối thiểu của nó trên $$s>0$$ xảy ra ở $$s=4t/V$$. Tỷ lệ thay thế $$-2t^2/V$$.
+Số mũ ở vế phải là $$-st+s^2V/8$$ và đạo hàm theo $$s$$ là $$-t+sV/4$$. Trên miền $$s>0$$, số mũ đạt giá trị nhỏ nhất tại $$s=4t/V$$. Thế giá trị này vào, ta được $$-2t^2/V$$.
 
-Lấy cùng một đuôi trên được kết nối với $$-X_i$$, chiều rộng khoảng cách của nó vẫn là $$b_i-a_i$$, để kết nối với $$\mathbb P(S_n-\mathbb E[S_n]\le-t)$$ bằng cùng một số lượng. Thêm các ranh giới phía trên và phía dưới cho thấy sự bất đẳng thức hai bên.
+Áp dụng cận đuôi trên cho các biến $$-X_i$$, có độ rộng khoảng giá trị vẫn bằng $$b_i-a_i$$, để chặn $$\mathbb P(S_n-\mathbb E[S_n]\le-t)$$ bởi cùng một đại lượng. Cộng hai cận cho hai phía, ta được bất đẳng thức hai phía.
 
 </details>
 
 ### Từ cận độ lệch đến sự hội tụ {#from-deviation-bounds-to-convergence}
 
-Giả sử $$X_1,X_2,\ldots$$ là IID và lấy các giá trị ở $$[a,b]$$ hầu chắc chắn, với $$a<b$$ và trung bình chung $$\mu$$. Với $$M_n=n^{-1}\sum_{i=1}^n X_i$$, lấy $$t=n\varepsilon$$ và $$V=n(b-a)^2$$ trong bất đẳng thức của Hoeffding:
+Giả sử $$X_1,X_2,\ldots$$ độc lập, cùng phân phối và nhận giá trị trong $$[a,b]$$ a.s., với $$a<b$$ và kỳ vọng chung $$\mu$$. Đặt $$M_n=n^{-1}\sum_{i=1}^n X_i$$ rồi chọn $$t=n\varepsilon$$ và $$V=n(b-a)^2$$ trong bất đẳng thức Hoeffding. Khi đó,
 
 $$
 \mathbb P(\lvert M_n-\mu\rvert\ge\varepsilon)
 \le 2\exp\left(-\frac{2n\varepsilon^2}{(b-a)^2}\right).
 $$
 
-Đối với quan sát Bernoulli với xác suất thành công $$p$$, $$M_n$$ là phần nhỏ được quan sát về thành công. Chebyshev giới hạn $$\mathbb P(\lvert M_n-p\rvert\ge\varepsilon)$$ bằng $$p(1-p)/(n\varepsilon^2)$$, và Hoeffding giới hạn nó bằng $$2e^{-2n\varepsilon^2}$$. Với mỗi dung lượng cố định $$\varepsilon>0$$, cả hai giới hạn đều có xu hướng đến 0 như $$n\to\infty$$. Đây chính là tiêu chí của sự hội tụ trong xác suất. Cố gắng tiếp tục với [Hội tụ của biến ngẫu nhiên]({{ '/vi/writing/probability/convergence-of-random-variables/' | relative_url }}) để xem tiêu chí này liên quan đến sự hội tụ trong trung bình, hầu chắc chắn hội tụ và hội tụ trong phân phối.
+Với các quan sát Bernoulli có xác suất thành công $$p$$, $$M_n$$ là tỉ lệ thành công quan sát được. Bất đẳng thức Chebyshev chặn $$\mathbb P(\lvert M_n-p\rvert\ge\varepsilon)$$ bởi $$p(1-p)/(n\varepsilon^2)$$, còn bất đẳng thức Hoeffding cho cận $$2e^{-2n\varepsilon^2}$$. Với mỗi $$\varepsilon>0$$ cố định, cả hai cận đều tiến về không khi $$n\to\infty$$. Theo định nghĩa, trung bình mẫu hội tụ theo xác suất về $$p$$. Xem cách dạng hội tụ này liên hệ với hội tụ theo trung bình, hội tụ a.s. và hội tụ theo phân phối trong bài [Hội tụ của biến ngẫu nhiên]({{ '/vi/writing/probability/convergence-of-random-variables/' | relative_url }}).
 
 ## Tài liệu tham khảo {#references}
 

@@ -9,22 +9,23 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
+Cùng một cặp phân phối biên có thể cho nhiều phân phối đồng thời khác nhau. Để thấy điều đó, ta ôn lại cách đọc xác suất từ hàm phân phối tích lũy, rồi xét các phân phối rời rạc, liên tục tuyệt đối và hỗn hợp trước khi chuyển sang phân phối đồng thời. Khái niệm phân phối của một biến ngẫu nhiên được giới thiệu trong bài [Biến ngẫu nhiên]({{ '/vi/writing/probability/random-variable/' | relative_url }}).
 
-Bài này ôn lại khái niệm phân phối từ bài [Biến ngẫu nhiên]{{ '/vi/writing/probability/random-variable/' | relative_url }} rồi mở rộng sang phân phối đồng thời và phân phối hỗn hợp. Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất, $$\lambda$$ là độ đo Lebesgue trên $$\mathbb R$$ và $$\lambda_d$$ là độ đo Lebesgue trên $$\mathbb R^d$$.
+Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất. Ta dùng $$\lambda$$ cho độ đo Lebesgue trên $$\mathbb R$$ và $$\lambda_d$$ cho độ đo Lebesgue trên $$\mathbb R^d$$.
 
 ## Phân phối và hàm phân phối tích lũy {#distribution-and-cumulative-distribution-function}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối và hàm phân phối tích lũy)</p>
 
-Nếu $$X:(\Omega,\mathcal F)\to(S,\mathcal S)$$ đo được, **phân phối** của nó là độ đo xác suất ảnh $$\mu_X=X_*\mathbb P$$. Với $$A\in\mathcal S$$,
+Nếu $$X:(\Omega,\mathcal F)\to(S,\mathcal S)$$ là ánh xạ đo được thì **phân phối** của $$X$$ là độ đo ảnh $$\mu_X=X_*\mathbb P$$ của $$\mathbb P$$ qua $$X$$. Với mỗi $$A\in\mathcal S$$,
 
 $$
 \mu_X(A)=\mathbb P(X\in A)=\mathbb P(X^{-1}(A)).
 $$
 
-Đối với giá trị thực $$X$$, giá trị **hàm phân phối tích lũy** (CDF) là
+Với biến ngẫu nhiên $$X$$ nhận giá trị thực, **hàm phân phối tích lũy** (CDF) tại ngưỡng $$x$$ là
 
 $$
 F_X(x)=\mu_X((-\infty,x])=\mathbb P(X\le x).
@@ -34,27 +35,29 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Cách xác định xác suất từ hàm phân phối)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính xác suất từ hàm phân phối tích lũy)</p>
 
-Hàm phân phối không giảm và liên tục phải, có giới hạn $$0$$ tại $$-\infty$$ và giới hạn $$1$$ tại $$+\infty$$. Với $$a<b$$,
+CDF không giảm và liên tục phải, có giới hạn $$0$$ tại $$-\infty$$ và $$1$$ tại $$+\infty$$. Với $$a<b$$ và $$x\in\mathbb R$$, hai công thức sau lần lượt cho xác suất trên khoảng $$(a,b]$$ và xác suất tại điểm $$x$$.
 
 $$
 \mathbb P(a<X\le b)=F_X(b)-F_X(a),\qquad
-\mathbb P(X=x)=F_X(x)-F_X(x^-),
+\mathbb P(X=x)=F_X(x)-F_X(x^-).
 $$
 
-ở đây là $$F_X(x^-)=\lim_{t\uparrow x}F_X(t)$$. CDF xác định phân phối về mọi tập Borel.
+Ở đây, $$F_X(x^-)=\lim_{t\uparrow x}F_X(t)$$ là giới hạn trái của CDF tại $$x$$. Biết CDF là đủ để xác định xác suất của mọi tập Borel.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các biến cố $$\{X\le x\}$$ tăng lên với $$x$$, tạo ra sự đơn thuần. Nếu $$x_n\downarrow x$$ các biến cố tương ứng giảm xuống còn $$\{X\le x\}$$, cho phép tính liên tục đúng. Nếu $$t_n\uparrow x$$ với $$t_n<x$$, các biến cố đó tăng lên $$\{X<x\}$$. Khi trừ xác suất, ta có thể tìm ra công thức nhảy. Công thức khoảng cách tiếp theo là loại bỏ $$\{X\le a\}$$ từ $$\{X\le b\}$$. Các giới hạn ở vô hạn theo sau từ các tính chất liên tục tương tự của xác suất. Cuối cùng, các đường nửa $$(-\infty,x]$$ tạo ra một hệ thống sản xuất $$\pi$$ cho $$\mathcal B(\mathbb R)$$, do đó sự đồng thuận về tất cả chúng có nghĩa là sự đồng thuận về các độ đo xác suất.
+Khi $$x$$ tăng, các biến cố $$\{X\le x\}$$ tăng theo, nên CDF không giảm. Nếu $$x_n\downarrow x$$, các biến cố tương ứng giảm dần về $$\{X\le x\}$$. Tính liên tục từ trên của xác suất cho thấy CDF liên tục phải. Nếu $$t_n\uparrow x$$ với $$t_n<x$$, các biến cố tương ứng tăng dần đến $$\{X<x\}$$. Do đó, xác suất tại $$x$$ bằng hiệu giữa CDF và giới hạn trái của nó tại $$x$$. Tương tự, biến cố $$\{a<X\le b\}$$ là hiệu của $$\{X\le b\}$$ và $$\{X\le a\}$$, nên xác suất của nó bằng hiệu hai giá trị CDF.
+
+Các giới hạn tại vô hạn cũng suy ra từ tính liên tục của xác suất. Cuối cùng, họ các nửa đường thẳng $$(-\infty,x]$$ là một $$\pi$$-system sinh ra $$\mathcal B(\mathbb R)$$. Hai độ đo xác suất có cùng CDF trùng nhau trên họ này, nên trùng nhau trên mọi tập Borel.
 
 </details>
 
-Ngược lại, mỗi hàm liên tục không giảm, phải với giới hạn được nêu ở vô tận là CDF của một thước đo xác suất Borel độc đáo. Đoạn được lấy từ phân bổ khoảng $$\mu((a,b])=F(b)-F(a)$$ bằng định lý mở rộng đo lường.
+Ngược lại, mọi hàm không giảm, liên tục phải và có các giới hạn tại vô hạn như trên đều là CDF của một độ đo xác suất Borel duy nhất. Để xây dựng độ đo đó từ $$F$$, trước hết gán $$\mu((a,b])=F(b)-F(a)$$ trên các khoảng nửa mở, rồi áp dụng định lý mở rộng độ đo.
 
 ## Phân phối rời rạc {#discrete-distributions}
 
@@ -62,15 +65,15 @@ Ngược lại, mỗi hàm liên tục không giảm, phải với giới hạn 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối rời rạc và hàm khối xác suất)</p>
 
-Một phân phối trên $$\mathbb R$$ là **rời rạc** nếu $$\mathbb P(X\in D)=1$$ với một tập $$D$$ hữu hạn hoặc vô hạn đếm được. **Hàm khối xác suất** (PMF) được cho bởi $$p_X(x)=\mathbb P(X=x)$$. Ta đặt $$p_X(x)=0$$ ở ngoài $$D$$.
+Phân phối của $$X$$ trên $$\mathbb R$$ là **rời rạc** nếu $$\mathbb P(X\in D)=1$$ với một tập $$D$$ hữu hạn hoặc đếm được vô hạn. **Hàm khối xác suất** (PMF) của $$X$$ là $$p_X(x)=\mathbb P(X=x)$$. Ngoài $$D$$, ta có $$p_X(x)=0$$.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Khôi phục một phân phối riêng biệt từ khối lượng của nó)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Xác định phân phối rời rạc từ hàm khối xác suất)</p>
 
-Một hàm $$p:D\to[0,\infty)$$ là một PMF trên tập đếm được $$D$$ chính xác khi $$\sum_{x\in D}p(x)=1$$. Phân phối pháp và CDF của nó là
+Hàm $$p:D\to[0,\infty)$$ là một PMF trên tập đếm được $$D$$ khi và chỉ khi $$\sum_{x\in D}p(x)=1$$. Phân phối và CDF tương ứng được tính bởi
 
 $$
 \mu(A)=\sum_{x\in A\cap D}p(x),
@@ -78,22 +81,28 @@ $$
 F(t)=\sum_{\substack{x\in D\\x\le t}}p(x).
 $$
 
-Tương đương, $$\mu=\sum_{x\in D}p(x)\delta_x$$, nơi $$\delta_x(A)=\mathbf 1_A(x)$$.
+Có thể viết tương đương $$\mu=\sum_{x\in D}p(x)\delta_x$$, trong đó $$\delta_x(A)=\mathbf 1_A(x)$$ xác định độ đo Dirac tại $$x$$.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$\mu$$ được hỗ trợ trên $$D$$, ghi $$A\cap D$$ như một hợp đếm được rời nhau của các đơn vị và áp dụng tính phụ gia đếm. Lấy $$A=D$$ cho thấy khối lượng tổng cộng là một. Ngược lại, một tổng số không âm của khối lượng điểm xác định một thước đo, và khối lượng tổng của nó là một bởi giả định chuẩn hóa. Lấy $$A=(-\infty,t]$$ cho ra công thức CDF.
+Nếu $$\mu$$ tập trung trên $$D$$, viết $$A\cap D$$ thành hợp đếm được của các tập một phần tử đôi một rời nhau rồi áp dụng tính cộng đếm được. Chọn $$A=D$$ cho thấy tổng xác suất tại các điểm bằng một. Ngược lại, tổng có trọng số không âm của các độ đo Dirac là một độ đo. Điều kiện chuẩn hóa bảo đảm khối lượng toàn phần bằng một. Chọn $$A=(-\infty,t]$$ thì được công thức CDF.
 
 </details>
 
-Nếu $$X$$ là giá trị nguyên số, thì $$p_X(k)=F_X(k)-F_X(k-1)$$. Đối với một số tính chung $$D$$, sử dụng $$F_X(x)-F_X(x^-)$$. Các tập hợp số lượng các điểm khối có thể có điểm tích lũy hoặc thậm chí là dày đặc, vì vậy công thức nhảy chung không yêu cầu một điểm trước trong hỗ trợ.
+Nếu $$X$$ nhận giá trị nguyên thì $$p_X(k)=F_X(k)-F_X(k-1)$$. Với tập đếm được $$D$$ bất kỳ, ta tính xác suất tại $$x$$ bằng bước nhảy $$F_X(x)-F_X(x^-)$$. Các điểm có xác suất dương có thể có điểm tụ hoặc tạo thành một tập trù mật. Công thức dùng giới hạn trái vì có thể không tồn tại giá trị nào đứng ngay trước $$x$$ trong tập đang xét.
 
-Đối với hàm không âm hoặc khả tích $$g(X)$$, khả tích đối với PMF sẽ tạo ra $$\mathbb E[g(X)]=\sum_{x\in D}g(x)p_X(x)$$. **chế độ** là điểm tối đa hóa PMF. Nếu chế độ được gắn kết, nhiều điểm đạt cùng khối lượng lớn nhất. Để xây dựng PMF từ các trọng lượng không âm $$w(x)$$ với $$0<\sum_{x\in D}w(x)<\infty$$, chia mỗi trọng lượng bằng tổng của chúng.
+Nếu $$g(X)$$ không âm hoặc khả tích thì lấy kỳ vọng bằng cách tính tổng theo PMF.
 
-**Ví dụ.** Nếu $$X$$ đếm đầu trong hai cú ném công bằng độc lập, PMF của nó là $$p_X(0)=1/4$$, $$p_X(1)=1/2$$ và $$p_X(2)=1/4$$. Do đó $$F_X(1)=3/4$$ và $$\mathbb P(0<X\le2)=p_X(1)+p_X(2)=3/4$$. Đi đến $$1$$ là $$F_X(1)-F_X(1^-)=1/2$$.
+$$
+\mathbb E[g(X)]=\sum_{x\in D}g(x)p_X(x).
+$$
+
+**Mốt** (mode) là một điểm tại đó PMF đạt giá trị lớn nhất. Có thể có nhiều điểm cùng đạt giá trị này. Nếu bắt đầu từ các trọng số không âm $$w(x)$$ thỏa $$0<\sum_{x\in D}w(x)<\infty$$, chia từng trọng số cho tổng các trọng số để thu được một PMF.
+
+**Ví dụ.** Cho $$X$$ là số mặt ngửa trong hai lần tung đồng xu cân đối độc lập. Ta có $$p_X(0)=1/4$$, $$p_X(1)=1/2$$ và $$p_X(2)=1/4$$. Do đó, $$F_X(1)=3/4$$ và $$\mathbb P(0<X\le2)=p_X(1)+p_X(2)=3/4$$. Bước nhảy của CDF tại $$1$$ là $$F_X(1)-F_X(1^-)=1/2$$.
 
 ## Phân phối liên tục tuyệt đối {#absolutely-continuous-distributions}
 
@@ -101,61 +110,69 @@ Nếu $$X$$ là giá trị nguyên số, thì $$p_X(k)=F_X(k)-F_X(k-1)$$. Đối
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục tuyệt đối và hàm mật độ xác suất)</p>
 
-Một phân phối là **hoàn toàn liên tục** đối với biện pháp Lebesgue, viết là $$\mu_X\ll\lambda$$, nếu $$\lambda(A)=0$$ có nghĩa là $$\mu_X(A)=0$$ cho mỗi bộ Borel $$A$$. **hàm mật độ xác suất** (PDF) của nó là một dẫn xuất Radon – Nikodym $$f_X=d\mu_X/d\lambda$$, do đó
+Phân phối của $$X$$ **liên tục tuyệt đối** đối với độ đo Lebesgue, ký hiệu $$\mu_X\ll\lambda$$, nếu $$\lambda(A)=0$$ kéo theo $$\mu_X(A)=0$$ với mọi tập Borel $$A$$. Khi đó, **hàm mật độ xác suất** (PDF) là đạo hàm Radon–Nikodym $$f_X=d\mu_X/d\lambda$$, thỏa mãn
 
 $$
 \mathbb P(X\in A)=\int_A f_X(x)\,dx.
 $$
 
-Trong phần này, một phân phối liên tục với PDF có nghĩa là một phân phối hoàn toàn liên tục.
+Các công thức trong mục này áp dụng cho những phân phối có mật độ theo độ đo Lebesgue.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Khôi phục một phân phối từ mật độ của nó)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Xác định phân phối từ mật độ)</p>
 
-Một hàm đo không âm $$f$$ là một PDF trên $$\mathbb R$$ nếu và chỉ khi $$\int_{\mathbb R}f(x)\,dx=1$$. Đối với phân phối tương ứng,
+Hàm đo được không âm $$f$$ là một PDF trên $$\mathbb R$$ khi và chỉ khi $$\int_{\mathbb R}f(x)\,dx=1$$. Phân phối tương ứng có
 
 $$
 F_X(x)=\int_{-\infty}^x f(t)\,dt,\qquad
 \mathbb P(a<X\le b)=\int_a^b f(t)\,dt.
 $$
 
-CDF là hoàn toàn liên tục và $$F_X'(x)=f(x)$$ cho Lebesgue - gần như mỗi $$x$$. Hai PDF đại diện cho cùng một phân phối chính xác khi họ đồng ý với Lebesgue - hầu như ở khắp mọi nơi.
+CDF liên tục tuyệt đối và $$F_X'(x)=f(x)$$ tại mọi $$x$$ ngoài một tập có độ đo Lebesgue bằng không. Hai PDF biểu diễn cùng một phân phối khi và chỉ khi chúng bằng nhau ngoài một tập có độ đo Lebesgue bằng không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Các tích hợp trên mỗi bộ đo được xác định một thước đo không âm bằng tính phụ gia đếm được của tích hợp Lebesgue. Tổng khối lượng của nó là một chính xác khi $$f$$ được chuẩn hóa. CDF và xác suất khoảng cách đến từ tích hợp trên các tập hợp tương ứng của họ. Các định lý cơ bản cho các tích Lebesgue cung cấp sự liên tục tuyệt đối của CDF và xác định dẫn xuất gần như ở mọi nơi. Sự độc đáo gần như ở mọi nơi là sự độc đáo của dẫn xuất Radon – Nikodym.
+Tích phân của $$f$$ trên mỗi tập đo được xác định một độ đo không âm nhờ tính cộng đếm được của tích phân Lebesgue. Độ đo này có khối lượng toàn phần bằng một đúng khi mật độ đã được chuẩn hóa. Tích phân trên các nửa đường thẳng và các khoảng tương ứng cho CDF và xác suất trên khoảng. Định lý cơ bản của tích phân Lebesgue cho thấy CDF liên tục tuyệt đối và đạo hàm của nó bằng mật độ ngoài một tập có độ đo Lebesgue bằng không. Tính duy nhất của mật độ theo nghĩa này suy ra từ tính duy nhất của đạo hàm Radon–Nikodym.
 
 </details>
 
-Đối với một phân phối như vậy, $$\mathbb P(X=x)=0$$ cho mỗi $$x$$ bởi vì các đơn vị có Lebesgue đo bằng không. Giá trị $$f_X(x)$$ là mật độ cho mỗi đơn vị chiều dài. Khi $$f_X$$ là liên tục ở $$x$$,
+Với phân phối liên tục tuyệt đối, $$\mathbb P(X=x)=0$$ tại mọi $$x$$ vì tập một phần tử có độ đo Lebesgue bằng không. Giá trị $$f_X(x)$$ biểu thị mật độ xác suất trên mỗi đơn vị độ dài. Tại điểm $$x$$ mà mật độ $$f_X$$ liên tục, ta có
 
 $$
 \lim_{h\downarrow0}\frac{\mathbb P(x<X\le x+h)}{h}=f_X(x).
 $$
 
-Điều này theo sau bằng cách trung bình mật độ trên $$(x,x+h]$$. Một PDF có thể vượt quá một, như xảy ra với một phân phối thống nhất trên khoảng dài hơn một. Thêm vào PDF trong một khoảng cho khả năng của nó. Nói chung hơn, $$\mathbb E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx$$ khi integrand không âm hoặc khả tích.
+Vế trái là giới hạn của giá trị trung bình của mật độ trên $$(x,x+h]$$. Mật độ có thể lớn hơn một, chẳng hạn với phân phối đều trên một khoảng có độ dài nhỏ hơn một. Xác suất của một khoảng được tính bằng tích phân mật độ trên khoảng đó. Tổng quát hơn, nếu $$g(X)$$ không âm hoặc khả tích thì
 
-**Ví dụ.** Để chuẩn hóa mật độ tương xứng với $$x\mathbf 1_{(0,1)}(x)$$, chia bằng $$\int_0^1 x\,dx=1/2$$. Đây là $$f_X(x)=2x\mathbf 1_{(0,1)}(x)$$. CDF của nó bằng $$0$$ cho $$x\le0$$, $$x^2$$ cho $$0<x<1$$, và $$1$$ cho $$x\ge1$$. Do đó $$\mathbb P(1/2<X\le3/4)=(3/4)^2-(1/2)^2=5/16$$.
+$$
+\mathbb E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx.
+$$
+
+**Ví dụ.** Để chuẩn hóa hàm $$x\mathbf 1_{(0,1)}(x)$$ thành mật độ, ta chia cho tích phân $$\int_0^1 x\,dx=1/2$$. Kết quả là $$f_X(x)=2x\mathbf 1_{(0,1)}(x)$$. CDF bằng $$0$$ khi $$x\le0$$, bằng $$x^2$$ khi $$0<x<1$$ và bằng $$1$$ khi $$x\ge1$$. Do đó,
+
+$$
+\mathbb P(1/2<X\le3/4)=(3/4)^2-(1/2)^2=5/16.
+$$
 
 ### Hàm phân phối liên tục và phân phối kỳ dị {#continuous-cdfs-and-singular-laws}
 
-Một phân phối có một CDF liên tục chính xác khi mỗi đơn vị có xác suất bằng không, theo công thức nhảy. Một CDF liên tục cũng có thể phát sinh từ một phân phối **đơn vị liên tục**. Sự phân phối Cantor cho xác suất một cho một tập hợp của Lebesgue đo bằng không và xác suất bằng không cho mỗi đơn vị. CDF của nó là liên tục, trong khi phân phối của nó là độc đáo đối với biện pháp Lebesgue.
+Theo công thức bước nhảy, CDF liên tục khi và chỉ khi từng điểm riêng lẻ có xác suất bằng không. Một CDF liên tục có thể đến từ một **phân phối kỳ dị liên tục**. Chẳng hạn, phân phối Cantor gán xác suất một cho tập Cantor, vốn có độ đo Lebesgue bằng không, nhưng gán xác suất bằng không cho từng điểm. Vì vậy, CDF của nó liên tục, trong khi độ đo xác suất kỳ dị đối với độ đo Lebesgue.
 
 ## Phân phối hỗn hợp {#mixed-distributions}
 
-Mỗi phân phối thực sự có thể được chia thành khối lượng điểm và một phần còn lại không có khối lượng điểm. Thật vậy, cho mỗi số nguyên $$m\ge1$$, có tối đa $$m$$ điểm khối ít nhất là $$1/m$$. Do đó, tập hợp tất cả các điểm khối lượng tích cực là đếm được. Việc giới hạn phân phối cho những điểm đó cung cấp một phần riêng biệt. Phần còn lại có thể tự chia thành phần liên tục tuyệt đối và đơn lẻ liên tục bằng định lý phân hủy Lebesgue. Các công thức mật độ dưới đây áp dụng khi phần còn lại là hoàn toàn liên tục.
+Mọi phân phối trên đường thẳng thực đều tách được thành phần khối lượng tại các điểm và phần còn lại không có khối lượng tại từng điểm. Thật vậy, với mỗi số nguyên $$m\ge1$$, có nhiều nhất $$m$$ điểm mang xác suất ít nhất $$1/m$$. Lấy hợp theo $$m$$, ta thấy tập các điểm có xác suất dương là đếm được. Hạn chế độ đo vào tập này cho phần rời rạc. Theo định lý phân rã Lebesgue, phần còn lại có thể tách tiếp thành phần liên tục tuyệt đối và phần kỳ dị liên tục. Dưới đây, ta xét các công thức mật độ khi phần còn lại liên tục tuyệt đối.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối hỗn hợp rời rạc–liên tục)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối hỗn hợp có phần rời rạc và phần liên tục tuyệt đối)</p>
 
-Cho $$D\subseteq\mathbb R$$ là đếm, để $$p_d\ge0$$ cho mỗi $$d\in D$$, và để $$f\ge0$$ được đo. Một **phân phối hỗn hợp** với các bộ phận riêng biệt và hoàn toàn liên tục có đại diện
+Cho $$D\subseteq\mathbb R$$ đếm được, $$p_d\ge0$$ với mỗi $$d\in D$$ và hàm đo được $$f\ge0$$. Một **phân phối hỗn hợp** gồm phần rời rạc và phần liên tục tuyệt đối có dạng
 
 $$
 \mu_X(A)=\sum_{d\in A\cap D}p_d+\int_A f(x)\,dx,
@@ -163,15 +180,15 @@ $$
 \sum_{d\in D}p_d+\int_{\mathbb R} f(x)\,dx=1.
 $$
 
-Cả hai thành phần đều có khối lượng tích cực cho một phân phối hỗn hợp thực sự. Phụng chức năng $$f$$ là mật độ của phần hoàn toàn liên tục và tích hợp với khối lượng của nó.
+Trong trường hợp hỗn hợp rời rạc và liên tục tuyệt đối, cả hai thành phần đều có khối lượng dương. Hàm $$f$$ là mật độ của phần liên tục tuyệt đối và có tích phân bằng khối lượng của riêng phần đó.
 
 </div>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bước nhảy và mật độ của một phân phối hỗn hợp)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Bước nhảy của CDF và mật độ của phần liên tục)</p>
 
-Vì phân phối ở trên,
+Với phân phối hỗn hợp trên, ta có
 
 $$
 F_X(x)=\sum_{\substack{d\in D\\d\le x}}p_d+\int_{-\infty}^x f(t)\,dt,
@@ -179,26 +196,26 @@ F_X(x)=\sum_{\substack{d\in D\\d\le x}}p_d+\int_{-\infty}^x f(t)\,dt,
 p_d=F_X(d)-F_X(d^-).
 $$
 
-Các khối lượng là duy nhất, và mật độ của phần hoàn toàn liên tục là duy nhất cho đến các bộ Lebesgue-null.
+Các xác suất tại từng điểm được xác định duy nhất. Mật độ của phần liên tục tuyệt đối cũng duy nhất ngoài một tập có độ đo Lebesgue bằng không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Công thức CDF được phát hiện từ việc dùng $$A=(-\infty,x]$$. Đối với $$A=\{d\}$$, tích tích mật độ là không, vì vậy công thức nhảy phục hồi $$p_d$$. Khi loại bỏ khối lượng điểm khỏi phân phối để lại một thước đo với mật độ $$f$$. Sự độc đáo của Radon – Nikodym sau đó mang lại sự độc đáo của $$f$$ gần như ở mọi nơi.
+Chọn $$A=(-\infty,x]$$ trong biểu diễn của phân phối hỗn hợp, ta có công thức CDF. Chọn $$A=\{d\}$$, tích phân mật độ trên tập này bằng không, nên bước nhảy tại $$d$$ bằng $$p_d$$. Tách các khối lượng điểm ra khỏi phân phối, phần còn lại là độ đo có mật độ $$f$$. Tính duy nhất của đạo hàm Radon–Nikodym cho thấy $$f$$ được xác định duy nhất ngoài một tập có độ đo Lebesgue bằng không.
 
 </details>
 
-Hãy viết $$w=\sum_{d\in D}p_d$$. Khi $$0<w<1$$, người ta có thể chuẩn hóa các thành phần để đạt được $$\mu_X=w\mu_{\mathrm d}+(1-w)\mu_{\mathrm c}$$, với khối lượng phân biệt $$p_d/w$$ cho $$\mu_{\mathrm d}$$ và PDF $$f/(1-w)$$ cho $$\mu_{\mathrm c}$$. Tín tích $$w$$ là khả năng chọn thành phần phân biệt trong đại diện hỗn hợp này. Các hỗn hợp hữu hạn cũng có thể kết hợp các quy phân phối cùng loại. Ví dụ, một hỗn hợp hai phân phối với PDF có một PDF bằng với tổng trọng lượng của các PDF đó.
+Đặt $$w=\sum_{d\in D}p_d$$. Khi $$0<w<1$$, ta chuẩn hóa hai thành phần để viết $$\mu_X=w\mu_{\mathrm d}+(1-w)\mu_{\mathrm c}$$. Khi đó, $$\mu_{\mathrm d}$$ có xác suất $$p_d/w$$ tại điểm $$d$$, còn $$\mu_{\mathrm c}$$ có PDF $$f/(1-w)$$. Trong cách biểu diễn này, $$w$$ là xác suất chọn thành phần rời rạc. Cũng có thể trộn các phân phối cùng loại. Chẳng hạn, khi trộn hai phân phối có mật độ, mật độ của hỗn hợp là tổng có trọng số của hai mật độ thành phần.
 
-Phân phối hỗn hợp cũng có mật độ duy nhất nếu biện pháp tham chiếu bao gồm cả hai loại khối lượng. Hãy lấy $$\nu=\lambda+\sum_{d\in D}\delta_d$$. Độ dày đặc đối với $$\nu$$ bằng $$p_d$$ ở mỗi $$d\in D$$ và $$f(x)$$ trên $$D$$. Kết hợp với hai phần của $$\nu$$ thu hồi hai thuật ngữ trong công thức hỗn hợp. Đối với $$g(X)$$ không âm hoặc khả tích, nó sẽ
+Ta cũng có thể biểu diễn phân phối hỗn hợp bằng một mật độ duy nhất nếu độ đo tham chiếu tính cả độ dài lẫn khối lượng điểm. Cụ thể, đặt $$\nu=\lambda+\sum_{d\in D}\delta_d$$. Mật độ đối với $$\nu$$ bằng $$p_d$$ tại mỗi $$d\in D$$ và bằng $$f(x)$$ ngoài $$D$$. Tích phân theo hai thành phần của $$\nu$$ cho lại hai số hạng trong công thức phân phối hỗn hợp. Với $$g(X)$$ không âm hoặc khả tích, ta được
 
 $$
 \mathbb E[g(X)]=\sum_{d\in D}g(d)p_d+\int_{\mathbb R}g(x)f(x)\,dx.
 $$
 
-**Ví dụ.** Giả sử $$X=0$$ với xác suất $$1/4$$ và nếu không theo phân phối số tử của tỷ lệ $$2$$. khối lượng ở không là $$1/4$$ và phần mật độ là $$f(x)=\tfrac32 e^{-2x}\mathbf 1_{\{x>0\}}$$, tích hợp đến $$3/4$$. Vì vậy
+**Ví dụ.** Giả sử $$X=0$$ với xác suất $$1/4$$. Với xác suất còn lại, ta lấy giá trị của $$X$$ theo phân phối mũ có tham số tốc độ $$2$$. Điểm không có khối lượng $$1/4$$, còn phần liên tục tuyệt đối có mật độ $$f(x)=\tfrac32 e^{-2x}\mathbf 1_{\{x>0\}}$$ và tích phân bằng $$3/4$$. Do đó,
 
 $$
 F_X(x)=
@@ -208,23 +225,23 @@ F_X(x)=
 \end{cases}
 $$
 
-Ví dụ, $$\mathbb P(X\le1)=1-\tfrac34e^{-2}$$ bao gồm nguyên tử ở mức không, trong khi $$\mathbb P(0<X\le1)=\tfrac34(1-e^{-2})$$ hoàn toàn xuất phát từ phần mật độ.
+Xác suất $$\mathbb P(X\le1)=1-\tfrac34e^{-2}$$ tính cả khối lượng tập trung tại điểm không. Trong khi đó, $$\mathbb P(0<X\le1)=\tfrac34(1-e^{-2})$$ chỉ tính phần liên tục tuyệt đối.
 
 ## Phân phối đồng thời {#joint-distributions}
 
-Một phân phối đồng thời mô tả một vectơ của các biến ngẫu nhiên. Nó có thể riêng biệt, hoàn toàn liên tục, hoặc có hình thức chung hơn. Loại của mỗi phân phối biên không chỉ xác định loại phân phối đồng thời.
+Phân phối đồng thời mô tả cách các tọa độ của một vectơ ngẫu nhiên nhận giá trị cùng nhau. Phân phối này có thể rời rạc, liên tục tuyệt đối hoặc có dạng tổng quát hơn. Chỉ biết dạng của từng phân phối biên chưa đủ để kết luận về dạng của phân phối đồng thời.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối đồng thời và phân phối biên)</p>
 
-Đối với giá trị thực $$X,Y$$ được xác định trên không gian xác suất tương tự, **phân phối đồng thời** là $$\mu_{X,Y}(A)=\mathbb P((X,Y)\in A)$$ cho Borel $$A\subseteq\mathbb R^2$$. **CDF chung** là
+Cho $$X,Y$$ là hai biến ngẫu nhiên nhận giá trị thực trên cùng một không gian xác suất. **Phân phối đồng thời** của chúng là $$\mu_{X,Y}(A)=\mathbb P((X,Y)\in A)$$, với tập Borel $$A\subseteq\mathbb R^2$$. **Hàm phân phối tích lũy đồng thời** được định nghĩa bởi
 
 $$
 F_{X,Y}(x,y)=\mathbb P(X\le x,\ Y\le y).
 $$
 
-**Phân phối biên** là các phân phối của các tọa độ, được lấy bằng cách chiếu. Đặc biệt,
+**Các phân phối biên** là phân phối của từng tọa độ. Ta thu được chúng bằng cách chiếu phân phối đồng thời lên từng trục. Cụ thể,
 
 $$
 \mu_X(B)=\mu_{X,Y}(B\times\mathbb R),\qquad
@@ -237,9 +254,9 @@ $$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hình độ xác suất chữ nhật và CDF biên)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính xác suất trên hình chữ nhật và tính CDF biên)</p>
 
-Đối với $$a<b$$ và $$c<d$$,
+Với $$a<b$$ và $$c<d$$, xác suất trên hình chữ nhật được tính bởi
 
 $$
 \begin{aligned}
@@ -249,7 +266,7 @@ $$
 \end{aligned}
 $$
 
-Và...
+Các CDF biên được tính bằng cách cho ngưỡng của tọa độ còn lại tiến tới dương vô hạn.
 
 $$
 F_X(x)=\lim_{y\to\infty}F_{X,Y}(x,y),
@@ -257,22 +274,22 @@ F_X(x)=\lim_{y\to\infty}F_{X,Y}(x,y),
 F_Y(y)=\lim_{x\to\infty}F_{X,Y}(x,y).
 $$
 
-CDF chung xác định phân phối đồng thời.
+CDF đồng thời xác định duy nhất phân phối đồng thời.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nổi rộng sản phẩm của các chỉ số $$\mathbf 1_{\{X\le b\}}-\mathbf 1_{\{X\le a\}}$$ và $$\mathbf 1_{\{Y\le d\}}-\mathbf 1_{\{Y\le c\}}$$ và có được kỳ vọng. Điều này tạo ra bốn thuật ngữ cho một hình chữ nhật. Đối với các công thức biên, các biến cố trong CDF chung tăng lên sự kiện phối hợp tương ứng khi ngưỡng khác có xu hướng vô hạn. Các hình chữ nhật thấp hơn $$(-\infty,x]\times(-\infty,y]$$ tạo ra một hệ thống tạo ra $$\pi$$ cho $$\mathcal B(\mathbb R^2)$$, vì vậy xác suất của chúng xác định đo lường.
+Nhân hai hiệu hàm chỉ thị $$\mathbf 1_{\{X\le b\}}-\mathbf 1_{\{X\le a\}}$$ và $$\mathbf 1_{\{Y\le d\}}-\mathbf 1_{\{Y\le c\}}$$ rồi khai triển và lấy kỳ vọng. Bốn số hạng thu được cho xác suất trên hình chữ nhật. Để tính CDF biên, giữ nguyên ngưỡng của một tọa độ và cho ngưỡng còn lại tiến tới dương vô hạn. Khi đó, các biến cố dùng trong CDF đồng thời tăng dần tới biến cố tương ứng của tọa độ đang xét. Họ các hình chữ nhật $$(-\infty,x]\times(-\infty,y]$$ là một $$\pi$$-system sinh ra $$\mathcal B(\mathbb R^2)$$. Do đó, xác suất của các hình chữ nhật này xác định duy nhất độ đo.
 
 </details>
 
-Sự gia tăng hình chữ nhật luôn không âm. Cất tính này được gọi là **2 tăng** và mạnh hơn yêu cầu sự đơn điệu trong mỗi tọa độ. CDF chung là liên tục ngay trong nghĩa là $$F_{X,Y}(x_n,y_n)\to F_{X,Y}(x,y)$$ bất cứ khi nào $$x_n\downarrow x$$ và $$y_n\downarrow y$$. Một tọa độ có xu hướng đến $$-\infty$$ gửi CDF đến không với các tọa độ khác cố định, và CDF có xu hướng đến một khi cả hai tọa độ có xu hướng đến $$+\infty$$. Mỗi thuộc tính theo sau bằng cách đưa ra giới hạn của các biến cố xác định CDF.
+Hiệu bốn giá trị CDF ở các góc của hình chữ nhật luôn không âm. Đây là tính **2-increasing**, một điều kiện mạnh hơn tính không giảm theo từng tọa độ. CDF đồng thời liên tục phải theo nghĩa $$F_{X,Y}(x_n,y_n)\to F_{X,Y}(x,y)$$ mỗi khi $$x_n\downarrow x$$ và $$y_n\downarrow y$$. Nếu giữ một tọa độ cố định và cho tọa độ kia tiến tới $$-\infty$$, CDF tiến về không. Khi cả hai tọa độ tiến tới $$+\infty$$, CDF tiến về một. Các tính chất này đều suy ra bằng cách lấy giới hạn của những biến cố trong định nghĩa.
 
 ### Hàm khối xác suất đồng thời và các phân phối biên rời rạc {#joint-pmf-and-discrete-marginals}
 
-Đối với các hỗ trợ có tính $$D_X,D_Y$$, xác định PMF chung $$p_{X,Y}(x,y)=\mathbb P(X=x,Y=y)$$. Các mục của nó là không âm và tổng cộng đến một. Đối với Borel $$A\subseteq\mathbb R^2$$,
+Giả sử hai tọa độ lần lượt nhận giá trị trong các tập đếm được $$D_X,D_Y$$ với xác suất một. **Hàm khối xác suất đồng thời** là $$p_{X,Y}(x,y)=\mathbb P(X=x,Y=y)$$. Các giá trị của hàm này không âm và có tổng bằng một. Với tập Borel $$A\subseteq\mathbb R^2$$, ta có
 
 $$
 \begin{aligned}
@@ -283,17 +300,17 @@ p_Y(y)&=\sum_{x\in D_X}p_{X,Y}(x,y).
 \end{aligned}
 $$
 
-Mỗi công thức biên tổng hợp trên các cách khác nhau để thực hiện các phối hợp được giữ lại. Đối với $$p_X(x)>0$$, điều kiện trên $$X=x$$ cho ra $$p_{Y\mid X}(y\mid x)=p_{X,Y}(x,y)/p_X(x)$$. Tổng trên $$y$$ là một.
+Để tính xác suất biên tại một giá trị của một tọa độ, ta cộng xác suất đồng thời theo mọi giá trị của tọa độ còn lại. Khi $$p_X(x)>0$$, điều kiện hóa theo biến cố $$X=x$$ cho $$p_{Y\mid X}(y\mid x)=p_{X,Y}(x,y)/p_X(x)$$. Tổng các xác suất có điều kiện theo $$y$$ bằng một.
 
-**Ví dụ.** Các khối lượng chung này cho ra hai xác suất biên tích cực ở mỗi phối ngẫu.
+**Ví dụ.** Bảng sau cho xác suất của từng cặp giá trị. Cột cuối và hàng cuối lần lượt cho xác suất biên của $$X$$ và $$Y$$.
 
-| Giá trị $$X$$ | $$Y=0$$ | $$Y=1$$ | $$p_X(x)$$ |
+| Giá trị của $$X$$ | $$Y=0$$ | $$Y=1$$ | $$p_X(x)$$ |
 |---|---:|---:|---:|
 | $$0$$ | $$0.3$$ | $$0.2$$ | $$0.5$$ |
 | $$1$$ | $$0.1$$ | $$0.4$$ | $$0.5$$ |
 | $$p_Y(y)$$ | $$0.4$$ | $$0.6$$ | $$1$$ |
 
-Đây là $$\mathbb P(Y=1\mid X=1)=0.4/0.5=0.8$$, còn đây là $$\mathbb P(Y=1)=0.6$$. Phân phối đồng thời nắm bắt sự phụ thuộc này.
+Trong bảng, $$\mathbb P(Y=1\mid X=1)=0.4/0.5=0.8$$ còn $$\mathbb P(Y=1)=0.6$$. Việc xác suất thay đổi sau khi biết giá trị của $$X$$ cho thấy hai biến phụ thuộc.
 
 ### Mật độ đồng thời và các phân phối biên liên tục {#joint-pdf-and-continuous-marginals}
 
@@ -301,7 +318,7 @@ Mỗi công thức biên tổng hợp trên các cách khác nhau để thực h
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính mật độ biên từ mật độ đồng thời)</p>
 
-Giả sử $$\mu_{X,Y}\ll\lambda_2$$ với PDF chung $$f_{X,Y}$$. Sau đó $$f_{X,Y}\ge0$$ hầu chắc, tích phân của nó trên $$\mathbb R^2$$ là một, và
+Giả sử $$\mu_{X,Y}\ll\lambda_2$$ và gọi $$f_{X,Y}$$ là PDF đồng thời. Ta có $$f_{X,Y}\ge0$$ ngoài một tập có độ đo Lebesgue bằng không, tích phân của mật độ trên $$\mathbb R^2$$ bằng một, và
 
 $$
 \begin{aligned}
@@ -316,25 +333,31 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Bản sắc đầu tiên là định nghĩa của tập hợp PDF. Các tích tích trên $$\mathbb R^2$$ là một bởi vì phân phối là một thước đo xác suất. Đối với bất kỳ bộ Borel $$B$$ nào, áp dụng danh tính đầu tiên cho $$B\times\mathbb R$$. Tonelli đưa ra $$\mu_X(B)=\int_B[\int_{\mathbb R} f_{X,Y}(x,y)\,dy]\,dx$$, chứng minh công thức cho $$f_X$$. Công thức khác tiếp theo bằng cách tích hợp trên các phối hợp đầu tiên thay vào đó.
+Đẳng thức thứ nhất là định nghĩa mật độ đồng thời. Tích phân trên $$\mathbb R^2$$ bằng một vì phân phối đồng thời là một độ đo xác suất. Với tập Borel $$B$$, áp dụng đẳng thức thứ nhất cho $$B\times\mathbb R$$. Theo định lý Tonelli,
+
+$$
+\mu_X(B)=\int_B\left[\int_{\mathbb R} f_{X,Y}(x,y)\,dy\right]\,dx.
+$$
+
+Đẳng thức đúng với mọi tập Borel $$B$$, nên biểu thức trong ngoặc là mật độ biên $$f_X$$. Công thức còn lại thu được bằng cách lấy tích phân theo tọa độ thứ nhất.
 
 </details>
 
-Đối với hàm có thể đo $$g(X,Y)$$, khả tích $$g(x,y)$$ với phân phối đồng thời. Trong trường hợp mật độ, đây là $$\iint g(x,y)f_{X,Y}(x,y)\,dx\,dy$$ bất cứ khi nào $$g$$ không âm hoặc khả tích. Để tính toán CDF chung, khả tích mật độ trên $$(-\infty,x]\times(-\infty,y]$$.
+Để tính kỳ vọng của biến ngẫu nhiên đo được $$g(X,Y)$$, ta tích phân $$g(x,y)$$ theo phân phối đồng thời. Khi có mật độ, biểu thức là $$\iint g(x,y)f_{X,Y}(x,y)\,dx\,dy$$, với điều kiện $$g$$ không âm hoặc khả tích theo phân phối đồng thời. Để tính CDF đồng thời tại $$(x,y)$$, ta tích phân mật độ trên $$(-\infty,x]\times(-\infty,y]$$.
 
-Đối với hầu hết $$x$$ với $$0<f_X(x)<\infty$$, một phiên bản của mật độ điều kiện là
+Tại các $$x$$ thỏa $$0<f_X(x)<\infty$$, ta có thể chọn mật độ có điều kiện theo công thức
 
 $$
 f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
 $$
 
-Nó tích hợp với một trong $$y$$ bằng công thức biên. Đối với bất kỳ bộ Borel $$B,C$$ nào, tích hợp $$\int_C f_{Y\mid X}(y\mid x)\,dy$$ so với $$f_X(x)\,dx$$ trên $$B$$ tái tạo $$\mathbb P(X\in B,Y\in C)$$. Sự xác định này xác định phân phối điều kiện thông qua các tích hợp mặc dù $$\mathbb P(X=x)=0$$. Độ dày đặc có thể được chọn tùy ý như là độ dày đặc xác suất trên bất kỳ bộ đặc biệt nào của $$x$$ với khả năng biên bằng không.
+Theo công thức mật độ biên, tích phân mật độ có điều kiện theo $$y$$ bằng một. Với các tập Borel $$B,C$$, lấy $$\int_C f_{Y\mid X}(y\mid x)\,dy$$ rồi tích phân theo $$f_X(x)\,dx$$ trên $$B$$, ta thu được $$\mathbb P(X\in B,Y\in C)$$. Đẳng thức tích phân này đặc trưng cho phân phối có điều kiện ngay cả khi $$\mathbb P(X=x)=0$$. Tại các điểm thuộc một tập ngoại lệ có độ đo $$\mu_X$$ bằng không, ta có thể chọn một mật độ xác suất bất kỳ.
 
-**Ví dụ.** Let $$f_{X,Y}(x,y)=2\mathbf 1_{\{0<y<x<1\}}$$. Đầu tiên tích hợp $$2$$ trên $$0<y<x$$ để có được $$f_X(x)=2x$$ cho $$0<x<1$$. Thêm vào đó, tích hợp trên $$y<x<1$$ sẽ tạo ra $$f_Y(y)=2(1-y)$$ cho $$0<y<1$$. Cả hai mật độ biến mất bên ngoài $$(0,1)$$. Đối với cố định $$x\in(0,1)$$, mật độ điều kiện là $$1/x$$ trên $$(0,x)$$, do đó $$Y\mid X=x$$ có phân phối thống nhất về khoảng đó.
+**Ví dụ.** Cho $$f_{X,Y}(x,y)=2\mathbf 1_{\{0<y<x<1\}}$$. Với $$0<x<1$$, tích phân $$2$$ theo $$y$$ trên $$0<y<x$$ cho $$f_X(x)=2x$$. Với $$0<y<1$$, tích phân theo $$x$$ trên $$y<x<1$$ cho $$f_Y(y)=2(1-y)$$. Cả hai mật độ đều bằng không ngoài $$(0,1)$$. Cố định $$x\in(0,1)$$. Mật độ có điều kiện bằng $$1/x$$ trên $$(0,x)$$, nên $$Y\mid X=x$$ có phân phối đều trên khoảng này.
 
 ### Một tọa độ rời rạc và một tọa độ liên tục {#a-discrete-coordinate-and-a-continuous-coordinate}
 
-Một phân phối đồng thời có thể sử dụng các biện pháp tham chiếu khác nhau cho các phối hợp khác nhau. Giả sử $$X$$ được hỗ trợ trên một bộ đếm $$D$$ và, cho mỗi $$x$$ với $$p_X(x)>0$$, phân phối điều kiện của $$Y$$ được đưa ra $$X=x$$ có một PDF $$f_{Y\mid X}(\cdot\mid x)$$. Đặt $$q(x,y)=p_X(x)f_{Y\mid X}(y\mid x)$$ cho số $$x$$ và đặt nó lên 0 cho số $$x$$ còn lại. Sau đó $$q$$ là mật độ chung đối với phép tính trên $$D$$ lần đo Lebesgue. Đối với bất kỳ bộ Borel $$B,C$$, điều kiện trên các giá trị đếm được của $$X$$ cho
+Khi hai tọa độ có dạng phân phối khác nhau, ta có thể chọn độ đo tham chiếu riêng cho từng tọa độ. Giả sử $$X$$ nhận giá trị trong tập đếm được $$D$$ với xác suất một. Với mỗi $$x$$ thỏa $$p_X(x)>0$$, giả sử phân phối của $$Y$$ khi biết $$X=x$$ có mật độ $$f_{Y\mid X}(\cdot\mid x)$$. Đặt $$q(x,y)=p_X(x)f_{Y\mid X}(y\mid x)$$ tại các $$x$$ như vậy và đặt bằng không tại các $$x$$ còn lại. Khi đó, $$q$$ là mật độ đồng thời đối với tích của độ đo đếm trên $$D$$ và độ đo Lebesgue. Với các tập Borel $$B,C$$, lấy điều kiện theo từng giá trị của $$X$$, ta được
 
 $$
 \begin{aligned}
@@ -344,37 +367,45 @@ f_Y(y)&=\sum_{x\in D}q(x,y).
 \end{aligned}
 $$
 
-Ví dụ, lấy $$\mathbb P(X=0)=1/3$$ và $$\mathbb P(X=1)=2/3$$. Hãy để $$Y\mid X=0$$ đồng bộ trên $$(0,1)$$ và $$Y\mid X=1$$ đồng bộ trên $$(1,2)$$. Rồi $$f_Y(y)=\tfrac13\mathbf 1_{(0,1)}(y)+\tfrac23\mathbf 1_{(1,2)}(y)$$. Cặp này gán tất cả xác suất của nó cho hai đường thẳng đứng, có thước Lebesgue bằng không.
+Chẳng hạn, cho $$\mathbb P(X=0)=1/3$$ và $$\mathbb P(X=1)=2/3$$. Giả sử $$Y\mid X=0$$ có phân phối đều trên $$(0,1)$$, còn $$Y\mid X=1$$ có phân phối đều trên $$(1,2)$$. Khi đó,
 
-Ngay cả khi **cả hai** marginal có PDF, mật độ liên kết có thể không tồn tại. Nếu $$U\sim\operatorname{Unif}(0,1)$$ và $$(X,Y)=(U,U)$$, thì cả hai tọa độ đều đồng nhất nhưng phân phối đồng thời gán xác suất một cho đường vạch. Fubini cho thấy rằng đường vạch có thước Lebesgue bằng phẳng bằng không vì mỗi phần dọc là một đơn vị. Trong trường hợp này, CDF chung là $$F_{X,Y}(x,y)=F_U(\min\{x,y\})$$ và vẫn xác định phân phối.
+$$
+f_Y(y)=\tfrac13\mathbf 1_{(0,1)}(y)+\tfrac23\mathbf 1_{(1,2)}(y).
+$$
 
-### Sự phân tích thành tích và tính độc lập {#factorization-and-independence}
+Cặp $$(X,Y)$$ tập trung trên hai đường thẳng đứng, là một tập có độ đo Lebesgue hai chiều bằng không.
+
+Hai phân phối biên đều có mật độ mà phân phối đồng thời vẫn có thể không có mật độ theo độ đo Lebesgue hai chiều. Chẳng hạn, nếu $$U\sim\operatorname{Unif}(0,1)$$ và $$(X,Y)=(U,U)$$ thì từng tọa độ có phân phối đều, còn cặp $$(X,Y)$$ nằm trên đường chéo với xác suất một. Mỗi lát cắt dọc của đường chéo chỉ có một điểm, nên theo Fubini, đường chéo có độ đo Lebesgue hai chiều bằng không. Dù vậy, CDF đồng thời $$F_{X,Y}(x,y)=F_U(\min\{x,y\})$$ vẫn xác định duy nhất phân phối đồng thời.
+
+### Tính độc lập và biểu diễn dưới dạng tích {#factorization-and-independence}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân tích phân phối đồng thời của các biến độc lập)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đặc trưng của tính độc lập qua phân phối đồng thời)</p>
 
-Các biến $$X$$ và $$Y$$ là độc lập nếu và chỉ khi $$\mu_{X,Y}=\mu_X\otimes\mu_Y$$. Tương đương,
+Hai biến $$X$$ và $$Y$$ độc lập khi và chỉ khi $$\mu_{X,Y}=\mu_X\otimes\mu_Y$$. Điều này tương đương với
 
 $$
 F_{X,Y}(x,y)=F_X(x)F_Y(y)
-\qquad\text{for all }x,y\in\mathbb R.
+\qquad\forall x,y\in\mathbb R.
 $$
 
-Đối với các biến phân biệt, tiêu chí tương đương là $$p_{X,Y}(x,y)=p_X(x)p_Y(y)$$ cho mỗi cặp giá trị. Đối với một phân phối đồng thời hoàn toàn liên tục là $$f_{X,Y}(x,y)=f_X(x)f_Y(y)$$ cho Lebesgue - hầu như mọi cặp.
+Trong trường hợp rời rạc, điều kiện tương đương là $$p_{X,Y}(x,y)=p_X(x)p_Y(y)$$ tại mọi cặp giá trị. Khi phân phối đồng thời liên tục tuyệt đối, điều kiện tương đương là $$f_{X,Y}(x,y)=f_X(x)f_Y(y)$$ ngoài một tập có độ đo Lebesgue hai chiều bằng không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Sự độc lập nói rằng xác suất trên hình chữ nhật đo được nhân tố. Bằng cách độc đáo của các độ đo xác suất trên một hệ thống tạo $$\pi$$, điều này đưa ra phân phối tích. Nguyên tắc CDF theo sau là hạn chế đẳng thức tích với hình chữ nhật thấp hơn, cũng xác định phân phối. Trong trường hợp riêng biệt, đánh giá phân phối tích cho mỗi đơn vị và tổng số lượng để có được ngược lại. Trong trường hợp hoàn toàn liên tục, Tonelli cho thấy rằng sản phẩm của mật độ biên là mật độ của phân phối tích. Hầu như ở mọi nơi sự độc đáo của mật độ cung cấp tiêu chí được nêu.
+Khi hai biến độc lập, xác suất trên mỗi hình chữ nhật đo được bằng tích hai xác suất biên tương ứng. Họ các hình chữ nhật là một $$\pi$$-system sinh ra sigma-đại số Borel, nên phân phối đồng thời bằng tích hai phân phối biên. Áp dụng đẳng thức độ đo cho các hình chữ nhật trong định nghĩa CDF đồng thời, ta có tiêu chuẩn theo CDF. Các hình chữ nhật này cũng xác định duy nhất phân phối đồng thời, nên suy luận đúng theo chiều ngược lại.
+
+Trong trường hợp rời rạc, tính độ đo tích tại từng cặp giá trị cho công thức PMF. Ngược lại, cộng các xác suất điểm cho thấy công thức PMF xác định độ đo tích. Trong trường hợp liên tục tuyệt đối, định lý Tonelli cho thấy tích hai mật độ biên là mật độ của độ đo tích. Theo tính duy nhất của mật độ ngoài tập có độ đo Lebesgue bằng không, điều kiện tích hai mật độ biên tương đương với đẳng thức giữa hai độ đo.
 
 </details>
 
-Các phân phối biên có thể vẫn không thay đổi trong khi phân phối đồng thời thay đổi. Lấy $$X=Y=U$$ sẽ là $$\mathbb P(X=Y)=1$$. Lấy đồng phục độc lập mang lại hai phân phối biên tương tự và $$\mathbb P(X=Y)=0$$, vì phân phối đồng thời của họ có mật độ một trên hình vuông đơn vị. Xem [Tính độc lập]({{ '/vi/writing/probability/independence/' | relative_url }}) cho các công thức chung và [Kỳ vọng có điều kiện]({{ '/vi/writing/probability/conditional-expectation/#conditional-distributions' | relative_url }}) cho phân phối theo điều kiện.
+Cùng hai phân phối biên đều trên khoảng $$(0,1)$$ có thể cho hai phân phối đồng thời khác nhau. Nếu $$X=Y=U$$ thì $$\mathbb P(X=Y)=1$$. Nếu $$X$$ và $$Y$$ độc lập thì $$\mathbb P(X=Y)=0$$, vì phân phối đồng thời có mật độ bằng một trên hình vuông đơn vị, còn đường chéo có độ đo Lebesgue hai chiều bằng không. Xem thêm bài [Tính độc lập]({{ '/vi/writing/probability/independence/' | relative_url }}) và phần [Phân phối có điều kiện]({{ '/vi/writing/probability/conditional-expectation/#conditional-distributions' | relative_url }}).
 
-Đối với một vectơ $$(X_1,\ldots,X_d)$$, các định nghĩa tương tự sử dụng hình chữ nhật thấp hơn trong $$\mathbb R^d$$. Sự phân tán tổng hợp hoặc tích hợp các phối hợp bị bỏ qua. Sự độc lập đồng thời tạo ra sản phẩm của tất cả các phân phối phối hợp.
+Với vectơ $$(X_1,\ldots,X_d)$$, ta dùng các hình hộp dạng tích của những nửa đường thẳng trong $$\mathbb R^d$$ để định nghĩa CDF đồng thời. Để lấy phân phối biên, ta cộng hoặc tích phân theo các tọa độ bị loại. Nếu các tọa độ độc lập đồng thời thì phân phối của vectơ là tích các phân phối biên.
 
 ## Tài liệu tham khảo {#references}
 

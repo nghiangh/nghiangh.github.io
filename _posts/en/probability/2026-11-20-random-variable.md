@@ -146,7 +146,7 @@ If $$\nu$$ is a probability measure and $$m$$ is a $$\sigma$$-finite reference m
 
 If $$f$$ represents $$\nu$$ and $$m(A)=0$$, then $$\nu(A)=\int_A f\,dm=0$$ by the null set property of integration.
 
-If $$\nu\ll m$$, the Radon–Nikodym theorem gives a nonnegative measurable derivative $$d\nu/dm$$ representing $$\nu$$. Its hypotheses apply because $$m$$ is $$\sigma$$-finite and $$\nu$$ is finite. See [Random Services · Absolute Continuity and Density Functions](https://randomservices.org/random/foundations/Density.html).
+If $$\nu\ll m$$, the Radon–Nikodym theorem gives a nonnegative measurable derivative $$d\nu/dm$$ representing $$\nu$$. Its hypotheses apply because $$m$$ is $$\sigma$$-finite and $$\nu$$ is finite.
 
 If $$f,g$$ are two densities, both are integrable since each has integral $$1$$. For $$A=\{f>g\}$$ we have $$\int_A(f-g)\,dm=\nu(A)-\nu(A)=0$$. The integrand is positive on $$A$$, so the zero-integral criterion gives $$m(A)=0$$. Exchanging $$f$$ and $$g$$ gives $$m(\{g>f\})=0$$. Thus $$f=g$$ almost everywhere.
 
