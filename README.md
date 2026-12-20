@@ -4,12 +4,20 @@ Website Jekyll cho GitHub Pages với hồ sơ, hướng nghiên cứu và các 
 
 ## Cập nhật nội dung
 
+- Các trang chính nằm trong `en/` (tiếng Anh) và `vi/` (tiếng Việt). Chỉnh các trang chuyên mục trong `writing/en/` và `writing/vi/`.
 - Điền họ tên, chức danh, đơn vị, email và URL hồ sơ học thuật trong `_data/profile.yml`. Các liên kết chỉ hiện khi có giá trị. Tiểu sử và hai hướng nghiên cứu hiện là nội dung minh họa.
 - Ảnh đại diện lấy từ trường `portrait` trong `_data/profile.yml`. Đổi đường dẫn này khi thay ảnh.
-- Thêm bài Markdown vào `_posts/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Điền `title`, `slug`, `summary` và `topics` trong front matter. Danh sách chuyên mục nằm trong `_data/topics.yml`.
+- Thêm bài Markdown vào `_posts/en/<topic>/` theo mẫu `YYYY-MM-DD-ten-bai.md`. Điền `title`, `slug`, `summary` và `topics` trong front matter. Danh sách chuyên mục nằm trong `_data/topics.yml`.
 - URL của bài có dạng `/writing/<topic>/<slug>/`. Jekyll lấy mã chuyên mục từ thư mục đã cấu hình trong `_config.yml`. Dùng `slug` duy nhất trong thư mục đó, ví dụ `introduction`. Nếu bài thuộc nhiều chuyên mục, đặt tệp trong thư mục của chuyên mục chính và liệt kê các chuyên mục trong `topics`.
-- Khi thêm chuyên mục mới, thêm mã vào `_data/topics.yml`, cấu hình `category` tương ứng cho thư mục bài trong `_config.yml`, và tạo trang chuyên mục trong `writing/`.
-- Giao diện dùng tiếng Anh. Đặt `lang: vi` cho bài tiếng Việt.
+- Khi thêm chuyên mục mới, thêm mã vào `_data/topics.yml`, cấu hình `category` cho thư mục bài của cả hai ngôn ngữ trong `_config.yml`, tạo trang tiếng Anh trong `writing/en/` và trang tiếng Việt trong `writing/vi/` và thêm tên tiếng Việt ở `_data/ui.yml`.
+
+## Thêm bản tiếng Việt
+
+- Bài tiếng Anh nằm trong `_posts/en/<topic>/`. Bản tiếng Việt tương ứng nằm trong `_posts/vi/<topic>/`, dùng cùng tên tệp và `slug`. Hai thư mục đều dùng cấu trúc theo chủ đề.
+- Các bản sao tiếng Anh trong `_posts/vi/` là bản nháp. Sau khi dịch `title`, `summary` và nội dung bài, đổi `published: false` thành `published: true`. Khi thêm bài mới, có thể sao chép [file mẫu](_posts/vi/translation-template.md) và giữ `topics`, `order`, `authors`, `math` theo bài gốc.
+- Jekyll tạo URL theo cấu hình thư mục. Ví dụ, `/writing/statistics/hypergeometric-distribution/` ghép với `/vi/writing/statistics/hypergeometric-distribution/`. Trong bản dịch, thêm `/vi` vào liên kết đến bài đã có bản tiếng Việt. Các tệp trong `/assets/` dùng chung.
+
+Trang chủ, công bố, tác giả và chuyên mục giữ ngôn ngữ đã chọn khi điều hướng. Chuyên mục tiếng Việt liệt kê các bài đã có bản dịch. Với bài tiếng Anh chưa được dịch, nút Tiếng Việt mở chuyên mục tiếng Việt tương ứng.
 
 ## Tác giả bài viết
 

@@ -1,0 +1,70 @@
+{% include locale.html %}
+{% assign layout_name = page.layout | split: '/' | last %}
+{% assign english_url = page.url %}
+{% if locale == 'vi' %}{% assign english_url = page.url | remove_first: '/vi' %}{% endif %}
+{% assign vietnamese_url = english_url | prepend: '/vi' %}
+{% assign has_translation = true %}
+{% if layout_name == 'post' %}
+  {% assign translation = site.posts | where: 'url', vietnamese_url | first %}
+{% else %}
+  {% assign translation = site.pages | where: 'url', vietnamese_url | first %}
+{% endif %}
+{% unless translation %}
+  {% assign has_translation = false %}
+  {% assign fallback_topic = page.topics | first %}
+  {% assign vietnamese_url = '/vi/writing/' %}
+  {% if fallback_topic %}
+    {% assign vietnamese_url = vietnamese_url | append: fallback_topic | append: '/' %}
+  {% endif %}
+{% endunless %}
+{% assign page_title = page.title | default: ui[page.section] %}
+{% if page.topic %}
+  {% assign page_title = ui.topics[page.topic] | default: site.data.topics[page.topic] %}
+{% endif -%}
+<!doctype html>
+<html lang="{{ locale | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_title and page.section != "home" %}{{ page_title | escape }} · {% endif %}{{ site.data.profile.name | default: site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: ui.description | escape }}">
+  {% if has_translation %}
+    <link rel="alternate" hreflang="en" href="{{ english_url | absolute_url }}">
+    <link rel="alternate" hreflang="vi" href="{{ vietnamese_url | absolute_url }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.math %}
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">{{ ui.skip | escape }}</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | prepend: locale_prefix | relative_url }}">{{ site.data.profile.name | default: site.title | escape }}</a>
+      <nav class="main-nav" aria-label="{{ ui.navigation | escape }}">
+        <a href="{{ '/' | prepend: locale_prefix | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>{{ ui.home | escape }}</a>
+        <a href="{{ '/publication/' | prepend: locale_prefix | relative_url }}"{% if page.section == 'publication' %} aria-current="page"{% endif %}>{{ ui.publication | escape }}</a>
+        <a href="{{ '/writing/' | prepend: locale_prefix | relative_url }}"{% if page.section == 'writing' %} aria-current="{% if english_url == '/writing/' %}page{% else %}location{% endif %}"{% endif %}>{{ ui.writing | escape }}</a>
+        <a href="{{ '/contributors/' | prepend: locale_prefix | relative_url }}"{% if page.section == 'contributors' %} aria-current="page"{% endif %}>{{ ui.contributors | escape }}</a>
+      </nav>
+      <nav class="language-nav" aria-label="{{ ui.language | escape }}">
+        <a href="{{ english_url | relative_url }}" lang="en" hreflang="en"{% if locale == 'en' %} aria-current="page"{% endif %}>English</a>
+        <a href="{{ vietnamese_url | relative_url }}" lang="vi" hreflang="vi"{% if locale == 'vi' %} aria-current="page"{% elsif layout_name == 'post' and has_translation == false %} aria-label="Tiếng Việt · {{ site.data.ui.vi.untranslated | escape }}" title="{{ site.data.ui.vi.untranslated | escape }}"{% endif %}>Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap{% if layout_name == 'post' %} post-wrap{% endif %}" tabindex="-1">
+    {{ content }}
+  </main>
+  <footer class="wrap site-footer">{{ site.data.profile.name | default: site.title | escape }}</footer>
+</body>
+</html>

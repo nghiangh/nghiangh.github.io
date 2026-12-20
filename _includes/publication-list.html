@@ -17,7 +17,7 @@
       {% endif %}
       <p>{% if publication.venue and publication.venue != empty %}<cite>{{ publication.venue | escape }}</cite> · {% endif %}{{ publication.year | escape }}</p>
       {% if publication.url and publication.url != empty %}
-        <p><a href="{{ publication.url | escape }}" aria-label="View publication: {{ publication.title | escape }}">View publication</a></p>
+        <p><a href="{{ publication.url | escape }}" aria-label="{{ ui.view_publication | escape }} · {{ publication.title | escape }}">{{ ui.view_publication | escape }}</a></p>
       {% endif %}
     </li>
   {% endfor %}

@@ -1,0 +1,65 @@
+en:
+  description: Writing on machine learning and computational linguistics.
+  skip: Skip to content
+  navigation: Main navigation
+  language: Language
+  home: Home
+  publication: Publication
+  writing: Posts
+  contributors: Contributors
+  research: Research
+  post_topics: Post topics
+  articles: Articles
+  no_articles: There are no articles in this topic yet.
+  source_articles: Browse English articles
+  sample: Sample article
+  by: By
+  post_navigation: Post navigation
+  previous: Previous post
+  next: Next post
+  contacts: Contact and academic profiles
+  profile_links: Profile links
+  website: Website
+  selected_papers: Selected Papers
+  all_publications: All publications
+  no_selected_papers: No selected papers yet.
+  no_publications: No publications listed yet.
+  view_publication: View publication
+  view_project: View project or publication
+  date_format: "%d %b %Y"
+vi:
+  description: Bài viết về học máy và ngôn ngữ học tính toán.
+  skip: Chuyển đến nội dung
+  navigation: Điều hướng chính
+  language: Ngôn ngữ
+  home: Trang chủ
+  publication: Công bố
+  writing: Bài viết
+  contributors: Tác giả
+  research: Nghiên cứu
+  post_topics: Chủ đề bài viết
+  articles: Bài viết
+  no_articles: Chủ đề này chưa có bài viết tiếng Việt.
+  source_articles: Xem bài viết tiếng Anh
+  untranslated: Bài này chưa có bản dịch. Mở chuyên mục tiếng Việt.
+  sample: Bài viết mẫu
+  by: Tác giả
+  post_navigation: Điều hướng bài viết
+  previous: Bài trước
+  next: Bài sau
+  contacts: Liên hệ và hồ sơ học thuật
+  profile_links: Liên kết hồ sơ
+  website: Trang web
+  selected_papers: Công bố tiêu biểu
+  all_publications: Tất cả công bố
+  no_selected_papers: Chưa có công bố tiêu biểu.
+  no_publications: Chưa có công bố.
+  view_publication: Xem công bố
+  view_project: Xem dự án hoặc công bố
+  date_format: "%d/%m/%Y"
+  topics:
+    probability: Lý thuyết xác suất
+    statistics: Lý thuyết thống kê
+    machine-learning: Học máy
+    linguistics: Ngôn ngữ học
+    computational-linguistics: Ngôn ngữ học tính toán

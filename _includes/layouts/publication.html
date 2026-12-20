@@ -1,0 +1,8 @@
+{% include locale.html %}
+<header class="page-heading"><h1>{{ ui[page.section] | escape }}</h1></header>
+{% if site.data.publications.size > 0 %}
+  {% assign publications = site.data.publications | sort: 'year' | reverse %}
+  {% include publication-list.html publications=publications heading="h2" %}
+{% else %}
+  <p>{{ ui.no_publications | escape }}</p>
+{% endif %}

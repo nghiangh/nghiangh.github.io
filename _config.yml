@@ -11,31 +11,73 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: post
+      layout: en/post
+      lang: en
       section: writing
       authors: [nghia-hieu-nguyen]
   - scope:
-      path: "_posts/probability"
+      path: "_posts/en/probability"
       type: posts
     values:
       category: probability
   - scope:
-      path: "_posts/statistics"
+      path: "_posts/en/statistics"
       type: posts
     values:
       category: statistics
   - scope:
-      path: "_posts/machine-learning"
+      path: "_posts/en/machine-learning"
       type: posts
     values:
       category: machine-learning
   - scope:
-      path: "_posts/linguistics"
+      path: "_posts/en/linguistics"
       type: posts
     values:
       category: linguistics
   - scope:
-      path: "_posts/computational-linguistics"
+      path: "_posts/en/computational-linguistics"
+      type: posts
+    values:
+      category: computational-linguistics
+
+  - scope:
+      path: "vi"
+    values:
+      lang: vi
+  - scope:
+      path: "writing/vi"
+    values:
+      lang: vi
+  - scope:
+      path: "_posts/vi"
+      type: posts
+    values:
+      layout: vi/post
+      lang: vi
+      permalink: /vi/writing/:categories/:title/
+  - scope:
+      path: "_posts/vi/probability"
+      type: posts
+    values:
+      category: probability
+  - scope:
+      path: "_posts/vi/statistics"
+      type: posts
+    values:
+      category: statistics
+  - scope:
+      path: "_posts/vi/machine-learning"
+      type: posts
+    values:
+      category: machine-learning
+  - scope:
+      path: "_posts/vi/linguistics"
+      type: posts
+    values:
+      category: linguistics
+  - scope:
+      path: "_posts/vi/computational-linguistics"
       type: posts
     values:
       category: computational-linguistics

@@ -1,6 +1,6 @@
 {% for slug in include.topics %}
-  {% assign label = site.data.topics[slug] %}
+  {% assign label = ui.topics[slug] | default: site.data.topics[slug] %}
   {% if label %}
-    <a class="topic" href="{{ '/writing/' | append: slug | append: '/' | relative_url }}">{{ label | escape }}</a>
+    <a class="topic" href="{{ '/writing/' | append: slug | append: '/' | prepend: locale_prefix | relative_url }}">{{ label | escape }}</a>
   {% endif %}
 {% endfor %}

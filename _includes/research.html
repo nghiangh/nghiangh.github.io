@@ -3,7 +3,7 @@
     <li>
       {% if page.section == 'home' %}<h3>{{ direction.title | escape }}</h3>{% else %}<h2>{{ direction.title | escape }}</h2>{% endif %}
       <p>{{ direction.description | escape }}</p>
-      {% if direction.url %}<a href="{{ direction.url | escape }}">{{ direction.link_label | default: 'View project or publication' | escape }}</a>{% endif %}
+      {% if direction.url %}<a href="{{ direction.url | escape }}">{{ direction.link_label | default: ui.view_project | escape }}</a>{% endif %}
     </li>
   {% endfor %}
 </ul>
