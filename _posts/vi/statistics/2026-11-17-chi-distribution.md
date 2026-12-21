@@ -1,5 +1,5 @@
 ---
-title: "Phân phối Chi và Chi bình phương"
+title: "Phân phối Chi"
 slug: chi-distribution
 topics: [statistics]
 order: 55

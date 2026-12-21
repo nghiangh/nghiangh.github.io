@@ -1,5 +1,5 @@
 ---
-title: "Chi and Chi-Squared Distributions"
+title: "Chi Distribution"
 slug: chi-distribution
 topics: [statistics]
 order: 55

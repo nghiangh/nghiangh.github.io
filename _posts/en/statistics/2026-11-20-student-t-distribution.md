@@ -1,5 +1,5 @@
 ---
-title: "t-Student and Noncentral t-Student Distributions"
+title: "t-Student Distribution"
 slug: student-t-distribution
 topics: [statistics]
 order: 60

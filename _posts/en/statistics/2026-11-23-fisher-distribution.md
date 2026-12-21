@@ -1,5 +1,5 @@
 ---
-title: "Fisher and Noncentral Fisher Distributions"
+title: "Fisher Distribution"
 slug: fisher-distribution
 topics: [statistics]
 order: 65

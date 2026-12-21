@@ -1,5 +1,5 @@
 ---
-title: "Phân phối Fisher và Fisher lệch tâm"
+title: "Phân phối Fisher"
 slug: fisher-distribution
 topics: [statistics]
 order: 65

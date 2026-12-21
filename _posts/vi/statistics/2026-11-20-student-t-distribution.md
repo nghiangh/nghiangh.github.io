@@ -1,5 +1,5 @@
 ---
-title: "Phân phối t-Student và t-Student lệch tâm"
+title: "Phân phối t-Student"
 slug: student-t-distribution
 topics: [statistics]
 order: 60
