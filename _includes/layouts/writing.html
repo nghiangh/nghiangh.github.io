@@ -11,7 +11,7 @@
   {% endfor %}
 </nav>
 {% if current_topic %}
-  {% assign posts = site.posts | where_exp: "post", "post.topics contains current_topic" | where: "lang", locale %}
+  {% assign posts = site.posts | where_exp: "post", "post.topics contains current_topic" | where: "lang", locale | where_exp: "post", "post.path contains localized_posts_path" %}
   {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
   {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
   {% assign posts = ordered_posts | concat: unordered_posts %}

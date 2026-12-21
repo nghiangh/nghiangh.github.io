@@ -13,7 +13,7 @@
   <div class="prose" lang="{{ page.lang | default: site.lang | escape }}">{{ content }}</div>
   {% assign primary_topic = page.topics | first %}
   {% if primary_topic %}
-    {% assign posts = site.posts | where_exp: "post", "post.topics contains primary_topic" | where: "lang", locale %}
+    {% assign posts = site.posts | where_exp: "post", "post.topics contains primary_topic" | where: "lang", locale | where_exp: "post", "post.path contains localized_posts_path" %}
     {% assign ordered_posts = posts | where_exp: "post", "post.order != nil" | sort: "order" %}
     {% assign unordered_posts = posts | where_exp: "post", "post.order == nil" %}
     {% assign posts = ordered_posts | concat: unordered_posts %}
