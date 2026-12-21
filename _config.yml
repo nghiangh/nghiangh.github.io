@@ -40,6 +40,11 @@ defaults:
       type: posts
     values:
       category: computational-linguistics
+  - scope:
+      path: "_posts/en/algebra"
+      type: posts
+    values:
+      category: algebra
 
   - scope:
       path: "vi"
@@ -81,3 +86,8 @@ defaults:
       type: posts
     values:
       category: computational-linguistics
+  - scope:
+      path: "_posts/vi/algebra"
+      type: posts
+    values:
+      category: algebra
