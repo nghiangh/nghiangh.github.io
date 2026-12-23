@@ -9,11 +9,11 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-A correspondence specifies the allowed pairs of inputs and outputs. It defines a function when each element of the source has exactly one image. Starting from the graph of a function, we construct compositions, study inverses, and describe how functions act on subsets. We finish by considering maps between ordered sets.
+## 1. Introduction {#introduction}
 
-This article uses Cartesian products and properties of order relations.
+In the equivalence and order relations we have studied, a single element $$x$$ can be related to several different elements $$y$$. When modeling phenomena in physics and other experimental sciences, we often want a given input to determine a single output. This motivates a special kind of relation in which, if $$x$$ is related to both $$y$$ and $$y'$$, then $$y=y'$$. This is called a **functional relation** and provides a way to generalize the familiar notion of a numerical function.
 
-## 1. Correspondences and functions {#correspondences-and-functions}
+## 2. Correspondences and functions {#correspondences-and-functions}
 
 ### Graphs, correspondences, and binary relations {#graphs-and-relations}
 
@@ -480,7 +480,7 @@ If $$y\in f(f^{-1}(B))$$, there is an $$x\in E$$ such that $$y=f(x)$$ and $$f(x)
 
 Consider $$f\colon\mathbb R\to\mathbb R$$ given by $$f(x)=x^2$$. With $$A=\{-2\}$$ and $$C=\{2\}$$, we have $$f(A\cap C)=\varnothing$$ and $$f(A)\cap f(C)=\{4\}$$. The inputs $$-2$$ and $$2$$ lie in the same fiber over $$4$$, so $$f^{-1}(f(A))=\{-2,2\}$$ strictly contains $$A$$. Finally, for $$B=\{-1\}$$ we have $$f^{-1}(B)=\varnothing$$ and $$f(f^{-1}(B))=\varnothing\subsetneq B$$.
 
-## 2. Monotone maps and order isomorphisms {#monotone-maps}
+## 3. Monotone maps and order isomorphisms {#monotone-maps}
 
 <div class="math-statement" markdown="block">
 
@@ -529,4 +529,4 @@ On $$\mathcal P(\Omega)$$, complementation $$A\mapsto A^c$$ is a strictly decrea
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.3 *Correspondances et applications* (pp. 14–21) and the section on monotone maps in § I.6 *Relations d’ordre* (pp. 34–35). ISBN 978-2-04-016450-8. [Edition details](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.3 *Correspondances et applications* (pp. 14–21) and the section on monotone maps in § I.6 *Relations d’ordre* (pp. 34–35). ISBN 978-2-04-016450-8.

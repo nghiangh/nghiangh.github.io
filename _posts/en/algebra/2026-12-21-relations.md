@@ -9,11 +9,11 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-An equivalence relation groups elements with a common feature into a class. An order relation tells us which elements precede or equal which others under a comparison rule. We start with ordered pairs, then use families of subsets to build partitions and indexed families to order products.
+## 1. Introduction {#introduction}
 
-Cartesian products provide the setting for graphs of binary relations.
+Functions are a kind of relation. Relations describe patterns in how objects are paired under a given rule. For example, when the rule is “is less than,” the number $$5$$ is paired with $$6,7,8,9$$ in the ordered pairs $$(5,6),(5,7),(5,8),(5,9)$$. In the language of sets, these pairs are elements of the Cartesian product $$\mathbb N\times\mathbb N$$. Cartesian products therefore provide a natural way to describe relations on and between sets.
 
-## 1. Binary relations and families of sets {#binary-relations-and-families}
+## 2. Binary relations and families of sets {#binary-relations-and-families}
 
 <div class="math-statement" markdown="block">
 
@@ -96,7 +96,7 @@ A family $$(B_i)_{i\in I}$$ of subsets of $$E$$ is a **disjoint cover** of $$E$$
 
 The family $$(\{1\},\varnothing,\{2,3\})$$ is a disjoint cover of $$\{1,2,3\}$$. Dropping the empty block and collecting the remaining blocks gives the partition $$\{\{1\},\{2,3\}\}$$. For a partition arising from an equivalence relation, each element belongs to exactly one block.
 
-## 2. Equivalence relations and partitions {#equivalence-relations}
+## 3. Equivalence relations and partitions {#equivalence-relations}
 
 <div class="math-statement" markdown="block">
 
@@ -198,7 +198,7 @@ $$
 
 Every integer has a unique remainder in $$\{0,1,2\}$$ upon division by $$3$$. These three classes are therefore the three elements of the quotient $$\mathbb Z/{\sim}$$. For instance, $$[-2]_{\sim}=[1]_{\sim}=[4]_{\sim}$$.
 
-## 3. Canonical projections and maps on quotients {#quotient-maps}
+## 4. Canonical projections and maps on quotients {#quotient-maps}
 
 <div class="math-statement" markdown="block">
 
@@ -287,7 +287,7 @@ The map $$\iota_A\colon A/{\sim_A}\to E/{\sim}$$ given by $$[a]_{\sim_A}\mapsto[
 The three equivalence properties continue to hold when their variables range only over $$A$$. The formula for the restricted class follows because $$b\in[a]_{\sim_A}$$ holds precisely when $$b\in A$$ and $$b\sim a$$. If two representatives $$a,a'\in A$$ lie in the same restricted class, then $$a\sim a'$$, so they give the same class in $$E$$. Conversely, $$[a]_{\sim}=[a']_{\sim}$$ makes their intersections with $$A$$ equal, proving injectivity. If a class $$C$$ in $$E/{\sim}$$ has $$a\in C\cap A$$, then $$\iota_A([a]_{\sim_A})=C$$. Every class in the image meets $$A$$ because it contains its representative $$a\in A$$.
 </details>
 
-## 4. Order relations {#order-relations}
+## 5. Order relations {#order-relations}
 
 <div class="math-statement" markdown="block">
 
@@ -338,7 +338,7 @@ For equivalence relations $$R,S$$ on $$E$$, set $$R\preceq S$$ if $$x\,R\,y\Righ
 By definition, $$R\preceq S$$ holds when $$G_R\subseteq G_S$$. Reflexivity, antisymmetry, and transitivity follow from inclusion. If $$R\preceq S$$, every element of $$[x]_R$$ belongs to $$[x]_S$$. Conversely, if $$[x]_R$$ is contained in an $$S$$-class, that class contains $$x$$ and must therefore be $$[x]_S$$. If $$x\,R\,y$$, we then have $$y\in[x]_R\subseteq[x]_S$$, which gives $$x\,S\,y$$.
 </details>
 
-## 5. Extremal elements, bounds, and well-orders {#extrema-and-bounds}
+## 6. Extremal elements, bounds, and well-orders {#extrema-and-bounds}
 
 <div class="math-statement" markdown="block">
 
@@ -456,7 +456,7 @@ Applying the definition to $$\{x,y\}$$ gives a least element, so $$x$$ and $$y$$
 
 The natural numbers are well-ordered by their usual order. The integers are also totally ordered, but $$\mathbb Z$$ itself has no least element because $$n-1<n$$ for every $$n$$. Likewise, the set $$\{x\in\mathbb Q\mid x>0\}$$ has no least element because $$0<x/2<x$$. It is also a subset of $$\mathbb R$$, so the usual order on $$\mathbb R$$ is not a well-order.
 
-## 6. Orders on products {#orders-on-products}
+## 7. Orders on products {#orders-on-products}
 
 <div class="math-statement" markdown="block">
 
@@ -530,4 +530,4 @@ Consider $$x=(1,9)$$ and $$y=(2,0)$$ in $$\mathbb N^2$$. In the product order, $
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient*, and § I.6 *Relations d’ordre*, pp. 22–39. ISBN 978-2-04-016450-8. [Book details](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient*, and § I.6 *Relations d’ordre*, pp. 22–39. ISBN 978-2-04-016450-8.

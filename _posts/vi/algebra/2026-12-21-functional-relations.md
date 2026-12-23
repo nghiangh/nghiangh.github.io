@@ -9,19 +9,19 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Một tương ứng mô tả những cặp đầu vào và đầu ra được phép. Nó xác định một ánh xạ khi mỗi phần tử của tập nguồn có đúng một ảnh. Từ đồ thị của ánh xạ, ta xây dựng phép hợp thành, khảo sát ánh xạ nghịch đảo và xét cách ánh xạ tác động lên các tập con. Cuối bài, ta xét các ánh xạ giữa những tập có thứ tự.
+## 1. Dẫn nhập {#introduction}
 
-Bài viết sử dụng tích Descartes và các tính chất của quan hệ thứ tự.
+Các dạng quan hệ đã khảo sát, quan hệ tương đương và quan hệ thứ tự, vốn cho phép một phần tử $x$ có quan hệ với nhiều phần tử $y$ khác nhau. Tuy nhiên trong vật lý và các lĩnh vực khoa học thực nghiệm khác, chúng ta chỉ có thể nghiên cứu những hiện tượng mà kết quả đầu ra phải có sự nhất quán, và do đó chúng ta quan tâm đến một dạng quan hệ đặc biệt mà ở đó nếu $x$ có quan hệ với cả $y$ và $y'$ thì $y = y'$. Dạng quan hệ này được gọi là quan hệ hàm (functional relation), cũng là tiền đề để khái quát khái niệm "hàm số" trong các lĩnh vực toán cổ điển.
 
-## 1. Tương ứng và ánh xạ {#correspondences-and-functions}
+## 2. Tương ứng và ánh xạ {#correspondences-and-functions}
 
 ### Đồ thị, tương ứng và quan hệ hai ngôi {#graphs-and-relations}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đồ thị và hai phép chiếu)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đồ thị và hai phép chiếu (projection))</p>
 
-Trong ngữ cảnh này, một **đồ thị** là một tập các cặp có thứ tự. Với $$G\subseteq E\times F$$, chiếu theo tọa độ thứ nhất cho các phần tử xuất hiện ở vị trí đầu, còn chiếu theo tọa độ thứ hai cho các phần tử xuất hiện ở vị trí sau.
+Trong ngữ cảnh này, một **đồ thị** (graph) là một tập các cặp có thứ tự. Với $$G\subseteq E\times F$$, chiếu theo tọa độ thứ nhất cho các phần tử xuất hiện ở vị trí đầu, còn chiếu theo tọa độ thứ hai cho các phần tử xuất hiện ở vị trí sau.
 
 $$
 \begin{aligned}
@@ -37,13 +37,13 @@ Mỗi cặp trong $$G$$ có cả hai tọa độ thuộc các tập chiếu tư�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tương ứng, miền xác định và tương ứng đảo)</p>
 
-Một **tương ứng** $$R$$ từ $$E$$ đến $$F$$ là bộ ba $$(G_R,E,F)$$ với $$G_R\subseteq E\times F$$. Hai tập $$E,F$$ là tập nguồn và tập đích. Miền xác định thực sự của tương ứng là $$D_R=\operatorname{pr}_1(G_R)$$. Tương ứng đảo $$R^{-1}$$ từ $$F$$ đến $$E$$ có đồ thị thu được bằng cách hoán đổi tọa độ trong từng cặp.
+Một **tương ứng** (correspondence) $$R$$ từ $$E$$ đến $$F$$ là bộ ba $$(G_R,E,F)$$ với $$G_R\subseteq E\times F$$. Hai tập $$E,F$$ là tập nguồn và tập đích. Miền xác định (domain) thực sự của tương ứng là $$D_R=\operatorname{pr}_1(G_R)$$. Tương ứng đảo (inverse correspondence) $$R^{-1}$$ từ $$F$$ đến $$E$$ có đồ thị thu được bằng cách hoán đổi tọa độ trong từng cặp.
 
 $$
 G_{R^{-1}}=\{(y,x)\in F\times E\mid(x,y)\in G_R\}.
 $$
 
-Với $$A\subseteq E$$, ảnh của $$A$$ qua tương ứng gồm các $$y$$ liên hệ với ít nhất một $$x$$ trong $$A$$. Với $$B\subseteq F$$, ảnh ngược của $$B$$ gồm các $$x$$ liên hệ với ít nhất một $$y$$ trong $$B$$.
+Với $$A\subseteq E$$, ảnh của $$A$$ qua tương ứng gồm các $$y$$ liên hệ với ít nhất một $$x$$ trong $$A$$. Với $$B\subseteq F$$, ảnh ngược (preimage) của $$B$$ gồm các $$x$$ liên hệ với ít nhất một $$y$$ trong $$B$$.
 
 $$
 \begin{aligned}
@@ -61,7 +61,7 @@ Lấy $$E=\{1,2,3\}$$, $$F=\{a,b,c\}$$ và $$G_R=\{(1,a),(1,b),(2,b)\}$$. Ta có
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Quan hệ hai ngôi)</p>
 
-Một quan hệ hai ngôi trên $$E$$ là một tương ứng từ $$E$$ đến chính $$E$$. Ta viết $$x\,R\,y$$ khi $$(x,y)\in G_R\subseteq E\times E$$.
+Một quan hệ hai ngôi (binary relation) trên $$E$$ là một tương ứng từ $$E$$ đến chính $$E$$. Ta viết $$x\,R\,y$$ khi $$(x,y)\in G_R\subseteq E\times E$$.
 </div>
 
 **Ví dụ 2 (Quan hệ bằng nhau và quan hệ bao hàm)**
@@ -74,7 +74,7 @@ Quan hệ bằng nhau trên $$E$$ có đồ thị $$\Delta_2(E)$$. Quan hệ bao
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đồ thị hàm và ánh xạ)</p>
 
-Một đồ thị $$G\subseteq E\times F$$ là **đồ thị hàm** nếu với mỗi $$x\in E$$, có nhiều nhất một $$y\in F$$ sao cho $$(x,y)\in G$$. Một **ánh xạ** từ $$E$$ vào $$F$$ là một tương ứng có đồ thị hàm và miền xác định bằng $$E$$. Do đó mỗi $$x$$ có đúng một ảnh $$y$$.
+Một đồ thị $$G\subseteq E\times F$$ là **đồ thị hàm** (functional graph) nếu với mỗi $$x\in E$$, có nhiều nhất một $$y\in F$$ sao cho $$(x,y)\in G$$. Một **ánh xạ** (function) từ $$E$$ vào $$F$$ là một tương ứng có đồ thị hàm và miền xác định bằng $$E$$. Do đó mỗi $$x$$ có đúng một ảnh $$y$$.
 
 $$
 \begin{gathered}
@@ -115,14 +115,14 @@ Với nguồn $$E$$ và đích $$F$$ cố định, mỗi ánh xạ $$E\to F$$ đ
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Ánh xạ đồng nhất và phép nhúng chính tắc)</p>
 
-Ánh xạ đồng nhất $$\operatorname{id}_E\colon E\to E$$ gửi $$x$$ đến chính $$x$$. Nếu $$L\subseteq E$$, phép nhúng chính tắc $$j_{L,E}\colon L\to E$$ cũng gửi $$x$$ đến chính $$x$$, với đồ thị $$\Delta_2(L)$$ được xem là tập con của $$L\times E$$.
+Ánh xạ đồng nhất (identity map) $$\operatorname{id}_E\colon E\to E$$ gửi $$x$$ đến chính $$x$$. Nếu $$L\subseteq E$$, phép nhúng chính tắc (canonical inclusion) $$j_{L,E}\colon L\to E$$ cũng gửi $$x$$ đến chính $$x$$, với đồ thị $$\Delta_2(L)$$ được xem là tập con của $$L\times E$$.
 </div>
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hợp thành của hai ánh xạ)</p>
 
-Cho $$f\colon E\to F$$ và $$g\colon F\to H$$. Ánh xạ hợp thành $$g\circ f\colon E\to H$$ áp dụng $$f$$ trước, rồi áp dụng $$g$$ vào giá trị vừa nhận được.
+Cho $$f\colon E\to F$$ và $$g\colon F\to H$$. Ánh xạ hợp thành (composition) $$g\circ f\colon E\to H$$ áp dụng $$f$$ trước, rồi áp dụng $$g$$ vào giá trị vừa nhận được.
 
 $$
 (g\circ f)(x)=g(f(x)),\qquad x\in E.
@@ -159,14 +159,14 @@ Trên $$\mathbb R$$, đặt $$f(x)=x+1$$ và $$g(x)=2x$$. Khi đó $$(g\circ f)(
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hạn chế và thu hẹp tập đích)</p>
 
-Cho $$f\colon E\to F$$. Với $$L\subseteq E$$, ánh xạ **hạn chế trên** $$L$$ là $$f|_L\colon L\to F$$, có đồ thị $$G_f\cap(L\times F)$$. Với $$H\subseteq F$$ và $$f(E)\subseteq H$$, ánh xạ **thu hẹp đích** là $$f^H\colon E\to H$$, có cùng đồ thị $$G_f$$. Có thể thực hiện cả hai bước để được ánh xạ $$L\to H$$ miễn là $$f(L)\subseteq H$$. Nếu $$f\colon E\to E$$ và $$f(L)\subseteq L$$, ta gọi ánh xạ $$L\to L$$ thu được là ánh xạ do $$f$$ cảm sinh trên $$L$$.
+Cho $$f\colon E\to F$$. Với $$L\subseteq E$$, ánh xạ **hạn chế trên** (restriction to) $$L$$ là $$f|_L\colon L\to F$$, có đồ thị $$G_f\cap(L\times F)$$. Với $$H\subseteq F$$ và $$f(E)\subseteq H$$, ánh xạ **thu hẹp đích** (corestriction) là $$f^H\colon E\to H$$, có cùng đồ thị $$G_f$$. Có thể thực hiện cả hai bước để được ánh xạ $$L\to H$$ miễn là $$f(L)\subseteq H$$. Nếu $$f\colon E\to E$$ và $$f(L)\subseteq L$$, ta gọi ánh xạ $$L\to L$$ thu được là ánh xạ do $$f$$ cảm sinh trên $$L$$.
 </div>
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Mở rộng của một ánh xạ)</p>
 
-Nếu $$L\subseteq E$$ và $$f\colon L\to F$$, một **mở rộng** của $$f$$ lên $$E$$ là ánh xạ $$g\colon E\to F$$ thỏa $$g|_L=f$$.
+Nếu $$L\subseteq E$$ và $$f\colon L\to F$$, một **mở rộng** (extension) của $$f$$ lên $$E$$ là ánh xạ $$g\colon E\to F$$ thỏa $$g|_L=f$$.
 </div>
 
 <div class="math-statement" markdown="block">
@@ -199,19 +199,19 @@ Mỗi đầu vào thuộc đúng một trong hai trường hợp, nên công th�
 
 ### Đơn ánh, toàn ánh và song ánh {#injective-surjective-bijective}
 
-Cho ánh xạ $$f\colon E\to F$$. Với mỗi $$y\in F$$, tập tất cả các tạo ảnh của $$y$$ qua $$f$$ gọi là **thớ trên** $$y$$.
+Cho ánh xạ $$f\colon E\to F$$. Với mỗi $$y\in F$$, tập tất cả các tạo ảnh của $$y$$ qua $$f$$ gọi là **thớ trên** (fiber over) $$y$$.
 
 $$
 f^{-1}(\{y\})=\{x\in E\mid f(x)=y\}.
 $$
 
-Trong các sơ đồ bên dưới, mỗi phần tử của tập nguồn $$E$$ có đúng một mũi tên đi ra. Số mũi tên đi vào một phần tử $$y$$ của tập đích $$F$$ biểu thị số phần tử trong thớ trên $$y$$.
+Trong các sơ đồ bên dưới, mỗi phần tử của tập nguồn (source) $$E$$ có đúng một mũi tên đi ra. Số mũi tên đi vào một phần tử $$y$$ của tập đích (codomain) $$F$$ biểu thị số phần tử trong thớ trên $$y$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đơn ánh)</p>
 
-Ánh xạ $$f$$ là **đơn ánh** nếu hai phần tử có cùng ảnh thì chúng bằng nhau.
+Ánh xạ $$f$$ là **đơn ánh** (injective) nếu hai phần tử có cùng ảnh thì chúng bằng nhau.
 
 $$
 \forall x_1,x_2\in E,\quad f(x_1)=f(x_2)\ \Longrightarrow\ x_1=x_2.
@@ -229,7 +229,7 @@ Tương đương, mỗi $$y\in F$$ có **nhiều nhất một** tạo ảnh, t�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Toàn ánh)</p>
 
-Ánh xạ $$f$$ là **toàn ánh** nếu với mỗi phần tử của tập đích, ta tìm được ít nhất một phần tử của tập nguồn ánh xạ đến nó.
+Ánh xạ $$f$$ là **toàn ánh** (surjective) nếu với mỗi phần tử của tập đích, ta tìm được ít nhất một phần tử của tập nguồn ánh xạ đến nó.
 
 $$
 \forall y\in F,\ \exists x\in E,\quad f(x)=y.
@@ -247,7 +247,7 @@ Tương đương, mọi thớ $$f^{-1}(\{y\})$$ với $$y\in F$$ đều khác r�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Song ánh)</p>
 
-Ánh xạ $$f$$ là **song ánh** nếu mỗi phần tử của tập đích có đúng một tạo ảnh trong tập nguồn.
+Ánh xạ $$f$$ là **song ánh** (bijective) nếu mỗi phần tử của tập đích có đúng một tạo ảnh trong tập nguồn.
 
 $$
 \forall y\in F,\ \exists!x\in E,\quad f(x)=y.
@@ -263,7 +263,7 @@ Ký hiệu $$\exists!$$ nghĩa là **tồn tại duy nhất**. Tương đương,
 
 **Nhận xét 3 (Các trường hợp suy ra ngay từ định nghĩa)**
 
-Ánh xạ đồng nhất và ánh xạ rỗng $$\varnothing\to\varnothing$$ đều song ánh. Một song ánh từ $$E$$ lên chính $$E$$ gọi là **hoán vị** của $$E$$. Phép nhúng $$j_{L,E}$$ luôn đơn ánh. Hạn chế nguồn của một đơn ánh vẫn đơn ánh, vì điều kiện đơn ánh đã đúng cho mọi cặp phần tử trong nguồn cũ. Mọi ánh xạ có nguồn là một singleton đều đơn ánh. Thu hẹp đích của $$f$$ xuống $$f(E)$$ luôn cho một toàn ánh.
+Ánh xạ đồng nhất và ánh xạ rỗng $$\varnothing\to\varnothing$$ đều song ánh. Một song ánh từ $$E$$ lên chính $$E$$ gọi là **hoán vị** (permutation) của $$E$$. Phép nhúng $$j_{L,E}$$ luôn đơn ánh. Hạn chế nguồn của một đơn ánh vẫn đơn ánh, vì điều kiện đơn ánh đã đúng cho mọi cặp phần tử trong nguồn cũ. Mọi ánh xạ có nguồn là một singleton đều đơn ánh. Thu hẹp đích của $$f$$ xuống $$f(E)$$ luôn cho một toàn ánh.
 
 **Ví dụ 5 (Phân loại ba ánh xạ bình phương)**
 
@@ -309,13 +309,13 @@ $$
 Với mỗi $$y\in F$$, tính toàn ánh cho ít nhất một $$x$$ với $$f(x)=y$$, còn tính đơn ánh cho nhiều nhất một $$x$$ như vậy. Do đó ta định nghĩa được $$g(y)$$ là $$x$$ duy nhất ấy. Thay $$y=f(x)$$ ta được $$g(f(x))=x$$. Ngược lại, định nghĩa $$g(y)$$ trực tiếp cho $$f(g(y))=y$$. Hai đẳng thức lần lượt cho tính toàn ánh và tính đơn ánh của $$g$$.
 </details>
 
-Ta gọi $$g$$ là **ánh xạ nghịch đảo** của $$f$$, ký hiệu $$f^{-1}$$. Ví dụ, nghịch đảo của $$x\mapsto x^2$$ từ $$[0,\infty)$$ lên chính nó là $$y\mapsto\sqrt y$$. Công thức $$\sqrt{x^2}=x$$ đúng trên miền này, và $$(\sqrt y)^2=y$$ đúng với mọi $$y\ge0$$.
+Ta gọi $$g$$ là **ánh xạ nghịch đảo** (inverse function) của $$f$$, ký hiệu $$f^{-1}$$. Ví dụ, nghịch đảo của $$x\mapsto x^2$$ từ $$[0,\infty)$$ lên chính nó là $$y\mapsto\sqrt y$$. Công thức $$\sqrt{x^2}=x$$ đúng trên miền này, và $$(\sqrt y)^2=y$$ đúng với mọi $$y\ge0$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="axiom">Tiên đề</span> (Chọn một phần tử từ mỗi tập)</p>
 
-Cho tập chỉ số $$I$$ và họ $$(E_i)_{i\in I}$$ gồm các tập khác rỗng. Tiên đề chọn khẳng định tồn tại một hàm $$c$$ sao cho $$c(i)\in E_i$$ với mọi $$i\in I$$. Nếu các tập $$E_i$$ đôi một rời nhau, phát biểu tương đương là tồn tại tập $$S\subseteq\bigcup_{i\in I}E_i$$ sao cho mỗi giao $$S\cap E_i$$ có đúng một phần tử.
+Cho tập chỉ số $$I$$ và họ $$(E_i)_{i\in I}$$ gồm các tập khác rỗng. Tiên đề chọn (axiom of choice) khẳng định tồn tại một hàm $$c$$ sao cho $$c(i)\in E_i$$ với mọi $$i\in I$$. Nếu các tập $$E_i$$ đôi một rời nhau, phát biểu tương đương là tồn tại tập $$S\subseteq\bigcup_{i\in I}E_i$$ sao cho mỗi giao $$S\cap E_i$$ có đúng một phần tử.
 
 Thật vậy, với họ rời nhau ta có thể lấy $$S=\{c(i)\mid i\in I\}$$. Ngược lại, phần tử duy nhất của $$S\cap E_i$$ xác định $$c(i)$$. Với một họ bất kỳ, gắn chỉ số vào phần tử bằng cách thay $$E_i$$ bởi $$\{i\}\times E_i$$ sẽ tạo thành một họ rời nhau, rồi bỏ chỉ số sau khi chọn.
 </div>
@@ -324,7 +324,7 @@ Thật vậy, với họ rời nhau ta có thể lấy $$S=\{c(i)\mid i\in I\}$$
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nghịch đảo trái và nghịch đảo phải)</p>
 
-Cho $$f\colon E\to F$$ với $$E,F$$ khác rỗng. Một ánh xạ $$\ell\colon F\to E$$ là **nghịch đảo trái** khi $$\ell\circ f=\operatorname{id}_E$$. Một ánh xạ $$r\colon F\to E$$ là **nghịch đảo phải** khi $$f\circ r=\operatorname{id}_F$$. Ta có
+Cho $$f\colon E\to F$$ với $$E,F$$ khác rỗng. Một ánh xạ $$\ell\colon F\to E$$ là **nghịch đảo trái** (left inverse) khi $$\ell\circ f=\operatorname{id}_E$$. Một ánh xạ $$r\colon F\to E$$ là **nghịch đảo phải** (right inverse) khi $$f\circ r=\operatorname{id}_F$$. Ta có
 
 - $$f$$ đơn ánh khi và chỉ khi tồn tại nghịch đảo trái.
 - Với tiên đề chọn, $$f$$ toàn ánh khi và chỉ khi tồn tại nghịch đảo phải.
@@ -370,7 +370,7 @@ Do đó hai nghịch đảo hai phía bất kỳ phải trùng nhau.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Ánh xạ đối hợp)</p>
 
-Ánh xạ $$u\colon E\to E$$ gọi là **đối hợp** nếu $$u\circ u=\operatorname{id}_E$$. Khi đó $$u$$ song ánh và $$u^{-1}=u$$ vì chính $$u$$ là nghịch đảo hai phía của nó.
+Ánh xạ $$u\colon E\to E$$ gọi là **đối hợp** (involution) nếu $$u\circ u=\operatorname{id}_E$$. Khi đó $$u$$ song ánh và $$u^{-1}=u$$ vì chính $$u$$ là nghịch đảo hai phía của nó.
 </div>
 
 **Ví dụ 7 (Phép lấy phần bù và đối ngẫu)**
@@ -389,7 +389,7 @@ Chiều ngược lại thu được bằng cách lấy phần bù lần nữa.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Ảnh trực tiếp và ảnh ngược qua một ánh xạ)</p>
 
-Cho $$f\colon E\to F$$. Với $$A\subseteq E$$ và $$B\subseteq F$$, ảnh trực tiếp của $$A$$ là tập các giá trị nhận được khi đầu vào chạy trong $$A$$. Ảnh ngược của $$B$$ là tập các đầu vào có giá trị nằm trong $$B$$.
+Cho $$f\colon E\to F$$. Với $$A\subseteq E$$ và $$B\subseteq F$$, ảnh trực tiếp (direct image) của $$A$$ là tập các giá trị nhận được khi đầu vào chạy trong $$A$$. Ảnh ngược của $$B$$ là tập các đầu vào có giá trị nằm trong $$B$$.
 
 $$
 \begin{aligned}
@@ -480,18 +480,18 @@ Nếu $$y\in f(f^{-1}(B))$$, có $$x\in E$$ sao cho $$y=f(x)$$ và $$f(x)\in B$$
 
 Xét $$f\colon\mathbb R\to\mathbb R$$, $$f(x)=x^2$$. Với $$A=\{-2\}$$ và $$C=\{2\}$$, ta có $$f(A\cap C)=\varnothing$$, còn $$f(A)\cap f(C)=\{4\}$$. Hai điểm $$-2$$ và $$2$$ cùng nằm trong thớ trên $$4$$, nên $$f^{-1}(f(A))=\{-2,2\}$$ chứa nghiêm ngặt $$A$$. Cuối cùng, với $$B=\{-1\}$$, ta có $$f^{-1}(B)=\varnothing$$ và $$f(f^{-1}(B))=\varnothing\subsetneq B$$.
 
-## 2. Ánh xạ đơn điệu và đẳng cấu thứ tự {#monotone-maps}
+## 3. Ánh xạ đơn điệu và đẳng cấu thứ tự {#monotone-maps}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Ánh xạ đơn điệu)</p>
 
-Cho $$f\colon E\to F$$ giữa hai tập có thứ tự. Các điều kiện sau được xét với mọi $$x,y\in E$$. Ánh xạ đơn điệu nếu nó tăng hoặc giảm.
+Cho $$f\colon E\to F$$ giữa hai tập có thứ tự. Các điều kiện sau được xét với mọi $$x,y\in E$$. Ánh xạ đơn điệu (monotone map) nếu nó tăng hoặc giảm.
 
-- **Tăng** nếu $$x\preceq_E y\Rightarrow f(x)\preceq_F f(y)$$.
-- **Giảm** nếu $$x\preceq_E y\Rightarrow f(y)\preceq_F f(x)$$.
-- **Tăng nghiêm ngặt** nếu $$x\prec_E y\Rightarrow f(x)\prec_F f(y)$$.
-- **Giảm nghiêm ngặt** nếu $$x\prec_E y\Rightarrow f(y)\prec_F f(x)$$.
+- **Tăng** (increasing) nếu $$x\preceq_E y\Rightarrow f(x)\preceq_F f(y)$$.
+- **Giảm** (decreasing) nếu $$x\preceq_E y\Rightarrow f(y)\preceq_F f(x)$$.
+- **Tăng nghiêm ngặt** (strictly increasing) nếu $$x\prec_E y\Rightarrow f(x)\prec_F f(y)$$.
+- **Giảm nghiêm ngặt** (strictly decreasing) nếu $$x\prec_E y\Rightarrow f(y)\prec_F f(x)$$.
 </div>
 
 <div class="math-statement" markdown="block">
@@ -512,7 +512,7 @@ Nếu $$x\prec_E y$$ thì tính tăng cho $$f(x)\preceq_F f(y)$$ và tính đơn
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đẳng cấu thứ tự)</p>
 
-Song ánh $$f\colon E\to F$$ là một đẳng cấu thứ tự nếu cả $$f$$ và $$f^{-1}$$ đều tăng. Điều kiện tương đương là
+Song ánh $$f\colon E\to F$$ là một đẳng cấu thứ tự (order isomorphism) nếu cả $$f$$ và $$f^{-1}$$ đều tăng. Điều kiện tương đương là
 
 $$
 \forall x,y\in E,\qquad x\preceq_E y\quad\Longleftrightarrow\quad f(x)\preceq_F f(y).
@@ -529,4 +529,4 @@ Trên $$\mathcal P(\Omega)$$, ánh xạ $$A\mapsto A^c$$ là song ánh và giả
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.3 *Correspondances et applications* (tr. 14–21) và phần ánh xạ đơn điệu trong § I.6 *Relations d’ordre* (tr. 34–35). ISBN 978-2-04-016450-8. [Thông tin ấn bản](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.3 *Correspondances et applications* (tr. 14–21) và phần ánh xạ đơn điệu trong § I.6 *Relations d’ordre* (tr. 34–35). ISBN 978-2-04-016450-8.
