@@ -9,17 +9,17 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Ta dùng số tự nhiên để đánh số vị trí và đếm phần tử. Cả hai cách dùng bắt đầu từ cùng một cấu trúc gồm số $$0$$ và phép lấy số kế tiếp. Từ cấu trúc đó, ta xây dựng các phép toán, định nghĩa thứ tự bằng phép cộng, rồi dùng những đoạn đầu của $$\mathbb N$$ để đo kích thước của tập hợp.
+## 1. Dẫn nhập {#introduction}
 
-Bài viết sử dụng khái niệm ánh xạ, thứ tự toàn phần và phần tử nhỏ nhất.
+Số tự nhiên (natural numbers) là những đại lượng gần với trực giác nhất của con người. Thông qua số tự nhiên con người có thể đếm, có thể đánh thứ tự, và có thể định lượng để so sánh. Trong ngôn ngữ tập hợp, tập số tự nhiên được xem như là tiên đề, tức là chúng ta xem tính chất có thứ tự và đếm được là các tính chất từ trực giác của con người về những con số tự nhiên, và thông qua đó chúng ta xây dựng nên các tập số phức tạp hơn, đầy đủ hơn để mô tả các hiện tượng trong tự nhiên một cách chặt chẽ và chính xác hơn.
 
-## 1. Tiên đề Peano, quy nạp và đệ quy {#peano-induction-recursion}
+## 2. Tiên đề Peano (Peano axioms), quy nạp và đệ quy {#peano-induction-recursion}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="axiom">Tiên đề</span> (Cấu trúc số tự nhiên)</p>
 
-Xét bộ $$(\mathbb N,0,S)$$, trong đó $$0\in\mathbb N$$ và $$S\colon\mathbb N\to\mathbb N$$ là **ánh xạ kế tiếp**. Ta yêu cầu ba điều kiện sau.
+Xét bộ $$(\mathbb N,0,S)$$, trong đó $$0\in\mathbb N$$ và $$S\colon\mathbb N\to\mathbb N$$ là **ánh xạ kế tiếp** (successor function). Ta yêu cầu ba điều kiện sau.
 
 1. $$S$$ là đơn ánh, tức $$S(m)=S(n)\Rightarrow m=n$$.
 2. $$S(\mathbb N)=\mathbb N\setminus\{0\}$$. Do đó $$0$$ không có số đứng ngay trước, còn mỗi số khác $$0$$ có đúng một số đứng ngay trước.
@@ -31,7 +31,7 @@ Xét bộ $$(\mathbb N,0,S)$$, trong đó $$0\in\mathbb N$$ và $$S\colon\mathbb
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nguyên lý quy nạp)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nguyên lý quy nạp) (principle of induction)</p>
 
 Cho một mệnh đề $$P(n)$$ với biến $$n\in\mathbb N$$. Nếu $$P(0)$$ đúng và $$P(n)\Rightarrow P(S(n))$$ với mọi $$n\in\mathbb N$$, thì $$P(n)$$ đúng với mọi $$n\in\mathbb N$$.
 
@@ -83,7 +83,7 @@ $$
 G_{S(n)}=\{g(x)\mid x\in G_n\}.
 $$
 
-Vì ảnh của một tập đơn phần tử qua $$g$$ vẫn là tập đơn phần tử, quy nạp cho thấy mỗi $$G_n$$ có đúng một phần tử. Gọi phần tử ấy là $$u(n)$$. Hai công thức của $$G_n$$ cho đúng giá trị ban đầu và bước đệ quy cần chứng minh.
+Vì ảnh của một tập đơn phần tử qua $$g$$ vẫn là tập đơn phần tử, quy nạp cho thấy mỗi $$G_n$$ có đúng một phần tử. Gọi phần tử ấy là $$u(n)$$. Hai công thức của $$G_n$$ cho đúng giá trị ban đầu và bước đệ quy (recursion) cần chứng minh.
 
 </details>
 
@@ -93,7 +93,7 @@ Quy nạp chứng minh một mệnh đề $$P(n)$$ tại mọi chỉ số. Đệ
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Các cấu trúc Peano đẳng cấu với nhau)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Các cấu trúc Peano đẳng cấu (isomorphic) với nhau)</p>
 
 Nếu $$(\mathbb N',0',S')$$ cũng thỏa ba tiên đề trên, tồn tại duy nhất một song ánh $$\varphi\colon\mathbb N\to\mathbb N'$$ bảo toàn số $$0$$ và phép lấy số kế tiếp.
 
@@ -123,7 +123,7 @@ $$
 a+0=a,\qquad a+S(b)=S(a+b).
 $$
 
-Định lý đệ quy cho một phép cộng duy nhất trên $$\mathbb N\times\mathbb N$$. Đặc biệt $$a+1=a+S(0)=S(a+0)=S(a)$$, nên từ đây ta viết $$S(a)=a+1$$.
+Định lý đệ quy cho một phép cộng (addition) duy nhất trên $$\mathbb N\times\mathbb N$$. Đặc biệt $$a+1=a+S(0)=S(a+0)=S(a)$$, nên từ đây ta viết $$S(a)=a+1$$.
 
 </div>
 
@@ -151,21 +151,21 @@ $$
 
 **Phần tử trung hòa và số kế tiếp ở vế trái.** Quy nạp theo $$b$$ cho $$0+b=b$$, vì $$0+0=0$$ và $$0+S(b)=S(0+b)$$. Tương tự, $$S(a)+b=S(a+b)$$. Hai vế bằng $$S(a)$$ tại $$b=0$$, rồi cùng được áp dụng $$S$$ khi thay $$b$$ bởi $$S(b)$$.
 
-**Tính kết hợp.** Quy nạp theo $$c$$. Trường hợp $$c=0$$ theo định nghĩa. Nếu đẳng thức đúng tại $$c$$ thì
+**Tính kết hợp (associativity).** Quy nạp theo $$c$$. Trường hợp $$c=0$$ theo định nghĩa. Nếu đẳng thức đúng tại $$c$$ thì
 
 $$
 (a+b)+S(c)=S((a+b)+c)=S(a+(b+c))=a+(b+S(c)).
 $$
 
-**Tính giao hoán.** Quy nạp theo $$b$$ với cơ sở $$a+0=0+a$$. Từ $$a+b=b+a$$ suy ra $$a+S(b)=S(a+b)=S(b+a)=S(b)+a$$.
+**Tính giao hoán (commutativity).** Quy nạp theo $$b$$ với cơ sở $$a+0=0+a$$. Từ $$a+b=b+a$$ suy ra $$a+S(b)=S(a+b)=S(b+a)=S(b)+a$$.
 
-**Luật giản ước và tổng bằng không.** Để giản ước, quy nạp theo $$c$$. Khi $$c=0$$, đẳng thức đã là $$a=b$$. Nếu $$a+S(c)=b+S(c)$$ thì tính đơn ánh của $$S$$ cho $$a+c=b+c$$, rồi giả thiết quy nạp cho $$a=b$$. Nếu $$b\ne0$$ thì $$b=S(k)$$ với một $$k$$, nên $$a+b=S(a+k)\ne0$$. Vậy $$a+b=0$$ buộc $$b=0$$ và sau đó $$a=0$$.
+**Luật giản ước (cancellation) và tổng bằng không.** Để giản ước, quy nạp theo $$c$$. Khi $$c=0$$, đẳng thức đã là $$a=b$$. Nếu $$a+S(c)=b+S(c)$$ thì tính đơn ánh của $$S$$ cho $$a+c=b+c$$, rồi giả thiết quy nạp cho $$a=b$$. Nếu $$b\ne0$$ thì $$b=S(k)$$ với một $$k$$, nên $$a+b=S(a+k)\ne0$$. Vậy $$a+b=0$$ buộc $$b=0$$ và sau đó $$a=0$$.
 
 </details>
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép nhân và phép lấy lũy thừa)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép nhân (multiplication) và phép lấy lũy thừa (exponentiation))</p>
 
 Cố định $$a\in\mathbb N$$. Để định nghĩa $$b\mapsto ab$$, bắt đầu từ $$0$$ và lặp phép cộng $$a$$. Để định nghĩa $$b\mapsto a^b$$, bắt đầu từ $$1$$ và lặp phép nhân với $$a$$.
 
@@ -211,7 +211,7 @@ $$
 
 Từ đó, nếu $$ab=ba$$ thì $$a(b+1)=ab+a=ba+a=(b+1)a$$. Cơ sở $$a0=0a$$ hoàn tất quy nạp và cũng cho $$1a=a$$ từ $$a1=a$$.
 
-**Tính phân phối và kết hợp.** Quy nạp trên $$c$$ cho $$a(b+c)=ab+ac$$. Hai vế bằng $$ab$$ tại $$c=0$$. Ở bước tiếp theo, $$a(b+(c+1))=a(b+c)+a=(ab+ac)+a=ab+a(c+1)$$. Tính giao hoán cho luật phân phối còn lại. Đối với tính kết hợp, hai vế bằng $$0$$ tại $$c=0$$. Nếu $$(ab)c=a(bc)$$ thì
+**Tính phân phối (distributivity) và kết hợp.** Quy nạp trên $$c$$ cho $$a(b+c)=ab+ac$$. Hai vế bằng $$ab$$ tại $$c=0$$. Ở bước tiếp theo, $$a(b+(c+1))=a(b+c)+a=(ab+ac)+a=ab+a(c+1)$$. Tính giao hoán cho luật phân phối còn lại. Đối với tính kết hợp, hai vế bằng $$0$$ tại $$c=0$$. Nếu $$(ab)c=a(bc)$$ thì
 
 $$
 (ab)(c+1)=(ab)c+ab=a(bc)+ab=a(bc+b)=a(b(c+1)).
@@ -251,7 +251,7 @@ $$
 
 Do đó tổng $$n$$ số lẻ dương đầu tiên bằng $$n^2$$.
 
-## 2. Thứ tự trên tập số tự nhiên {#natural-order}
+## 3. Thứ tự trên tập số tự nhiên {#natural-order}
 
 <div class="math-statement" markdown="block">
 
@@ -272,7 +272,7 @@ Luật giản ước cho biết $$d$$ duy nhất nếu tồn tại. Khi đó ta 
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Thứ tự trên số tự nhiên là toàn phần)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Thứ tự trên số tự nhiên là toàn phần) (total order)</p>
 
 Quan hệ $$\le$$ trên $$\mathbb N$$ là phản xạ, phản đối xứng, bắc cầu, và mọi cặp phần tử đều so sánh được. Số $$0$$ là phần tử nhỏ nhất và $$\mathbb N$$ không có phần tử lớn nhất. Hơn nữa,
 
@@ -314,7 +314,7 @@ Viết $$b=a+d$$. Khi đó $$b+c=(a+c)+d$$ và $$bc=ac+dc$$. Nếu $$a<b$$ thì 
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nguyên lý phần tử nhỏ nhất)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Nguyên lý phần tử nhỏ nhất) (least-element principle)</p>
 
 Mọi tập con khác rỗng của $$\mathbb N$$ đều có phần tử nhỏ nhất theo thứ tự tự nhiên.
 
@@ -348,7 +348,7 @@ Tập các chặn trên của $$A$$ khác rỗng, nên có số nhỏ nhất $$M
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đoạn nguyên và tia)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đoạn nguyên (integer interval) và tia (ray))</p>
 
 Một tập $$I\subseteq\mathbb N$$ là một khoảng trong thứ tự nếu $$a,b\in I$$ và $$a\le n\le b$$ kéo theo $$n\in I$$. Ký hiệu
 
@@ -364,7 +364,7 @@ Mỗi khoảng khác rỗng có phần tử nhỏ nhất $$a$$. Nếu nó bị c
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Quy nạp mạnh và nguyên lý phản ví dụ nhỏ nhất)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Quy nạp mạnh (strong induction) và nguyên lý phản ví dụ nhỏ nhất)</p>
 
 Nếu với mọi $$n\in\mathbb N$$, việc $$P(k)$$ đúng cho tất cả $$k<n$$ kéo theo $$P(n)$$, thì $$P(n)$$ đúng với mọi $$n\in\mathbb N$$.
 
@@ -374,7 +374,7 @@ Nếu với mọi $$n\in\mathbb N$$, việc $$P(k)$$ đúng cho tất cả $$k<n
 
 <summary>Chứng minh</summary>
 
-Nếu tồn tại phản ví dụ, chọn phản ví dụ nhỏ nhất $$n$$. Mọi $$k<n$$ đều thỏa $$P(k)$$, nên giả thiết cho $$P(n)$$, mâu thuẫn. Tại $$n=0$$, điều kiện trên mọi $$k<0$$ tự động đúng.
+Nếu tồn tại phản ví dụ, chọn phản ví dụ nhỏ nhất (least counterexample) $$n$$. Mọi $$k<n$$ đều thỏa $$P(k)$$, nên giả thiết cho $$P(n)$$, mâu thuẫn. Tại $$n=0$$, điều kiện trên mọi $$k<0$$ tự động đúng.
 
 </details>
 
@@ -390,7 +390,7 @@ Cho $$a\in\mathbb N$$ và $$b\in\mathbb N_{>0}$$. Ta nói $$a$$ chia hết cho $
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phép chia Euclid)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phép chia Euclid) (Euclidean division)</p>
 
 Với mỗi $$a\in\mathbb N$$ và $$b\in\mathbb N_{>0}$$, tồn tại duy nhất một cặp $$(q,r)\in\mathbb N\times\mathbb N$$ thỏa
 
@@ -424,11 +424,11 @@ mâu thuẫn. Đổi hai cặp cho thấy $$q'<q$$ cũng không thể xảy ra. 
 
 </details>
 
-**Ví dụ 3 (Đọc thương và số dư từ hai bội liên tiếp)**
+**Ví dụ 3 (Đọc thương và số dư (quotient and remainder) từ hai bội liên tiếp)**
 
 Ta có $$6\cdot4=24\le29<30=6\cdot5$$, nên khi chia $$29$$ cho $$6$$, thương là $$4$$ và số dư là $$29-24=5$$. Phép chia hết xảy ra đúng khi số dư bằng $$0$$.
 
-## 3. Tập hữu hạn, vô hạn và đếm được {#finite-infinite-countable}
+## 4. Tập hữu hạn, vô hạn và đếm được {#finite-infinite-countable}
 
 ### Tập hữu hạn và số phần tử {#finite-cardinality}
 
@@ -436,7 +436,7 @@ Ta có $$6\cdot4=24\le29<30=6\cdot5$$, nên khi chia $$29$$ cho $$6$$, thương 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập hữu hạn và tập vô hạn)</p>
 
-Với $$n\in\mathbb N$$, đặt $$[n]=\{k\in\mathbb N\mid 1\le k\le n\}$$, nên $$[0]=\varnothing$$. Một tập $$A$$ là **hữu hạn** nếu tồn tại một song ánh $$[n]\to A$$ với một $$n\in\mathbb N$$. Nếu không tồn tại số $$n$$ như vậy thì $$A$$ là **vô hạn**.
+Với $$n\in\mathbb N$$, đặt $$[n]=\{k\in\mathbb N\mid 1\le k\le n\}$$, nên $$[0]=\varnothing$$. Một tập $$A$$ là **hữu hạn** (finite) nếu tồn tại một song ánh $$[n]\to A$$ với một $$n\in\mathbb N$$. Nếu không tồn tại số $$n$$ như vậy thì $$A$$ là **vô hạn** (infinite).
 
 </div>
 
@@ -464,7 +464,7 @@ Khi hạn chế đơn ánh đó xuống $$[p]$$, không phần tử nào có ả
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Số phần tử của một tập hữu hạn)</p>
 
-Nếu $$A$$ hữu hạn thì số $$n$$ sao cho $$[n]$$ song ánh với $$A$$ là duy nhất. Ta gọi $$n$$ là số phần tử của $$A$$ và ký hiệu $$\lvert A\rvert=n$$. Đặc biệt $$\lvert\varnothing\rvert=0$$.
+Nếu $$A$$ hữu hạn thì số $$n$$ sao cho $$[n]$$ song ánh với $$A$$ là duy nhất. Ta gọi $$n$$ là số phần tử (cardinality) của $$A$$ và ký hiệu $$\lvert A\rvert=n$$. Đặc biệt $$\lvert\varnothing\rvert=0$$.
 
 Thật vậy, nếu có hai cách đánh số $$[p]\to A$$ và $$[q]\to A$$, hợp thành song ánh thứ nhất với nghịch đảo của song ánh thứ hai cho một song ánh $$[p]\to[q]$$. Định lý vừa chứng minh cho $$p=q$$.
 
@@ -541,7 +541,7 @@ Nếu xếp $$q+1$$ vật vào $$q$$ ngăn với $$q\ge1$$, ít nhất một ng�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập đồng lực, đếm được và nhiều nhất đếm được)</p>
 
-Hai tập $$A,B$$ gọi là **đồng lực** nếu tồn tại song ánh $$A\to B$$. Một tập gọi là **đếm được** nếu đồng lực với $$\mathbb N$$. Một tập gọi là **nhiều nhất đếm được** nếu hữu hạn hoặc đếm được.
+Hai tập $$A,B$$ gọi là **đồng lực** (equinumerous) nếu tồn tại song ánh $$A\to B$$. Một tập gọi là **đếm được** (countably infinite) nếu đồng lực với $$\mathbb N$$. Một tập gọi là **nhiều nhất đếm được** (at most countable) nếu hữu hạn hoặc đếm được.
 
 </div>
 
@@ -677,7 +677,7 @@ Với $$y\in B$$, nếu $$g(y)\notin U$$ thì $$h(g(y))=y$$. Nếu $$g(y)\in U$$
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đường chéo Cantor và tập lũy thừa)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đường chéo Cantor (Cantor’s diagonal argument) và tập lũy thừa)</p>
 
 Với mọi tập $$A$$, không có toàn ánh $$A\to\mathcal P(A)$$. Đặc biệt, $$\mathcal P(\mathbb N)$$ vô hạn và không đếm được.
 
@@ -694,10 +694,10 @@ d\in D\quad\Longleftrightarrow\quad d\notin f(d)
 \quad\Longleftrightarrow\quad d\notin D,
 $$
 
-mâu thuẫn. Vậy $$D$$ ở ngoài ảnh của $$f$$. Với $$A=\mathbb N$$, có đơn ánh $$n\mapsto\{n\}$$ vào $$\mathcal P(\mathbb N)$$, nên tập lũy thừa vô hạn. Kết quả vừa chứng minh loại trừ mọi song ánh từ $$\mathbb N$$ lên nó.
+mâu thuẫn. Vậy $$D$$ ở ngoài ảnh của $$f$$. Với $$A=\mathbb N$$, có đơn ánh $$n\mapsto\{n\}$$ vào $$\mathcal P(\mathbb N)$$, nên tập lũy thừa (power set) vô hạn. Kết quả vừa chứng minh loại trừ mọi song ánh từ $$\mathbb N$$ lên nó.
 
 </details>
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$ và § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, tr. 41–61. ISBN 978-2-04-016450-8. [Thông tin ấn bản](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$ và § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, tr. 41–61. ISBN 978-2-04-016450-8.

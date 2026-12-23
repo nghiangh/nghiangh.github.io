@@ -9,17 +9,17 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Quan hệ tương đương gom các phần tử có cùng một đặc trưng vào một lớp. Quan hệ thứ tự cho biết phần tử nào đứng trước hoặc bằng phần tử nào theo một tiêu chí so sánh. Ta bắt đầu từ cách mô tả quan hệ bằng các cặp có thứ tự, rồi dùng họ tập hợp để dựng phân hoạch và dùng họ có chỉ số để xây dựng thứ tự trên tích.
+## 1. Dẫn nhập {#introduction}
 
-Tích Descartes là cơ sở để xây dựng đồ thị của một quan hệ hai ngôi.
+Các hàm số thật chất là một dạng quan hệ. Quan hệ mô hình hóa những quy luật nằm ẩn dưới những đối tượng, thứ khiến cho những đối tượng đó "thường hay xuất hiện chung với nhau" theo một nghĩa đang xét cụ thể nào đấy. Chẳng hạn như khi nói về khái niệm so sánh ai bé hơn ai, thì con số $5$ sẽ luôn đi chung thành cặp với các con số $6, 7, 8, 9$. Các nhà toán học mô tả cách diễn đạt này bằng các cặp, chẳng hạn như $(5, 6), (5, 7), (5, 8), (5, 9)$. Theo ngôn ngữ của tập hợp, các cặp này chính là các phần tử của tích Decartes $\mathbb N \times \mathbb N$, do đó một cách tự nhiên các dạng quan hệ sẽ được mô tả thông qua tích Decartes của các tập hợp đang xét.
 
-## 1. Quan hệ hai ngôi và họ tập hợp {#binary-relations-and-families}
+## 2. Quan hệ hai ngôi và họ tập hợp {#binary-relations-and-families}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Quan hệ hai ngôi và đồ thị)</p>
 
-Một quan hệ hai ngôi $$R$$ trên tập $$E$$ được xác định bởi một tập con $$G_R\subseteq E\times E$$, gọi là đồ thị của $$R$$. Với $$x,y\in E$$, ta viết
+Một quan hệ hai ngôi (binary relation) $$R$$ trên tập $$E$$ được xác định bởi một tập con $$G_R\subseteq E\times E$$, gọi là đồ thị (graph) của $$R$$. Với $$x,y\in E$$, ta viết
 
 $$
 x\,R\,y\quad\Longleftrightarrow\quad (x,y)\in G_R.
@@ -34,10 +34,10 @@ Với $$A\subseteq E$$, quan hệ hạn chế trên $$A$$ có đồ thị $$G_R\
 
 Một quan hệ trên $$E$$ có tính chất tương ứng khi thỏa điều kiện sau.
 
-- **Phản xạ** nếu $$\forall x\in E,\ x\,R\,x$$.
-- **Đối xứng** nếu $$\forall x,y\in E,\ x\,R\,y\Rightarrow y\,R\,x$$.
-- **Phản đối xứng** nếu $$\forall x,y\in E,\ (x\,R\,y\land y\,R\,x)\Rightarrow x=y$$.
-- **Bắc cầu** nếu $$\forall x,y,z\in E,\ (x\,R\,y\land y\,R\,z)\Rightarrow x\,R\,z$$.
+- **Phản xạ** (reflexive) nếu $$\forall x\in E,\ x\,R\,x$$.
+- **Đối xứng** (symmetric) nếu $$\forall x,y\in E,\ x\,R\,y\Rightarrow y\,R\,x$$.
+- **Phản đối xứng** (antisymmetric) nếu $$\forall x,y\in E,\ (x\,R\,y\land y\,R\,x)\Rightarrow x=y$$.
+- **Bắc cầu** (transitive) nếu $$\forall x,y,z\in E,\ (x\,R\,y\land y\,R\,z)\Rightarrow x\,R\,z$$.
 </div>
 
 **Nhận xét 1 (Đọc tính chất trên đồ thị)**
@@ -52,9 +52,9 @@ Trên $$\mathbb Z$$, đặt $$x\,R\,y\Leftrightarrow\lvert x-y\rvert\le 1$$. Ta 
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Họ có chỉ số và họ con)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Họ có chỉ số (indexed family) và họ con)</p>
 
-Họ $$(a_i)_{i\in I}$$ gán cho mỗi $$i\in I$$ đúng một phần tử $$a_i$$. Nó có thể được biểu diễn bằng đồ thị $$\{(i,a_i)\mid i\in I\}$$ hoặc bằng ánh xạ $$i\mapsto a_i$$ vào một tập chứa các giá trị đó. Với $$J\subseteq I$$, họ con $$(a_i)_{i\in J}$$ thu được bằng cách hạn chế miền chỉ số xuống $$J$$.
+Họ $$(a_i)_{i\in I}$$ gán cho mỗi $$i\in I$$ đúng một phần tử $$a_i$$. Nó có thể được biểu diễn bằng đồ thị $$\{(i,a_i)\mid i\in I\}$$ hoặc bằng ánh xạ $$i\mapsto a_i$$ vào một tập chứa các giá trị đó. Với $$J\subseteq I$$, họ con (subfamily) $$(a_i)_{i\in J}$$ thu được bằng cách hạn chế miền chỉ số xuống $$J$$.
 </div>
 
 **Nhận xét 2 (Chỉ số lưu lại vị trí và số lần xuất hiện)**
@@ -65,7 +65,7 @@ Hai họ $$(a,a,b)$$ và $$(a,b,b)$$ trên cùng tập chỉ số $$\{1,2,3\}$$ 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tích và hợp rời của một họ tập hợp)</p>
 
-Cho họ $$(E_i)_{i\in I}$$. Tích chứa các họ chọn đúng một phần tử từ mỗi tập thành phần. Hợp rời gắn chỉ số vào từng phần tử trước khi lấy hợp để phân biệt các bản sao.
+Cho họ $$(E_i)_{i\in I}$$. Tích chứa các họ chọn đúng một phần tử từ mỗi tập thành phần. Hợp rời (disjoint union) gắn chỉ số vào từng phần tử trước khi lấy hợp để phân biệt các bản sao.
 
 $$
 \begin{aligned}
@@ -89,20 +89,20 @@ Với $$I\ne\varnothing$$, nếu có một thừa số rỗng thì tích rỗng.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Họ rời nhau phủ một tập và phân hoạch)</p>
 
-Họ $$(B_i)_{i\in I}$$ các tập con của $$E$$ là một **họ phủ rời nhau** của $$E$$ nếu $$\bigcup_{i\in I}B_i=E$$ và $$B_i\cap B_j=\varnothing$$ với mọi $$i\ne j$$. Một **phân hoạch** là một tập $$\mathcal B\subseteq\mathcal P(E)$$ các khối khác rỗng, đôi một rời nhau và có hợp bằng $$E$$.
+Họ $$(B_i)_{i\in I}$$ các tập con của $$E$$ là một **họ phủ rời nhau** (disjoint cover) của $$E$$ nếu $$\bigcup_{i\in I}B_i=E$$ và $$B_i\cap B_j=\varnothing$$ với mọi $$i\ne j$$. Một **phân hoạch** (partition) là một tập $$\mathcal B\subseteq\mathcal P(E)$$ các khối khác rỗng, đôi một rời nhau và có hợp bằng $$E$$.
 </div>
 
 **Ví dụ 3 (Khối rỗng trong họ có chỉ số)**
 
-Họ $$(\{1\},\varnothing,\{2,3\})$$ rời nhau và phủ $$\{1,2,3\}$$. Bỏ khối rỗng và lấy tập các khối còn lại cho phân hoạch $$\{\{1\},\{2,3\}\}$$. Khi phân hoạch được lập từ một quan hệ tương đương, mỗi phần tử thuộc đúng một khối.
+Họ $$(\{1\},\varnothing,\{2,3\})$$ rời nhau và phủ $$\{1,2,3\}$$. Bỏ khối rỗng và lấy tập các khối còn lại cho phân hoạch $$\{\{1\},\{2,3\}\}$$. Khi phân hoạch được lập từ một quan hệ tương đương (equivalence relation), mỗi phần tử thuộc đúng một khối.
 
-## 2. Quan hệ tương đương và phân hoạch {#equivalence-relations}
+## 3. Quan hệ tương đương và phân hoạch {#equivalence-relations}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Quan hệ tương đương và lớp tương đương)</p>
 
-Quan hệ hai ngôi $$\sim$$ trên $$E$$ là quan hệ tương đương nếu nó phản xạ, đối xứng và bắc cầu. Với $$x\in E$$, lớp tương đương của $$x$$ là tập các phần tử tương đương với $$x$$. Mỗi phần tử trong lớp đều có thể làm đại diện cho lớp ấy.
+Quan hệ hai ngôi $$\sim$$ trên $$E$$ là quan hệ tương đương nếu nó phản xạ, đối xứng và bắc cầu. Với $$x\in E$$, lớp tương đương (equivalence class) của $$x$$ là tập các phần tử tương đương với $$x$$. Mỗi phần tử trong lớp đều có thể làm đại diện (representative) cho lớp ấy.
 
 $$
 [x]_{\sim}=\{y\in E\mid y\sim x\}.
@@ -135,7 +135,7 @@ Nếu hai lớp bằng nhau thì giao khác rỗng vì $$x\in[x]_{\sim}$$ theo t
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập thương)</p>
 
-Tập thương của $$E$$ theo $$\sim$$ là tập tất cả các lớp tương đương. Cần phân biệt $$x\in E$$, $$[x]_{\sim}\subseteq E$$ và $$[x]_{\sim}\in E/{\sim}$$.
+Tập thương (quotient set) của $$E$$ theo $$\sim$$ là tập tất cả các lớp tương đương. Cần phân biệt $$x\in E$$, $$[x]_{\sim}\subseteq E$$ và $$[x]_{\sim}\in E/{\sim}$$.
 
 $$
 E/{\sim}=\{[x]_{\sim}\mid x\in E\}\subseteq\mathcal P(E).
@@ -198,13 +198,13 @@ $$
 
 Mỗi số nguyên có một số dư duy nhất trong $$\{0,1,2\}$$ khi chia cho $$3$$. Do đó ba lớp trên là ba phần tử của tập thương $$\mathbb Z/{\sim}$$. Chẳng hạn $$[-2]_{\sim}=[1]_{\sim}=[4]_{\sim}$$.
 
-## 3. Phép chiếu chính tắc và ánh xạ trên tập thương {#quotient-maps}
+## 4. Phép chiếu chính tắc và ánh xạ trên tập thương {#quotient-maps}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép chiếu chính tắc)</p>
 
-Phép chiếu chính tắc gửi mỗi phần tử đến lớp tương đương chứa nó.
+Phép chiếu chính tắc (canonical projection) gửi mỗi phần tử đến lớp tương đương chứa nó.
 
 $$
 \pi\colon E\longrightarrow E/{\sim},\qquad \pi(x)=[x]_{\sim}.
@@ -241,7 +241,7 @@ Trên tập thương modulo $$3$$, công thức gửi $$[n]_{\sim}$$ đến số
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân tích chính tắc của một ánh xạ)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân tích chính tắc (canonical factorization) của một ánh xạ)</p>
 
 Cho $$f\colon E\to F$$. Đặt $$x\sim_f y$$ nếu $$f(x)=f(y)$$. Đây là một quan hệ tương đương, và các lớp của nó chính là các thớ $$f^{-1}(\{u\})$$ với $$u\in f(E)$$. Gọi $$\pi_f\colon E\to E/{\sim_f}$$ là phép chiếu và $$j\colon f(E)\hookrightarrow F$$ là phép nhúng. Có duy nhất một song ánh $$\widetilde f\colon E/{\sim_f}\to f(E)$$ thỏa
 
@@ -287,13 +287,13 @@ $$
 Ba tính chất của quan hệ tương đương vẫn đúng khi các biến chỉ chạy trong $$A$$. Công thức cho lớp hạn chế theo định nghĩa, vì $$b\in[a]_{\sim_A}$$ đúng khi $$b\in A$$ và $$b\sim a$$. Hai đại diện $$a,a'\in A$$ thuộc cùng lớp hạn chế thì $$a\sim a'$$, nên cho cùng lớp trong $$E$$. Ngược lại, $$[a]_{\sim}=[a']_{\sim}$$ kéo theo đẳng thức của hai giao với $$A$$, chứng minh tính đơn ánh. Nếu lớp $$C$$ trong $$E/{\sim}$$ có $$a\in C\cap A$$ thì $$\iota_A([a]_{\sim_A})=C$$. Mọi lớp thuộc ảnh đều gặp $$A$$ vì chứa đại diện $$a\in A$$.
 </details>
 
-## 4. Quan hệ thứ tự {#order-relations}
+## 5. Quan hệ thứ tự {#order-relations}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự bộ phận, thứ tự toàn phần và thứ tự nghiêm ngặt)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự bộ phận, thứ tự toàn phần và thứ tự nghiêm ngặt (strict order))</p>
 
-Quan hệ $$\preceq$$ là một **thứ tự bộ phận** trên $$E$$ nếu nó phản xạ, phản đối xứng và bắc cầu. Cặp $$(E,\preceq)$$ khi đó là một tập có thứ tự. Nếu mọi cặp phần tử đều so sánh được, tức $$x\preceq y$$ hoặc $$y\preceq x$$, thứ tự đó là **toàn phần**. Phần nghiêm ngặt của thứ tự được viết
+Quan hệ $$\preceq$$ là một **thứ tự bộ phận** (partial order) trên $$E$$ nếu nó phản xạ, phản đối xứng và bắc cầu. Cặp $$(E,\preceq)$$ khi đó là một tập có thứ tự. Nếu mọi cặp phần tử đều so sánh được, tức $$x\preceq y$$ hoặc $$y\preceq x$$, thứ tự đó là **toàn phần**. Phần nghiêm ngặt của thứ tự được viết
 
 $$
 x\prec y\quad\Longleftrightarrow\quad x\preceq y\land x\ne y.
@@ -304,7 +304,7 @@ Quan hệ $$\prec$$ phi phản xạ và bắc cầu. Thật vậy, nếu $$x\pre
 
 **Nhận xét 5 (Quy ước về thuật ngữ thứ tự bộ phận)**
 
-Ở đây, thứ tự toàn phần là trường hợp riêng của thứ tự bộ phận. Giáo trình dùng tên *ordre partiel* cho trường hợp có ít nhất một cặp không so sánh được. Các phát biểu dưới đây dùng quy ước bao gồm thứ tự toàn phần.
+Ở đây, thứ tự toàn phần (total order) là trường hợp riêng của thứ tự bộ phận. Giáo trình dùng tên *ordre partiel* cho trường hợp có ít nhất một cặp không so sánh được. Các phát biểu dưới đây dùng quy ước bao gồm thứ tự toàn phần.
 
 **Ví dụ 7 (Ba cách sắp thứ tự)**
 
@@ -314,21 +314,21 @@ Trên $$\mathbb R$$, thứ tự thông thường $$\le$$ là toàn phần. Trên
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Thứ tự cảm sinh và thứ tự đảo)</p>
 
-Nếu $$A\subseteq E$$ thì hạn chế của $$\preceq$$ trên $$A$$ là một thứ tự, gọi là thứ tự cảm sinh. Nếu thứ tự trên $$E$$ là toàn phần thì thứ tự cảm sinh cũng toàn phần. Quan hệ đảo $$\preceq^{\mathrm{op}}$$ xác định bởi $$x\preceq^{\mathrm{op}}y\Leftrightarrow y\preceq x$$ cũng là một thứ tự trên $$E$$.
+Nếu $$A\subseteq E$$ thì hạn chế của $$\preceq$$ trên $$A$$ là một thứ tự, gọi là thứ tự cảm sinh (induced order). Nếu thứ tự trên $$E$$ là toàn phần thì thứ tự cảm sinh cũng toàn phần. Quan hệ đảo $$\preceq^{\mathrm{op}}$$ xác định bởi $$x\preceq^{\mathrm{op}}y\Leftrightarrow y\preceq x$$ cũng là một thứ tự trên $$E$$.
 </div>
 
 <details class="math-proof" markdown="block">
 
 <summary>Chứng minh</summary>
 
-Với thứ tự cảm sinh, các tính chất được giữ nguyên khi chỉ xét các phần tử của $$A$$. Với thứ tự đảo, phản xạ giữ nguyên và $$x\preceq^{\mathrm{op}}y\preceq^{\mathrm{op}}x$$ cho $$y\preceq x\preceq y$$ nên $$x=y$$. Nếu $$x\preceq^{\mathrm{op}}y\preceq^{\mathrm{op}}z$$ thì $$z\preceq y\preceq x$$, do đó $$z\preceq x$$ và $$x\preceq^{\mathrm{op}}z$$.
+Với thứ tự cảm sinh, các tính chất được giữ nguyên khi chỉ xét các phần tử của $$A$$. Với thứ tự đảo (reverse order), phản xạ giữ nguyên và $$x\preceq^{\mathrm{op}}y\preceq^{\mathrm{op}}x$$ cho $$y\preceq x\preceq y$$ nên $$x=y$$. Nếu $$x\preceq^{\mathrm{op}}y\preceq^{\mathrm{op}}z$$ thì $$z\preceq y\preceq x$$, do đó $$z\preceq x$$ và $$x\preceq^{\mathrm{op}}z$$.
 </details>
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Thứ tự theo độ mịn của quan hệ tương đương)</p>
 
-Với hai quan hệ tương đương $$R,S$$ trên $$E$$, đặt $$R\preceq S$$ nếu $$x\,R\,y\Rightarrow x\,S\,y$$ với mọi $$x,y\in E$$. Khi đó $$R$$ được gọi là **mịn hơn hoặc bằng** $$S$$. Đây là một thứ tự bộ phận. Điều kiện $$R\preceq S$$ tương đương với việc mỗi lớp theo $$R$$ nằm trong một lớp theo $$S$$.
+Với hai quan hệ tương đương $$R,S$$ trên $$E$$, đặt $$R\preceq S$$ nếu $$x\,R\,y\Rightarrow x\,S\,y$$ với mọi $$x,y\in E$$. Khi đó $$R$$ được gọi là **mịn hơn hoặc bằng** (refines) $$S$$. Đây là một thứ tự bộ phận. Điều kiện $$R\preceq S$$ tương đương với việc mỗi lớp theo $$R$$ nằm trong một lớp theo $$S$$.
 </div>
 
 <details class="math-proof" markdown="block">
@@ -338,7 +338,7 @@ Với hai quan hệ tương đương $$R,S$$ trên $$E$$, đặt $$R\preceq S$$ 
 Theo định nghĩa, $$R\preceq S$$ đúng khi $$G_R\subseteq G_S$$. Do đó phản xạ, phản đối xứng và bắc cầu theo các tính chất của bao hàm. Nếu $$R\preceq S$$ thì mọi phần tử của $$[x]_R$$ cũng thuộc $$[x]_S$$. Ngược lại, nếu $$[x]_R$$ nằm trong một lớp theo $$S$$, lớp ấy chứa $$x$$ và vì vậy là $$[x]_S$$. Cho $$x\,R\,y$$, ta có $$y\in[x]_R\subseteq[x]_S$$, tức $$x\,S\,y$$.
 </details>
 
-## 5. Phần tử cực trị, cận và phần tử nhỏ nhất {#extrema-and-bounds}
+## 6. Phần tử cực trị, cận và phần tử nhỏ nhất {#extrema-and-bounds}
 
 <div class="math-statement" markdown="block">
 
@@ -346,10 +346,10 @@ Theo định nghĩa, $$R\preceq S$$ đúng khi $$G_R\subseteq G_S$$. Do đó ph�
 
 Cho $$A\subseteq E$$ trong một tập có thứ tự $$(E,\preceq)$$. Mỗi phần tử dưới đây phải thuộc chính $$A$$.
 
-- $$m$$ là **phần tử nhỏ nhất** nếu $$\forall x\in A,\ m\preceq x$$.
-- $$M$$ là **phần tử lớn nhất** nếu $$\forall x\in A,\ x\preceq M$$.
-- $$a$$ là **phần tử tối tiểu** nếu $$\forall x\in A,\ x\preceq a\Rightarrow x=a$$.
-- $$a$$ là **phần tử tối đại** nếu $$\forall x\in A,\ a\preceq x\Rightarrow x=a$$.
+- $$m$$ là **phần tử nhỏ nhất** (least element) nếu $$\forall x\in A,\ m\preceq x$$.
+- $$M$$ là **phần tử lớn nhất** (greatest element) nếu $$\forall x\in A,\ x\preceq M$$.
+- $$a$$ là **phần tử tối tiểu** (minimal element) nếu $$\forall x\in A,\ x\preceq a\Rightarrow x=a$$.
+- $$a$$ là **phần tử tối đại** (maximal element) nếu $$\forall x\in A,\ a\preceq x\Rightarrow x=a$$.
 </div>
 
 <div class="math-statement" markdown="block">
@@ -374,7 +374,7 @@ Xét $$A=\{2,3,6,10,15\}$$ với thứ tự chia hết. Hai phần tử tối ti
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Chặn trên, chặn dưới, cận trên đúng và cận dưới đúng)</p>
 
-Với $$A\subseteq E$$, tập các chặn trên và tập các chặn dưới trong $$E$$ lần lượt là
+Với $$A\subseteq E$$, tập các chặn trên (upper bound) và tập các chặn dưới (lower bound) trong $$E$$ lần lượt là
 
 $$
 \begin{aligned}
@@ -383,7 +383,7 @@ L_E(A)&=\{\ell\in E\mid \forall a\in A,\ \ell\preceq a\}.
 \end{aligned}
 $$
 
-Nếu $$U_E(A)\ne\varnothing$$, ta nói $$A$$ bị chặn trên. Nếu $$L_E(A)\ne\varnothing$$, ta nói $$A$$ bị chặn dưới. **Cận trên đúng** $$\sup_E A$$ là phần tử nhỏ nhất của $$U_E(A)$$ nếu phần tử đó tồn tại. **Cận dưới đúng** $$\inf_E A$$ là phần tử lớn nhất của $$L_E(A)$$ nếu phần tử đó tồn tại.
+Nếu $$U_E(A)\ne\varnothing$$, ta nói $$A$$ bị chặn trên. Nếu $$L_E(A)\ne\varnothing$$, ta nói $$A$$ bị chặn dưới. **Cận trên đúng** (supremum) $$\sup_E A$$ là phần tử nhỏ nhất của $$U_E(A)$$ nếu phần tử đó tồn tại. **Cận dưới đúng** (infimum) $$\inf_E A$$ là phần tử lớn nhất của $$L_E(A)$$ nếu phần tử đó tồn tại.
 </div>
 
 **Nhận xét 6 (Cận phụ thuộc vào tập nền)**
@@ -433,9 +433,9 @@ Ngược lại, giả sử hai điều kiện đúng. Với một chặn trên $
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự toàn phần có phần tử nhỏ nhất trong mọi tập con khác rỗng)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự toàn phần có phần tử nhỏ nhất trong mọi tập con khác rỗng) (well-order)</p>
 
-Một thứ tự toàn phần trên $$E$$ được gọi là *well-order* trong tiếng Anh nếu mọi tập con khác rỗng của $$E$$ đều có phần tử nhỏ nhất đối với thứ tự cảm sinh.
+Một thứ tự toàn phần trên $$E$$ có tính chất này nếu mọi tập con khác rỗng của $$E$$ đều có phần tử nhỏ nhất đối với thứ tự cảm sinh.
 </div>
 
 <div class="math-statement" markdown="block">
@@ -456,11 +456,11 @@ Theo giả thiết, $$\{x,y\}$$ có phần tử nhỏ nhất, nên $$x$$ và $$y
 
 Trong thứ tự thông thường trên các số tự nhiên, mọi tập con khác rỗng đều có phần tử nhỏ nhất. Tập $$\mathbb Z$$ cũng có thứ tự toàn phần. Chính $$\mathbb Z$$ là một tập con khác rỗng không có phần tử nhỏ nhất vì với mỗi $$n$$ ta có $$n-1<n$$. Tương tự, tập $$\{x\in\mathbb Q\mid x>0\}$$ là một tập con của cả $$\mathbb Q$$ và $$\mathbb R$$ không có phần tử nhỏ nhất, vì $$0<x/2<x$$ với mỗi $$x$$ trong tập.
 
-## 6. Thứ tự trên tích {#orders-on-products}
+## 7. Thứ tự trên tích {#orders-on-products}
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự tích)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự tích) (product order)</p>
 
 Cho họ các tập có thứ tự $$(E_i,\preceq_i)_{i\in I}$$. Hai phần tử của tích $$E=\prod_{i\in I}E_i$$ được so sánh theo **tất cả** tọa độ.
 
@@ -491,7 +491,7 @@ Nếu mọi thừa số là cùng một tập có thứ tự $$(F,\preceq_F)$$ t
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự từ điển)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Thứ tự từ điển) (lexicographic order)</p>
 
 Giả sử tập chỉ số $$I$$ có thứ tự toàn phần và mọi tập con khác rỗng của $$I$$ đều có phần tử nhỏ nhất. Giả sử từng $$E_i$$ cũng có thứ tự toàn phần. Nếu $$x=y$$ thì $$x\preceq_{\mathrm{lex}}y$$. Nếu $$x\ne y$$, lấy chỉ số $$i_0$$ nhỏ nhất tại đó hai tọa độ khác nhau. Khi ấy
 
@@ -530,4 +530,4 @@ Xét $$x=(1,9)$$ và $$y=(2,0)$$ trong $$\mathbb N^2$$. Theo thứ tự tích, $
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient* và § I.6 *Relations d’ordre*, tr. 22–39. ISBN 978-2-04-016450-8. [Thông tin sách](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient* và § I.6 *Relations d’ordre*, tr. 22–39. ISBN 978-2-04-016450-8.

@@ -9,11 +9,11 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Natural numbers label positions and count elements. Both uses start from the same structure, consisting of zero and a successor operation. We use this structure to construct arithmetic, define order through addition, and use initial segments of $$\mathbb N$$ to measure the size of sets.
+## 1. Introduction {#introduction}
 
-The article uses functions, total orders, and least elements.
+Natural numbers are among the most intuitive mathematical objects. We use them to count, order, and compare quantities. In the language of sets, we capture this intuition by specifying the natural numbers through axioms. We can then build richer number systems to describe natural phenomena with greater precision.
 
-## 1. Peano axioms, induction, and recursion {#peano-induction-recursion}
+## 2. Peano axioms, induction, and recursion {#peano-induction-recursion}
 
 <div class="math-statement" markdown="block">
 
@@ -251,7 +251,7 @@ $$
 
 Thus the sum of the first $$n$$ positive odd numbers is $$n^2$$.
 
-## 2. The natural order {#natural-order}
+## 3. The natural order {#natural-order}
 
 <div class="math-statement" markdown="block">
 
@@ -428,7 +428,7 @@ a contradiction. Swapping the pairs rules out $$q'<q$$. Hence $$q=q'$$, and canc
 
 We have $$6\cdot4=24\le29<30=6\cdot5$$, so dividing $$29$$ by $$6$$ gives quotient $$4$$ and remainder $$29-24=5$$. Exact division occurs precisely when the remainder is zero.
 
-## 3. Finite, infinite, and countable sets {#finite-infinite-countable}
+## 4. Finite, infinite, and countable sets {#finite-infinite-countable}
 
 ### Finite sets and their cardinality {#finite-cardinality}
 
@@ -700,4 +700,4 @@ a contradiction. Thus $$D$$ is outside the image of $$f$$. For $$A=\mathbb N$$, 
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$, and § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, pp. 41–61. ISBN 978-2-04-016450-8. [Edition details](https://www.abebooks.com/9782040164508/Cours-mathematiques-tome-1-Alg%C3%A8bre-2040164502/plp)
+- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$, and § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, pp. 41–61. ISBN 978-2-04-016450-8.
