@@ -306,4 +306,4 @@ Với $$A=\mathbb Z$$, mỗi lớp $$[a,b]$$ với $$b\ne0$$ biểu diễn một
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.6 *Les nombres rationnels, la structure de corps*, tr. 80–84. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.6 *Les nombres rationnels, la structure de corps*, tr. 80–84. ISBN 978-2-04-016450-8.

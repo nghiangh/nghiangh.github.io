@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-A [group]({{ '/writing/algebra/group-structure/' | relative_url }}) is defined by axioms for one binary operation. To extend this structure to two operations, we introduce axioms for a second operation and specify how it interacts with the first. The resulting structure is a ring. Rings provide a common framework for objects that arise in mathematics, science, and engineering. Examples include integer residue classes modulo an integer and polynomials with rational coefficients, both of which we will study in later articles.
+A [group]({{ '/writing/algebra/group-structure/' | relative_url }}) is defined by axioms for one binary operation. To extend this structure to two operations, we introduce axioms for a second operation and specify how it interacts with the first. The resulting structure is a ring. Rings provide a common framework for objects that arise in mathematics, science, and engineering. Examples include integer residue classes and rational fractions, both of which we will study in later articles.
 
 ## 2. Ring structure {#ring-structure}
 
@@ -257,4 +257,4 @@ In $$\mathbb Z\times\mathbb Z$$, the diagonal $$D=\{(n,n)\mid n\in\mathbb Z\}$$ 
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.5 *L’anneau des entiers relatifs, la structure d’anneau*, pp. 73–76. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.5 *L’anneau des entiers relatifs, la structure d’anneau*, pp. 73–76. ISBN 978-2-04-016450-8.

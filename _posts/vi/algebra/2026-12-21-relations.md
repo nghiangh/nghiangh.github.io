@@ -530,4 +530,4 @@ Xét $$x=(1,9)$$ và $$y=(2,0)$$ trong $$\mathbb N^2$$. Theo thứ tự tích, $
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient* và § I.6 *Relations d’ordre*, tr. 22–39. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient* và § I.6 *Relations d’ordre*, tr. 22–39. ISBN 978-2-04-016450-8.

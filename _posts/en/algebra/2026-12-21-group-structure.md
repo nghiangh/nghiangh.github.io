@@ -1078,4 +1078,4 @@ For any group $$G$$, put $$c_g(x)=gxg^{-1}$$. Each $$c_g$$ is an automorphism an
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.4 *Lois de composition. Structure de groupe*, pp. 62–69. Chapter V, §§ V.1–V.3, pp. 153–167, and §§ V.6–V.7, pp. 184–201. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.4 *Lois de composition. Structure de groupe*, pp. 62–69. Chapter V, §§ V.1–V.3, pp. 153–167, and §§ V.6–V.7, pp. 184–201. ISBN 978-2-04-016450-8.

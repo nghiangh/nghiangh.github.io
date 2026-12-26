@@ -471,4 +471,4 @@ Color each vertex of an equilateral triangle with one of two colors. Rotation by
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.4. Chapter III, §§ III.3 and III.6. Chapter V, §§ V.1–V.3 and V.5–V.7.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.4. Chapter III, §§ III.3 and III.6. Chapter V, §§ V.1–V.3 and V.5–V.7.

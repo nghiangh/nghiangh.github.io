@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-Euclidean division gives us two ways to look at an integer. We can retain its full value or keep only the remainder upon division by a fixed number. The first viewpoint lets us find greatest common divisors and express them as integer combinations. The second leads to rings of residue classes, where we can add and multiply classes, find invertible elements, and solve congruences. Throughout, $$\mathbb N$$ includes zero.
+This article studies arithmetic in $$\mathbb Z$$ and $$\mathbb N$$. Integer arithmetic comes up infrequently in data science, but its properties provide a model for arithmetic in polynomial rings. That perspective is useful when studying annihilating polynomials and characteristic polynomials in matrix reduction. You can skip this article on a first reading and return to it as needed.
 
 ## 2. Divisibility and congruence in ℤ {#congruences}
 
@@ -619,4 +619,4 @@ For $$\gcd(a,n)=1$$, the **period**, or **multiplicative order**, of $$a$$ modul
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter IV, §§ IV.1–IV.3, pp. 119–138.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter IV, §§ IV.1–IV.3, pp. 119–138.

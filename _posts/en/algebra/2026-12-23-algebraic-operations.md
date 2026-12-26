@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-A binary operation tells us how to combine two elements. To calculate with more elements, we need to know when we may change the parentheses, reorder the terms, or collect them into blocks. These rules explain how to expand a product of sums in a ring, represent natural numbers by digits, and count a finite set by breaking it into parts that are easier to count.
+This article generalizes the operations, or internal binary operations, used in the algebraic structures from the earlier posts. Many of the rules extend familiar arithmetic. If a theorem's statement is already clear to you, you can skim the article on a first reading and return to its proof later.
 
 ## 2. Iterating a binary operation {#iterated-operations}
 
@@ -679,4 +679,4 @@ $$
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter III, §§ III.1–III.4, pp. 86–106.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter III, §§ III.1–III.4, pp. 86–106.

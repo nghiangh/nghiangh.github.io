@@ -381,4 +381,4 @@ Nếu $$j'\colon A\to K'$$ là một phép nhúng khác có tính chất mọi p
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.6 *Les nombres rationnels, la structure de corps*, tr. 78–84. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.6 *Les nombres rationnels, la structure de corps*, tr. 78–84. ISBN 978-2-04-016450-8.
