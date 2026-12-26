@@ -257,4 +257,4 @@ In $$\mathbb Z\times\mathbb Z$$, the diagonal $$D=\{(n,n)\mid n\in\mathbb Z\}$$ 
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.5 *L’anneau des entiers relatifs, la structure d’anneau*, pp. 73–76. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.5 *L’anneau des entiers relatifs, la structure d’anneau*, pp. 73–76. ISBN 978-2-04-016450-8.

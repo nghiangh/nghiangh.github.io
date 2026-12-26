@@ -11,7 +11,7 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Bài viết này tập trung khai thác các tính chất số học có trong $\mathbb Z$ và $\mathbb N$. Mặc dù rất ít sử dụng các tính chất này trong lĩnh vực Khoa học Dữ liệu nhưng các tính chất này cung cấp ý niệm cho các tính chất số học của vành đa thức, nền tảng cho đa thức triệt tiêu và đa thức đặc trưng, sẽ gặp lại trong các nội dung thu gọn ma trận của đại số tuyến tính.
+Bài viết này tập trung khai thác các tính chất số học có trong $\mathbb Z$ và $\mathbb N$. Mặc dù rất ít sử dụng các tính chất này trong lĩnh vực Khoa học Dữ liệu nhưng các tính chất này cung cấp ý niệm cho các tính chất số học của vành đa thức, nền tảng cho đa thức triệt tiêu và đa thức đặc trưng, sẽ gặp lại trong các nội dung thu gọn ma trận của đại số tuyến tính. Sinh viên có thể bỏ qua nội dung này trong lần đọc đầu tiên và xem lại sau nếu cần thiết.
 
 ## 2. Tính chia hết và đồng dư trong ℤ {#congruences}
 
@@ -619,4 +619,4 @@ Với $$\gcd(a,n)=1$$, **chu kỳ** (period), hay **cấp nhân** (multiplicativ
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương IV, §§ IV.1–IV.3, tr. 119–138.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương IV, §§ IV.1–IV.3, tr. 119–138.

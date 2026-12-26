@@ -381,4 +381,4 @@ If $$j'\colon A\to K'$$ is another embedding such that every element of $$K'$$ h
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.6 *Les nombres rationnels, la structure de corps*, pp. 78–84. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.6 *Les nombres rationnels, la structure de corps*, pp. 78–84. ISBN 978-2-04-016450-8.

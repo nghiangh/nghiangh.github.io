@@ -700,4 +700,4 @@ a contradiction. Thus $$D$$ is outside the image of $$f$$. For $$A=\mathbb N$$, 
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$, and § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, pp. 41–61. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$, and § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, pp. 41–61. ISBN 978-2-04-016450-8.

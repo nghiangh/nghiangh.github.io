@@ -373,4 +373,4 @@ $$
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter III, § III.7, pp. 113–118, and Chapter IV, § IV.2, pp. 126–132.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter III, § III.7, pp. 113–118, and Chapter IV, § IV.2, pp. 126–132.

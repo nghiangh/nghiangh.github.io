@@ -529,4 +529,4 @@ On $$\mathcal P(\Omega)$$, complementation $$A\mapsto A^c$$ is a strictly decrea
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.3 *Correspondances et applications* (pp. 14–21) and the section on monotone maps in § I.6 *Relations d’ordre* (pp. 34–35). ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.3 *Correspondances et applications* (pp. 14–21) and the section on monotone maps in § I.6 *Relations d’ordre* (pp. 34–35). ISBN 978-2-04-016450-8.

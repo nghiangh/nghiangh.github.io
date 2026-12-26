@@ -304,4 +304,4 @@ For $$A=\mathbb Z$$, each class $$[a,b]$$ with $$b\ne0$$ represents a rational n
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992 reprint). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.6 *Les nombres rationnels, la structure de corps*, pp. 80–84. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter II, § II.6 *Les nombres rationnels, la structure de corps*, pp. 80–84. ISBN 978-2-04-016450-8.

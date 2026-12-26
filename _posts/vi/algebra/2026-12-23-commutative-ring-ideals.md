@@ -11,7 +11,7 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Trong $$\mathbb Z$$, tập các bội của $$a$$ đóng đối với phép cộng, phép trừ và phép nhân với một số nguyên bất kỳ. Điều kiện cuối cùng là đặc trưng của ideal trong một vành giao hoán. Khi làm việc với nhiều số nguyên, cộng các tập bội cho ta mọi tổ hợp nguyên, còn lấy giao cho ta các bội chung. Hai phép dựng này sẽ dẫn đến ƯCLN, BCNN và đẳng thức Bézout.
+Cấu trúc Ideal cho phép xây dựng mô hình mô tả tính chất chia hết cũng như tính nguyên tố của số nguyên một cách logic và trực giác hơn. Các tính chất này ngoài mặt cung cấp cho sinh viên các khái niệm và ngôn ngữ về tính chất số học của $$\mathbb Z$$, mặt khác còn là nền tảng cho việc nghiên cứu cấu trúc của vành đa thức, là nền tảng cho lý thuyết về không gian con riêng và các phép thu gọn ma trận. Sinh viên có thể bỏ qua nội dung này trong lần đọc đầu tiên và xem lại sau khi có nhu cầu.
 
 ## 2. Định nghĩa ideal {#definition-of-an-ideal}
 
@@ -373,4 +373,4 @@ $$
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992, bản in lại). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương III, § III.7, tr. 113–118, và Chương IV, § IV.2, tr. 126–132.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương III, § III.7, tr. 113–118, và Chương IV, § IV.2, tr. 126–132.
