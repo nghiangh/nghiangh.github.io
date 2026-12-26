@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-Substituting an element $$x$$ for the indeterminate $$X$$ turns a polynomial $$F$$ into a value $$F(x)$$. As $$x$$ ranges over a field, these values define a polynomial function. Substitution lets us express roots through divisibility, build a polynomial from prescribed values, and express root multiplicities through linear factors. We use the same operation to explain how quotient rings encode the relation $$P(x)=0$$ and how to construct a field in which a polynomial splits.
+After constructing the commutative algebra of polynomials, we study what happens when we substitute something for the indeterminate $$X$$. We might take a real number $$x\in\mathbb R$$ or substitute a function in an appropriate algebra. Here we focus on evaluating polynomials at $$x\in K$$, where $$K$$ is a field. This way of working with polynomials will be useful when we study matrix reduction. You can skip this article on a first reading and return to it when needed.
 
 ## 2. Substitution and polynomial functions {#substitution}
 

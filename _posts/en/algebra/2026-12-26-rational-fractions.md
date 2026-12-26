@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-Dividing two polynomials gives a **rational fraction**. The same fraction may have several representations, such as $$(X^2-1)/(X-1)$$ and $$X+1$$. Its reduced form tells us where it can be evaluated and the multiplicities of its remaining zeros and poles. We construct the field $$K(X)$$ from pairs of polynomials, then study partial fractions, composition, and how the numerator and denominator determine the coefficients of a formal power series.
+Dividing one polynomial by another gives a **rational fraction**. The same fraction can have several representations, such as $$(X^2-1)/(X-1)$$ and $$X+1$$. This article explores the properties of rational fractions. On a first reading, you can skim it or set it aside for later.
 
 ## 2. The fraction field K(X) {#fraction-field}
 

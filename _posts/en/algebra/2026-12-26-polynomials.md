@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-When working with an expression such as $$2X^3-X+4$$, we rely on each power of $$X$$ having a definite coefficient. We start with those coefficients and use them to construct the polynomial ring in one indeterminate. Degree then gives us division with remainder, greatest common divisors, and Bézout identities. Finally, we prove that each nonzero polynomial factors uniquely into a constant times powers of monic irreducible polynomials.
+Polynomials can be studied through their finitely supported coefficient sequences and the operations that combine these sequences. Together, the polynomials form a commutative algebra. This structure underlies topics such as finite expansions about a point and matrix reduction. You can skip this article on a first reading and return to it when its results come up in later posts.
 
 ## 2. The polynomial algebra in one indeterminate {#polynomial-algebra}
 

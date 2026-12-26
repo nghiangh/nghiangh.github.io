@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-In $$\mathbb Z$$, the multiples of $$a$$ are closed under addition, subtraction, and multiplication by any integer. The last property is what characterizes ideals in a commutative ring. For several integers, adding their sets of multiples yields all integer combinations, while intersecting those sets gives the common multiples. These constructions will lead to the gcd, the lcm, and Bézout's identity.
+Ideals give us a systematic way to describe divisibility and primality in the integers. They provide a language for arithmetic in $$\mathbb Z$$ and prepare us to study polynomial rings. Those rings, in turn, give us tools for studying eigenspaces and matrix reduction. You can skip this article on a first reading and return to it when you need these ideas.
 
 ## 2. Definition of an ideal {#definition-of-an-ideal}
 

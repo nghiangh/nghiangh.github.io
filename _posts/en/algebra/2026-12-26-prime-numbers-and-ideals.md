@@ -11,7 +11,7 @@ published: true
 
 ## 1. Introduction {#introduction}
 
-For a positive integer $$p>1$$, saying that $$p\mid ab$$ is the same as saying that $$ab\in p\mathbb Z$$. When does membership of a product in $$p\mathbb Z$$ force at least one factor to lie in that ideal? This question leads to prime ideals. In $$\mathbb Z$$, it is also related to whether $$\mathbb Z/p\mathbb Z$$ is a field. In an integer factorization, the exponent of each prime can be read from inclusions between principal ideals.
+For a positive integer $$p>1$$, saying that $$p\mid ab$$ is the same as saying that $$ab\in p\mathbb Z$$. When does $$ab\in p\mathbb Z$$ force at least one factor to belong to that ideal? This question leads to prime ideals. In $$\mathbb Z$$, it also relates to whether $$\mathbb Z/p\mathbb Z$$ is a field. In a prime factorization, each exponent can be read from inclusions between principal ideals. This article gives students more practice with the language of rings and arithmetic in $$\mathbb Z$$. If you are less interested in this perspective, you can leave the article for a later reading.
 
 ## 2. Prime and maximal ideals {#prime-and-maximal-ideals}
 
