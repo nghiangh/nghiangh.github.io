@@ -1078,4 +1078,4 @@ Với nhóm bất kỳ $$G$$, đặt $$c_g(x)=gxg^{-1}$$. Mỗi $$c_g$$ là mộ
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.4 *Lois de composition. Structure de groupe*, tr. 62–69. Chương V, §§ V.1–V.3, tr. 153–167, và §§ V.6–V.7, tr. 184–201. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. ISBN 978-2-04-016450-8.

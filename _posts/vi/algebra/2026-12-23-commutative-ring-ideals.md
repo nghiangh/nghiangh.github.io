@@ -373,4 +373,4 @@ $$
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương III, § III.7, tr. 113–118, và Chương IV, § IV.2, tr. 126–132.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

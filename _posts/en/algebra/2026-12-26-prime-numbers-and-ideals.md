@@ -218,7 +218,7 @@ Conversely, if $$n$$ has a divisor $$d$$ with $$1<d<n$$, then $$d$$ divides $$(n
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Characteristic and the prime subfield)</p>
+<p id="field-characteristic" class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Characteristic and the prime subfield)</p>
 
 Let $$K$$ be a field. The map $$\iota\colon\mathbb Z\to K$$, $$n\mapsto n1_K$$, is a unital ring homomorphism. The **characteristic** of $$K$$ is the nonnegative integer $$c$$ satisfying $$\ker\iota=c\mathbb Z$$. The **prime subfield** of $$K$$ is its smallest subfield.
 
@@ -444,4 +444,4 @@ From $$84=2^2\cdot3\cdot7$$, the three factors in the formula are $$\varphi(4)=2
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter IV, §§ IV.4–IV.5, pp. 139–148.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

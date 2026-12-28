@@ -339,4 +339,4 @@ The numbers of subgroups of orders $$1,2,3,4,6,8,12,24$$ are respectively $$1,9,
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter V, §§ V.4–V.7, pp. 168–201.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

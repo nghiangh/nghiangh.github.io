@@ -619,4 +619,4 @@ For $$\gcd(a,n)=1$$, the **period**, or **multiplicative order**, of $$a$$ modul
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter IV, §§ IV.1–IV.3, pp. 119–138.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

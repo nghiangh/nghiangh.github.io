@@ -706,4 +706,4 @@ Nếu $$F\equiv G\pmod P$$ và $$x$$ là một nghiệm của $$P$$ trong một 
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương VII, §§ VII.4–VII.7, tr. 278–314.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

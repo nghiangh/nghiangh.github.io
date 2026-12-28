@@ -555,4 +555,4 @@ Vậy $$Q(Y)=Y^3-14Y^2+49Y-36=(Y-1)(Y-4)(Y-9)$$. Phép bình phương làm mất
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương X, tr. 405–452.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

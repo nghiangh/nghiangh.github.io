@@ -706,4 +706,4 @@ If $$F\equiv G\pmod P$$ and $$x$$ is a root of $$P$$ in an extension field, then
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter VII, §§ VII.4–VII.7, pp. 278–314.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

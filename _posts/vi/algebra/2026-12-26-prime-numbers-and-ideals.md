@@ -218,7 +218,7 @@ Theo chiều ngược lại, nếu $$n$$ có ước $$d$$ với $$1<d<n$$ thì $
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đặc số và trường con nguyên tố)</p>
+<p id="field-characteristic" class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đặc số và trường con nguyên tố)</p>
 
 Cho một trường $$K$$. Ánh xạ $$\iota\colon\mathbb Z\to K$$, $$n\mapsto n1_K$$, là đồng cấu vành bảo toàn đơn vị. **Đặc số** (characteristic) của $$K$$ là số nguyên không âm $$c$$ thỏa $$\ker\iota=c\mathbb Z$$. **Trường con nguyên tố** (prime subfield) của $$K$$ là trường con nhỏ nhất của $$K$$.
 
@@ -444,4 +444,4 @@ Từ $$84=2^2\cdot3\cdot7$$, ba thừa số trong công thức lần lượt là
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương IV, §§ IV.4–IV.5, tr. 139–148.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

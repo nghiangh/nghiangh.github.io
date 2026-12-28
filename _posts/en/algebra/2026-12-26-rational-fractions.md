@@ -491,4 +491,4 @@ Expanding the two geometric series gives coefficient $$2\cdot2^n-1=2^{n+1}-1$$ a
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter VIII, §§ VIII.1–VIII.5, pp. 315–364.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.

@@ -45,6 +45,11 @@ defaults:
       type: posts
     values:
       category: algebra
+  - scope:
+      path: "_posts/en/linear-algebra"
+      type: posts
+    values:
+      category: linear-algebra
 
   - scope:
       path: "vi"
@@ -91,3 +96,8 @@ defaults:
       type: posts
     values:
       category: algebra
+  - scope:
+      path: "_posts/vi/linear-algebra"
+      type: posts
+    values:
+      category: linear-algebra
