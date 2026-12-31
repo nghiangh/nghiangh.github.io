@@ -65,7 +65,7 @@ Nói cách khác, $$\lambda-system$$ đóng dưới phép hợp đếm được 
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Một định nghĩa tương đương của \(\lambda\)-hệ)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Một định nghĩa tương đương của \(\lambda\)-system)</p>
 
 Một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một $$\lambda-system$$ khi và chỉ khi thỏa mãn các điều kiện sau:
 
