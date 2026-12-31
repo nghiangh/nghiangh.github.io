@@ -9,9 +9,9 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Để xây dựng một độ đo dương, ta thường bắt đầu bằng cách gán độ đo cho một số tập đơn giản rồi mở rộng lên $$\sigma$$-đại số do chúng sinh ra. Bài viết giới thiệu $$\pi\text{-system}$$, $$\lambda\text{-system}$$ và nửa đại số để xác định khi nào pre-measure mở rộng được thành độ đo và khi nào phần mở rộng đó là duy nhất. Bạn có thể đọc trước các định nghĩa và ví dụ, rồi quay lại phần chứng minh ở lượt đọc sau.
+Để xây dựng một độ đo dương, ta thường bắt đầu bằng cách gán độ đo cho một số tập đơn giản rồi mở rộng lên $$\sigma-\text{algebra}$$ do chúng sinh ra. Bài viết giới thiệu $$\pi\text{-system}$$, $$\lambda\text{-system}$$ và nửa đại số để xác định khi nào pre-measure mở rộng được thành độ đo và khi nào phần mở rộng đó là duy nhất. Bạn có thể đọc trước các định nghĩa và ví dụ, rồi quay lại phần chứng minh ở lượt đọc sau.
 
-Cố định một tập $$\Omega$$ và ký hiệu $$\mathcal P(\Omega)$$ là tập lũy thừa của nó. Ta xét các họ tập con của $$\Omega$$ và xem mỗi họ đóng dưới những phép toán nào. Với $$A\subseteq\Omega$$, viết $$A^c=\Omega\setminus A$$. Ký hiệu $$\sqcup$$ chỉ hợp rời nhau.
+Cố định một tập $$\Omega$$ và ký hiệu $$\mathcal P(\Omega)$$ là tập lũy thừa (power set) của nó. Ta xét các họ tập con của $$\Omega$$ và xem mỗi họ đóng dưới những phép toán nào. Với $$A\subseteq\Omega$$, viết $$A^c=\Omega\setminus A$$. Ký hiệu $$\sqcup$$ chỉ hợp rời nhau.
 
 ## Cấu trúc $$\pi\text{-system}$$ {#π-systems}
 
@@ -51,7 +51,7 @@ Họ này không chứa phần bù của một khoảng bị chặn. Nó cũng k
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (\(\lambda\)-system hay hệ Dynkin)</p>
 
-Một **$$\lambda\text{-system}$$** (hay **hệ Dynkin**) là một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
+Một **$$\lambda\text{-system}$$** (còn gọi là **hệ Dynkin**, tiếng Anh là *Dynkin system*) là một họ $$\mathcal L\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\Omega\in\mathcal L$$.
 
@@ -149,7 +149,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Lớp đơn điệu)</p>
 
-Một **lớp đơn điệu** là một họ $$\mathcal M\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau với mọi dãy $$(A_n)_{n\ge1}$$ gồm các phần tử của $$\mathcal M$$:
+Một **lớp đơn điệu** (monotone class) là một họ $$\mathcal M\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau với mọi dãy $$(A_n)_{n\ge1}$$ gồm các phần tử của $$\mathcal M$$:
 
 1. $$A_1\subseteq A_2\subseteq\cdots\ \Longrightarrow\ \displaystyle\bigcup_{n=1}^{\infty} A_n\in\mathcal M$$.
 
@@ -167,7 +167,7 @@ Mọi $$\lambda\text{-system}$$ đều là một lớp đơn điệu. Ngược l
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Nửa đại số)</p>
 
-Một **nửa đại số** là một họ $$\mathcal S\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
+Một **nửa đại số** (semi-algebra) là một họ $$\mathcal S\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\varnothing,\Omega\in\mathcal S$$.
 
@@ -191,7 +191,7 @@ Phần bù của mỗi tia cũng thuộc họ này, nên đây là một nửa �
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Đại số)</p>
 
-Một **đại số tập hợp** là một họ khác rỗng $$\mathcal A\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
+Một **đại số tập hợp** (algebra of sets) là một họ khác rỗng $$\mathcal A\subseteq\mathcal P(\Omega)$$ thỏa mãn các điều kiện sau:
 
 1. $$\forall A\in\mathcal A,\qquad A^c\in\mathcal A$$.
 
@@ -214,7 +214,7 @@ $$
 
 1. **Tính chất đại số.** $$\mathcal A$$ là một đại số trên $$\Omega$$ và $$\mathcal S\subseteq\mathcal A$$.
 2. **Tính tối tiểu.** Với mọi đại số $$\mathcal B$$ trên $$\Omega$$, $$\mathcal S\subseteq\mathcal B\ \Longrightarrow\ \mathcal A\subseteq\mathcal B$$.
-3. **$$sigma$$-đại số sinh bởi hai họ.** $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
+3. **$$\sigma-\text{algebra}$$ sinh bởi hai họ.** $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
 
 </div>
 
@@ -246,17 +246,17 @@ Cuối cùng, $$A\cup B=(A^c\cap B^c)^c\in\mathcal A$$. Do đó, $$\mathcal A$$ 
 
 Cho $$\mathcal B$$ là một đại số bất kỳ chứa $$\mathcal S$$. Mỗi $$A\in\mathcal A$$ là hợp hữu hạn của các phần tử thuộc $$\mathcal S\subseteq\mathcal B$$. Vì $$\mathcal B$$ đóng dưới hợp hữu hạn nên $$A\in\mathcal B$$; do đó $$\mathcal A\subseteq\mathcal B$$.
 
-Vì $$\mathcal S\subseteq\mathcal A$$ nên $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Mặt khác, $$\sigma(\mathcal S)$$ là một $$\sigma$$-đại số chứa $$\mathcal S$$. Theo tính tối tiểu, $$\mathcal A\subseteq\sigma(\mathcal S)$$, nên $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$. Vậy $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
+Vì $$\mathcal S\subseteq\mathcal A$$ nên $$\sigma(\mathcal S)\subseteq\sigma(\mathcal A)$$. Mặt khác, $$\sigma(\mathcal S)$$ là một $$\sigma-\text{algebra}$$ chứa $$\mathcal S$$. Theo tính tối tiểu, $$\mathcal A\subseteq\sigma(\mathcal S)$$, nên $$\sigma(\mathcal A)\subseteq\sigma(\mathcal S)$$. Vậy $$\sigma(\mathcal A)=\sigma(\mathcal S)$$.
 
 </details>
 
-Mọi $$\sigma$$-đại số đều đồng thời là một $$\pi\text{-system}$$ và một $$\lambda\text{-system}$$. Mệnh đề sau cho thấy hai tính chất đóng này kết hợp với nhau như thế nào:
+Mọi $$\sigma-\text{algebra}$$ đều đồng thời là một $$\pi\text{-system}$$ và một $$\lambda\text{-system}$$. Mệnh đề sau cho thấy hai tính chất đóng này kết hợp với nhau như thế nào:
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Một họ vừa là \(\pi\)-system vừa là \(\lambda\)-system)</p>
 
-Nếu $$\mathcal C$$ vừa là $$\pi\text{-system}$$ vừa là $$\lambda\text{-system}$$ thì $$\mathcal C$$ là một $$\sigma$$-đại số.
+Nếu $$\mathcal C$$ vừa là $$\pi\text{-system}$$ vừa là $$\lambda\text{-system}$$ thì $$\mathcal C$$ là một $$\sigma-\text{algebra}$$.
 
 </div>
 
@@ -269,11 +269,11 @@ $$
 \bigcup_{n=1}^{\infty}A_n=\bigcup_{n=1}^{\infty}F_n\in\mathcal C.
 $$
 
-Vậy $$\mathcal C$$ đóng dưới phép lấy phần bù và hợp đếm được, nên là một $$\sigma$$-đại số.
+Vậy $$\mathcal C$$ đóng dưới phép lấy phần bù và hợp đếm được, nên là một $$\sigma-\text{algebra}$$.
 
 </details>
 
-Lập luận với dãy hợp hữu hạn cũng cho thấy mọi đại số đồng thời là một lớp đơn điệu đều là $$\sigma$$-đại số. Ví dụ về một đại số thiếu tính chất này là họ các tập hữu hạn và các tập có phần bù hữu hạn trong $$\mathbb N$$. Họ này chứa từng tập một phần tử $$\{2n\}$$, nhưng không chứa hợp của chúng vì tập các số chẵn và phần bù của nó đều vô hạn.
+Lập luận với dãy hợp hữu hạn cũng cho thấy mọi đại số đồng thời là một lớp đơn điệu đều là $$\sigma-\text{algebra}$$. Ví dụ về một đại số thiếu tính chất này là họ các tập hữu hạn và các tập có phần bù hữu hạn trong $$\mathbb N$$. Họ này chứa từng tập một phần tử (singleton) $$\{2n\}$$, nhưng không chứa hợp của chúng vì tập các số chẵn và phần bù của nó đều vô hạn.
 
 Định lý Dynkin cho phép suy ra các tính chất trên $$\sigma(\mathcal P)$$ từ họ sinh $$\mathcal P$$. Bước chính là chứng minh $$\lambda\text{-system}$$ nhỏ nhất chứa $$\mathcal P$$ cũng đóng dưới phép giao.
 
@@ -302,13 +302,13 @@ Nếu $$A\in\mathcal P$$ thì, do $$\mathcal P$$ đóng dưới phép giao, $$\m
 
 Theo kết quả vừa chứng minh và tính giao hoán của phép giao, với mọi $$A\in\mathcal D$$ và $$B\in\mathcal P$$ ta có $$B\cap A\in\mathcal D$$. Do đó $$\mathcal P\subseteq\mathcal D_A$$ với mọi $$A\in\mathcal D$$. Tính tối tiểu lại cho $$\mathcal D_A=\mathcal D$$, suy ra $$\mathcal D$$ đóng dưới giao của hai phần tử bất kỳ.
 
-Tính đóng dưới phép lấy phần bù và giao hữu hạn suy ra tính đóng dưới hợp hữu hạn. Với dãy bất kỳ $$B_n\in\mathcal D$$, các hợp riêng phần $$\bigcup_{k=1}^nB_k$$ tạo thành một dãy tăng trong $$\mathcal D$$. Theo tính đóng dưới giới hạn tăng, hợp đếm được của chúng cũng thuộc $$\mathcal D$$. Vậy $$\mathcal D$$ là một $$\sigma$$-đại số, nên $$\sigma(\mathcal P)\subseteq\mathcal D$$. Kết hợp với $$\mathcal D\subseteq\sigma(\mathcal P)$$, ta có $$\mathcal D=\sigma(\mathcal P)$$. Mặt khác, $$\mathcal P\subseteq\mathcal L$$ nên tính tối tiểu của $$\mathcal D$$ cho $$\mathcal D\subseteq\mathcal L$$. Điều này chứng minh định lý.
+Tính đóng dưới phép lấy phần bù và giao hữu hạn suy ra tính đóng dưới hợp hữu hạn. Với dãy bất kỳ $$B_n\in\mathcal D$$, các hợp riêng phần $$\bigcup_{k=1}^nB_k$$ tạo thành một dãy tăng trong $$\mathcal D$$. Theo tính đóng dưới giới hạn tăng, hợp đếm được của chúng cũng thuộc $$\mathcal D$$. Vậy $$\mathcal D$$ là một $$\sigma-\text{algebra}$$, nên $$\sigma(\mathcal P)\subseteq\mathcal D$$. Kết hợp với $$\mathcal D\subseteq\sigma(\mathcal P)$$, ta có $$\mathcal D=\sigma(\mathcal P)$$. Mặt khác, $$\mathcal P\subseteq\mathcal L$$ nên tính tối tiểu của $$\mathcal D$$ cho $$\mathcal D\subseteq\mathcal L$$. Điều này chứng minh định lý.
 
 </details>
 
 ## Độ đo dương {#positive-measures}
 
-Ta bắt đầu với pre-measure trên một đại số. Đại số cho phép cộng độ đo trên các hợp rời nhau hữu hạn, còn để mở rộng lên $$\sigma$$-đại số, ta cần xét thêm các hợp đếm được.
+Ta bắt đầu với pre-measure trên một đại số. Đại số cho phép cộng độ đo trên các hợp rời nhau hữu hạn, còn để mở rộng lên $$\sigma-\text{algebra}$$, ta cần xét thêm các hợp đếm được.
 
 <div class="math-statement" markdown="block">
 
@@ -326,13 +326,13 @@ Cho $$\mathcal A$$ là một đại số trên $$\Omega$$. **Pre-measure** là m
 
 </div>
 
-Trên đại số $$\mathcal A$$, tính cộng đếm được chỉ được yêu cầu khi hợp của dãy rời nhau vẫn thuộc $$\mathcal A$$. Với một $$\sigma$$-đại số $$\mathcal F$$, hợp này luôn thuộc $$\mathcal F$$. Độ đo $$\mu$$ trên $$\sigma(\mathcal A)$$ được gọi là phần mở rộng của $$\mu_0$$ nếu $$\mu(A)=\mu_0(A)$$ với mọi $$A\in\mathcal A$$.
+Trên đại số $$\mathcal A$$, tính cộng đếm được (countable additivity) chỉ được yêu cầu khi hợp của dãy rời nhau vẫn thuộc $$\mathcal A$$. Với một $$\sigma-\text{algebra}$$ $$\mathcal F$$, hợp này luôn thuộc $$\mathcal F$$. Độ đo $$\mu$$ trên $$\sigma(\mathcal A)$$ được gọi là phần mở rộng của $$\mu_0$$ nếu $$\mu(A)=\mu_0(A)$$ với mọi $$A\in\mathcal A$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo dương)</p>
 
-Cho $$(\Omega,\mathcal F)$$ là một không gian đo được. **Độ đo dương** là hàm $$\mu:\mathcal F\to[0,\infty]$$ thỏa mãn các điều kiện sau:
+Cho $$(\Omega,\mathcal F)$$ là một không gian đo được (measurable space). **Độ đo dương** (positive measure) là hàm $$\mu:\mathcal F\to[0,\infty]$$ thỏa mãn các điều kiện sau:
 
 1. $$\mu(\varnothing)=0$$.
 
@@ -344,7 +344,7 @@ Cho $$(\Omega,\mathcal F)$$ là một không gian đo được. **Độ đo dư�
 
 </div>
 
-Khi $$\mathcal A$$ đã là một $$\sigma$$-đại số, điều kiện về hợp trong định nghĩa của pre-measure tự động thỏa mãn. Hai định nghĩa khi đó trùng nhau.
+Khi $$\mathcal A$$ đã là một $$\sigma-\text{algebra}$$, điều kiện về hợp trong định nghĩa của pre-measure tự động thỏa mãn. Hai định nghĩa khi đó trùng nhau.
 
 <div class="math-statement" markdown="block">
 
@@ -352,9 +352,9 @@ Khi $$\mathcal A$$ đã là một $$\sigma$$-đại số, điều kiện về h�
 
 Cho $$\mu_0$$ là một pre-measure trên đại số $$\mathcal A$$.
 
-1. **Tính cộng hữu hạn.** Với các tập đôi một rời nhau $$A_1,\ldots,A_m\in\mathcal A$$, $$\mu_0(\bigsqcup_{i=1}^m A_i)=\sum_{i=1}^m\mu_0(A_i)$$.
+1. **Tính cộng hữu hạn (finite additivity).** Với các tập đôi một rời nhau $$A_1,\ldots,A_m\in\mathcal A$$, $$\mu_0(\bigsqcup_{i=1}^m A_i)=\sum_{i=1}^m\mu_0(A_i)$$.
 2. **Phân hoạch.** Với $$A,B\in\mathcal A$$, $$\mu_0(B)=\mu_0(A\cap B)+\mu_0(B\setminus A)$$.
-3. **Tính đơn điệu.** $$A\subseteq B\ \Longrightarrow\ \mu_0(A)\le\mu_0(B)$$.
+3. **Tính đơn điệu (monotonicity).** $$A\subseteq B\ \Longrightarrow\ \mu_0(A)\le\mu_0(B)$$.
 4. **Công thức hiệu.** Nếu $$\mu_0(B)<\infty$$ thì $$\mu_0(B\setminus A)=\mu_0(B)-\mu_0(A\cap B)$$. Đặc biệt, nếu $$\mu_0(\Omega)<\infty$$ thì $$\mu_0(A^c)=\mu_0(\Omega)-\mu_0(A)$$.
 
 </div>
@@ -397,7 +397,7 @@ $$
 \le\sum_{n=1}^{\infty}\mu_0(A_n).
 $$
 
-Để chứng minh công thức bao hàm–loại trừ, nhóm các điểm trong hợp theo những tập $$A_i$$ chứa chúng. Với mỗi tập chỉ số khác rỗng $$J$$, gọi $$C_J$$ là tập các điểm thuộc đúng những $$A_j$$ có chỉ số trong $$J$$.
+Để chứng minh công thức bao hàm–loại trừ (inclusion–exclusion formula), nhóm các điểm trong hợp theo những tập $$A_i$$ chứa chúng. Với mỗi tập chỉ số khác rỗng $$J$$, gọi $$C_J$$ là tập các điểm thuộc đúng những $$A_j$$ có chỉ số trong $$J$$.
 
 $$
 C_J=\left(\bigcap_{j\in J}A_j\right)\setminus\bigcup_{i\notin J}A_i,
@@ -438,7 +438,7 @@ $$
 
 Tính đơn điệu cho $$\mu_0(A_m)\uparrow\mu_0(A)$$. Giới hạn này có thể bằng $$+\infty$$.
 
-Với dãy giảm, đặt $$B_n=A_1\setminus A_n$$. Khi đó $$B_n\uparrow A_1\setminus A$$. Theo tính liên tục từ dưới, $$\mu_0(B_n)\uparrow\mu_0(A_1\setminus A)$$. Vì $$\mu_0(A_1)<\infty$$, áp dụng công thức hiệu ta được
+Với dãy giảm, đặt $$B_n=A_1\setminus A_n$$. Khi đó $$B_n\uparrow A_1\setminus A$$. Theo tính liên tục từ dưới (continuity from below), $$\mu_0(B_n)\uparrow\mu_0(A_1\setminus A)$$. Vì $$\mu_0(A_1)<\infty$$, áp dụng công thức hiệu ta được
 
 $$
 \begin{aligned}
@@ -452,7 +452,7 @@ $$
 
 </details>
 
-Xét độ đo đếm trên $$\mathbb N$$. Dãy đuôi $$A_n=\{n,n+1,\ldots\}$$ giảm về $$\varnothing$$. Mỗi đuôi có độ đo vô hạn, trong khi giao của chúng có độ đo bằng không. Ví dụ này cho thấy điều kiện $$\mu_0(A_1)<\infty$$ là cần thiết trong tính liên tục từ trên.
+Xét độ đo đếm (counting measure) trên $$\mathbb N$$. Dãy đuôi $$A_n=\{n,n+1,\ldots\}$$ giảm về $$\varnothing$$. Mỗi đuôi có độ đo vô hạn, trong khi giao của chúng có độ đo bằng không. Ví dụ này cho thấy điều kiện $$\mu_0(A_1)<\infty$$ là cần thiết trong tính liên tục từ trên (continuity from above).
 
 <div class="math-statement" markdown="block">
 
@@ -483,7 +483,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính \(\sigma\)-hữu hạn trên đại số)</p>
 
-Pre-measure $$\mu_0$$ được gọi là **$$\sigma$$-hữu hạn trên $$\mathcal A$$** nếu tồn tại dãy $$(E_n)_{n\ge1}$$ trong $$\mathcal A$$ thỏa mãn:
+Pre-measure $$\mu_0$$ được gọi là **$$\sigma$$-hữu hạn** ($$\sigma$$-finite) trên $$\mathcal A$$ nếu tồn tại dãy $$(E_n)_{n\ge1}$$ trong $$\mathcal A$$ thỏa mãn:
 
 1. $$\Omega=\displaystyle\bigcup_{n=1}^{\infty}E_n$$.
 
@@ -491,7 +491,7 @@ Pre-measure $$\mu_0$$ được gọi là **$$\sigma$$-hữu hạn trên $$\mathc
 
 </div>
 
-Với một phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Khi đó $$F_n\uparrow\Omega$$ và tính dưới cộng cho $$\mu_0(F_n)\le\sum_{j=1}^n\mu_0(E_j)<\infty$$. Đặt tiếp $$D_1=F_1$$ và $$D_n=F_n\setminus F_{n-1}$$ với $$n\ge2$$. Các tập $$D_n$$ đôi một rời nhau, phủ $$\Omega$$ và có độ đo hữu hạn theo tính đơn điệu. Như vậy, từ một phủ đếm được bằng các tập có độ đo hữu hạn, ta thu được một phân hoạch đếm được với cùng tính chất. Phân hoạch này sẽ được dùng trong chứng minh tính duy nhất của phần mở rộng.
+Với một phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Khi đó $$F_n\uparrow\Omega$$ và tính dưới cộng cho $$\mu_0(F_n)\le\sum_{j=1}^n\mu_0(E_j)<\infty$$. Đặt tiếp $$D_1=F_1$$ và $$D_n=F_n\setminus F_{n-1}$$ với $$n\ge2$$. Các tập $$D_n$$ đôi một rời nhau, phủ $$\Omega$$ và có độ đo hữu hạn (finite measure) theo tính đơn điệu. Như vậy, từ một phủ đếm được bằng các tập có độ đo hữu hạn, ta thu được một phân hoạch đếm được với cùng tính chất. Phân hoạch này sẽ được dùng trong chứng minh tính duy nhất của phần mở rộng.
 
 ## Độ đo ngoài {#outer-measure}
 
@@ -499,11 +499,11 @@ Với một phủ như vậy, đặt $$F_n=\bigcup_{j=1}^nE_j$$. Khi đó $$F_n\
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo ngoài)</p>
 
-**Độ đo ngoài** trên $$\Omega$$ là hàm $$\mu^\ast:\mathcal P(\Omega)\to[0,\infty]$$ thỏa mãn các điều kiện sau:
+**Độ đo ngoài** (outer measure) trên $$\Omega$$ là hàm $$\mu^\ast:\mathcal P(\Omega)\to[0,\infty]$$ thỏa mãn các điều kiện sau:
 
 1. **Tập rỗng.** $$\mu^\ast(\varnothing)=0$$.
 2. **Tính đơn điệu.** Với mọi $$A,B\subseteq\Omega$$, $$A\subseteq B\ \Longrightarrow\ \mu^\ast(A)\le\mu^\ast(B)$$.
-3. **Tính dưới cộng đếm được.** Với mọi dãy $$(A_n)_{n\ge1}$$ gồm các tập con của $$\Omega$$,
+3. **Tính dưới cộng đếm được (countable subadditivity).** Với mọi dãy $$(A_n)_{n\ge1}$$ gồm các tập con của $$\Omega$$,
 
    $$
    \mu^\ast\!\left(\bigcup_{n=1}^{\infty}A_n\right)
@@ -520,7 +520,7 @@ Miền xác định của $$\mu^\ast$$ là toàn bộ tập lũy thừa $$\mathc
 
 Cho $$\mu^\ast$$ là một độ đo ngoài trên $$\Omega$$.
 
-1. **Tính dưới cộng hữu hạn.** Với mọi $$A_1,\ldots,A_m\subseteq\Omega$$, $$\mu^\ast(\bigcup_{i=1}^m A_i)\le\sum_{i=1}^m\mu^\ast(A_i)$$.
+1. **Tính dưới cộng hữu hạn (finite subadditivity).** Với mọi $$A_1,\ldots,A_m\subseteq\Omega$$, $$\mu^\ast(\bigcup_{i=1}^m A_i)\le\sum_{i=1}^m\mu^\ast(A_i)$$.
 2. **Tập có độ đo ngoài bằng không.** Mọi tập con của một tập có độ đo ngoài bằng không cũng có độ đo ngoài bằng không. Hợp đếm được của các tập có độ đo ngoài bằng không cũng có độ đo ngoài bằng không.
 3. **Thêm hoặc bỏ tập có độ đo ngoài bằng không.** Nếu $$\mu^\ast(N)=0$$ thì với mọi $$E\subseteq\Omega$$, $$\mu^\ast(E\setminus N)=\mu^\ast(E)=\mu^\ast(E\cup N)$$.
 
@@ -550,7 +550,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo trong cảm sinh bởi một độ đo)</p>
 
-Cho $$(\Omega,\mathcal F,\mu)$$ là một không gian đo. **Độ đo trong** của tập $$E\subseteq\Omega$$ là cận trên đúng của các giá trị $$\mu(A)$$ khi $$A$$ chạy qua các tập đo được nằm trong $$E$$.
+Cho $$(\Omega,\mathcal F,\mu)$$ là một không gian đo (measure space). **Độ đo trong** (inner measure) của tập $$E\subseteq\Omega$$ là cận trên đúng của các giá trị $$\mu(A)$$ khi $$A$$ chạy qua các tập đo được (measurable set) nằm trong $$E$$.
 
 $$
 \mu_\ast(E)
@@ -577,7 +577,7 @@ Mỗi tập đo được chứa $$E$$ tạo thành một phủ chỉ gồm một
 Cho $$(\Omega,\mathcal F,\mu)$$ là không gian đo.
 
 1. **Giá trị trên tập rỗng và tính đơn điệu.** $$\mu_\ast(\varnothing)=0$$ và $$E\subseteq F\ \Longrightarrow\ \mu_\ast(E)\le\mu_\ast(F)$$.
-2. **Tính siêu cộng đếm được trên các tập rời nhau.** Nếu các tập $$E_j\subseteq\Omega$$ đôi một rời nhau thì
+2. **Tính siêu cộng đếm được (countable superadditivity) trên các tập rời nhau.** Nếu các tập $$E_j\subseteq\Omega$$ đôi một rời nhau thì
 
    $$
    \mu_\ast\!\left(\bigcup_{j=1}^{\infty}E_j\right)
@@ -631,9 +631,9 @@ $$
 
 </details>
 
-Độ đo ngoài cung cấp giá trị cho mọi tập con. Để thu được một độ đo từ các giá trị đó, ta cần chọn một $$\sigma$$-đại số mà trên đó hàm có tính cộng đếm được. Tiêu chuẩn Carathéodory xác định họ tập cần chọn. Tính duy nhất của phần mở rộng sẽ được suy ra từ định lý Dynkin.
+Độ đo ngoài cung cấp giá trị cho mọi tập con. Để thu được một độ đo từ các giá trị đó, ta cần chọn một $$\sigma-\text{algebra}$$ mà trên đó hàm có tính cộng đếm được. Tiêu chuẩn Carathéodory xác định họ tập cần chọn. Tính duy nhất của phần mở rộng sẽ được suy ra từ định lý Dynkin.
 
-## Định lý Carathéodory {#carathéodory-theorem}
+## Định lý Carathéodory (Carathéodory extension theorem) {#carathéodory-theorem}
 
 <div class="math-statement" markdown="block">
 
@@ -680,7 +680,7 @@ Lấy cận dưới đúng trên mọi phủ của $$A$$ cho $$\mu_0(A)\le\mu^\a
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập đo được theo Carathéodory)</p>
 
-Với độ đo ngoài $$\mu^\ast$$, họ **các tập đo được theo Carathéodory**, ký hiệu $$\mathcal M_{\mu^\ast}$$, gồm những tập $$M\subseteq\Omega$$ thỏa mãn điều kiện sau:
+Với độ đo ngoài $$\mu^\ast$$, họ **các tập đo được theo Carathéodory** (Carathéodory-measurable sets), ký hiệu $$\mathcal M_{\mu^\ast}$$, gồm những tập $$M\subseteq\Omega$$ thỏa mãn điều kiện sau:
 
 1. $$M\subseteq\Omega$$.
 
@@ -705,7 +705,7 @@ $$
 Lấy cận dưới đúng trên mọi phủ của $$E$$ cho chiều ngược lại trong (1). Vậy mọi tập thuộc đại số ban đầu đều đo được theo Carathéodory.
 
 <details class="math-proof" markdown="block">
-<summary>Chứng minh họ tập đo được là một σ-đại số</summary>
+<summary>Chứng minh họ tập đo được là một \(\sigma-\text{algebra}\)</summary>
 
 Điều kiện Carathéodory đúng với $$\Omega$$ và bất biến qua phép lấy phần bù. Nếu $$M,N$$ thỏa mãn điều kiện này, trước hết phân hoạch $$E$$ theo $$M$$, rồi phân hoạch $$E\setminus M$$ theo $$N$$. Khi đó,
 
@@ -734,7 +734,7 @@ Cho $$n\to\infty$$. Vì $$E\cap M=\bigcup_j(E\cap M_j)$$, tính dưới cộng c
 
 </details>
 
-Các tập đo được theo Carathéodory tạo thành một $$\sigma$$-đại số chứa $$\mathcal A$$, nên chứa $$\sigma(\mathcal A)$$. Hạn chế $$\mu^\ast$$ trên $$\sigma(\mathcal A)$$ cho ta phần mở rộng cần tìm. Phần xây dựng này không đòi hỏi giả thiết hữu hạn.
+Các tập đo được theo Carathéodory tạo thành một $$\sigma-\text{algebra}$$ chứa $$\mathcal A$$, nên chứa $$\sigma(\mathcal A)$$. Hạn chế $$\mu^\ast$$ trên $$\sigma(\mathcal A)$$ cho ta phần mở rộng cần tìm. Phần xây dựng này không đòi hỏi giả thiết hữu hạn.
 
 <div class="math-statement" markdown="block">
 

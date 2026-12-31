@@ -9,25 +9,25 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Bài này khảo sát các họ phân phối thường gặp qua phép biến đổi một biến ngẫu nhiên, phép cộng các biến độc lập và cách biểu diễn xác suất bằng chuỗi lũy thừa. Ta bắt đầu với phép tịnh tiến và đổi tỉ lệ, rồi dùng cách nhìn đó để nghiên cứu phân phối ổn định và phân phối khả phân vô hạn. Phần cuối trình bày các họ phân phối rời rạc có hàm chuẩn hóa là một chuỗi lũy thừa.
+Bài này khảo sát các họ phân phối thường gặp qua phép biến đổi một biến ngẫu nhiên (random variable), phép cộng các biến độc lập và cách biểu diễn xác suất bằng chuỗi lũy thừa. Ta bắt đầu với phép tịnh tiến và đổi tỉ lệ, rồi dùng cách nhìn đó để nghiên cứu phân phối ổn định và phân phối khả phân vô hạn. Phần cuối trình bày các họ phân phối rời rạc (discrete distribution) có hàm chuẩn hóa là một chuỗi lũy thừa.
 
-## Họ phân phối vị trí–tỉ lệ {#location-scale-families}
+## Họ phân phối vị trí–tỉ lệ (location–scale family) {#location-scale-families}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Họ phân phối vị trí–tỉ lệ)</p>
 
-Cố định một biến ngẫu nhiên $$Z$$ nhận giá trị thực với hàm phân phối tích lũy (CDF) $$G$$. Xét các biến ngẫu nhiên có dạng
+Cố định một biến ngẫu nhiên $$Z$$ nhận giá trị thực với hàm phân phối tích lũy (cumulative distribution function, CDF) $$G$$. Xét các biến ngẫu nhiên có dạng
 
 $$
 X=a+bZ,\qquad a\in\mathbb R,\quad b>0.
 $$
 
-Phân phối của các biến $$X$$ này tạo thành **họ vị trí–tỉ lệ** sinh bởi phân phối của $$Z$$. Tham số $$a$$ gọi là **tham số vị trí**, còn $$b$$ là **tham số tỉ lệ**. Cố định $$b=1$$ cho họ vị trí. Cố định $$a=0$$ cho họ tỉ lệ.
+Phân phối của các biến $$X$$ này tạo thành **họ vị trí–tỉ lệ** (location–scale family) sinh bởi phân phối của $$Z$$. Tham số $$a$$ gọi là **tham số vị trí** (location parameter), còn $$b$$ là **tham số tỉ lệ** (scale parameter). Cố định $$b=1$$ cho họ vị trí. Cố định $$a=0$$ cho họ tỉ lệ.
 
 </div>
 
-Cộng $$a$$ làm mọi giá trị dịch đi cùng một lượng. Nhân với $$b$$ làm khoảng cách giữa hai giá trị thay đổi theo cùng một hệ số. Chẳng hạn, nếu $$Z$$ là nhiệt độ tính bằng độ Celsius thì nhiệt độ tính bằng độ Fahrenheit là $$X=32+(9/5)Z$$. Điều kiện $$b>0$$ bảo toàn thứ tự giữa các giá trị. Khi kỳ vọng tồn tại, tham số vị trí $$a$$ bằng kỳ vọng của biến sau phép biến đổi khi và chỉ khi $$Z$$ có kỳ vọng bằng không.
+Cộng $$a$$ làm mọi giá trị dịch đi cùng một lượng. Nhân với $$b$$ làm khoảng cách giữa hai giá trị thay đổi theo cùng một hệ số. Chẳng hạn, nếu $$Z$$ là nhiệt độ tính bằng độ Celsius thì nhiệt độ tính bằng độ Fahrenheit là $$X=32+(9/5)Z$$. Điều kiện $$b>0$$ bảo toàn thứ tự giữa các giá trị. Khi kỳ vọng (expectation) tồn tại, tham số vị trí $$a$$ bằng kỳ vọng của biến sau phép biến đổi khi và chỉ khi $$Z$$ có kỳ vọng bằng không.
 
 ### Hàm phân phối, mật độ, hàm khối xác suất và phân vị {#cdf-density-mass-and-quantiles}
 
@@ -35,13 +35,13 @@ Cộng $$a$$ làm mọi giá trị dịch đi cùng một lượng. Nhân với 
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phân phối sau phép biến đổi vị trí–tỉ lệ)</p>
 
-Đặt $$X=a+bZ$$ với $$b>0$$. Khi đó, CDF của $$X$$ là $$F_X(x)=G((x-a)/b)$$. Nếu $$Z$$ có mật độ $$g$$ theo độ đo Lebesgue thì mật độ của $$X$$ được cho bởi
+Đặt $$X=a+bZ$$ với $$b>0$$. Khi đó, CDF của $$X$$ là $$F_X(x)=G((x-a)/b)$$. Nếu $$Z$$ có mật độ $$g$$ theo độ đo Lebesgue (Lebesgue measure) thì mật độ của $$X$$ được cho bởi
 
 $$
 f_X(x)=\frac{1}{b}g\!\left(\frac{x-a}{b}\right).
 $$
 
-Nếu $$Z$$ có phân phối rời rạc với hàm khối xác suất (PMF) $$p_Z(z)=\mathbb P(Z=z)$$ thì $$p_X(x)=p_Z((x-a)/b)$$. Với phân vị suy rộng $$Q_W(p)=\inf\{x:F_W(x)\ge p\}$$, trong đó $$0<p<1$$, ta có
+Nếu $$Z$$ có phân phối rời rạc với hàm khối xác suất (probability mass function, PMF) $$p_Z(z)=\mathbb P(Z=z)$$ thì $$p_X(x)=p_Z((x-a)/b)$$. Với phân vị suy rộng $$Q_W(p)=\inf\{x:F_W(x)\ge p\}$$, trong đó $$0<p<1$$, ta có
 
 $$
 Q_X(p)=a+bQ_Z(p).
@@ -52,7 +52,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Vì $$b>0$$, biến cố $$a+bZ\le x$$ tương đương với $$Z\le(x-a)/b$$. Lấy xác suất hai biến cố cho công thức CDF. Thay dấu $$\le$$ bằng dấu $$=$$ trong hai điều kiện, ta được công thức PMF.
+Vì $$b>0$$, biến cố (event) $$a+bZ\le x$$ tương đương với $$Z\le(x-a)/b$$. Lấy xác suất hai biến cố cho công thức CDF. Thay dấu $$\le$$ bằng dấu $$=$$ trong hai điều kiện, ta được công thức PMF.
 
 Nếu $$Z$$ có mật độ, xác suất trên một khoảng của $$X$$ được viết thành
 
@@ -91,7 +91,7 @@ $$
 \end{aligned}
 $$
 
-Nếu $$0<\operatorname{Var}(Z)<\infty$$, hai biến sau khi chuẩn hóa bằng nhau tại từng điểm trong không gian mẫu.
+Nếu $$0<\operatorname{Var}(Z)<\infty$$, hai biến sau khi chuẩn hóa bằng nhau tại từng điểm trong không gian mẫu (sample space).
 
 $$
 \frac{X-\mathbb E[X]}{\operatorname{sd}(X)}
@@ -109,11 +109,11 @@ $$
 X-\mathbb E[X]=b(Z-\mathbb E[Z]).
 $$
 
-Nâng hai vế lên lũy thừa bậc $$k$$ rồi lấy kỳ vọng để được công thức moment trung tâm. Trường hợp $$k=2$$ cho công thức phương sai. Lấy căn bậc hai cho công thức độ lệch chuẩn. Chia đẳng thức trên cho $$b\operatorname{sd}(Z)$$, ta được đẳng thức giữa hai biến chuẩn hóa. Đối với moment thô, khai triển $$(a+bZ)^k$$ theo công thức nhị thức rồi lấy kỳ vọng từng số hạng.
+Nâng hai vế lên lũy thừa bậc $$k$$ rồi lấy kỳ vọng để được công thức moment trung tâm (central moment). Trường hợp $$k=2$$ cho công thức phương sai (variance). Lấy căn bậc hai cho công thức độ lệch chuẩn (standard deviation). Chia đẳng thức trên cho $$b\operatorname{sd}(Z)$$, ta được đẳng thức giữa hai biến chuẩn hóa. Đối với moment thô (raw moment), khai triển $$(a+bZ)^k$$ theo công thức nhị thức rồi lấy kỳ vọng từng số hạng.
 
 </details>
 
-Vì vậy, hệ số bất đối xứng (skewness) và độ nhọn (kurtosis) có cùng giá trị trong một họ vị trí–tỉ lệ, miễn là các đại lượng này xác định và hữu hạn. Với phép biến đổi affine đang xét, hàm đặc trưng thỏa $$\varphi_X(t)=e^{ita}\varphi_Z(bt)$$. Hàm sinh moment thỏa $$M_X(t)=e^{ta}M_Z(bt)$$ tại các điểm mà $$M_Z(bt)$$ hữu hạn. Cả hai công thức đều suy ra bằng cách đưa thừa số mũ không chứa biến ngẫu nhiên ra ngoài dấu kỳ vọng. Xem phần [Hàm đặc trưng và cách xác định phân phối]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
+Vì vậy, hệ số bất đối xứng (skewness) và độ nhọn (kurtosis) có cùng giá trị trong một họ vị trí–tỉ lệ, miễn là các đại lượng này xác định và hữu hạn. Với phép biến đổi affine đang xét, hàm đặc trưng thỏa $$\varphi_X(t)=e^{ita}\varphi_Z(bt)$$. Hàm sinh moment (moment generating function, MGF) thỏa $$M_X(t)=e^{ta}M_Z(bt)$$ tại các điểm mà $$M_Z(bt)$$ hữu hạn. Cả hai công thức đều suy ra bằng cách đưa thừa số mũ không chứa biến ngẫu nhiên ra ngoài dấu kỳ vọng. Xem phần [Hàm đặc trưng và cách xác định phân phối]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
 
 ### Các phân phối cùng kiểu {#distributions-of-the-same-type}
 
@@ -134,9 +134,9 @@ Phép biến đổi đồng nhất ứng với $$a=0$$ và $$b=1$$. Phép ngư�
 
 ### Ví dụ {#examples}
 
-- **Phân phối chuẩn.** Nếu $$Z\sim\mathcal N(0,1)$$ thì theo công thức mật độ, $$a+bZ\sim\mathcal N(a,b^2)$$. Tham số vị trí là kỳ vọng, còn tham số tỉ lệ là độ lệch chuẩn.
+- **Phân phối chuẩn (normal distribution).** Nếu $$Z\sim\mathcal N(0,1)$$ thì theo công thức mật độ, $$a+bZ\sim\mathcal N(a,b^2)$$. Tham số vị trí là kỳ vọng, còn tham số tỉ lệ là độ lệch chuẩn.
 - **Phân phối đều trên một khoảng.** Nếu $$Z\sim\operatorname{Unif}(0,1)$$ và $$u<v$$ thì $$X=u+(v-u)Z$$ có mật độ $$1/(v-u)$$ trên $$(u,v)$$ và bằng không ở ngoài khoảng. Tham số vị trí là đầu mút trái $$u$$, còn tham số tỉ lệ là độ dài khoảng $$v-u$$.
-- **Phân phối mũ.** Nếu $$Z$$ có mật độ $$e^{-z}$$ khi $$z>0$$ thì $$X=bZ$$ có mật độ $$b^{-1}e^{-x/b}$$ khi $$x>0$$. Đây là họ tỉ lệ, với tham số tỉ lệ $$b$$ hay tương đương, tham số tốc độ $$1/b$$.
+- **Phân phối mũ (exponential distribution).** Nếu $$Z$$ có mật độ $$e^{-z}$$ khi $$z>0$$ thì $$X=bZ$$ có mật độ $$b^{-1}e^{-x/b}$$ khi $$x>0$$. Đây là họ tỉ lệ, với tham số tỉ lệ $$b$$ hay tương đương, tham số tốc độ $$1/b$$.
 
 ## Họ phân phối vị trí–tỉ lệ trên thang logarit {#location-scale-families-on-the-log-scale}
 
@@ -182,7 +182,7 @@ Với $$x>0$$, lấy logarit trong điều kiện $$T\le x$$ rồi chia cho $$b>
 
 ### Ví dụ về phân phối log-chuẩn {#example-the-lognormal-distribution}
 
-Chọn $$Z\sim\mathcal N(0,1)$$, khi đó $$\log T=a+bZ\sim\mathcal N(a,b^2)$$. Biến $$T$$ có **phân phối log-chuẩn** với mật độ
+Chọn $$Z\sim\mathcal N(0,1)$$, khi đó $$\log T=a+bZ\sim\mathcal N(a,b^2)$$. Biến $$T$$ có **phân phối log-chuẩn** (log-normal distribution) với mật độ
 
 $$
 f_T(x)=\frac{1}{bx\sqrt{2\pi}}
@@ -198,7 +198,7 @@ $$
 
 Tham số $$a$$ là kỳ vọng của $$\log T$$, còn $$b$$ là độ lệch chuẩn của biến logarit này. Trên thang đo ban đầu, $$e^a$$ là hệ số tỉ lệ theo phép nhân, còn $$b$$ quyết định hình dạng phân phối.
 
-## Phân phối ổn định {#stable-distributions}
+## Phân phối ổn định (stable distribution) {#stable-distributions}
 
 Một phân phối gọi là **ổn định** nếu tổng của bất kỳ số hữu hạn các biến độc lập có cùng phân phối đó vẫn thuộc họ vị trí–tỉ lệ của phân phối gốc. Vì vậy, ta có thể chọn cách dịch chuyển và đổi tỉ lệ theo số lượng số hạng để đưa phân phối của tổng về phân phối ban đầu.
 
@@ -208,7 +208,7 @@ Một phân phối gọi là **ổn định** nếu tổng của bất kỳ số
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối ổn định và phân phối ổn định nghiêm ngặt)</p>
 
-Cho $$X$$ nhận giá trị thực và không suy biến, nghĩa là phân phối của nó không tập trung tại một điểm. Lấy $$X_1,X_2,\ldots$$ độc lập và cùng phân phối với $$X$$ rồi đặt $$S_n=X_1+\cdots+X_n$$. Phân phối của $$X$$ gọi là **ổn định** nếu với mỗi $$n\ge1$$, tồn tại các hằng số $$a_n\in\mathbb R$$ và $$b_n>0$$ sao cho
+Cho $$X$$ nhận giá trị thực và không suy biến, nghĩa là phân phối của nó không tập trung tại một điểm. Lấy $$X_1,X_2,\ldots$$ độc lập và cùng phân phối (independent and identically distributed, IID) với $$X$$ rồi đặt $$S_n=X_1+\cdots+X_n$$. Phân phối của $$X$$ gọi là **ổn định** nếu với mỗi $$n\ge1$$, tồn tại các hằng số $$a_n\in\mathbb R$$ và $$b_n>0$$ sao cho
 
 $$
 S_n\stackrel d=a_n+b_nX,
@@ -228,7 +228,7 @@ $$
 
 Do hiệu hai phân vị ở vế phải dương, đẳng thức xác định được $$b_n$$. Sau đó, từ $$Q_{S_n}(p)=a_n+b_nQ_X(p)$$ ta xác định được $$a_n$$.
 
-### Hàm đặc trưng và chỉ số ổn định {#characteristic-function-and-the-stability-index}
+### Hàm đặc trưng (characteristic function) và chỉ số ổn định {#characteristic-function-and-the-stability-index}
 
 Hàm đặc trưng $$\varphi_X(t)=\mathbb E[e^{itX}]$$ xác định duy nhất phân phối của $$X$$. Với tổng các biến độc lập, hàm đặc trưng của tổng là tích các hàm đặc trưng thành phần. Do đó, đẳng thức trong định nghĩa tính ổn định tương đương với đẳng thức dưới đây. Xem phần [Hàm đặc trưng]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}).
 
@@ -255,22 +255,22 @@ $$
 \end{aligned}
 $$
 
-Ở đây, $$\ell\in\mathbb R$$ là hệ số tuyến tính, $$v\ge0$$ là hệ số Gauss và $$\nu$$ là một độ đo dương trên $$\mathbb R\setminus\{0\}$$ thỏa mãn
+Ở đây, $$\ell\in\mathbb R$$ là hệ số tuyến tính, $$v\ge0$$ là hệ số Gauss và $$\nu$$ là một độ đo dương (positive measure) trên $$\mathbb R\setminus\{0\}$$ thỏa mãn
 
 $$
 \int_{\mathbb R\setminus\{0\}}\min\{1,x^2\}\,\nu(dx)<\infty.
 $$
 
-Độ đo $$\nu$$ được gọi là **độ đo Lévy**. Với quy ước cắt tại $$\lvert x\rvert\le1$$ trong công thức trên, bộ ba $$(\ell,v,\nu)$$ được xác định duy nhất.
+Độ đo $$\nu$$ được gọi là **độ đo Lévy** (Lévy measure). Với quy ước cắt tại $$\lvert x\rvert\le1$$ trong công thức trên, bộ ba $$(\ell,v,\nu)$$ được xác định duy nhất.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-**Biểu diễn Lévy–Khintchine và tính khả phân vô hạn**
+**Biểu diễn Lévy–Khintchine (Lévy–Khintchine representation) và tính khả phân vô hạn (infinite divisibility)**
 
-Đặt $$\chi(x)=x\mathbf 1_{\{\lvert x\rvert\le1\}}$$. Với $$\varepsilon>0$$, gọi $$\nu_\varepsilon$$ là hạn chế của $$\nu$$ lên tập $$\{\lvert x\rvert>\varepsilon\}$$. Điều kiện khả tích của $$\nu$$ bảo đảm $$\nu_\varepsilon$$ là độ đo hữu hạn. Xét số mũ đã cắt
+Đặt $$\chi(x)=x\mathbf 1_{\{\lvert x\rvert\le1\}}$$. Với $$\varepsilon>0$$, gọi $$\nu_\varepsilon$$ là hạn chế của $$\nu$$ lên tập $$\{\lvert x\rvert>\varepsilon\}$$. Điều kiện khả tích của $$\nu$$ bảo đảm $$\nu_\varepsilon$$ là độ đo hữu hạn (finite measure). Xét số mũ đã cắt
 
 $$
 \Psi_\varepsilon(t)
@@ -289,11 +289,11 @@ $$
 
 Khi $$\lambda_\varepsilon=0$$, lấy tổng bằng không. Cộng tổng này với một biến Gauss độc lập cho hàm đặc trưng $$e^{\Psi_\varepsilon(t)}$$.
 
-Trên miền $$\lvert x\rvert\le1$$, tử số đã bù tuyến tính thỏa $$\lvert e^{itx}-1-itx\rvert\le t^2x^2/2$$. Trên miền $$\lvert x\rvert>1$$, trị tuyệt đối của $$e^{itx}-1$$ không vượt quá $$2$$. Hai cận này khả tích theo $$\nu$$ và có thể chọn chung khi $$t$$ nằm trong một khoảng bị chặn. Theo định lý hội tụ bị chặn trội, $$\Psi_\varepsilon(t)\to\Psi(t)$$ khi $$\varepsilon\downarrow0$$ và $$\Psi$$ liên tục tại không. Theo [định lý liên tục Lévy]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}), $$e^{\Psi(t)}$$ là một hàm đặc trưng.
+Trên miền $$\lvert x\rvert\le1$$, tử số đã bù tuyến tính thỏa $$\lvert e^{itx}-1-itx\rvert\le t^2x^2/2$$. Trên miền $$\lvert x\rvert>1$$, trị tuyệt đối của $$e^{itx}-1$$ không vượt quá $$2$$. Hai cận này khả tích theo $$\nu$$ và có thể chọn chung khi $$t$$ nằm trong một khoảng bị chặn. Theo định lý hội tụ bị chặn trội (dominated convergence theorem), $$\Psi_\varepsilon(t)\to\Psi(t)$$ khi $$\varepsilon\downarrow0$$ và $$\Psi$$ liên tục tại không. Theo [định lý liên tục Lévy]({{ '/vi/writing/probability/expectation/#characteristic-functions-and-identification-of-laws' | relative_url }}), $$e^{\Psi(t)}$$ là một hàm đặc trưng.
 
 Với mỗi số nguyên $$n\ge1$$, áp dụng cùng lập luận cho bộ ba $$(\ell/n,v/n,\nu/n)$$. Ta được một phân phối có hàm đặc trưng $$e^{\Psi(t)/n}$$. Tổng $$n$$ biến độc lập có phân phối này có hàm đặc trưng $$e^{\Psi(t)}$$. Tính duy nhất của phân phối từ hàm đặc trưng cho thấy phân phối cần xét khả phân vô hạn.
 
-**Xây dựng bộ ba từ các căn tích chập**
+**Xây dựng bộ ba từ các căn tích chập (convolution root)**
 
 Gọi $$\varphi$$ là hàm đặc trưng của một phân phối khả phân vô hạn. Với mỗi $$n\ge1$$, chọn một căn tích chập $$\mu_n$$ có hàm đặc trưng $$\varphi_n$$, sao cho $$\varphi_n^n=\varphi$$. Trước hết, ta chứng minh $$\varphi$$ không có điểm không. Hàm $$\lvert\varphi_n(t)\rvert^2$$ là hàm đặc trưng của hiệu hai biến độc lập cùng có phân phối $$\mu_n$$ và
 
@@ -301,7 +301,7 @@ $$
 \lvert\varphi_n(t)\rvert^2=\lvert\varphi(t)\rvert^{2/n}.
 $$
 
-Khi $$n\to\infty$$, vế phải tiến tới hàm nhận giá trị $$1$$ tại những $$t$$ có $$\varphi(t)\ne0$$ và nhận giá trị $$0$$ tại các điểm còn lại. Hàm giới hạn này bằng $$1$$ trong một lân cận của không, vì $$\varphi(0)=1$$ và $$\varphi$$ liên tục. Theo định lý liên tục Lévy, hàm giới hạn là một hàm đặc trưng, do đó liên tục trên $$\mathbb R$$. Một hàm liên tục chỉ nhận hai giá trị $$0$$ và $$1$$ trên $$\mathbb R$$ phải là hàm hằng. Vậy hàm giới hạn bằng $$1$$ khắp nơi và $$\varphi(t)\ne0$$ với mọi $$t$$.
+Khi $$n\to\infty$$, vế phải tiến tới hàm nhận giá trị $$1$$ tại những $$t$$ có $$\varphi(t)\ne0$$ và nhận giá trị $$0$$ tại các điểm còn lại. Hàm giới hạn này bằng $$1$$ trong một lân cận (neighborhood) của không, vì $$\varphi(0)=1$$ và $$\varphi$$ liên tục. Theo định lý liên tục Lévy, hàm giới hạn là một hàm đặc trưng, do đó liên tục trên $$\mathbb R$$. Một hàm liên tục (continuous function) chỉ nhận hai giá trị $$0$$ và $$1$$ trên $$\mathbb R$$ phải là hàm hằng. Vậy hàm giới hạn bằng $$1$$ khắp nơi và $$\varphi(t)\ne0$$ với mọi $$t$$.
 
 Ta chọn logarit liên tục $$\Psi$$ của $$\varphi$$ với $$\Psi(0)=0$$. Logarit này tồn tại vì có thể chọn các nhánh logarit cục bộ dọc theo đường thẳng thực rồi ghép chúng, bắt đầu tại $$0$$. Tương tự, $$\varphi_n$$ có logarit liên tục $$\Psi_n$$ với $$\Psi_n(0)=0$$. Hiệu $$n\Psi_n-\Psi$$ liên tục và chỉ nhận giá trị trong $$2\pi i\mathbb Z$$, nên bằng không khắp nơi. Vì vậy, $$\varphi_n=e^{\Psi/n}$$ và
 
@@ -332,7 +332,7 @@ n\int_{\mathbb R}D_r(x)\,\mu_n(dx)
 =\frac{1}{2r}\int_{-r}^r n\bigl(1-\operatorname{Re}\varphi_n(t)\bigr)\,dt.
 $$
 
-Với $$r=1$$, tỉ số $$D_1(x)/w(x)$$ dương và liên tục khi $$x\ne0$$, tiến đến $$1/6$$ khi $$x\to0$$ và tiến đến $$1$$ khi $$\lvert x\rvert\to\infty$$. Do đó, có hằng số $$c>0$$ sao cho $$D_1(x)\ge c w(x)$$ với mọi $$x$$. Vế phải của đẳng thức trên bị chặn đều theo $$n$$ vì $$n(\varphi_n-1)$$ hội tụ đều trên $$[-1,1]$$. Suy ra khối lượng toàn phần của $$M_n$$ bị chặn đều.
+Với $$r=1$$, tỉ số $$D_1(x)/w(x)$$ dương và liên tục khi $$x\ne0$$, tiến đến $$1/6$$ khi $$x\to0$$ và tiến đến $$1$$ khi $$\lvert x\rvert\to\infty$$. Do đó, có hằng số $$c>0$$ sao cho $$D_1(x)\ge c w(x)$$ với mọi $$x$$. Vế phải của đẳng thức trên bị chặn đều theo $$n$$ vì $$n(\varphi_n-1)$$ hội tụ đều (uniform convergence) trên $$[-1,1]$$. Suy ra khối lượng toàn phần của $$M_n$$ bị chặn đều.
 
 Nếu $$\lvert x\rvert\ge2/r$$ thì $$D_r(x)\ge1/2$$. Do $$0\le w\le1$$, ta có
 
@@ -349,7 +349,7 @@ $$
 \le \lvert\Psi(t)\rvert e^{\lvert\Psi(t)\rvert}.
 $$
 
-Vế phải tiến đều về không trên $$\lvert t\rvert\le r$$ khi $$r\downarrow0$$, vì $$\Psi$$ liên tục và $$\Psi(0)=0$$. Do đó, dãy $$M_n$$ có tính chặt. Chọn một dãy con mà khối lượng toàn phần hội tụ. Nếu giới hạn khối lượng bằng không, dãy con hội tụ yếu về độ đo không. Nếu giới hạn dương, chuẩn hóa các độ đo thành độ đo xác suất rồi áp dụng định lý chọn Helly để trích tiếp một dãy con hội tụ yếu. Nhân lại với khối lượng toàn phần tương ứng, ta có hội tụ yếu của các độ đo ban đầu. Trong cả hai trường hợp, ta thu được một dãy con, vẫn ký hiệu là $$M_n$$, hội tụ yếu đến độ đo hữu hạn $$M$$.
+Vế phải tiến đều về không trên $$\lvert t\rvert\le r$$ khi $$r\downarrow0$$, vì $$\Psi$$ liên tục và $$\Psi(0)=0$$. Do đó, dãy $$M_n$$ có tính chặt. Chọn một dãy con mà khối lượng toàn phần hội tụ. Nếu giới hạn khối lượng bằng không, dãy con hội tụ yếu (weak convergence) về độ đo không. Nếu giới hạn dương, chuẩn hóa các độ đo thành độ đo xác suất (probability measure) rồi áp dụng định lý chọn Helly để trích tiếp một dãy con hội tụ yếu. Nhân lại với khối lượng toàn phần tương ứng, ta có hội tụ yếu của các độ đo ban đầu. Trong cả hai trường hợp, ta thu được một dãy con, vẫn ký hiệu là $$M_n$$, hội tụ yếu đến độ đo hữu hạn $$M$$.
 
 Đặt $$d_n=n\int h(x)\,\mu_n(dx)$$. Với mỗi $$t\in\mathbb R$$, dùng hàm
 
@@ -398,7 +398,7 @@ $$
 \frac v3\,\delta_0(dx)+2\left(1-\frac{\sin x}{x}\right)\nu(dx),
 $$
 
-trong đó $$\delta_0$$ là độ đo Dirac tại không và số hạng chứa $$\nu$$ được hiểu trên $$\mathbb R\setminus\{0\}$$. Đổi thứ tự tích phân hợp lệ vì $$1-\cos(sx)\le\min\{x^2/2,2\}$$ khi $$0\le s\le1$$. Hai bộ ba cho cùng $$\Psi$$ thì cho cùng biến đổi Fourier của độ đo hữu hạn này. Theo tính duy nhất của hàm đặc trưng, áp dụng sau khi chuẩn hóa nếu khối lượng toàn phần dương, hai độ đo hữu hạn phải bằng nhau. Khối lượng tại không xác định $$v$$. Ngoài điểm không, hệ số $$2(1-\sin x/x)$$ luôn dương, nên ta khôi phục được $$\nu$$. Thế lại vào biểu diễn của $$\Psi$$ cho hệ số còn lại $$\ell$$. Vậy bộ ba $$(\ell,v,\nu)$$ là duy nhất.
+trong đó $$\delta_0$$ là độ đo Dirac (Dirac measure) tại không và số hạng chứa $$\nu$$ được hiểu trên $$\mathbb R\setminus\{0\}$$. Đổi thứ tự tích phân hợp lệ vì $$1-\cos(sx)\le\min\{x^2/2,2\}$$ khi $$0\le s\le1$$. Hai bộ ba cho cùng $$\Psi$$ thì cho cùng biến đổi Fourier của độ đo hữu hạn này. Theo tính duy nhất của hàm đặc trưng, áp dụng sau khi chuẩn hóa nếu khối lượng toàn phần dương (positive part), hai độ đo hữu hạn phải bằng nhau. Khối lượng tại không xác định $$v$$. Ngoài điểm không, hệ số $$2(1-\sin x/x)$$ luôn dương, nên ta khôi phục được $$\nu$$. Thế lại vào biểu diễn của $$\Psi$$ cho hệ số còn lại $$\ell$$. Vậy bộ ba $$(\ell,v,\nu)$$ là duy nhất.
 
 </details>
 
@@ -420,7 +420,7 @@ $$
 \end{cases}
 $$
 
-Ở đây, $$0<\alpha\le2$$ là **chỉ số ổn định**, $$-1\le\beta\le1$$ là tham số bất đối xứng, $$\gamma>0$$ là tham số tỉ lệ và $$\delta\in\mathbb R$$ là tham số vị trí trong cách tham số hóa này. Tại $$t=0$$, hàm đặc trưng bằng $$1$$, với quy ước $$t\log\lvert t\rvert=0$$ tại điểm đó. Khi $$\alpha=2$$, tham số bất đối xứng không còn xuất hiện trong công thức.
+Ở đây, $$0<\alpha\le2$$ là **chỉ số ổn định** (stability index), $$-1\le\beta\le1$$ là tham số bất đối xứng, $$\gamma>0$$ là tham số tỉ lệ và $$\delta\in\mathbb R$$ là tham số vị trí trong cách tham số hóa này. Tại $$t=0$$, hàm đặc trưng bằng $$1$$, với quy ước $$t\log\lvert t\rvert=0$$ tại điểm đó. Khi $$\alpha=2$$, tham số bất đối xứng không còn xuất hiện trong công thức.
 
 </div>
 
@@ -437,7 +437,7 @@ $$
 
 Các số hạng ở vế phải độc lập và cùng phân phối. Vì cách biểu diễn này tồn tại với mọi $$n$$, phân phối của $$X$$ khả phân vô hạn. Do đó, ta có thể viết $$\varphi_X(t)=\exp(\Psi(t))$$ với bộ ba duy nhất $$(\ell,v,\nu)$$ theo [định lý Lévy–Khintchine](#levy-khintchine-theorem).
 
-Với tổng $$S_n$$, số mũ đặc trưng là $$n\Psi(t)$$, nên hệ số Gauss và độ đo Lévy lần lượt là $$nv$$ và $$n\nu$$. Với biến $$a_n+b_nX$$, số mũ đặc trưng là $$ia_nt+\Psi(b_nt)$$. Hệ số Gauss là $$b_n^2v$$ và độ đo Lévy là ảnh của $$\nu$$ qua $$x\mapsto b_nx$$. Thật vậy, đổi biến $$u=b_nx$$ trong tích phân làm ngưỡng cắt ở số hạng tuyến tính chuyển từ $$1$$ thành $$b_n$$. Đưa ngưỡng cắt về $$1$$ chỉ thay đổi hệ số tuyến tính, vì hai hàm chỉ thị chỉ chênh nhau ở những $$u$$ có trị tuyệt đối nằm giữa hai ngưỡng dương hữu hạn. Tính duy nhất của bộ ba cho
+Với tổng $$S_n$$, số mũ đặc trưng là $$n\Psi(t)$$, nên hệ số Gauss và độ đo Lévy lần lượt là $$nv$$ và $$n\nu$$. Với biến $$a_n+b_nX$$, số mũ đặc trưng là $$ia_nt+\Psi(b_nt)$$. Hệ số Gauss là $$b_n^2v$$ và độ đo Lévy là ảnh của $$\nu$$ qua $$x\mapsto b_nx$$. Thật vậy, đổi biến $$u=b_nx$$ trong tích phân làm ngưỡng cắt ở số hạng tuyến tính chuyển từ $$1$$ thành $$b_n$$. Đưa ngưỡng cắt về $$1$$ chỉ thay đổi hệ số tuyến tính, vì hai hàm chỉ thị (indicator function) chỉ chênh nhau ở những $$u$$ có trị tuyệt đối nằm giữa hai ngưỡng dương hữu hạn. Tính duy nhất của bộ ba cho
 
 $$
 nv=b_n^2v,\qquad n\nu(B)=\nu(B/b_n),
@@ -521,7 +521,7 @@ $$
 \end{aligned}
 $$
 
-Ở đây dùng tích phân Gamma và công thức truy hồi của nó. Các biểu thức trên giải tích theo $$z$$ trong nửa mặt phẳng $$\operatorname{Re}z>0$$, nên đẳng thức mở rộng sang nửa mặt phẳng đó theo định lý đồng nhất. Cho $$z=\varepsilon-it$$ với $$\varepsilon\downarrow0$$. Gần $$x=0$$, tử số được chặn lần lượt theo bậc $$x$$ và $$x^2$$, đều cho cận khả tích sau khi chia cho $$x^{1+\alpha}$$ trong khoảng $$\alpha$$ tương ứng. Khi $$x\ge1$$, tử số bị chặn theo bậc $$1$$ hoặc $$1+x$$. Vì vậy có thể lấy giới hạn dưới dấu tích phân. Dùng nhánh chính của lũy thừa phức, với $$t\ne0$$ ta được
+Ở đây dùng tích phân Gamma và công thức truy hồi của nó. Các biểu thức trên giải tích theo $$z$$ trong nửa mặt phẳng $$\operatorname{Re}z>0$$, nên đẳng thức mở rộng sang nửa mặt phẳng đó theo định lý đồng nhất. Cho $$z=\varepsilon-it$$ với $$\varepsilon\downarrow0$$. Gần $$x=0$$, tử số được chặn lần lượt theo bậc $$x$$ và $$x^2$$, đều cho cận khả tích sau khi chia cho $$x^{1+\alpha}$$ trong khoảng $$\alpha$$ tương ứng. Khi $$x\ge1$$, tử số bị chặn theo bậc $$1$$ hoặc $$1+x$$. Vì vậy có thể lấy giới hạn dưới (limit inferior) dấu tích phân. Dùng nhánh chính của lũy thừa phức, với $$t\ne0$$ ta được
 
 $$
 J_\alpha(t)=\Gamma(-\alpha)\lvert t\rvert^\alpha
@@ -557,7 +557,7 @@ J_1(t)=\lvert t\rvert J_1(\operatorname{sgn}t)
 =\lvert t\rvert J_1(\operatorname{sgn}t)-it\log\lvert t\rvert.
 $$
 
-Phần thực tại $$t=1$$ bằng $$-\pi/2$$. Cụ thể, dùng $$u^{-2}=\int_0^\infty s e^{-su}\,ds$$ và định lý Tonelli, ta có
+Phần thực tại $$t=1$$ bằng $$-\pi/2$$. Cụ thể, dùng $$u^{-2}=\int_0^\infty s e^{-su}\,ds$$ và định lý Tonelli (Tonelli's theorem), ta có
 
 $$
 \int_0^\infty\frac{1-\cos u}{u^2}\,du
@@ -600,7 +600,7 @@ Các đẳng thức cũng đúng tại $$t=0$$. Ký hiệu hệ số của $$it$
 <details class="math-proof" markdown="block">
 <summary>Cách chứng minh khác bằng giới hạn xác suất đuôi</summary>
 
-Cách này xác định độ đo Lévy từ xác suất để một số hạng đã chuẩn hóa vượt quá một ngưỡng cố định. Ý tưởng theo dõi xác suất đuôi của từng số hạng trong dãy tổng đã chuẩn hóa được trình bày trong [bài giảng của Spodarev, mục 2.1](https://www.uni-ulm.de/fileadmin/website_uni_ulm/allgemein/Stable_Distributions.pdf#page=9). Ở đây, tổng chuẩn hóa có đúng phân phối của $$X$$ với mọi $$n$$. Ta suy ra giới hạn đuôi từ các độ đo hữu hạn đã xây dựng trong chứng minh Lévy–Khintchine ở trên.
+Cách này xác định độ đo Lévy từ xác suất để một số hạng đã chuẩn hóa vượt quá một ngưỡng cố định. Ý tưởng theo dõi xác suất đuôi (tail probability) của từng số hạng trong dãy tổng đã chuẩn hóa được trình bày trong [bài giảng của Spodarev, mục 2.1](https://www.uni-ulm.de/fileadmin/website_uni_ulm/allgemein/Stable_Distributions.pdf#page=9). Ở đây, tổng chuẩn hóa có đúng phân phối của $$X$$ với mọi $$n$$. Ta suy ra giới hạn đuôi từ các độ đo hữu hạn đã xây dựng trong chứng minh Lévy–Khintchine ở trên.
 
 **Xác định hệ số chuẩn hóa từ môđun của hàm đặc trưng**
 
@@ -612,7 +612,7 @@ L(t)=-\log\lvert\varphi_X(t)\rvert=-\operatorname{Re}\Psi(t),
 A(r)=\max_{\lvert t\rvert\le r}L(t).
 $$
 
-Logarit này xác định vì phân phối ổn định khả phân vô hạn, nên hàm đặc trưng không có điểm không. Nếu $$L$$ đồng nhất bằng không thì với $$X'$$ độc lập và cùng phân phối với $$X$$, hàm đặc trưng của $$X-X'$$ đồng nhất bằng một. Khi đó, $$X=X'$$ a.s. Do tính độc lập, với mọi $$x$$ ta có $$F_X(x)(1-F_X(x))=0$$, nên phân phối của $$X$$ suy biến. Vậy tồn tại $$r>0$$ sao cho $$A(r)>0$$.
+Logarit này xác định vì phân phối ổn định khả phân vô hạn, nên hàm đặc trưng không có điểm không. Nếu $$L$$ đồng nhất bằng không thì với $$X'$$ độc lập và cùng phân phối với $$X$$, hàm đặc trưng của $$X-X'$$ đồng nhất bằng một. Khi đó, $$X=X'$$ a.s. Do tính độc lập (independence), với mọi $$x$$ ta có $$F_X(x)(1-F_X(x))=0$$, nên phân phối của $$X$$ suy biến. Vậy tồn tại $$r>0$$ sao cho $$A(r)>0$$.
 
 Lấy môđun trong đẳng thức của tổng ổn định cho $$L(b_n t)=nL(t)$$. Lấy giá trị lớn nhất trên $$\lvert t\rvert\le r$$, ta có $$A(b_n r)=nA(r)$$. Vì $$A$$ không giảm và $$A(r)>0$$ với một $$r$$, suy ra $$b_n>b_m$$ khi $$n>m$$. Do đó, $$b_n$$ là một dãy tăng nghiêm ngặt và có tính nhân. Cụ thể, đặt $$\rho=\log b_2/\log 2>0$$. Với mỗi $$n$$, so sánh $$n^k$$ với hai lũy thừa liên tiếp của $$2$$ cho
 
@@ -631,7 +631,7 @@ $$
 Y_{n,j}=\frac{X_j-a_n/n}{b_n}.
 $$
 
-Với mỗi $$n$$, tổng của $$n$$ biến $$Y_{n,j}$$ cùng phân phối với $$X$$. Nếu $$\mu_n$$ là phân phối của $$Y_{n,1}$$ thì hàm đặc trưng của $$\mu_n$$ là $$e^{\Psi/n}$$. Theo định lý liên tục Lévy, $$Y_{n,1}$$ hội tụ theo phân phối về hằng số không, do đó cũng hội tụ theo xác suất về không. Mặt khác, $$X_1/b_n\to0$$ a.s. Từ
+Với mỗi $$n$$, tổng của $$n$$ biến $$Y_{n,j}$$ cùng phân phối với $$X$$. Nếu $$\mu_n$$ là phân phối của $$Y_{n,1}$$ thì hàm đặc trưng của $$\mu_n$$ là $$e^{\Psi/n}$$. Theo định lý liên tục Lévy, $$Y_{n,1}$$ hội tụ theo phân phối (convergence in distribution) về hằng số không, do đó cũng hội tụ theo xác suất (convergence in probability) về không. Mặt khác, $$X_1/b_n\to0$$ a.s. Từ
 
 $$
 \frac{a_n}{n b_n}=\frac{X_1}{b_n}-Y_{n,1},
@@ -761,7 +761,7 @@ Khi $$\alpha=1$$, ta có $$b_n=n$$ và $$\log\lvert nt\rvert=\log\lvert t\rvert+
 
 </details>
 
-Chẳng hạn, phân phối ổn định đối xứng quanh không có hàm đặc trưng $$\varphi_X(t)=e^{-\gamma^\alpha\lvert t\rvert^\alpha}$$ và là phân phối ổn định nghiêm ngặt. Với hệ số dương $$u,v$$ và hai biến độc lập $$X_1,X_2$$ cùng phân phối với $$X$$, nhân hai hàm đặc trưng sau khi đổi tỉ lệ cho
+Chẳng hạn, phân phối ổn định đối xứng quanh không có hàm đặc trưng $$\varphi_X(t)=e^{-\gamma^\alpha\lvert t\rvert^\alpha}$$ và là phân phối ổn định nghiêm ngặt (strictly stable distribution). Với hệ số dương $$u,v$$ và hai biến độc lập $$X_1,X_2$$ cùng phân phối với $$X$$, nhân hai hàm đặc trưng sau khi đổi tỉ lệ cho
 
 $$
 uX_1+vX_2\stackrel d=(u^\alpha+v^\alpha)^{1/\alpha}X.
@@ -770,7 +770,7 @@ $$
 ### Ví dụ về phân phối Gauss, Cauchy và Lévy {#gaussian-cauchy-and-lévy-examples}
 
 - **Gauss.** Nếu $$X\sim\mathcal N(0,1)$$, hàm đặc trưng là $$e^{-t^2/2}$$, ứng với $$\alpha=2$$. Do đó, $$S_n\stackrel d=\sqrt n\,X$$. Nếu $$X\sim\mathcal N(\mu,\sigma^2)$$, tính tương tự cho $$S_n\stackrel d=(n-\sqrt n)\mu+\sqrt n\,X$$.
-- **Cauchy.** Mật độ Cauchy chuẩn là $$1/(\pi(1+x^2))$$ và hàm đặc trưng là $$e^{-\lvert t\rvert}$$. Nâng hàm đặc trưng lên lũy thừa bậc $$n$$ cho $$\varphi_X(nt)$$, nên $$S_n\stackrel d=nX$$ và $$\alpha=1$$. Vì vậy, trung bình mẫu $$S_n/n$$ có phân phối Cauchy chuẩn với mọi $$n$$. Cả $$\mathbb E[X^+]$$ và $$\mathbb E[X^-]$$ đều vô hạn vì $$\int_0^\infty x/(1+x^2)\,dx=\infty$$.
+- **Cauchy.** Mật độ Cauchy chuẩn là $$1/(\pi(1+x^2))$$ và hàm đặc trưng là $$e^{-\lvert t\rvert}$$. Nâng hàm đặc trưng lên lũy thừa bậc $$n$$ cho $$\varphi_X(nt)$$, nên $$S_n\stackrel d=nX$$ và $$\alpha=1$$. Vì vậy, trung bình mẫu (sample mean) $$S_n/n$$ có phân phối Cauchy chuẩn với mọi $$n$$. Cả $$\mathbb E[X^+]$$ và $$\mathbb E[X^-]$$ đều vô hạn vì $$\int_0^\infty x/(1+x^2)\,dx=\infty$$.
 - **Lévy.** Trên $$x>0$$, mật độ Lévy chuẩn là $$e^{-1/(2x)}/(\sqrt{2\pi}\,x^{3/2})$$. Hàm đặc trưng của phân phối này là $$\exp[-\sqrt{\lvert t\rvert}(1-i\operatorname{sgn}(t))]$$, ứng với $$\alpha=1/2$$, $$\beta=1$$, $$\delta=0$$ và $$\gamma=1$$. Nâng hàm đặc trưng lên lũy thừa bậc $$n$$ cho $$\varphi_X(n^2t)$$, nên $$S_n\stackrel d=n^2X$$.
 
 <div class="math-statement" markdown="block">
@@ -786,13 +786,13 @@ Nếu $$X$$ có phân phối ổn định không suy biến với kỳ vọng $$
 
 Từ $$S_n\stackrel d=a_n+b_nX$$, so sánh phương sai hai vế cho $$n\sigma^2=b_n^2\sigma^2$$. Vì phân phối không suy biến nên $$\sigma^2>0$$, do đó $$b_n=\sqrt n$$. So sánh kỳ vọng hai vế, ta được $$n\mu=a_n+\sqrt n\,\mu$$, hay $$a_n=(n-\sqrt n)\mu$$.
 
-Suy ra $$\frac{S_n-n\mu}{\sigma\sqrt n}\stackrel d=\frac{X-\mu}{\sigma}$$ với mọi $$n$$. Theo định lý giới hạn trung tâm, phân phối của vế trái hội tụ đến $$\mathcal N(0,1)$$. Vì phân phối này giống nhau với mọi $$n$$, tính duy nhất của giới hạn cho thấy $$(X-\mu)/\sigma$$ có phân phối chuẩn tắc. Xem [Định lý giới hạn trung tâm]({{ '/vi/writing/probability/central-limit-theorem/#the-classical-central-limit-theorem' | relative_url }}).
+Suy ra $$\frac{S_n-n\mu}{\sigma\sqrt n}\stackrel d=\frac{X-\mu}{\sigma}$$ với mọi $$n$$. Theo định lý giới hạn trung tâm (central limit theorem), phân phối của vế trái hội tụ đến $$\mathcal N(0,1)$$. Vì phân phối này giống nhau với mọi $$n$$, tính duy nhất của giới hạn cho thấy $$(X-\mu)/\sigma$$ có phân phối chuẩn tắc. Xem [Định lý giới hạn trung tâm]({{ '/vi/writing/probability/central-limit-theorem/#the-classical-central-limit-theorem' | relative_url }}).
 
 </details>
 
-Tổng quát hơn, **định lý giới hạn trung tâm tổng quát** phát biểu rằng nếu tổng các biến độc lập cùng phân phối, sau khi dịch chuyển và đổi tỉ lệ, hội tụ theo phân phối đến một giới hạn không suy biến thì giới hạn đó có phân phối ổn định. Ngược lại, mỗi phân phối ổn định không suy biến đều có thể là một giới hạn như vậy. Chỉ cần chọn các số hạng độc lập cùng có phân phối ổn định đang xét thì $$(S_n-a_n)/b_n$$ đã có đúng phân phối đó với mọi $$n$$. **Miền hấp dẫn** của một phân phối ổn định là họ những phân phối ban đầu mà các tổng tương ứng hội tụ về phân phối ổn định ấy sau khi chọn cách dịch chuyển và đổi tỉ lệ phù hợp.
+Tổng quát hơn, **định lý giới hạn trung tâm tổng quát** (generalized central limit theorem) phát biểu rằng nếu tổng các biến độc lập cùng phân phối, sau khi dịch chuyển và đổi tỉ lệ, hội tụ theo phân phối đến một giới hạn không suy biến thì giới hạn đó có phân phối ổn định. Ngược lại, mỗi phân phối ổn định không suy biến đều có thể là một giới hạn như vậy. Chỉ cần chọn các số hạng độc lập cùng có phân phối ổn định đang xét thì $$(S_n-a_n)/b_n$$ đã có đúng phân phối đó với mọi $$n$$. **Miền hấp dẫn** (domain of attraction) của một phân phối ổn định là họ những phân phối ban đầu mà các tổng tương ứng hội tụ về phân phối ổn định ấy sau khi chọn cách dịch chuyển và đổi tỉ lệ phù hợp.
 
-## Phân phối khả phân vô hạn {#infinitely-divisible-distributions}
+## Phân phối khả phân vô hạn (infinitely divisible distribution) {#infinitely-divisible-distributions}
 
 Tính khả phân vô hạn bắt đầu từ một phân phối cho trước của tổng. Với mỗi số lượng số hạng, ta tìm một phân phối chung sao cho tổng các biến độc lập có đúng phân phối đã cho.
 
@@ -896,7 +896,7 @@ $$
 g(t)=\sum_{n=0}^{\infty}a_nt^n
 $$
 
-có bán kính hội tụ $$r>0$$. Với $$0<\theta<r$$, **phân phối chuỗi lũy thừa** có hàm chuẩn hóa $$g$$ và tham số $$\theta$$ được xác định bởi hàm khối xác suất
+có bán kính hội tụ $$r>0$$. Với $$0<\theta<r$$, **phân phối chuỗi lũy thừa** (power series distribution) có hàm chuẩn hóa $$g$$ và tham số $$\theta$$ được xác định bởi hàm khối xác suất
 
 $$
 p_\theta(n)=\mathbb P_\theta(N=n)=\frac{a_n\theta^n}{g(\theta)},
@@ -907,26 +907,26 @@ Ta cũng có thể chọn $$\theta=0$$ khi $$a_0>0$$. Trong trường hợp này
 
 </div>
 
-Với $$0<\theta<r$$, chuỗi hội tụ và có ít nhất một số hạng dương, nên $$0<g(\theta)<\infty$$. Các xác suất không âm và có tổng bằng một. Khi $$\theta$$ dương, tập các giá trị có xác suất dương gồm những chỉ số thỏa $$a_n>0$$. Khi có thể chọn $$\theta=0$$, toàn bộ xác suất tập trung tại điểm không. Tại mỗi số nguyên $$m\ge0$$, CDF là tổng riêng sau khi chuẩn hóa.
+Với $$0<\theta<r$$, chuỗi hội tụ và có ít nhất một số hạng dương, nên $$0<g(\theta)<\infty$$. Các xác suất không âm và có tổng bằng một. Khi $$\theta$$ dương, tập các giá trị có xác suất dương gồm những chỉ số thỏa $$a_n>0$$. Khi có thể chọn $$\theta=0$$, toàn bộ xác suất tập trung tại điểm không. Tại mỗi số nguyên $$m\ge0$$, CDF là tổng riêng (partial sum) sau khi chuẩn hóa.
 
 $$
 F_\theta(m)=\frac{\sum_{n=0}^m a_n\theta^n}{g(\theta)}.
 $$
 
-### Hàm sinh và moment giai thừa {#generating-functions-and-factorial-moments}
+### Hàm sinh và moment giai thừa (factorial moment) {#generating-functions-and-factorial-moments}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hàm sinh xác suất, kỳ vọng và phương sai)</p>
 
-Với $$0<\theta<r$$, hàm sinh xác suất được cho bởi
+Với $$0<\theta<r$$, hàm sinh xác suất (probability generating function, PGF) được cho bởi
 
 $$
 P_\theta(s)=\mathbb E_\theta[s^N]=\frac{g(\theta s)}{g(\theta)}
 \qquad s\in\mathbb R,\ \lvert\theta s\rvert<r.
 $$
 
-Ký hiệu $$(N)_k=N(N-1)\cdots(N-k+1)$$ là **giai thừa giảm** bậc $$k\ge1$$. Khi đó, moment giai thừa được tính bởi
+Ký hiệu $$(N)_k=N(N-1)\cdots(N-k+1)$$ là **giai thừa giảm** (falling factorial) bậc $$k\ge1$$. Khi đó, moment giai thừa được tính bởi
 
 $$
 \mathbb E_\theta[(N)_k]=\frac{\theta^k g^{(k)}(\theta)}{g(\theta)}.

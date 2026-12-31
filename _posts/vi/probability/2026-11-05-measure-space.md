@@ -9,9 +9,9 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Trong bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/' | relative_url }}), cặp $$(E,\mathcal F)$$ cho biết những tập nào có thể xem là biến cố. Một **độ đo** gán cho mỗi tập đo được một giá trị biểu thị độ lớn của nó. Tùy theo mô hình, giá trị đó có thể là số phần tử, độ dài, khối lượng hoặc xác suất. Khi chia một tập đo được thành một họ đếm được các phần đo được đôi một rời nhau, độ đo của cả tập bằng tổng độ đo của các phần.
+Trong bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/' | relative_url }}), cặp $$(E,\mathcal F)$$ cho biết những tập nào có thể xem là biến cố (event). Một **độ đo** (measure) gán cho mỗi tập đo được (measurable set) một giá trị biểu thị độ lớn của nó. Tùy theo mô hình, giá trị đó có thể là số phần tử, độ dài, khối lượng hoặc xác suất. Khi chia một tập đo được thành một họ đếm được các phần đo được đôi một rời nhau, độ đo của cả tập bằng tổng độ đo của các phần.
 
-Trong bài này, ta quy ước $$\mathbb N=\{1,2,\ldots\}$$. Phần bù luôn được lấy trong không gian nền $$E$$, và $$[0,\infty]$$ bao gồm cả $$+\infty$$. Tổng của một dãy số không âm là cận trên đúng của các tổng riêng hữu hạn và có thể bằng $$+\infty$$.
+Trong bài này, ta quy ước $$\mathbb N=\{1,2,\ldots\}$$. Phần bù luôn được lấy trong không gian nền $$E$$, và $$[0,\infty]$$ bao gồm cả $$+\infty$$. Tổng của một dãy số không âm là cận trên đúng của các tổng riêng (partial sum) hữu hạn và có thể bằng $$+\infty$$.
 
 ## Độ đo dương {#positive-measures}
 
@@ -19,17 +19,17 @@ Trong bài này, ta quy ước $$\mathbb N=\{1,2,\ldots\}$$. Phần bù luôn đ
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo dương và không gian đo)</p>
 
-Cho $$(E,\mathcal F)$$ là một không gian đo được. Một **độ đo dương** là một hàm $$\mu:\mathcal F\to[0,\infty]$$ thỏa mãn hai tiên đề sau.
+Cho $$(E,\mathcal F)$$ là một không gian đo được (measurable space). Một **độ đo dương** (positive measure) là một hàm $$\mu:\mathcal F\to[0,\infty]$$ thỏa mãn hai tiên đề sau.
 
 1. **Tập rỗng.** $$\mu(\varnothing)=0$$.
-2. **Tính cộng đếm được.** Với mỗi dãy $$(A_n)_{n\ge1}$$ gồm các tập đôi một rời nhau trong $$\mathcal F$$, ta có
+2. **Tính cộng đếm được (countable additivity).** Với mỗi dãy $$(A_n)_{n\ge1}$$ gồm các tập đôi một rời nhau trong $$\mathcal F$$, ta có
 
    $$
    \mu\left(\bigcup_{n=1}^{\infty}A_n\right)
    =\sum_{n=1}^{\infty}\mu(A_n).
    $$
 
-Bộ ba $$(E,\mathcal F,\mu)$$ được gọi là **không gian đo**.
+Bộ ba $$(E,\mathcal F,\mu)$$ được gọi là **không gian đo** (measure space).
 
 </div>
 
@@ -37,11 +37,11 @@ Bộ ba $$(E,\mathcal F,\mu)$$ được gọi là **không gian đo**.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo hữu hạn và độ đo xác suất)</p>
 
-Độ đo được gọi là **hữu hạn** nếu $$\mu(E)<\infty$$. **Độ đo xác suất** là độ đo $$\mathbb P$$ thỏa mãn $$\mathbb P(E)=1$$. Bộ ba $$(E,\mathcal F,\mathbb P)$$ được gọi là **không gian xác suất**.
+Một **độ đo hữu hạn** (finite measure) thỏa mãn $$\mu(E)<\infty$$. **Độ đo xác suất** (probability measure) là độ đo $$\mathbb P$$ thỏa mãn $$\mathbb P(E)=1$$. Bộ ba $$(E,\mathcal F,\mathbb P)$$ được gọi là **không gian xác suất** (probability space).
 
 </div>
 
-Khi gieo một con xúc xắc, lấy $$E=\{1,\ldots,6\}$$ và $$\mathcal F=\mathcal P(E)$$. Độ đo đếm gán cho biến cố $$\{2,4,6\}$$ giá trị $$3$$. Với xúc xắc cân đối, độ đo xác suất gán cho cùng biến cố giá trị $$3/6=1/2$$. Cả hai độ đo được xác định trên cùng một họ tập, nhưng mỗi độ đo diễn tả một cách đo khác nhau.
+Khi gieo một con xúc xắc, lấy $$E=\{1,\ldots,6\}$$ và $$\mathcal F=\mathcal P(E)$$. Độ đo đếm (counting measure) gán cho biến cố $$\{2,4,6\}$$ giá trị $$3$$. Với xúc xắc cân đối, độ đo xác suất gán cho cùng biến cố giá trị $$3/6=1/2$$. Cả hai độ đo được xác định trên cùng một họ tập, nhưng mỗi độ đo diễn tả một cách đo khác nhau.
 
 ## Các tính chất cơ bản của độ đo {#basic-properties-of-a-measure}
 
@@ -51,9 +51,9 @@ Khi gieo một con xúc xắc, lấy $$E=\{1,\ldots,6\}$$ và $$\mathcal F=\math
 
 Cho $$(E,\mathcal F,\mu)$$ là một không gian đo.
 
-1. **Tính cộng hữu hạn.** Nếu $$A_1,\ldots,A_m\in\mathcal F$$ đôi một rời nhau thì $$\mu(\bigcup_{i=1}^m A_i)=\sum_{i=1}^m\mu(A_i)$$.
+1. **Tính cộng hữu hạn (finite additivity).** Nếu $$A_1,\ldots,A_m\in\mathcal F$$ đôi một rời nhau thì $$\mu(\bigcup_{i=1}^m A_i)=\sum_{i=1}^m\mu(A_i)$$.
 2. **Tách thành hai phần rời nhau.** Với $$A,B\in\mathcal F$$, ta có $$\mu(B)=\mu(A\cap B)+\mu(B\setminus A)$$.
-3. **Tính đơn điệu.** Nếu $$A\subseteq B$$ thì $$\mu(B)=\mu(A)+\mu(B\setminus A)$$ và $$\mu(A)\le\mu(B)$$.
+3. **Tính đơn điệu (monotonicity).** Nếu $$A\subseteq B$$ thì $$\mu(B)=\mu(A)+\mu(B\setminus A)$$ và $$\mu(A)\le\mu(B)$$.
 
 </div>
 
@@ -78,7 +78,7 @@ $$
 \mu(B\setminus A)=\mu(B)-\mu(A\cap B).
 $$
 
-Nếu thêm điều kiện $$A\subseteq B$$ thì công thức trở thành $$\mu(B\setminus A)=\mu(B)-\mu(A)$$. Với một độ đo hữu hạn, lấy $$B=E$$ cho ta $$\mu(A^c)=\mu(E)-\mu(A)$$. Riêng với độ đo xác suất, ta có $$\mathbb P(A^c)=1-\mathbb P(A)$$.
+Nếu thêm điều kiện $$A\subseteq B$$ thì công thức trở thành $$\mu(B\setminus A)=\mu(B)-\mu(A)$$. Với một độ đo hữu hạn (finite measure), lấy $$B=E$$ cho ta $$\mu(A^c)=\mu(E)-\mu(A)$$. Riêng với độ đo xác suất, ta có $$\mathbb P(A^c)=1-\mathbb P(A)$$.
 
 </div>
 
@@ -100,7 +100,7 @@ $$
 \le \sum_{n=1}^{\infty}\mu(A_n).
 $$
 
-Với độ đo xác suất, đây là **chặn trên cho xác suất của hợp**, còn gọi là **bất đẳng thức Boole**.
+Với độ đo xác suất, đây là **chặn trên cho xác suất của hợp**, còn gọi là **bất đẳng thức Boole** (Boole's inequality).
 
 </div>
 
@@ -180,7 +180,7 @@ $$
 
 Lập luận chỉ dùng phép cộng, nên vẫn đúng khi giới hạn là vô hạn.
 
-Bây giờ giả sử $$A_n\downarrow A$$. Đặt $$B_n=A_1\setminus A_n$$, khi đó $$B_n\uparrow A_1\setminus A$$. Theo tính liên tục từ dưới, $$\mu(B_n)\to\mu(A_1\setminus A)$$. Vì $$\mu(A_1)<\infty$$, quy tắc lấy hiệu cho $$\mu(A_n)=\mu(A_1)-\mu(B_n)$$ và $$\mu(A)=\mu(A_1)-\mu(A_1\setminus A)$$. Lấy giới hạn ở hai vế cho ta kết quả. Theo tính đơn điệu, chỉ cần có một tập $$A_k$$ có độ đo hữu hạn, vì dãy từ $$A_k$$ trở đi vẫn giảm về cùng một giao.
+Bây giờ giả sử $$A_n\downarrow A$$. Đặt $$B_n=A_1\setminus A_n$$, khi đó $$B_n\uparrow A_1\setminus A$$. Theo tính liên tục từ dưới (continuity from below), $$\mu(B_n)\to\mu(A_1\setminus A)$$. Vì $$\mu(A_1)<\infty$$, quy tắc lấy hiệu cho $$\mu(A_n)=\mu(A_1)-\mu(B_n)$$ và $$\mu(A)=\mu(A_1)-\mu(A_1\setminus A)$$. Lấy giới hạn ở hai vế cho ta kết quả. Theo tính đơn điệu, chỉ cần có một tập $$A_k$$ có độ đo hữu hạn, vì dãy từ $$A_k$$ trở đi vẫn giảm về cùng một giao.
 
 </details>
 
@@ -206,7 +206,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Rời hóa dãy như trong chứng minh tính dưới cộng đếm được. Với mỗi $$n$$, phần bị bỏ đi $$A_n\setminus D_n$$ là hợp hữu hạn của các giao có độ đo không $$A_n\cap A_k$$ với $$k<n$$. Theo tính dưới cộng, phần này có độ đo 0. Áp dụng tính cộng hữu hạn cho $$A_n=D_n\cup(A_n\setminus D_n)$$, ta được $$\mu(A_n)=\mu(D_n)$$, kể cả khi độ đo là vô hạn. Áp dụng tính cộng đếm được cho các tập $$D_n$$ rồi thay bằng độ đo của các tập $$A_n$$ tương ứng, ta có kết quả.
+Rời hóa dãy như trong chứng minh tính dưới cộng đếm được (countable subadditivity). Với mỗi $$n$$, phần bị bỏ đi $$A_n\setminus D_n$$ là hợp hữu hạn của các giao có độ đo không $$A_n\cap A_k$$ với $$k<n$$. Theo tính dưới cộng, phần này có độ đo 0. Áp dụng tính cộng hữu hạn cho $$A_n=D_n\cup(A_n\setminus D_n)$$, ta được $$\mu(A_n)=\mu(D_n)$$, kể cả khi độ đo là vô hạn. Áp dụng tính cộng đếm được cho các tập $$D_n$$ rồi thay bằng độ đo của các tập $$A_n$$ tương ứng, ta có kết quả.
 
 </details>
 
@@ -216,7 +216,7 @@ Rời hóa dãy như trong chứng minh tính dưới cộng đếm được. V�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo \(\sigma\)-hữu hạn)</p>
 
-Độ đo $$\mu$$ trên $$(E,\mathcal F)$$ là **$$\sigma$$-hữu hạn** nếu tồn tại các tập đo được $$E_n$$ sao cho
+Độ đo $$\mu$$ trên $$(E,\mathcal F)$$ là **$$\sigma$$-hữu hạn** ($$\sigma$$-finite) nếu tồn tại các tập đo được $$E_n$$ sao cho
 
 $$
 E=\bigcup_{n=1}^{\infty}E_n,
@@ -224,7 +224,7 @@ E=\bigcup_{n=1}^{\infty}E_n,
 \mu(E_n)<\infty\quad\text{với mọi }n.
 $$
 
-Mọi độ đo hữu hạn đều $$\sigma$$-hữu hạn vì ta có thể lấy $$E_n=E$$. Độ đo đếm trên $$\mathbb N$$ cũng $$\sigma$$-hữu hạn vì các tập một phần tử tạo thành một phủ đếm được và mỗi tập có độ đo $$1$$, dù toàn bộ không gian có độ đo vô hạn.
+Mọi độ đo hữu hạn đều $$\sigma$$-hữu hạn vì ta có thể lấy $$E_n=E$$. Độ đo đếm trên $$\mathbb N$$ cũng $$\sigma$$-hữu hạn vì các tập một phần tử (singleton) tạo thành một phủ đếm được và mỗi tập có độ đo $$1$$, dù toàn bộ không gian có độ đo vô hạn.
 
 </div>
 
@@ -247,7 +247,7 @@ Từ một phủ đếm được gồm các tập $$E_n$$ có độ đo hữu h�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập atomic)</p>
 
-Một tập đo được $$A$$ là **tập atomic** nếu $$\mu(A)>0$$ và mỗi khi tách $$A$$ thành hai phần đo được, ít nhất một phần có độ đo không.
+Một tập đo được $$A$$ là **tập atomic** (atom) nếu $$\mu(A)>0$$ và mỗi khi tách $$A$$ thành hai phần đo được, ít nhất một phần có độ đo không.
 
 $$
 \forall B\in\mathcal F,\quad
@@ -259,7 +259,7 @@ Nếu tập atomic có độ đo hữu hạn, quy tắc lấy hiệu cho thấy 
 
 </div>
 
-Một tập một phần tử đo được là tập atomic nếu và chỉ nếu nó có độ đo dương. Một tập atomic cũng có thể gồm nhiều điểm. Chẳng hạn, khi tung đồng xu hai lần và chỉ ghi số mặt ngửa, biến cố $$\{HT,TH\}$$ là một ô của phân hoạch quan sát. Với đồng xu cân đối, ô này có xác suất $$1/2$$. Trong $$\sigma$$-đại số quan sát, các tập con đo được của ô chỉ gồm chính nó và tập rỗng, nên đây là một tập atomic.
+Một tập một phần tử đo được là tập atomic nếu và chỉ nếu nó có độ đo dương. Một tập atomic cũng có thể gồm nhiều điểm. Chẳng hạn, khi tung đồng xu hai lần và chỉ ghi số mặt ngửa, biến cố $$\{HT,TH\}$$ là một ô của phân hoạch quan sát. Với đồng xu cân đối, ô này có xác suất $$1/2$$. Trong $$\sigma-\text{algebra}$$ quan sát, các tập con đo được của ô chỉ gồm chính nó và tập rỗng, nên đây là một tập atomic.
 
 <div class="math-statement" markdown="block">
 
@@ -289,15 +289,15 @@ Nếu $$R\in\mathcal F$$, đặt $$\mathcal F_R=\{R\cap A:A\in\mathcal F\}$$. C�
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Vì $$R$$ đo được, mọi tập trong họ dấu vết đều thuộc $$\mathcal F$$. Do đó, $$\mu_R$$ được xác định rõ. Tính cộng đếm được suy ra bằng cách áp dụng $$\mu$$ cho cùng dãy tập đo được đôi một rời nhau trong $$R$$. Nếu $$\mu$$ hữu hạn thì $$\mu_R(R)\le\mu(E)<\infty$$. Nếu $$E=\bigcup_n E_n$$ với $$\mu(E_n)<\infty$$, các tập $$R\cap E_n$$ phủ $$R$$ và có độ đo hữu hạn theo tính đơn điệu.
+Vì $$R$$ đo được, mọi tập trong họ dấu vết (trace) đều thuộc $$\mathcal F$$. Do đó, $$\mu_R$$ được xác định rõ. Tính cộng đếm được suy ra bằng cách áp dụng $$\mu$$ cho cùng dãy tập đo được đôi một rời nhau trong $$R$$. Nếu $$\mu$$ hữu hạn thì $$\mu_R(R)\le\mu(E)<\infty$$. Nếu $$E=\bigcup_n E_n$$ với $$\mu(E_n)<\infty$$, các tập $$R\cap E_n$$ phủ $$R$$ và có độ đo hữu hạn theo tính đơn điệu.
 
 Nhân với một hằng số dương giữ giá trị 0 trên tập rỗng và có thể đưa ra ngoài tổng các số hạng không âm. Với $$c>0$$, một tập có độ đo $$c\mu$$ hữu hạn nếu và chỉ nếu nó có độ đo $$\mu$$ hữu hạn. Điều này chứng minh cả hai khẳng định về tính hữu hạn.
 
 </details>
 
-Ta cũng có thể thu hẹp miền xác định của độ đo vào một $$\sigma$$-đại số nhỏ hơn trên cùng một tập nền. Phép thu hẹp này có thể làm mất tính $$\sigma$$-hữu hạn. Chẳng hạn, độ đo đếm trên $$\mathbb N$$ là $$\sigma$$-hữu hạn khi xét trên $$\mathcal P(\mathbb N)$$. Trong $$\sigma$$-đại số nhỏ hơn $$\{\varnothing,\mathbb N\}$$, tập duy nhất có độ đo hữu hạn là $$\varnothing$$, nên độ đo thu hẹp không $$\sigma$$-hữu hạn.
+Ta cũng có thể thu hẹp miền xác định của độ đo vào một $$\sigma-\text{algebra}$$ nhỏ hơn trên cùng một tập nền. Phép thu hẹp này có thể làm mất tính $$\sigma$$-hữu hạn. Chẳng hạn, độ đo đếm trên $$\mathbb N$$ là $$\sigma$$-hữu hạn khi xét trên $$\mathcal P(\mathbb N)$$. Trong $$\sigma-\text{algebra}$$ nhỏ hơn $$\{\varnothing,\mathbb N\}$$, tập duy nhất có độ đo hữu hạn là $$\varnothing$$, nên độ đo thu hẹp không $$\sigma$$-hữu hạn.
 
-Nếu $$0<\mu(R)<\infty$$, ta thu hẹp độ đo vào tập này rồi chia cho tổng khối lượng để được một độ đo xác suất trên $$R$$. Giá trị của nó tại $$R\cap A$$ là $$\mu(R\cap A)/\mu(R)$$. Trong không gian xác suất, đây là xác suất có điều kiện của $$A$$ khi biết biến cố $$R$$ có xác suất dương đã xảy ra.
+Nếu $$0<\mu(R)<\infty$$, ta thu hẹp độ đo vào tập này rồi chia cho tổng khối lượng để được một độ đo xác suất trên $$R$$. Giá trị của nó tại $$R\cap A$$ là $$\mu(R\cap A)/\mu(R)$$. Trong không gian xác suất, đây là xác suất có điều kiện (conditional probability) của $$A$$ khi biết biến cố $$R$$ có xác suất dương đã xảy ra.
 
 <div class="math-statement" markdown="block">
 
@@ -344,13 +344,13 @@ Lấy $$E=\{a\}$$ và cho mỗi $$\mu_k$$ gán khối lượng $$1$$ cho $$a$$. 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo ảnh)</p>
 
-Cho $$(E,\mathcal F,\mu)$$ là một không gian đo và $$f:(E,\mathcal F)\to(S,\mathcal G)$$ là một ánh xạ đo được. **Độ đo ảnh** của $$\mu$$ qua $$f$$ được xác định bởi
+Cho $$(E,\mathcal F,\mu)$$ là một không gian đo và $$f:(E,\mathcal F)\to(S,\mathcal G)$$ là một ánh xạ đo được (measurable map). **Độ đo ảnh** (pushforward measure) của $$\mu$$ qua $$f$$ được xác định bởi
 
 $$
 (f_*\mu)(B)=\mu\bigl(f^{-1}(B)\bigr),\qquad B\in\mathcal G.
 $$
 
-Với độ đo xác suất $$\mathbb P$$ và biến ngẫu nhiên $$X$$, độ đo ảnh $$X_*\mathbb P$$ được gọi là **phân phối** của $$X$$.
+Với độ đo xác suất $$\mathbb P$$ và biến ngẫu nhiên (random variable) $$X$$, độ đo ảnh $$X_*\mathbb P$$ được gọi là **phân phối** (distribution) của $$X$$.
 
 </div>
 
@@ -371,7 +371,7 @@ Vì $$f$$ đo được nên mọi ảnh ngược trong công thức đều thu�
 
 Khi tung đồng xu cân đối hai lần, gọi $$X$$ là số mặt ngửa. Trong bốn kết quả đồng khả năng, số mặt ngửa $$0,1,2$$ tương ứng với một, hai và một kết quả. Do đó, độ đo ảnh lần lượt gán khối lượng $$1/4,1/2,1/4$$ tại $$0,1,2$$.
 
-Phép lấy độ đo ảnh có thể làm mất tính $$\sigma$$-hữu hạn. Chẳng hạn, với độ đo đếm trên $$\mathbb N$$, gửi mọi số tự nhiên đến cùng một điểm $$a$$. Độ đo ảnh gán khối lượng vô hạn cho $$\{a\}$$. Tính đơn ánh cũng không đủ để giữ tính $$\sigma$$-hữu hạn. Ánh xạ đồng nhất từ $$\mathbb N$$ mang tập lũy thừa vào $$\mathbb N$$ mang $$\sigma$$-đại số tầm thường là đo được và đơn ánh. Độ đo ảnh của nó là độ đo đếm thu hẹp vào $$\sigma$$-đại số tầm thường, nên không $$\sigma$$-hữu hạn.
+Phép lấy độ đo ảnh có thể làm mất tính $$\sigma$$-hữu hạn. Chẳng hạn, với độ đo đếm trên $$\mathbb N$$, gửi mọi số tự nhiên đến cùng một điểm $$a$$. Độ đo ảnh gán khối lượng vô hạn cho $$\{a\}$$. Tính đơn ánh cũng không đủ để giữ tính $$\sigma$$-hữu hạn. Ánh xạ đồng nhất từ $$\mathbb N$$ mang tập lũy thừa (power set) vào $$\mathbb N$$ mang $$\sigma-\text{algebra}$$ tầm thường là đo được và đơn ánh. Độ đo ảnh của nó là độ đo đếm thu hẹp vào $$\sigma-\text{algebra}$$ tầm thường, nên không $$\sigma$$-hữu hạn.
 
 <div class="math-statement" markdown="block">
 
@@ -398,15 +398,15 @@ Nếu mọi trọng số đều hữu hạn thì chính các ô tạo thành m�
 
 </details>
 
-Trong cách xây dựng này, một tập đo được là tập atomic nếu và chỉ nếu nó chứa đúng một ô có trọng số dương. Nếu chứa ít nhất hai ô như vậy, ta có thể tách tập thành hai phần có độ đo dương. Nếu chỉ chứa một ô có trọng số dương thì trong mọi cách tách đo được, phần chứa ô đó có độ đo dương và phần kia có độ đo không. Nếu mỗi ô chỉ có một phần tử, ta thu được độ đo đếm có trọng số. Gán trọng số $$1$$ cho mỗi tập một phần tử cho ta độ đo đếm trên một tập đếm được. Gán trọng số $$1$$ tại điểm cố định $$a$$ và 0 ở mọi điểm khác cho ta **độ đo Dirac**, nhận giá trị $$1$$ trên tập đo được nếu tập chứa $$a$$ và bằng 0 nếu tập không chứa điểm đó.
+Trong cách xây dựng này, một tập đo được là tập atomic nếu và chỉ nếu nó chứa đúng một ô có trọng số dương. Nếu chứa ít nhất hai ô như vậy, ta có thể tách tập thành hai phần có độ đo dương. Nếu chỉ chứa một ô có trọng số dương thì trong mọi cách tách đo được, phần chứa ô đó có độ đo dương và phần kia có độ đo không. Nếu mỗi ô chỉ có một phần tử, ta thu được độ đo đếm có trọng số. Gán trọng số $$1$$ cho mỗi tập một phần tử cho ta độ đo đếm trên một tập đếm được. Gán trọng số $$1$$ tại điểm cố định $$a$$ và 0 ở mọi điểm khác cho ta **độ đo Dirac** (Dirac measure), nhận giá trị $$1$$ trên tập đo được nếu tập chứa $$a$$ và bằng 0 nếu tập không chứa điểm đó.
 
-## Độ đo Borel và giá của độ đo {#borel-measures-and-support}
+## Độ đo Borel và giá của độ đo (support of a measure) {#borel-measures-and-support}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Độ đo Borel)</p>
 
-Với không gian tôpô $$(E,\mathcal T)$$, một **độ đo Borel** là một độ đo trên $$\sigma$$-đại số Borel $$\mathcal B(E)=\sigma(\mathcal T)$$. Trong bài này, thuật ngữ chỉ rõ họ tập mà độ đo được xác định trên đó. Điều kiện hữu hạn trên các tập compact sẽ được nêu riêng khi cần.
+Với không gian tôpô (topological space) $$(E,\mathcal T)$$, một **độ đo Borel** (Borel measure) là một độ đo trên $$\sigma-\text{algebra}$$ Borel $$\mathcal B(E)=\sigma(\mathcal T)$$. Trong bài này, thuật ngữ chỉ rõ họ tập mà độ đo được xác định trên đó. Điều kiện hữu hạn trên các tập compact (compact set) sẽ được nêu riêng khi cần.
 
 </div>
 
@@ -414,7 +414,7 @@ Với không gian tôpô $$(E,\mathcal T)$$, một **độ đo Borel** là một
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Giá của độ đo)</p>
 
-**Giá** của một độ đo Borel gồm những điểm mà mọi lân cận mở đều có độ đo dương.
+**Giá** của một độ đo Borel gồm những điểm mà mọi lân cận (neighborhood) mở đều có độ đo dương.
 
 $$
 \operatorname{supp}(\mu)
@@ -427,14 +427,14 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Giá đóng và sự tập trung của độ đo)</p>
 
-Giá của một độ đo Borel là tập đóng. Nếu $$E$$ có cơ sở đếm được thì $$\mu(E\setminus\operatorname{supp}(\mu))=0$$, và giá là tập đóng nhỏ nhất có phần bù mang độ đo không.
+Giá của một độ đo Borel là tập đóng (closed set). Nếu $$E$$ có cơ sở đếm được (countable basis) thì $$\mu(E\setminus\operatorname{supp}(\mu))=0$$, và giá là tập đóng nhỏ nhất có phần bù mang độ đo không.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Với mỗi $$x\notin\operatorname{supp}(\mu)$$, tồn tại một lân cận mở $$U$$ của $$x$$ sao cho $$\mu(U)=0$$. Cùng tập mở $$U$$ là lân cận có độ đo không của mọi điểm thuộc nó, nên $$U$$ nằm ngoài giá. Vậy phần bù của giá là tập mở.
+Với mỗi $$x\notin\operatorname{supp}(\mu)$$, tồn tại một lân cận mở $$U$$ của $$x$$ sao cho $$\mu(U)=0$$. Cùng tập mở (open set) $$U$$ là lân cận có độ đo không của mọi điểm thuộc nó, nên $$U$$ nằm ngoài giá. Vậy phần bù của giá là tập mở.
 
 Nếu không gian có cơ sở đếm được, trong mỗi lân cận mở có độ đo không như trên, chọn một phần tử cơ sở chứa $$x$$. Theo tính đơn điệu, phần tử đó cũng có độ đo không. Vì vậy, phần bù của giá là hợp đếm được của các phần tử cơ sở có độ đo không. Tính dưới cộng cho thấy phần bù này có độ đo không.
 
@@ -442,13 +442,13 @@ Nếu $$F$$ đóng và $$\mu(E\setminus F)=0$$ thì mỗi điểm của $$E\setm
 
 </details>
 
-Gọi $$\lambda$$ là độ đo Lebesgue trên các tập Borel của $$\mathbb R$$. Mọi khoảng mở khác rỗng đều có độ dài dương, nên $$\operatorname{supp}(\lambda)=\mathbb R$$. Còn trên $$\mathbb R$$, độ đo Dirac tại $$a$$ có giá $$\{a\}$$. Mọi lân cận của $$a$$ có khối lượng $$1$$, và mỗi điểm khác điểm đó có một lân cận không chứa $$a$$.
+Gọi $$\lambda$$ là độ đo Lebesgue (Lebesgue measure) trên các tập Borel (Borel set) của $$\mathbb R$$. Mọi khoảng mở khác rỗng đều có độ dài dương, nên $$\operatorname{supp}(\lambda)=\mathbb R$$. Còn trên $$\mathbb R$$, độ đo Dirac tại $$a$$ có giá $$\{a\}$$. Mọi lân cận của $$a$$ có khối lượng $$1$$, và mỗi điểm khác điểm đó có một lân cận không chứa $$a$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Hữu hạn trên các tập compact và tính \(\sigma\)-hữu hạn)</p>
 
-Giả sử $$E$$ là không gian Hausdorff, compact địa phương và có cơ sở đếm được. Nếu một độ đo Borel trên $$E$$ hữu hạn trên mỗi tập compact thì nó $$\sigma$$-hữu hạn.
+Giả sử $$E$$ là không gian Hausdorff (Hausdorff space), compact địa phương và có cơ sở đếm được. Nếu một độ đo Borel trên $$E$$ hữu hạn trên mỗi tập compact thì nó $$\sigma$$-hữu hạn.
 
 </div>
 
@@ -463,7 +463,7 @@ Gọi $$\mathcal U$$ là một cơ sở đếm được. Mỗi điểm có một
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính chính quy trong và ngoài)</p>
 
-Với một độ đo Borel $$\mu$$ trên không gian Hausdorff, **tính chính quy trong** cho phép xấp xỉ độ đo từ bên trong bằng các tập compact. **Tính chính quy ngoài** cho phép xấp xỉ độ đo từ bên ngoài bằng các tập mở. Cụ thể, với mỗi tập Borel $$A$$, ta có các điều kiện tương ứng sau.
+Với một độ đo Borel $$\mu$$ trên không gian Hausdorff, **tính chính quy trong** (inner regularity) cho phép xấp xỉ độ đo từ bên trong bằng các tập compact. **Tính chính quy ngoài** (outer regularity) cho phép xấp xỉ độ đo từ bên ngoài bằng các tập mở. Cụ thể, với mỗi tập Borel $$A$$, ta có các điều kiện tương ứng sau.
 
 $$
 \begin{aligned}
@@ -480,7 +480,7 @@ Một độ đo đáp ứng cả hai điều kiện là **chính quy**.
 
 Theo tính đơn điệu, một tập compact nằm trong tập đang xét cho cận dưới, còn một tập mở chứa tập đó cho cận trên. Tính chính quy cho phép chọn các cận sát với độ đo của tập tùy ý khi độ đo hữu hạn. Khi độ đo vô hạn, tính chính quy trong cho phép tìm các tập compact bên trong có độ đo lớn tùy ý.
 
-## Tập có độ đo không và sự tương đương hầu chắc {#null-sets-and-almost-everywhere-equivalence}
+## Tập có độ đo không (null set) và sự tương đương hầu chắc {#null-sets-and-almost-everywhere-equivalence}
 
 <div class="math-statement" markdown="block">
 
@@ -494,9 +494,9 @@ Theo tính đơn điệu, mỗi tập con đo được của một tập có đ�
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (\(\sigma\)-đại số các tập có độ đo không hoặc có phần bù độ đo không)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (\(\sigma-\text{algebra}\) các tập có độ đo không hoặc có phần bù độ đo không)</p>
 
-Họ $$\{A\in\mathcal F:\mu(A)=0\text{ hoặc }\mu(A^c)=0\}$$ là một $$\sigma$$-đại số con của $$\mathcal F$$.
+Họ $$\{A\in\mathcal F:\mu(A)=0\text{ hoặc }\mu(A^c)=0\}$$ là một $$\sigma-\text{algebra}$$ con của $$\mathcal F$$.
 
 </div>
 
@@ -511,7 +511,7 @@ Toàn bộ không gian thuộc họ này vì phần bù của nó có độ đo 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính tương đương của các tập đo được)</p>
 
-Hai tập đo được $$A,B$$ **tương đương sai khác một tập có độ đo không**, ký hiệu $$A\sim_\mu B$$, nếu hiệu đối xứng của chúng có độ đo không.
+Hai tập đo được $$A,B$$ **tương đương sai khác một tập có độ đo không**, ký hiệu $$A\sim_\mu B$$, nếu hiệu đối xứng (symmetric difference) của chúng có độ đo không.
 
 $$
 A\sim_\mu B
@@ -555,19 +555,19 @@ Hai tập $$A\setminus B$$ và $$B\setminus A$$ có độ đo không theo tính 
 
 </details>
 
-Hai tập có thể có cùng độ đo nhưng không tương đương. Với độ đo đếm trên $$\mathbb N$$, hai tập một phần tử $$\{1\}$$ và $$\{2\}$$ đều có độ đo $$1$$, còn hiệu đối xứng có độ đo $$2$$. Các tập có độ đo không tạo thành lớp tương đương của $$\varnothing$$, còn các tập có phần bù độ đo không tạo thành lớp tương đương của $$E$$.
+Hai tập có thể có cùng độ đo nhưng không tương đương. Với độ đo đếm trên $$\mathbb N$$, hai tập một phần tử $$\{1\}$$ và $$\{2\}$$ đều có độ đo $$1$$, còn hiệu đối xứng có độ đo $$2$$. Các tập có độ đo không tạo thành lớp tương đương của $$\varnothing$$, còn các tập có phần bù độ đo không (conull set) tạo thành lớp tương đương của $$E$$.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hai hàm bằng nhau hầu chắc)</p>
 
-Cho $$f,g:E\to S$$ là hai ánh xạ đo được. Giả sử đường chéo $$\Delta_S=\{(y,y):y\in S\}$$ thuộc $$\sigma$$-đại số tích trên $$S\times S$$. Ta viết $$f=g$$ hầu chắc nếu
+Cho $$f,g:E\to S$$ là hai ánh xạ đo được. Giả sử đường chéo $$\Delta_S=\{(y,y):y\in S\}$$ thuộc $$\sigma-\text{algebra}$$ tích trên $$S\times S$$. Ta viết $$f=g$$ hầu chắc nếu
 
 $$
 \mu(\{x\in E:f(x)\ne g(x)\})=0.
 $$
 
-Tập trong công thức đo được. Thật vậy, theo tiêu chuẩn qua các hàm tọa độ, ánh xạ $$x\mapsto(f(x),g(x))$$ đo được. Ảnh ngược của đường chéo qua ánh xạ này là tập các điểm mà hai hàm bằng nhau, nên phần bù của nó cũng đo được. Giả thiết về đường chéo đúng với hàm nhận giá trị thực, vì đường chéo đóng trong $$\mathbb R^2$$ và $$\sigma$$-đại số Borel của mặt phẳng trùng với tích hai $$\sigma$$-đại số Borel của đường thẳng thực. Xem [Không gian đo được tích]({{ '/vi/writing/probability/measurable-space/#product-measurable-spaces' | relative_url }}) trong bài Không gian đo được.
+Tập trong công thức đo được. Thật vậy, theo tiêu chuẩn qua các hàm tọa độ, ánh xạ $$x\mapsto(f(x),g(x))$$ đo được. Ảnh ngược của đường chéo qua ánh xạ này là tập các điểm mà hai hàm bằng nhau, nên phần bù của nó cũng đo được. Giả thiết về đường chéo đúng với hàm nhận giá trị thực, vì đường chéo đóng trong $$\mathbb R^2$$ và $$\sigma-\text{algebra}$$ Borel của mặt phẳng trùng với tích hai $$\sigma-\text{algebra}$$ Borel của đường thẳng thực. Xem [Không gian đo được tích]({{ '/vi/writing/probability/measurable-space/#product-measurable-spaces' | relative_url }}) trong bài Không gian đo được.
 
 </div>
 
@@ -615,13 +615,13 @@ Khi đó, theo tính đơn điệu, $$\mu(A)=0$$.
 
 </div>
 
-Chẳng hạn, lấy $$E=\{a,b,c\}$$ với $$\sigma$$-đại số sinh bởi phân hoạch $$\{\{a\},\{b,c\}\}$$. Gán cho ô $$\{a\}$$ khối lượng $$1$$ và cho ô $$\{b,c\}$$ khối lượng $$0$$. Tập con $$\{b\}$$ nằm trong một tập đo được có độ đo không, nhưng không thuộc $$\sigma$$-đại số ban đầu vì không phải là hợp của các ô.
+Chẳng hạn, lấy $$E=\{a,b,c\}$$ với $$\sigma-\text{algebra}$$ sinh bởi phân hoạch $$\{\{a\},\{b,c\}\}$$. Gán cho ô $$\{a\}$$ khối lượng $$1$$ và cho ô $$\{b,c\}$$ khối lượng $$0$$. Tập con $$\{b\}$$ nằm trong một tập đo được có độ đo không, nhưng không thuộc $$\sigma-\text{algebra}$$ ban đầu vì không phải là hợp của các ô.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Đầy đủ hóa không gian đo)</p>
 
-Mỗi không gian đo $$(E,\mathcal F,\mu)$$ có một **phép đầy đủ hóa** $$(E,\widehat{\mathcal F},\widehat\mu)$$. Ta xác định $$\sigma$$-đại số mở rộng và độ đo mở rộng như sau.
+Mỗi không gian đo $$(E,\mathcal F,\mu)$$ có một **phép đầy đủ hóa** (completion) $$(E,\widehat{\mathcal F},\widehat\mu)$$. Ta xác định $$\sigma-\text{algebra}$$ mở rộng và độ đo mở rộng như sau.
 
 $$
 \begin{aligned}
@@ -661,7 +661,7 @@ $$
 =\sum_n\widehat\mu(A_n).
 $$
 
-Ngoài ra, $$\widehat\mu(\varnothing)=0$$ vì độ đo mới trùng với $$\mu$$ trên $$\sigma$$-đại số ban đầu. Chứng minh áp dụng cho mọi độ đo dương, kể cả độ đo không $$\sigma$$-hữu hạn.
+Ngoài ra, $$\widehat\mu(\varnothing)=0$$ vì độ đo mới trùng với $$\mu$$ trên $$\sigma-\text{algebra}$$ ban đầu. Chứng minh áp dụng cho mọi độ đo dương, kể cả độ đo không $$\sigma$$-hữu hạn.
 
 Nếu $$A\in\widehat{\mathcal F}$$ và $$\widehat\mu(A)=0$$, chọn một đại diện $$B$$ và một tập đo được có độ đo không $$N$$ sao cho $$A\triangle B\subseteq N$$. Khi đó $$\mu(B)=0$$ và $$A\subseteq B\cup N$$, trong đó tập ở vế phải đo được trong họ ban đầu và có độ đo không. Mọi tập con của $$A$$ chỉ sai khác với $$\varnothing$$ bên trong $$B\cup N$$, nên thuộc $$\widehat{\mathcal F}$$ và có độ đo không.
 
@@ -669,7 +669,7 @@ Nếu $$A\triangle B\subseteq N$$ thì $$A=(B\setminus N)\cup(A\cap N)$$. Mọi 
 
 </details>
 
-Trong ví dụ ba điểm, phép đầy đủ hóa thêm hai tập con $$\{b\}$$ và $$\{c\}$$ của ô có độ đo không. $$\sigma$$-đại số sau khi đầy đủ hóa là tập lũy thừa. Mọi tập con của $$\{b,c\}$$ có khối lượng 0, còn mỗi tập chứa $$a$$ vẫn có khối lượng $$1$$.
+Trong ví dụ ba điểm, phép đầy đủ hóa thêm hai tập con $$\{b\}$$ và $$\{c\}$$ của ô có độ đo không. $$\sigma-\text{algebra}$$ sau khi đầy đủ hóa là tập lũy thừa. Mọi tập con của $$\{b,c\}$$ có khối lượng 0, còn mỗi tập chứa $$a$$ vẫn có khối lượng $$1$$.
 
 <details class="math-proof" markdown="block">
 <summary>Ví dụ: Các biến cố chồng chéo trong một độ đo hữu hạn</summary>

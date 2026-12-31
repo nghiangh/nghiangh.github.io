@@ -9,9 +9,9 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Biết kết quả của một lần tung đồng xu cân đối không làm thay đổi xác suất xuất hiện mặt ngửa ở một lần tung độc lập khác. Ngược lại, khi rút một lá bài và giữ lá đó ngoài bộ bài, thành phần của bộ bài thay đổi trước lần rút tiếp theo. Tính độc lập diễn đạt chính xác sự khác biệt này bằng quy tắc nhân xác suất. Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất.
+Biết kết quả của một lần tung đồng xu cân đối không làm thay đổi xác suất xuất hiện mặt ngửa ở một lần tung độc lập khác. Ngược lại, khi rút một lá bài và giữ lá đó ngoài bộ bài, thành phần của bộ bài thay đổi trước lần rút tiếp theo. Tính độc lập diễn đạt chính xác sự khác biệt này bằng quy tắc nhân xác suất. Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất (probability space).
 
-## Tính độc lập của các biến cố {#independence-of-events}
+## Tính độc lập (independence) của các biến cố (event) {#independence-of-events}
 
 <div class="math-statement" markdown="block">
 
@@ -59,14 +59,14 @@ Nếu $$\mathbb P(A)=0$$, cả hai bên của quy tắc sản phẩm biến mấ
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính độc lập của một họ biến cố)</p>
 
-Một họ chỉ mục $$(A_i)_{i\in I}$$ là **độc lập đồng thời** nếu cho mỗi khác rỗng hữu hạn $$J\subseteq I$$,
+Một họ chỉ mục $$(A_i)_{i\in I}$$ là **độc lập đồng thời** (mutually independent) nếu cho mỗi khác rỗng hữu hạn $$J\subseteq I$$,
 
 $$
 \mathbb P\!\left(\bigcap_{j\in J}A_j\right)
 =\prod_{j\in J}\mathbb P(A_j).
 $$
 
-Nó là **độc lập đôi** nếu danh tính này duy trì bất cứ khi nào $$J$$ có chính xác hai chỉ số khác nhau.
+Nó là **độc lập đôi** (pairwise independent) nếu danh tính này duy trì bất cứ khi nào $$J$$ có chính xác hai chỉ số khác nhau.
 
 </div>
 
@@ -103,13 +103,13 @@ Theo định luật De Morgan, sự kiện không xảy ra bất kỳ $$A_1,\ldo
 
 </details>
 
-## Các sigma-đại số độc lập {#independent-sigma-algebras}
+## Các $$\sigma-\text{algebra}$$ độc lập {#independent-sigma-algebras}
 
 Một đại số $$\sigma$$ đại diện cho một tập hợp các biến cố có thể quan sát được. Sự độc lập của hai bộ sưu tập như vậy có nghĩa là mỗi sự kiện từ một vượt qua thử nghiệm sản phẩm với mọi sự kiện từ người khác.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính độc lập của các sigma-đại số)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính độc lập của các \(\sigma-\text{algebra}\))</p>
 
 Một họ $$(\mathcal G_i)_{i\in I}$$ của các đại số sub-$$\sigma$$ của $$\mathcal F$$ là độc lập nếu
 
@@ -125,14 +125,14 @@ cho mỗi khác rỗng hữu hạn $$J\subseteq I$$ và mỗi lựa chọn của
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Kiểm tra tính độc lập trên các hệ sinh)</p>
 
-Đối với mỗi $$i\in I$$, hãy cho $$\mathcal P_i$$ là một hệ thống $$\pi$$ chứa $$\Omega$$ và tạo ra $$\mathcal G_i$$. Nếu đẳng thức tích là đúng cho tất cả các lựa chọn hữu hạn với $$B_j\in\mathcal P_j$$, sau đó là $$\sigma$$- đại số $$\mathcal G_i$$ là độc lập.
+Đối với mỗi $$i\in I$$, hãy cho $$\mathcal P_i$$ là một hệ thống $$\pi$$ chứa $$\Omega$$ và tạo ra $$\mathcal G_i$$. Nếu đẳng thức tích là đúng cho tất cả các lựa chọn hữu hạn với $$B_j\in\mathcal P_j$$, sau đó là $$\sigma-\text{algebra}$$ $$\mathcal G_i$$ là độc lập.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Xây dựng một số chỉ số hữu hạn. Giữ các biến cố được chọn ở tất cả trừ một phối hợp đều ổn định, và để $$D$$ biểu thị giao của chúng. Trong phối hợp tự do, so sánh các biện pháp hữu hạn $$B\mapsto\mathbb P(B\cap D)$$ và $$B\mapsto \mathbb P(B)\prod_{j\ne i}\mathbb P(B_j)$$. Trên hệ thống sản xuất ở phối hợp đó, bình đẳng chính xác là giả định sản phẩm. Sự bình đẳng này cũng giữ ở $$\Omega$$, do đó các biện pháp có khối lượng tổng tương đương. [$$\pi$$ – $$\lambda$$ lập luận độc đáo]({{ '/vi/writing/probability/positive-measure/#λ-systems' | relative_url }}) mở rộng sự bình đẳng đến các tạo ra $$\sigma$$-đại số.
+Xây dựng một số chỉ số hữu hạn. Giữ các biến cố được chọn ở tất cả trừ một phối hợp đều ổn định, và để $$D$$ biểu thị giao của chúng. Trong phối hợp tự do, so sánh các biện pháp hữu hạn $$B\mapsto\mathbb P(B\cap D)$$ và $$B\mapsto \mathbb P(B)\prod_{j\ne i}\mathbb P(B_j)$$. Trên hệ thống sản xuất ở phối hợp đó, bình đẳng chính xác là giả định sản phẩm. Sự bình đẳng này cũng giữ ở $$\Omega$$, do đó các biện pháp có khối lượng tổng tương đương. [$$\pi$$ – $$\lambda$$ lập luận độc đáo]({{ '/vi/writing/probability/positive-measure/#λ-systems' | relative_url }}) mở rộng sự bình đẳng đến các tạo ra $$\sigma-\text{algebra}$$.
 
 Bây giờ giữ sự kiện đầu tiên được cố định ở bất kỳ giá trị nào trong đại số $$\sigma$$ đầy đủ của nó trong khi mở rộng các điều phối tiếp theo. Sự bình đẳng trên hệ thống sản xuất tiếp theo đến từ việc mở rộng đã được chứng minh. Lặp lại hoạt động này trên các phối hợp vô số cho phép xác định các lựa chọn tùy tiện từ các đại số $$\sigma$$.
 
@@ -146,7 +146,7 @@ Bây giờ giữ sự kiện đầu tiên được cố định ở bất kỳ g
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính độc lập của các khối rời nhau)</p>
 
-Hãy để $$(\mathcal G_i)_{i\in I}$$ độc lập và để $$(I_k)_{k\in K}$$ là cặp đôi phân phối các tập con của $$I$$. Sau đó khối $$\sigma$$ - đại số $$\mathcal H_k=\sigma(\bigcup_{i\in I_k}\mathcal G_i)$$ là độc lập.
+Hãy để $$(\mathcal G_i)_{i\in I}$$ độc lập và để $$(I_k)_{k\in K}$$ là cặp đôi phân phối các tập con của $$I$$. Sau đó khối $$\sigma-\text{algebra}$$ $$\mathcal H_k=\sigma(\bigcup_{i\in I_k}\mathcal G_i)$$ là độc lập.
 
 </div>
 
@@ -157,13 +157,13 @@ Trong mỗi khối, các giao hữu hạn của các biến cố từ các lập
 
 </details>
 
-## Tính độc lập của các biến ngẫu nhiên {#independence-of-random-variables}
+## Tính độc lập của các biến ngẫu nhiên (random variable) {#independence-of-random-variables}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Các biến ngẫu nhiên độc lập)</p>
 
-Cho $$X_i:\Omega\to S_i$$ là đo bằng $$(S_i,\mathcal S_i)$$. Gia đình $$(X_i)_{i\in I}$$ là độc lập nếu $$\sigma$$- đại số $$\sigma(X_i)$$ là độc lập. Tương đương, đối với mỗi khác rỗng hữu hạn $$J\subseteq I$$ và mỗi lựa chọn của $$B_j\in\mathcal S_j$$,
+Cho $$X_i:\Omega\to S_i$$ là đo bằng $$(S_i,\mathcal S_i)$$. Gia đình $$(X_i)_{i\in I}$$ là độc lập nếu $$\sigma-\text{algebra}$$ $$\sigma(X_i)$$ là độc lập. Tương đương, đối với mỗi khác rỗng hữu hạn $$J\subseteq I$$ và mỗi lựa chọn của $$B_j\in\mathcal S_j$$,
 
 $$
 \mathbb P\!\left(\bigcap_{j\in J}\{X_j\in B_j\}\right)
@@ -174,13 +174,13 @@ $$
 
 Đặc biệt, sự độc lập của các biến cố $$A_i$$ chính xác là sự độc lập của các biến chỉ số $$\mathbf 1_{A_i}$$ của chúng, vì chúng tạo ra các đại số $$\sigma$$ tương tự. Một biến đổi có thể đo được áp dụng cho mỗi biến độc lập riêng biệt duy trì sự độc lập: mọi sự kiện trong biểu mẫu $$\{g_i(X_i)\in B_i\}$$ đã ở trong $$\sigma(X_i)$$. Nói chung hơn, các chức năng đo lường của các khối rời nhau của các biến độc lập là độc lập bởi định lý khối. Ví dụ, nếu $$X_1,X_2,X_3$$ là độc lập, thì $$X_1+X_2$$ và $$X_3^2$$ là độc lập.
 
-### Phân phối tích, hàm phân phối và mật độ {#product-laws-cdfs-and-densities}
+### Phân phối tích (product distribution), hàm phân phối và mật độ {#product-laws-cdfs-and-densities}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính độc lập và phân phối tích)</p>
 
-Các biến $$X_1,\ldots,X_n$$ độc lập nếu và chỉ khi phân phối đồng thời của chúng bằng $$\mu_{X_1}\otimes\cdots\otimes\mu_{X_n}$$ trên số liệu $$\sigma$$. Đối với các phối hợp giá trị thực, điều này tương đương với tính toán CDF chung
+Các biến $$X_1,\ldots,X_n$$ độc lập nếu và chỉ khi phân phối đồng thời (joint distribution) của chúng bằng $$\mu_{X_1}\otimes\cdots\otimes\mu_{X_n}$$ trên số liệu $$\sigma$$. Đối với các phối hợp giá trị thực, điều này tương đương với tính toán CDF chung
 
 $$
 F_{X_1,\ldots,X_n}(x_1,\ldots,x_n)=\prod_{j=1}^n F_{X_j}(x_j)
@@ -194,15 +194,15 @@ Khi phân phối đồng thời có mật độ đối với một sản phẩm 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trên một hình chữ nhật đo được, phân phối đồng thời cho khả năng giao tương ứng của các biến cố phối hợp. Phân phối tích cho phép sản phẩm của xác suất biên. Các hình chữ nhật tạo thành một hệ thống tạo ra $$\pi$$, vì vậy sự bình đẳng trên hình chữ nhật mang lại sự bình đẳng của hai độ đo xác suất trên số toán sản phẩm $$\sigma$$. Ngược lại, sự bình đẳng của các biện pháp có nghĩa là các đẳng thức tích trên tất cả các hình chữ nhật. Sử dụng toàn bộ không gian phối hợp cho một phối hợp bị bỏ qua phục hồi danh tính cho mỗi họ con.
+Trên một hình chữ nhật đo được, phân phối đồng thời cho khả năng giao tương ứng của các biến cố phối hợp. Phân phối tích cho phép sản phẩm của xác suất biên. Các hình chữ nhật tạo thành một hệ thống tạo ra $$\pi$$, vì vậy sự bình đẳng trên hình chữ nhật mang lại sự bình đẳng của hai độ đo xác suất (probability measure) trên số toán sản phẩm $$\sigma$$. Ngược lại, sự bình đẳng của các biện pháp có nghĩa là các đẳng thức tích trên tất cả các hình chữ nhật. Sử dụng toàn bộ không gian phối hợp cho một phối hợp bị bỏ qua phục hồi danh tính cho mỗi họ con.
 
 Đối với các phối hợp giá trị thực, hình chữ nhật $$\prod_j(-\infty,x_j]$$ tạo ra một hệ thống $$\pi$$ tạo ra các tập hợp Borel của $$\mathbb R^n$$. Sự bình đẳng trên các hình chữ nhật này chính xác là tính nhân tố CDF, và một lần nữa xác định phân phối. Đối với mật độ, định lý của Tonelli cho thấy rằng sản phẩm của mật độ biên đại diện cho phân phối tích. Sự độc đáo của mật độ cho phép tiêu chí gần như ở mọi nơi. Đối với các phân phối phân biệt, lấy một hình chữ nhật bao gồm một điểm duy nhất trong mỗi tọa độ.
 
 </details>
 
-Đối với hai biến giá trị thực, phân phối tích cũng cho ra [tiêu chí phân phối có điều kiện cho sự độc lập]({{ '/vi/writing/probability/conditional-expectation/#total-probability-bayes-rule-and-independence' | relative_url }}): phân phối của $$Y$$ được đưa ra $$X=x$$ là phân phối biên của nó đối với gần như mỗi $$x$$ theo phân phối $$X$$. Thật vậy, hạt nhân liên tục $$K(x,\cdot)=\mu_Y$$ tái tạo phân phối đồng thời chính xác khi xác suất của tất cả các hình chữ nhật nhân.
+Đối với hai biến giá trị thực, phân phối tích cũng cho ra [tiêu chí phân phối có điều kiện cho sự độc lập]({{ '/vi/writing/probability/conditional-expectation/#total-probability-bayes-rule-and-independence' | relative_url }}): phân phối của $$Y$$ được đưa ra $$X=x$$ là phân phối biên (marginal distribution) của nó đối với gần như mỗi $$x$$ theo phân phối $$X$$. Thật vậy, hạt nhân liên tục $$K(x,\cdot)=\mu_Y$$ tái tạo phân phối đồng thời chính xác khi xác suất của tất cả các hình chữ nhật nhân.
 
-### Kỳ vọng và hiệp phương sai {#expectations-and-covariance}
+### Kỳ vọng (expectation) và hiệp phương sai (covariance) {#expectations-and-covariance}
 
 <div class="math-statement" markdown="block">
 
@@ -233,7 +233,7 @@ Theo định lý phân phối tích, kỳ vọng của sản phẩm tuyệt đ�
 
 </details>
 
-## Tính độc lập có điều kiện {#conditional-independence}
+## Tính độc lập có điều kiện (conditional independence) {#conditional-independence}
 
 <div class="math-statement" markdown="block">
 
@@ -246,7 +246,7 @@ $$
 =\prod_{j\in J}\mathbb P(A_j\mid D).
 $$
 
-Hai biến ngẫu nhiên là **độc lập theo điều kiện với một số toán $$\mathcal H$$ sub-$$\sigma$$** nếu cho mỗi cặp tập đo được $$A,B$$ trong không gian giá trị tương ứng của chúng,
+Hai biến ngẫu nhiên là **độc lập theo điều kiện với một số toán $$\mathcal H$$ sub-$$\sigma$$** nếu cho mỗi cặp tập đo được (measurable set) $$A,B$$ trong không gian giá trị tương ứng của chúng,
 
 $$
 \mathbb P(X\in A,Y\in B\mid\mathcal H)
@@ -254,7 +254,7 @@ $$
 \quad\text{almost surely}.
 $$
 
-Các xác suất có điều kiện ở đây là kỳ vọng có điều kiện của các chỉ số. Điều kiện trên biến $$Z$$ nghĩa là điều kiện trên $$\sigma(Z)$$.
+Các xác suất có điều kiện (conditional probability) ở đây là kỳ vọng có điều kiện (conditional expectation) của các chỉ số. Điều kiện trên biến $$Z$$ nghĩa là điều kiện trên $$\sigma(Z)$$.
 
 </div>
 
@@ -269,7 +269,7 @@ Hãy lấy hai bit độc lập, và để $$D$$ là sự kiện chính xác m�
 
 Một chuỗi **IID** biến ngẫu nhiên là cả hai độc lập và phân phối giống nhau. Sự độc lập kiểm soát phân phối đồng thời, trong khi phân phối giống nhau nói rằng các phân phối biên đồng ý. Việc vẽ độc lập với một dân số cố định với sự thay thế cho ra một mô hình như vậy. Nếu không thay thế, ngay cả khi mỗi số rút đều có cùng một phân phối biên, kết quả có thể phụ thuộc. Ví dụ, với một hình cầu đỏ và một hình cầu xanh, cả hai trận đấu đều có màu sắc riêng biệt, nhưng một khi màu sắc đầu tiên được biết đến thì màu thứ hai được xác định.
 
-### Các phép thử Bernoulli {#bernoulli-trials}
+### Các phép thử Bernoulli (Bernoulli trial) {#bernoulli-trials}
 
 <div class="math-statement" markdown="block">
 

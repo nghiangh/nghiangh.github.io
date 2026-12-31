@@ -9,11 +9,11 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Trong bài [Không gian metric]({{ '/vi/writing/probability/metric-space/' | relative_url }}), ta dùng các dạng cầu mở để xác định tập mở. Chỉ từ họ các tập mở, ta đã có thể định nghĩa bao đóng, sự hội tụ và tính liên tục. Không gian tôpô lấy chính họ tập mở làm điểm xuất phát, nên những khái niệm này còn áp dụng được khi họ tập mở không do metric nào sinh ra.
+Trong bài [Không gian metric]({{ '/vi/writing/probability/metric-space/' | relative_url }}), ta dùng các dạng cầu mở (open ball) để xác định tập mở. Chỉ từ họ các tập mở, ta đã có thể định nghĩa bao đóng, sự hội tụ và tính liên tục. Không gian tôpô lấy chính họ tập mở làm điểm xuất phát, nên những khái niệm này còn áp dụng được khi họ tập mở không do metric nào sinh ra.
 
 Trong bài này, ta quy ước $$\mathbb N=\{1,2,\ldots\}$$ và ký hiệu $$\mathcal P(E)$$ là tập tất cả các tập con của $$E$$. Phần bù luôn được lấy trong không gian đang xét.
 
-## Tôpô và tập mở {#topologies-and-open-sets}
+## Tôpô và tập mở (open set) {#topologies-and-open-sets}
 
 <div class="math-statement" markdown="block">
 
@@ -25,7 +25,7 @@ Cho $$E$$ là một tập hợp. Họ $$\mathcal T\subseteq\mathcal P(E)$$ là m
 2. Với mọi họ $$(U_i)_{i\in I}$$ gồm các phần tử của $$\mathcal T$$, ta có $$\displaystyle\bigcup_{i\in I}U_i\in\mathcal T$$.
 3. Với mọi họ hữu hạn $$U_1,\ldots,U_n\in\mathcal T$$, ta có $$\displaystyle\bigcap_{i=1}^n U_i\in\mathcal T$$.
 
-Cặp $$(E,\mathcal T)$$ là một **không gian tôpô**. Tập $$U$$ là **mở** nếu $$U\in\mathcal T$$. Tập $$F\subseteq E$$ là **đóng** nếu $$E\setminus F\in\mathcal T$$. Một tập có thể **vừa mở vừa đóng** (clopen).
+Cặp $$(E,\mathcal T)$$ là một **không gian tôpô** (topological space). Tập $$U$$ là **mở** nếu $$U\in\mathcal T$$. Tập $$F\subseteq E$$ là **đóng** nếu $$E\setminus F\in\mathcal T$$. Một tập có thể **vừa mở vừa đóng** (clopen).
 
 </div>
 
@@ -47,7 +47,7 @@ Quan hệ bao hàm là một thứ tự bộ phận trên các tôpô của cùn
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Xác định tôpô qua các tập đóng)</p>
 
-Họ $$\mathcal C\subseteq\mathcal P(E)$$ là họ các tập đóng của một tôpô nếu và chỉ nếu $$\varnothing,E\in\mathcal C$$, đồng thời giao tùy ý của các phần tử của $$\mathcal C$$ vẫn thuộc $$\mathcal C$$ và hợp hữu hạn của các phần tử của $$\mathcal C$$ vẫn thuộc $$\mathcal C$$. Tôpô tương ứng là $$\{E\setminus F:F\in\mathcal C\}$$.
+Họ $$\mathcal C\subseteq\mathcal P(E)$$ là họ các tập đóng (closed set) của một tôpô nếu và chỉ nếu $$\varnothing,E\in\mathcal C$$, đồng thời giao tùy ý của các phần tử của $$\mathcal C$$ vẫn thuộc $$\mathcal C$$ và hợp hữu hạn của các phần tử của $$\mathcal C$$ vẫn thuộc $$\mathcal C$$. Tôpô tương ứng là $$\{E\setminus F:F\in\mathcal C\}$$.
 
 </div>
 
@@ -78,7 +78,7 @@ Ngược lại, giả sử $$\mathcal C$$ thỏa mãn ba điều kiện đã nê
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Lân cận)</p>
 
-Tập con $$N\subseteq E$$ là một **lân cận** của $$x$$ nếu có một tập mở chứa $$x$$ và nằm trọn trong $$N$$.
+Tập con $$N\subseteq E$$ là một **lân cận** (neighborhood) của $$x$$ nếu có một tập mở chứa $$x$$ và nằm trọn trong $$N$$.
 
 $$
 N\text{ là lân cận của }x
@@ -107,7 +107,7 @@ Nếu $$U$$ mở thì chính nó là một lân cận mở của mỗi điểm t
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Bao đóng)</p>
 
-**Bao đóng** của $$A\subseteq E$$ là giao của tất cả các tập đóng chứa $$A$$.
+**Bao đóng** (closure) của $$A\subseteq E$$ là giao của tất cả các tập đóng chứa $$A$$.
 
 $$
 \overline A=\bigcap\{F\subseteq E\mid E\setminus F\in\mathcal T,\ A\subseteq F\}.
@@ -119,7 +119,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phần trong)</p>
 
-**Phần trong** của $$A\subseteq E$$ là hợp của tất cả các tập mở nằm trong $$A$$.
+**Phần trong** (interior) của $$A\subseteq E$$ là hợp của tất cả các tập mở nằm trong $$A$$.
 
 $$
 \operatorname{int}(A)=\bigcup\{U\in\mathcal T\mid U\subseteq A\}.
@@ -213,7 +213,7 @@ Xét $$A\subseteq E$$ và ký hiệu $$\mathcal N(x)$$ là họ các lân cận 
 
 <figure class="article-figure">
   <img src="{{ '/assets/topo-space-isolated-point.png' | relative_url }}" alt="Một đĩa mở màu xanh nằm cách điểm p. Đĩa nhỏ màu cam quanh p chỉ gặp tập A tại p." width="1440" height="630">
-  <figcaption>Lân cận màu cam của \(p\) chỉ gặp \(A\) tại \(p\), nên \(p\) là điểm cô lập của \(A\).</figcaption>
+  <figcaption>Lân cận màu cam của \(p\) chỉ gặp \(A\) tại \(p\), nên \(p\) là điểm cô lập (isolated point) của \(A\).</figcaption>
 </figure>
 
 <div class="math-statement" markdown="block">
@@ -239,7 +239,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Điểm tụ)</p>
 
-Điểm $$x\in E$$ là một **điểm tụ** (hay **điểm giới hạn**) của $$A$$ nếu mỗi lân cận của $$x$$ chứa một điểm thuộc $$A$$ và khác $$x$$. Tập hợp tất cả các điểm tụ được gọi là **tập dẫn xuất**, ký hiệu $$A'$$.
+Điểm $$x\in E$$ là một **điểm tụ** (accumulation point) (hay **điểm giới hạn** (limit point)) của $$A$$ nếu mỗi lân cận của $$x$$ chứa một điểm thuộc $$A$$ và khác $$x$$. Tập hợp tất cả các điểm tụ được gọi là **tập dẫn xuất** (derived set), ký hiệu $$A'$$.
 
 $$
 x\in A'
@@ -264,7 +264,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Điểm dính)</p>
 
-Điểm $$x\in E$$ là một **điểm dính** của $$A$$ nếu mỗi lân cận của $$x$$ đều giao với $$A$$. Giao đó có thể chỉ chứa $$x$$.
+Điểm $$x\in E$$ là một **điểm dính** (adherent point) của $$A$$ nếu mỗi lân cận của $$x$$ đều giao với $$A$$. Giao đó có thể chỉ chứa $$x$$.
 
 $$
 x\text{ là điểm dính của }A
@@ -307,13 +307,13 @@ Xét $$A=(0,1)\cup\{2\}$$ trong tôpô thông thường của đường thẳng 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định lý - Định nghĩa</span> (Tôpô con)</p>
 
-Với $$A\subseteq E$$, **tôpô con** trên tập này do $$\mathcal T$$ cảm sinh được xác định bởi
+Với $$A\subseteq E$$, **tôpô con** (subspace topology) trên tập này do $$\mathcal T$$ cảm sinh được xác định bởi
 
 $$
 \mathcal T_A=\{A\cap U\mid U\in\mathcal T\}.
 $$
 
-Mỗi phần tử của $$\mathcal T_A$$ được gọi là **mở tương đối** trong $$A$$.
+Mỗi phần tử của $$\mathcal T_A$$ được gọi là **mở tương đối** (relatively open) trong $$A$$.
 
 </div>
 
@@ -367,9 +367,9 @@ Tôpô vừa xây dựng chứa $$\mathcal B$$, và mỗi tập mở là hợp c
 
 </details>
 
-Các dạng cầu mở trong không gian metric tạo thành một cơ sở. Nếu $$x\in B(a,r)\cap B(b,s)$$ thì bán kính $$\min\{r-d(a,x),s-d(b,x)\}$$ dương. Theo bất đẳng thức tam giác, dạng cầu mở tâm $$x$$ với bán kính này nằm trong cả hai dạng cầu ban đầu. Tôpô do cơ sở này xác định chính là tôpô cảm sinh bởi metric.
+Các dạng cầu mở trong không gian metric (metric space) tạo thành một cơ sở. Nếu $$x\in B(a,r)\cap B(b,s)$$ thì bán kính $$\min\{r-d(a,x),s-d(b,x)\}$$ dương. Theo bất đẳng thức tam giác (triangle inequality), dạng cầu mở tâm $$x$$ với bán kính này nằm trong cả hai dạng cầu ban đầu. Tôpô do cơ sở này xác định chính là tôpô cảm sinh bởi metric (topology induced by a metric).
 
-## Các tiên đề tách {#separation-properties}
+## Các tiên đề tách (separation axiom) {#separation-properties}
 
 <div class="math-statement" markdown="block">
 
@@ -389,7 +389,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập một phần tử)</p>
 
-**Tập một phần tử** là tập chứa đúng một phần tử. Với điểm $$x\in E$$, tập chỉ chứa $$x$$ được ký hiệu là $$\{x\}$$.
+**Tập một phần tử** (singleton) là tập chứa đúng một phần tử. Với điểm $$x\in E$$, tập chỉ chứa $$x$$ được ký hiệu là $$\{x\}$$.
 
 $$
 \{x\}=\{y\in E\mid y=x\}.
@@ -401,7 +401,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tập một phần tử trong không gian Hausdorff)</p>
 
-Mọi tập một phần tử trong không gian Hausdorff đều đóng.
+Mọi tập một phần tử trong không gian Hausdorff (Hausdorff space) đều đóng.
 
 </div>
 
@@ -451,15 +451,15 @@ Một không gian là **chính quy** nếu mỗi điểm và mỗi tập đóng 
 
 </div>
 
-Theo quy ước ở đây, tính chính quy và điều kiện mọi tập một phần tử đều đóng được phát biểu riêng. Nếu một không gian chính quy có mọi tập một phần tử đều đóng, áp dụng tính chính quy cho $$x$$ và $$F=\{y\}$$ cho thấy nó là Hausdorff. Mọi không gian metric đều là Hausdorff vì các dạng cầu mở bán kính $$d(x,y)/2$$ quanh hai điểm phân biệt không giao nhau. Không gian metric cũng chính quy. Nếu $$F$$ đóng và $$x\notin F$$, chọn $$r>0$$ sao cho $$B(x,r)\cap F=\varnothing$$. Dạng cầu mở $$B(x,r/2)$$ chứa $$x$$, còn phần bù của dạng cầu đóng $$\bar B(x,r/2)$$ chứa $$F$$. Hai tập mở này rời nhau.
+Theo quy ước ở đây, tính chính quy và điều kiện mọi tập một phần tử đều đóng được phát biểu riêng. Nếu một không gian chính quy (regular space) có mọi tập một phần tử đều đóng, áp dụng tính chính quy cho $$x$$ và $$F=\{y\}$$ cho thấy nó là Hausdorff. Mọi không gian metric đều là Hausdorff vì các dạng cầu mở bán kính $$d(x,y)/2$$ quanh hai điểm phân biệt không giao nhau. Không gian metric cũng chính quy. Nếu $$F$$ đóng và $$x\notin F$$, chọn $$r>0$$ sao cho $$B(x,r)\cap F=\varnothing$$. Dạng cầu mở $$B(x,r/2)$$ chứa $$x$$, còn phần bù của dạng cầu đóng (closed ball) $$\bar B(x,r/2)$$ chứa $$F$$. Hai tập mở này rời nhau.
 
-## Tính compact và tính compact địa phương {#compactness-and-local-compactness}
+## Tính compact và tính compact địa phương (local compactness) {#compactness-and-local-compactness}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập con compact)</p>
 
-Tập con $$K\subseteq E$$ là **compact** nếu mọi phủ mở của nó đều có một phủ con hữu hạn.
+Tập con $$K\subseteq E$$ là **compact** nếu mọi phủ mở (open cover) của nó đều có một phủ con hữu hạn (finite subcover).
 
 $$
 K\subseteq\bigcup_{i\in I} U_i,\quad U_i\in\mathcal T
@@ -481,7 +481,7 @@ Ta cũng có thể kiểm tra tính compact bằng các phủ gồm những tậ
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tập con đóng của tập compact và hợp hữu hạn các tập compact)</p>
 
 1. Tập con đóng trong một không gian con compact cũng compact.
-2. Hợp hữu hạn các tập compact trong cùng một không gian là tập compact.
+2. Hợp hữu hạn các tập compact (compact set) trong cùng một không gian là tập compact.
 
 </div>
 
@@ -556,9 +556,9 @@ Theo đặc trưng của bao đóng qua lân cận, điều này tương đươn
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tiên đề đếm được thứ nhất, tiên đề đếm được thứ hai và tính khả ly)</p>
 
-1. Một không gian thỏa **tiên đề đếm được thứ nhất** nếu mỗi điểm $$x$$ có một cơ sở lân cận mở đếm được. Tức là mỗi lân cận của $$x$$ chứa ít nhất một phần tử của cơ sở ấy.
-2. Một không gian thỏa **tiên đề đếm được thứ hai** nếu tôpô của nó có một cơ sở đếm được.
-3. Một không gian là **khả ly** nếu nó có một tập con trù mật đếm được.
+1. Một không gian thỏa **tiên đề đếm được thứ nhất** (first countability axiom) nếu mỗi điểm $$x$$ có một cơ sở lân cận mở đếm được. Tức là mỗi lân cận của $$x$$ chứa ít nhất một phần tử của cơ sở ấy.
+2. Một không gian thỏa **tiên đề đếm được thứ hai** (second countability axiom) nếu tôpô của nó có một cơ sở đếm được (countable basis).
+3. Một không gian là **khả ly** (separable) nếu nó có một tập con trù mật (dense subset) đếm được.
 
 </div>
 
@@ -573,7 +573,7 @@ Không gian thỏa tiên đề đếm được thứ hai cũng thỏa tiên đ�
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Tại $$x$$, ta giữ lại các phần tử cơ sở chứa $$x$$. Mỗi lân cận chứa một tập mở quanh $$x$$, và tập mở đó chứa một phần tử cơ sở quanh $$x$$. Do đó, họ đếm được vừa chọn là một cơ sở lân cận. Để chứng minh tính khả ly, chọn một điểm từ mỗi phần tử cơ sở khác rỗng. Tập các điểm đã chọn là đếm được và gặp mọi tập mở khác rỗng, vì mỗi tập mở như vậy chứa ít nhất một phần tử cơ sở khác rỗng.
+Tại $$x$$, ta giữ lại các phần tử cơ sở chứa $$x$$. Mỗi lân cận chứa một tập mở quanh $$x$$, và tập mở đó chứa một phần tử cơ sở quanh $$x$$. Do đó, họ đếm được vừa chọn là một cơ sở lân cận. Để chứng minh tính khả ly (separability), chọn một điểm từ mỗi phần tử cơ sở khác rỗng. Tập các điểm đã chọn là đếm được và gặp mọi tập mở khác rỗng, vì mỗi tập mở như vậy chứa ít nhất một phần tử cơ sở khác rỗng.
 
 </details>
 
@@ -692,9 +692,9 @@ Giả sử $$E$$ thỏa tiên đề đếm được thứ nhất và $$f$$ khôn
 <details class="math-proof" markdown="block">
 <summary>Phản ví dụ về một ánh xạ liên tục theo dãy nhưng không liên tục</summary>
 
-Cho $$E$$ là một tập không đếm được. Trang bị cho nó **tôpô phần bù đếm được**, trong đó một tập mở nếu nó rỗng hoặc có phần bù đếm được. Đây là một tôpô. Nếu trong một hợp có ít nhất một tập mở khác rỗng, phần bù của hợp nằm trong phần bù đếm được của tập đó. Nếu lấy giao hữu hạn các tập mở khác rỗng, phần bù của giao là hợp hữu hạn của các tập đếm được, nên cũng đếm được.
+Cho $$E$$ là một tập không đếm được. Trang bị cho nó **tôpô phần bù đếm được** (cocountable topology), trong đó một tập mở nếu nó rỗng hoặc có phần bù đếm được. Đây là một tôpô. Nếu trong một hợp có ít nhất một tập mở khác rỗng, phần bù của hợp nằm trong phần bù đếm được của tập đó. Nếu lấy giao hữu hạn các tập mở khác rỗng, phần bù của giao là hợp hữu hạn của các tập đếm được, nên cũng đếm được.
 
-Nếu $$x_n\to x$$, đặt $$C=\{x_n:n\in\mathbb N,\ x_n\ne x\}$$. Tập này đếm được và không chứa $$x$$, nên $$E\setminus C$$ là một lân cận mở của $$x$$. Mỗi số hạng nằm trong lân cận ấy đều bằng $$x$$. Vì vậy, một dãy hội tụ phải bằng giới hạn của nó từ một chỉ số nào đó trở đi. Ánh xạ đồng nhất từ tôpô này sang tôpô rời rạc trên cùng một tập bảo toàn sự hội tụ theo dãy. Tuy nhiên, ảnh ngược của một tập một phần tử là chính tập đó. Tập ấy không mở trong miền xác định vì phần bù của nó không đếm được. Do đó, ánh xạ đồng nhất này không liên tục.
+Nếu $$x_n\to x$$, đặt $$C=\{x_n:n\in\mathbb N,\ x_n\ne x\}$$. Tập này đếm được và không chứa $$x$$, nên $$E\setminus C$$ là một lân cận mở của $$x$$. Mỗi số hạng nằm trong lân cận ấy đều bằng $$x$$. Vì vậy, một dãy hội tụ phải bằng giới hạn của nó từ một chỉ số nào đó trở đi. Ánh xạ đồng nhất từ tôpô này sang tôpô rời rạc (discrete topology) trên cùng một tập bảo toàn sự hội tụ theo dãy. Tuy nhiên, ảnh ngược của một tập một phần tử là chính tập đó. Tập ấy không mở trong miền xác định vì phần bù của nó không đếm được. Do đó, ánh xạ đồng nhất này không liên tục.
 
 Không gian này có giới hạn dãy duy nhất nhưng không phải là Hausdorff. Hai tập mở khác rỗng luôn giao nhau, vì hợp của hai phần bù đếm được không thể phủ cả một tập không đếm được. Giới hạn là duy nhất vì dãy hội tụ phải bằng giới hạn của nó từ một chỉ số nào đó trở đi.
 
@@ -727,7 +727,7 @@ Chiều ngược của mệnh đề về ánh xạ thu hẹp có thể sai ngay 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép đồng phôi)</p>
 
-**Phép đồng phôi** $$f:E\to F$$ là một song ánh sao cho cả $$f$$ và ánh xạ ngược $$f^{-1}:F\to E$$ đều liên tục. Hai không gian **đồng phôi** nếu có một phép đồng phôi giữa chúng.
+**Phép đồng phôi** (homeomorphism) $$f:E\to F$$ là một song ánh sao cho cả $$f$$ và ánh xạ ngược $$f^{-1}:F\to E$$ đều liên tục. Hai không gian **đồng phôi** nếu có một phép đồng phôi giữa chúng.
 
 </div>
 
@@ -738,7 +738,7 @@ Nếu $$f$$ là phép đồng phôi và $$A\subseteq E$$ mở thì $$f(A)=(f^{-1
 
 </details>
 
-## Tính liên thông {#connectedness}
+## Tính liên thông (connectedness) {#connectedness}
 
 <div class="math-statement" markdown="block">
 
@@ -758,7 +758,7 @@ Không gian là **liên thông** nếu không có cách tách như vậy. Một 
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tập vừa mở vừa đóng và ảnh qua ánh xạ liên tục)</p>
 
-Một không gian liên thông nếu và chỉ nếu các tập vừa mở vừa đóng duy nhất là $$\varnothing$$ và $$E$$. Ảnh của một không gian liên thông qua một ánh xạ liên tục cũng liên thông với tôpô con.
+Một không gian liên thông (connected space) nếu và chỉ nếu các tập vừa mở vừa đóng (clopen set) duy nhất là $$\varnothing$$ và $$E$$. Ảnh của một không gian liên thông qua một ánh xạ liên tục cũng liên thông với tôpô con.
 
 </div>
 
@@ -784,7 +784,7 @@ Giả sử khoảng $$J\subseteq\mathbb R$$ tách được thành hai tập mở
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tôpô tích)</p>
 
-Cho $$(E_i,\mathcal T_i)_{i\in I}$$ là một họ các không gian tôpô. **Tôpô tích** trên $$E=\prod_{i\in I} E_i$$ có cơ sở gồm các tập dạng
+Cho $$(E_i,\mathcal T_i)_{i\in I}$$ là một họ các không gian tôpô. **Tôpô tích** (product topology) trên $$E=\prod_{i\in I} E_i$$ có cơ sở gồm các tập dạng
 
 $$
 \prod_{i\in I} U_i,\qquad
@@ -922,9 +922,9 @@ Ta cũng có thể dùng các số hữu tỉ nhị phân $$k/2^m$$ với $$k\in
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Sigma-đại số Borel)</p>
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (\(\sigma-\text{algebra}\) Borel)</p>
 
-**Sigma-đại số Borel** của $$(E,\mathcal T)$$ là $$\mathcal B(E)=\sigma(\mathcal T)$$, tức là sigma-đại số nhỏ nhất chứa mọi tập mở. Nó cũng chứa các tập đóng vì chúng là phần bù của các tập mở.
+**$$\sigma-\text{algebra}$$ Borel** của $$(E,\mathcal T)$$ là $$\mathcal B(E)=\sigma(\mathcal T)$$, tức là $$\sigma-\text{algebra}$$ nhỏ nhất chứa mọi tập mở. Nó cũng chứa các tập đóng vì chúng là phần bù của các tập mở.
 
 </div>
 
@@ -939,7 +939,7 @@ Nếu $$f:E\to F$$ là liên tục, thì $$f^{-1}(A)\in\mathcal B(E)$$ cho mỗi
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đặt $$\mathcal M=\{A\subseteq F:f^{-1}(A)\in\mathcal B(E)\}$$. Họ này chứa $$F$$ vì $$f^{-1}(F)=E$$. Phép lấy ảnh ngược bảo toàn phần bù và hợp đếm được, nên $$\mathcal M$$ ổn định qua cả hai phép toán. Tính liên tục cho thấy mọi tập mở của $$F$$ thuộc $$\mathcal M$$. Vậy $$\mathcal M$$ là một sigma-đại số chứa tôpô trên $$F$$. Theo tính nhỏ nhất của sigma-đại số Borel, $$\mathcal B(F)\subseteq\mathcal M$$.
+Đặt $$\mathcal M=\{A\subseteq F:f^{-1}(A)\in\mathcal B(E)\}$$. Họ này chứa $$F$$ vì $$f^{-1}(F)=E$$. Phép lấy ảnh ngược bảo toàn phần bù và hợp đếm được, nên $$\mathcal M$$ ổn định qua cả hai phép toán. Tính liên tục cho thấy mọi tập mở của $$F$$ thuộc $$\mathcal M$$. Vậy $$\mathcal M$$ là một $$\sigma-\text{algebra}$$ chứa tôpô trên $$F$$. Theo tính nhỏ nhất của $$\sigma-\text{algebra}$$ Borel, $$\mathcal B(F)\subseteq\mathcal M$$.
 
 </details>
 
@@ -947,13 +947,13 @@ Nếu $$f:E\to F$$ là liên tục, thì $$f^{-1}(A)\in\mathcal B(E)$$ cho mỗi
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Các tập Borel trong không gian tích có cơ sở đếm được)</p>
 
-Nếu $$E$$ và $$F$$ đều có cơ sở đếm được thì sigma-đại số Borel của tôpô tích bằng sigma-đại số tích.
+Nếu $$E$$ và $$F$$ đều có cơ sở đếm được thì $$\sigma-\text{algebra}$$ Borel của tôpô tích bằng $$\sigma-\text{algebra}$$ tích.
 
 $$
 \mathcal B(E\times F)=\mathcal B(E)\otimes\mathcal B(F),
 $$
 
-Vế phải là sigma-đại số sinh bởi các hình chữ nhật $$A\times B$$ với $$A\in\mathcal B(E)$$ và $$B\in\mathcal B(F)$$.
+Vế phải là $$\sigma-\text{algebra}$$ sinh bởi các hình chữ nhật $$A\times B$$ với $$A\in\mathcal B(E)$$ và $$B\in\mathcal B(F)$$.
 
 </div>
 
@@ -962,7 +962,7 @@ Vế phải là sigma-đại số sinh bởi các hình chữ nhật $$A\times B
 
 Các phép chiếu tọa độ liên tục nên đo được Borel. Mỗi hình chữ nhật Borel là giao $$p_1^{-1}(A)\cap p_2^{-1}(B)$$ của hai tập Borel trong không gian tích, nên cũng là tập Borel. Do đó $$\mathcal B(E)\otimes\mathcal B(F)\subseteq\mathcal B(E\times F)$$.
 
-Chọn một cơ sở đếm được trong mỗi thừa số. Các hình chữ nhật tạo thành từ hai cơ sở này là một họ đếm được và là cơ sở của tôpô tích. Vì vậy, mỗi tập mở trong tích là hợp của nhiều nhất đếm được hình chữ nhật cơ sở. Mỗi hình chữ nhật như vậy thuộc $$\mathcal B(E)\otimes\mathcal B(F)$$, và sigma-đại số này ổn định qua phép lấy hợp đếm được. Vậy sigma-đại số tích chứa mọi tập mở của tôpô tích, nên chứa $$\mathcal B(E\times F)$$.
+Chọn một cơ sở đếm được trong mỗi thừa số. Các hình chữ nhật tạo thành từ hai cơ sở này là một họ đếm được và là cơ sở của tôpô tích. Vì vậy, mỗi tập mở trong tích là hợp của nhiều nhất đếm được hình chữ nhật cơ sở. Mỗi hình chữ nhật như vậy thuộc $$\mathcal B(E)\otimes\mathcal B(F)$$, và $$\sigma-\text{algebra}$$ này ổn định qua phép lấy hợp đếm được. Vậy $$\sigma-\text{algebra}$$ tích chứa mọi tập mở của tôpô tích, nên chứa $$\mathcal B(E\times F)$$.
 
 </details> -->
 
