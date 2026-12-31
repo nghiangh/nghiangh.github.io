@@ -94,7 +94,7 @@ Ngược lại, giả sử ba điều kiện trên được thỏa mãn. Vì $$\
 
 <p class="math-statement-title"><span class="math-statement-kind">Mệnh đề</span> (Hiệu của hai tập lồng nhau và giới hạn đơn điệu)</p>
 
-Cho $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một hệ thống $$\lambda$$.
+Cho $$\mathcal L\subseteq\mathcal P(\Omega)$$ là một $$\lambda-\text{system}$$.
 
 1. **Hiệu của hai tập lồng nhau.** Với mọi $$A,B\in\mathcal L$$,
 
@@ -281,7 +281,7 @@ Lập luận tương tự cho thấy mọi đại số đồng thời là một 
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Định lý \(\pi\)–\(\lambda\) của Dynkin)</p>
 
-Nếu $$\mathcal P$$ là một hệ thống $$\pi$$ và $$\mathcal L$$ là một hệ thống $$\lambda$$ với $$\mathcal P\subseteq\mathcal L$$, thì $$\sigma(\mathcal P)\subseteq\mathcal L$$.
+Nếu $$\mathcal P$$ là một $$\pi-\text{system}$$ và $$\mathcal L$$ là một $$\lambda-\text{system}$$ với $$\mathcal P\subseteq\mathcal L$$, thì $$\sigma(\mathcal P)\subseteq\mathcal L$$.
 
 </div>
 
