@@ -11,7 +11,7 @@ published: true
 
 Bài viết giới thiệu một số cấu trúc cơ bản của lý thuyết độ đo, gồm $$\lambda-\text{system}$$ và $$\pi-\text{system}$$, rồi trình bày các kết quả về sự tồn tại và tính duy nhất của độ đo dương trên một $$\sigma-\text{algebra}$$. Đây là phần nâng cao; bạn có thể đọc lướt ở lần đầu và quay lại sau.
 
-Cố định tập $$\Omega$$. Ta sẽ xét các họ tập con của $$\Omega$$ và những phép toán tập hợp mà mỗi họ được đóng dưới đó. Trong toàn bài, $$\mathcal A\subseteq\mathcal P(\Omega)$$, $$A^c=\Omega\setminus A$$, còn $$\sqcup$$ ký hiệu hợp rời nhau.
+Cố định tập $$\Omega$$. Ta sẽ xét các họ tập con của $$\Omega$$ và những phép toán tập hợp mà mỗi họ được đóng dưới đó. Trong bài này, $$\mathcal A\subseteq\mathcal P(\Omega)$$, $$A^c=\Omega\setminus A$$, còn $$\sqcup$$ ký hiệu hợp rời nhau.
 
 ## Cấu trúc $$\pi-\text{system}$$ {#π-systems}
 
