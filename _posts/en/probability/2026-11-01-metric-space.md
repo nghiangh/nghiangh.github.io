@@ -1066,7 +1066,7 @@ Use $$\inf\varnothing=+\infty$$, and for $$s=0$$ count each nonempty member as h
 
 $$
 \mathcal H^s(A)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(A),\qquad
-\dim_H A=\inf\{s\ge0:\mathcal H^s(A)=0\}.
+\dim_H(A)=\inf\{s\ge0:\mathcal H^s(A)=0\}.
 $$
 
 Some conventions multiply $$\mathcal H^s$$ by a positive constant depending on $$s$$. This changes numerical values of the measures and preserves the dimension.
@@ -1092,7 +1092,7 @@ $$
 \le \delta^{t-s}\sum_i(\operatorname{diam}U_i)^s.
 $$
 
-This follows for each summand from $$\operatorname{diam}U_i<\delta$$, including diameter-zero members by the stated convention. Taking infima gives $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. If $$\mathcal H^s(A)<\infty$$, then the right side is bounded by $$\delta^{t-s}\mathcal H^s(A)\to0$$. Consequently $$\mathcal H^t(A)=0$$. If $$t>\dim_H A$$, there is an $$s<t$$ with $$\mathcal H^s(A)=0$$ by the definition of the infimum, so $$\mathcal H^t(A)=0$$. If $$s<\dim_H A$$ and $$\mathcal H^s(A)<\infty$$, choose $$t$$ strictly between $$s$$ and $$\dim_H A$$. The estimate gives $$\mathcal H^t(A)=0$$, contradicting $$t<\dim_H A$$. Hence $$\mathcal H^s(A)=+\infty$$ below the threshold.
+This follows for each summand from $$\operatorname{diam}U_i<\delta$$, including diameter-zero members by the stated convention. Taking infima gives $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. If $$\mathcal H^s(A)<\infty$$, then the right side is bounded by $$\delta^{t-s}\mathcal H^s(A)\to0$$. Consequently $$\mathcal H^t(A)=0$$. If $$t>\dim_H(A)$$, there is an $$s<t$$ with $$\mathcal H^s(A)=0$$ by the definition of the infimum, so $$\mathcal H^t(A)=0$$. If $$s<\dim_H(A)$$ and $$\mathcal H^s(A)<\infty$$, choose $$t$$ strictly between $$s$$ and $$\dim_H(A)$$. The estimate gives $$\mathcal H^t(A)=0$$, contradicting $$t<\dim_H(A)$$. Hence $$\mathcal H^s(A)=+\infty$$ below the threshold.
 
 For $$s=0$$ and any $$m$$ distinct points of $$A$$, choose $$\delta>0$$ at most the smallest positive distance between them, or any $$\delta>0$$ if $$m=1$$. Each cover member can contain at most one of the chosen points, so its cover must have at least $$m$$ members and the cost is at least $$m$$. For finite $$A$$, a cover by its singletons gives cost exactly $$\lvert A\rvert$$, and the lower bound gives $$\mathcal H^0(A)=\lvert A\rvert$$. For infinite $$A$$, the lower bound holds for every finite $$m$$, giving $$+\infty$$. In particular, a single point has dimension zero because its singleton cover has zero cost for every $$s>0$$.
 

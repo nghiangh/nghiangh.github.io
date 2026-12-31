@@ -581,7 +581,37 @@ $$
 =\left\{x\in\prod_{i\in I}V_i:\#\operatorname{supp}(x)<\infty\right\}.
 $$
 
-Thật vậy, giá của $$\lambda x+\mu y$$ nằm trong hợp $$\operatorname{supp}(x)\cup\operatorname{supp}(y)$$. Mỗi $$V_i$$ có **phép nhúng chính tắc** (canonical inclusion) $$\iota_i$$ vào tổng trực tiếp ngoài, gửi $$v$$ đến họ có $$v$$ tại tọa độ $$i$$ và $$0$$ ở các tọa độ còn lại. Ta có $$\pi_i\circ\iota_i=\operatorname{id}_{V_i}$$ và $$\pi_j\circ\iota_i=0$$ nếu $$j\ne i$$.
+Thật vậy, giá của $$\lambda x+\mu y$$ nằm trong hợp $$\operatorname{supp}(x)\cup\operatorname{supp}(y)$$.
+
+</div>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phép nhúng chính tắc vào tổng trực tiếp ngoài)</p>
+
+Cố định $$i\in I$$. **Phép nhúng chính tắc** (canonical inclusion) của $$V_i$$ vào tổng trực tiếp ngoài là ánh xạ
+
+$$
+\iota_i\colon V_i\longrightarrow\bigoplus_{j\in I}V_j,\qquad
+v\longmapsto (y_j)_{j\in I},
+\qquad
+y_j=
+\begin{cases}
+v,&j=i,\\
+0_{V_j},&j\ne i.
+\end{cases}
+$$
+
+Vì $$\operatorname{supp}(\iota_i(v))\subseteq\{i\}$$, họ $$\iota_i(v)$$ luôn thuộc tổng trực tiếp ngoài. Chẳng hạn, trong $$V_1\oplus V_2\oplus V_3$$, với $$v\in V_2$$, ta có $$\iota_2(v)=(0_{V_1},v,0_{V_3})$$.
+
+Ở tọa độ $$i$$, ánh xạ $$\iota_i$$ giữ nguyên vector đầu vào. Ở mọi tọa độ khác, nó cho vector không của không gian tương ứng. Vì các phép toán trên tổng trực tiếp được thực hiện theo từng tọa độ, $$\iota_i$$ tuyến tính. Gọi $$\pi_j$$ là phép chiếu tọa độ thứ $$j$$ hạn chế trên tổng trực tiếp. Khi đó
+
+$$
+\pi_i\circ\iota_i=\operatorname{id}_{V_i},\qquad
+\pi_j\circ\iota_i=0_{V_i\to V_j}\quad(j\ne i),
+$$
+
+trong đó $$0_{V_i\to V_j}$$ là ánh xạ không. Đẳng thức đầu cho thấy có thể lấy lại $$v$$ bằng cách chiếu $$\iota_i(v)$$ lên tọa độ $$i$$, nên $$\iota_i$$ đơn ánh.
 
 </div>
 

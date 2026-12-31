@@ -11,9 +11,7 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Trong một không gian vector, ta có thể cộng các vector và nhân chúng với vô hướng. Một ánh xạ tuyến tính bảo toàn cả hai phép toán. Chẳng hạn, nếu $$x=2u-3v$$ thì ảnh của $$x$$ được tính trực tiếp từ ảnh của $$u$$ và $$v$$ theo cùng các hệ số $$2$$ và $$-3$$. Khi $$u,v$$ thuộc một cơ sở, nguyên tắc ấy cho phép xác định ảnh của mọi vector từ ảnh của các vector cơ sở.
-
-Bài này bắt đầu từ định nghĩa, rồi xét các phép hợp thành, đẳng cấu, ảnh và hạt nhân. Sau khi xây dựng không gian các ánh xạ tuyến tính, ta dùng cơ sở và số chiều để tính hạng, chứng minh công thức hạng–số chiều hạt nhân và xác định số chiều của không gian các ánh xạ tuyến tính. Trong bài, các không gian vector đều xét trên cùng một trường giao hoán $$K$$.
+Toán học nghiên cứu một số đối tượng bảo toàn một số tính chất mà họ quan tâm. Chẳng hạn giải tích nghiên cứu các cấu trúc mô tả tính liên tục và các hàm bảo toàn tính liên tục, topo nghiên cứu cấu trúc mô tả tính đóng/mở và các ánh xạ bảo toán tính đóng/mở của tập hợp, hoặc lý thuyết độ đo nghiên cứu các cấu trúc mô tả phép đo và các ánh xạ bảo toàn các tiên đề về độ đo. Tương tự, đại số tuyến tính nghiên cứu các cấu trúc mô tả vận động tuyến tính và ánh xạ tuyến tính là các ánh xạ bảo toàn các phép biến đổi tuyến tính.
 
 ## 2. Định nghĩa và tính chất cơ bản {#definition}
 
@@ -521,9 +519,9 @@ Hai không gian vector hữu hạn chiều trên cùng trường $$K$$ đẳng c
 
 <summary>Chứng minh</summary>
 
-Giả sử có đẳng cấu $$T\colon E\to F$$. Chọn cơ sở $$(e_1,\ldots,e_n)$$ của $$E$$. Theo định lý xác định ánh xạ trên cơ sở, tính đơn ánh của $$T$$ cho họ $$(T(e_i))_{i=1}^n$$ độc lập, còn tính toàn ánh cho họ ấy sinh $$F$$. Vậy đây là một cơ sở của $$F$$ có $$n$$ phần tử. Do đó $$\dim_K F=n=\dim_K E$$.
+Giả sử có đẳng cấu $$T\colon E\to F$$. Chọn cơ sở $$(e_1,\ldots,e_n)$$ của $$E$$. Theo định lý xác định ánh xạ trên cơ sở, tính đơn ánh của $$T$$ cho họ $$(T(e_i))_{i=1}^n$$ độc lập, còn tính toàn ánh cho họ ấy sinh $$F$$. Vậy đây là một cơ sở của $$F$$ có $$n$$ phần tử. Do đó $$\dim_K(F)=n=\dim_K(E)$$.
 
-Giả sử $$\dim_K E=\dim_K F=n$$. Chọn cơ sở $$(e_1,\ldots,e_n)$$ của $$E$$ và $$(f_1,\ldots,f_n)$$ của $$F$$. Có duy nhất ánh xạ tuyến tính $$T\colon E\to F$$ thỏa $$T(e_i)=f_i$$ với mọi $$i$$. Vì họ $$(f_i)$$ là cơ sở của $$F$$, tiêu chuẩn trong định lý trên cho $$T$$ là đẳng cấu.
+Giả sử $$\dim_K(E)=\dim_K(F)=n$$. Chọn cơ sở $$(e_1,\ldots,e_n)$$ của $$E$$ và $$(f_1,\ldots,f_n)$$ của $$F$$. Có duy nhất ánh xạ tuyến tính $$T\colon E\to F$$ thỏa $$T(e_i)=f_i$$ với mọi $$i$$. Vì họ $$(f_i)$$ là cơ sở của $$F$$, tiêu chuẩn trong định lý trên cho $$T$$ là đẳng cấu.
 
 Khi lấy $$F=K^n$$ và $$(f_i)$$ là cơ sở chính tắc của $$K^n$$, ánh xạ vừa dựng gửi $$x=\sum_{i=1}^n x_i e_i$$ tới $$(x_1,\ldots,x_n)$$. Điều này cho đẳng cấu $$E\cong K^n$$ ứng với cơ sở đã chọn. Với $$n=0$$, hai không gian chỉ có vector không và ánh xạ duy nhất giữa chúng là đẳng cấu.
 
@@ -538,7 +536,7 @@ Khi lấy $$F=K^n$$ và $$(f_i)$$ là cơ sở chính tắc của $$K^n$$, ánh 
 Cho $$T\colon E\to F$$ tuyến tính với $$E$$ hữu hạn chiều. **Hạng** (rank) của $$T$$ là $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$. Hạt nhân và ảnh đều hữu hạn chiều, và
 
 $$
-\dim_K E=\dim_K(\ker T)+\operatorname{rank}T.
+\dim_K(E)=\dim_K(\ker T)+\operatorname{rank}T.
 $$
 
 </div>
@@ -547,7 +545,7 @@ $$
 
 <summary>Chứng minh</summary>
 
-Đặt $$n=\dim_K E$$. Vì $$\ker T$$ là không gian con của $$E$$, nó hữu hạn chiều. Chọn cơ sở $$(u_1,\ldots,u_r)$$ của $$\ker T$$. Theo định lý bổ sung cơ sở, có thể thêm các vector $$w_1,\ldots,w_s$$ để được một cơ sở $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ của $$E$$. Khi đó $$r+s=n$$.
+Đặt $$n=\dim_K(E)$$. Vì $$\ker T$$ là không gian con của $$E$$, nó hữu hạn chiều. Chọn cơ sở $$(u_1,\ldots,u_r)$$ của $$\ker T$$. Theo định lý bổ sung cơ sở, có thể thêm các vector $$w_1,\ldots,w_s$$ để được một cơ sở $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ của $$E$$. Khi đó $$r+s=n$$.
 
 Cho $$y\in\operatorname{im}T$$. Chọn $$x\in E$$ với $$T(x)=y$$, rồi viết $$x=\sum_i a_i u_i+\sum_j b_j w_j$$ theo cơ sở vừa dựng. Mỗi $$T(u_i)=0_F$$ vì $$u_i\in\ker T$$. Do đó
 
@@ -579,7 +577,7 @@ Họ $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ độc lập, nên mọi hệ số tron
 Các cơ sở trên cho
 
 $$
-\dim_K(\ker T)=r,\qquad \operatorname{rank}T=s,\qquad \dim_K E=r+s.
+\dim_K(\ker T)=r,\qquad \operatorname{rank}T=s,\qquad \dim_K(E)=r+s.
 $$
 
 Thế vào $$n=r+s$$ thu được công thức hạng. Nếu một trong hai họ cơ sở rỗng, các tổng tương ứng bằng vector không và các bước trên vẫn áp dụng.
@@ -590,7 +588,7 @@ Thế vào $$n=r+s$$ thu được công thức hạng. Nếu một trong hai h�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Đơn ánh và toàn ánh khi hai miền cùng số chiều)</p>
 
-Nếu $$\dim_K E=\dim_K F=n<\infty$$ thì với một ánh xạ tuyến tính $$T\colon E\to F$$,
+Nếu $$\dim_K(E)=\dim_K(F)=n<\infty$$ thì với một ánh xạ tuyến tính $$T\colon E\to F$$,
 
 $$
 \ker T=\{0_E\}\quad\Longleftrightarrow\quad
@@ -604,7 +602,7 @@ $$
 
 <summary>Chứng minh</summary>
 
-Vì $$\dim_K E=n$$, công thức hạng cho
+Vì $$\dim_K(E)=n$$, công thức hạng cho
 
 $$
 \operatorname{rank}T=n-\dim_K(\ker T).
@@ -612,7 +610,7 @@ $$
 
 Do đó $$\operatorname{rank}T=n$$ đúng khi $$\dim_K(\ker T)=0$$. Một không gian vector có số chiều $$0$$ đúng khi cơ sở của nó là họ rỗng, tức nó chỉ chứa vector không. Vì vậy $$\dim_K(\ker T)=0$$ tương đương với $$\ker T=\{0_E\}$$.
 
-Ta có $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$ và $$\operatorname{im}T$$ là không gian con của $$F$$. Nếu $$\operatorname{rank}T=n=\dim_K F$$ thì định lý về số chiều của không gian con cho $$\operatorname{im}T=F$$. Ngược lại, nếu $$\operatorname{im}T=F$$ thì $$\operatorname{rank}T=\dim_K F=n$$.
+Ta có $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$ và $$\operatorname{im}T$$ là không gian con của $$F$$. Nếu $$\operatorname{rank}T=n=\dim_K(F)$$ thì định lý về số chiều của không gian con cho $$\operatorname{im}T=F$$. Ngược lại, nếu $$\operatorname{im}T=F$$ thì $$\operatorname{rank}T=\dim_K(F)=n$$.
 
 Điều kiện $$\ker T=\{0_E\}$$ tương đương với đơn ánh, còn $$\operatorname{im}T=F$$ tương đương với toàn ánh. Do đó trong trường hợp hai không gian có cùng số chiều hữu hạn, hai tính chất này tương đương và mỗi tính chất đều suy ra $$T$$ là đẳng cấu.
 
@@ -635,7 +633,7 @@ Hạt nhân có số chiều $$1$$, nên hạng là $$3-1=2$$. Có thể kiểm 
 Nếu $$U,V$$ là hai không gian con hữu hạn chiều của một không gian $$E$$, thì $$U+V$$ hữu hạn chiều và
 
 $$
-\dim_K(U+V)=\dim_K U+\dim_K V-\dim_K(U\cap V).
+\dim_K(U+V)=\dim_K(U)+\dim_K(V)-\dim_K(U\cap V).
 $$
 
 </div>
@@ -669,7 +667,7 @@ Không gian $$U\times V$$ hữu hạn chiều, với số chiều bằng tổng 
 
 $$
 \begin{aligned}
-\dim_K U+\dim_K V
+\dim_K(U)+\dim_K(V)
 &=\dim_K(U\times V)\\
 &=\dim_K(\ker s)+\dim_K(\operatorname{im}s)\\
 &=\dim_K(U\cap V)+\dim_K(U+V).
@@ -690,10 +688,10 @@ Trong $$\mathbb R^3$$, đặt $$U=\{(a,b,0):a,b\in\mathbb R\}$$ và $$V=\{(a,0,c
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Số chiều của không gian ánh xạ tuyến tính)</p>
 
-Gọi $$\operatorname{Hom}_K(E,F)$$ là tập các ánh xạ tuyến tính $$E\to F$$, với phép cộng và phép nhân vô hướng tính theo từng điểm. Nếu $$\dim_K E=n$$ và $$\dim_K F=m$$ thì
+Gọi $$\operatorname{Hom}_K(E,F)$$ là tập các ánh xạ tuyến tính $$E\to F$$, với phép cộng và phép nhân vô hướng tính theo từng điểm. Nếu $$\dim_K(E)=n$$ và $$\dim_K(F)=m$$ thì
 
 $$
-\dim_K\operatorname{Hom}_K(E,F)=mn.
+\dim_K(\operatorname{Hom}_K(E,F))=mn.
 $$
 
 </div>

@@ -1,5 +1,5 @@
 ---
-title: "Quotient Spaces, Products, and Direct Sums"
+title: "Quotient Spaces"
 slug: quotient-vector-spaces
 topics: [linear-algebra]
 order: 60
@@ -23,13 +23,27 @@ We construct the classes and their two operations, then ask when a linear map ca
 
 Let $$F$$ be a subspace of $$E$$. Define $$x\sim_F y$$ to mean $$x-y\in F$$. This is an equivalence relation because $$0_E\in F$$, $$y-x=-(x-y)$$, and $$x-z=(x-y)+(y-z)$$.
 
-The **coset of** $$x$$ **modulo** $$F$$ is $$[x]_F=x+F=\{x+f:f\in F\}$$. Write $$E/F$$ for the set of cosets. The criterion for equality is
+The **coset of** $$x$$ **modulo** $$F$$ is $$[x]_F=x+F=\{x+f:f\in F\}$$. The criterion for equality is
 
 $$
 [x]_F=[y]_F\quad\Longleftrightarrow\quad x-y\in F.
 $$
 
 Indeed, if $$x-y\in F$$, every $$x+f$$ equals $$y+(x-y+f)$$ with $$x-y+f\in F$$. Exchanging $$x,y$$ gives the other inclusion. Conversely, if the cosets are equal, then $$x\in y+F$$, so $$x-y\in F$$.
+
+</div>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Quotient set)</p>
+
+Let $$F$$ be a subspace of $$E$$. The **quotient set** of $$E$$ by the relation $$\sim_F$$ is
+
+$$
+E/F=\{[x]_F:x\in E\}=\{x+F:x\in E\}.
+$$
+
+Each element of $$E/F$$ is an equivalence class and therefore a subset of $$E$$. For example, the class containing the zero vector is $$[0_E]_F=F$$.
 
 </div>
 
@@ -258,10 +272,10 @@ Hence $$E=F+G$$. If $$g=\sum_i b_i v_i\in F\cap G$$, then $$\pi_F(g)=\sum_i b_i 
 The **codimension** of $$F$$ in $$E$$ is the dimension of the quotient, written $$\operatorname{codim}_E F=\dim_K(E/F)$$. If $$E/F$$ is infinite-dimensional, we say that $$F$$ has infinite codimension. If $$E$$ is finite-dimensional, then
 
 $$
-\operatorname{codim}_E F=\dim_K E-\dim_K F.
+\operatorname{codim}_E F=\dim_K(E)-\dim_K(F).
 $$
 
-Indeed, extend a basis of $$F$$ to a basis of $$E$$. The added vectors span a complement $$G$$ of dimension $$\dim_K E-\dim_K F$$. Since $$G\cong E/F$$, the formula follows.
+Indeed, extend a basis of $$F$$ to a basis of $$E$$. The added vectors span a complement $$G$$ of dimension $$\dim_K(E)-\dim_K(F)$$. Since $$G\cong E/F$$, the formula follows.
 
 </div>
 
@@ -402,7 +416,7 @@ $$
 F={}^{\circ}H=\{x\in E:\forall\varphi\in H,\ \varphi(x)=0\}.
 $$
 
-Then $$\operatorname{codim}_E F=\dim H$$ and $$F^\circ=H$$. In particular, if a linear form $$\psi$$ vanishes at every common solution of $$\varphi_1(x)=\cdots=\varphi_m(x)=0$$, then $$\psi\in\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$.
+Then $$\operatorname{codim}_E F=\dim_K(H)$$ and $$F^\circ=H$$. In particular, if a linear form $$\psi$$ vanishes at every common solution of $$\varphi_1(x)=\cdots=\varphi_m(x)=0$$, then $$\psi\in\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$.
 
 </div>
 
@@ -410,7 +424,7 @@ Then $$\operatorname{codim}_E F=\dim H$$ and $$F^\circ=H$$. In particular, if a 
 
 <summary>Proof</summary>
 
-Set $$p=\dim H$$ and choose a basis $$(\eta_1,\ldots,\eta_p)$$ of $$H$$. Consider the linear map
+Set $$p=\dim_K(H)$$ and choose a basis $$(\eta_1,\ldots,\eta_p)$$ of $$H$$. Consider the linear map
 
 $$
 T\colon E\longrightarrow K^p,\qquad x\longmapsto(\eta_1(x),\ldots,\eta_p(x)).
@@ -420,7 +434,7 @@ Since every element of $$H$$ is a linear combination of the $$\eta_i$$, we have 
 
 If $$\operatorname{im}T\subsetneq K^p$$, extend a basis of $$\operatorname{im}T$$ to a basis of $$K^p$$. Assign the value $$1_K$$ to one of the added vectors and $$0_K$$ to the other basis vectors. Extending linearly gives a nonzero form $$\ell\colon K^p\to K$$ that vanishes on $$\operatorname{im}T$$. In the standard basis of $$K^p$$, write $$\ell(y)=\sum_{i=1}^p a_i y_i$$ with at least one $$a_i\ne 0$$. Since $$\ell(T(x))=0$$ for every $$x\in E$$, we have $$\sum_{i=1}^p a_i\eta_i=0$$, contradicting linear independence. Hence $$T$$ is surjective.
 
-Factorization through the kernel gives $$E/F\simeq K^p$$, so $$\operatorname{codim}_E F=p$$. By the theorem on the dual of a quotient, $$F^\circ\simeq(E/F)^*$$. Since $$E/F$$ is finite-dimensional, $$\dim F^\circ=p$$. The definition of $$F$$ gives $$H\subseteq F^\circ$$. Both spaces have the same finite dimension, so $$H=F^\circ$$.
+Factorization through the kernel gives $$E/F\simeq K^p$$, so $$\operatorname{codim}_E F=p$$. By the theorem on the dual of a quotient, $$F^\circ\simeq(E/F)^*$$. Since $$E/F$$ is finite-dimensional, $$\dim_K(F^\circ)=p$$. The definition of $$F$$ gives $$H\subseteq F^\circ$$. Both spaces have the same finite dimension, so $$H=F^\circ$$.
 
 For the system of equations at the end of the statement, take $$H=\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$. Its common solution set is precisely $$F$$, so $$\psi\vert_F=0$$ implies $$\psi\in F^\circ=H$$.
 

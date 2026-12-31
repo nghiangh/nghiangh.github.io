@@ -521,9 +521,9 @@ Two finite-dimensional vector spaces over the same field $$K$$ are isomorphic ex
 
 <summary>Proof</summary>
 
-Suppose $$T\colon E\to F$$ is an isomorphism. Choose a basis $$(e_1,\ldots,e_n)$$ of $$E$$. By the theorem on specifying a map on a basis, injectivity of $$T$$ makes $$(T(e_i))_{i=1}^n$$ independent, and surjectivity makes it span $$F$$. This is therefore a basis of $$F$$ with $$n$$ elements, giving $$\dim_K F=n=\dim_K E$$.
+Suppose $$T\colon E\to F$$ is an isomorphism. Choose a basis $$(e_1,\ldots,e_n)$$ of $$E$$. By the theorem on specifying a map on a basis, injectivity of $$T$$ makes $$(T(e_i))_{i=1}^n$$ independent, and surjectivity makes it span $$F$$. This is therefore a basis of $$F$$ with $$n$$ elements, giving $$\dim_K(F)=n=\dim_K(E)$$.
 
-Suppose $$\dim_K E=\dim_K F=n$$. Choose bases $$(e_1,\ldots,e_n)$$ of $$E$$ and $$(f_1,\ldots,f_n)$$ of $$F$$. There is a unique linear map $$T\colon E\to F$$ satisfying $$T(e_i)=f_i$$ for every $$i$$. Since $$(f_i)$$ is a basis of $$F$$, the criterion in the preceding theorem makes $$T$$ an isomorphism.
+Suppose $$\dim_K(E)=\dim_K(F)=n$$. Choose bases $$(e_1,\ldots,e_n)$$ of $$E$$ and $$(f_1,\ldots,f_n)$$ of $$F$$. There is a unique linear map $$T\colon E\to F$$ satisfying $$T(e_i)=f_i$$ for every $$i$$. Since $$(f_i)$$ is a basis of $$F$$, the criterion in the preceding theorem makes $$T$$ an isomorphism.
 
 Take $$F=K^n$$ and let $$(f_i)$$ be its standard basis. The resulting map takes $$x=\sum_{i=1}^n x_i e_i$$ to $$(x_1,\ldots,x_n)$$. This is the isomorphism $$E\cong K^n$$ associated with the chosen basis. For $$n=0$$ both spaces contain only their zero vectors, and the unique map between them is an isomorphism.
 
@@ -538,7 +538,7 @@ Take $$F=K^n$$ and let $$(f_i)$$ be its standard basis. The resulting map takes 
 Let $$T\colon E\to F$$ be linear with $$E$$ finite-dimensional. The **rank** of $$T$$ is $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$. Both its kernel and image are finite-dimensional. The **nullity** of $$T$$ is $$\dim_K(\ker T)$$. Then
 
 $$
-\dim_K E=\dim_K(\ker T)+\operatorname{rank}T.
+\dim_K(E)=\dim_K(\ker T)+\operatorname{rank}T.
 $$
 
 </div>
@@ -547,7 +547,7 @@ $$
 
 <summary>Proof</summary>
 
-Set $$n=\dim_K E$$. The kernel is finite-dimensional because it is a subspace of $$E$$. Choose a basis $$(u_1,\ldots,u_r)$$ of $$\ker T$$. By the basis extension theorem, there are vectors $$w_1,\ldots,w_s$$ such that $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ is a basis of $$E$$. Hence $$r+s=n$$.
+Set $$n=\dim_K(E)$$. The kernel is finite-dimensional because it is a subspace of $$E$$. Choose a basis $$(u_1,\ldots,u_r)$$ of $$\ker T$$. By the basis extension theorem, there are vectors $$w_1,\ldots,w_s$$ such that $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ is a basis of $$E$$. Hence $$r+s=n$$.
 
 Take $$y\in\operatorname{im}T$$. Choose $$x\in E$$ with $$T(x)=y$$ and write $$x=\sum_i a_i u_i+\sum_j b_j w_j$$ in the extended basis. Since each $$u_i\in\ker T$$, each $$T(u_i)=0_F$$. Therefore
 
@@ -579,7 +579,7 @@ The family $$(u_1,\ldots,u_r,w_1,\ldots,w_s)$$ is independent, so every coeffici
 The bases give
 
 $$
-\dim_K(\ker T)=r,\qquad \operatorname{rank}T=s,\qquad \dim_K E=r+s.
+\dim_K(\ker T)=r,\qquad \operatorname{rank}T=s,\qquad \dim_K(E)=r+s.
 $$
 
 Substituting into $$n=r+s$$ gives the rank–nullity formula. When either basis family is empty, the corresponding sums are zero and the argument still applies.
@@ -590,7 +590,7 @@ Substituting into $$n=r+s$$ gives the rank–nullity formula. When either basis 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Corollary</span> (Injectivity and surjectivity in equal dimensions)</p>
 
-If $$\dim_K E=\dim_K F=n<\infty$$, then for a linear map $$T\colon E\to F$$,
+If $$\dim_K(E)=\dim_K(F)=n<\infty$$, then for a linear map $$T\colon E\to F$$,
 
 $$
 \ker T=\{0_E\}\quad\Longleftrightarrow\quad
@@ -604,7 +604,7 @@ $$
 
 <summary>Proof</summary>
 
-Since $$\dim_K E=n$$, rank–nullity gives
+Since $$\dim_K(E)=n$$, rank–nullity gives
 
 $$
 \operatorname{rank}T=n-\dim_K(\ker T).
@@ -612,7 +612,7 @@ $$
 
 Thus $$\operatorname{rank}T=n$$ holds exactly when $$\dim_K(\ker T)=0$$. A vector space has dimension zero exactly when its basis is empty, in which case the space contains only its zero vector. Therefore $$\dim_K(\ker T)=0$$ is equivalent to $$\ker T=\{0_E\}$$.
 
-We have $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$, with $$\operatorname{im}T$$ a subspace of $$F$$. If $$\operatorname{rank}T=n=\dim_K F$$, the subspace dimension theorem gives $$\operatorname{im}T=F$$. Conversely, if $$\operatorname{im}T=F$$, then $$\operatorname{rank}T=\dim_K F=n$$.
+We have $$\operatorname{rank}T=\dim_K(\operatorname{im}T)$$, with $$\operatorname{im}T$$ a subspace of $$F$$. If $$\operatorname{rank}T=n=\dim_K(F)$$, the subspace dimension theorem gives $$\operatorname{im}T=F$$. Conversely, if $$\operatorname{im}T=F$$, then $$\operatorname{rank}T=\dim_K(F)=n$$.
 
 The condition $$\ker T=\{0_E\}$$ is equivalent to injectivity, and $$\operatorname{im}T=F$$ is equivalent to surjectivity. For spaces of the same finite dimension, these properties are equivalent and either one makes $$T$$ an isomorphism.
 
@@ -635,7 +635,7 @@ The kernel has dimension $$1$$, so the rank is $$3-1=2$$. We can also check this
 If $$U,V$$ are finite-dimensional subspaces of a space $$E$$, then $$U+V$$ is finite-dimensional and
 
 $$
-\dim_K(U+V)=\dim_K U+\dim_K V-\dim_K(U\cap V).
+\dim_K(U+V)=\dim_K(U)+\dim_K(V)-\dim_K(U\cap V).
 $$
 
 </div>
@@ -669,7 +669,7 @@ The product $$U\times V$$ is finite-dimensional and its dimension is the sum of 
 
 $$
 \begin{aligned}
-\dim_K U+\dim_K V
+\dim_K(U)+\dim_K(V)
 &=\dim_K(U\times V)\\
 &=\dim_K(\ker s)+\dim_K(\operatorname{im}s)\\
 &=\dim_K(U\cap V)+\dim_K(U+V).
@@ -690,10 +690,10 @@ In $$\mathbb R^3$$, put $$U=\{(a,b,0):a,b\in\mathbb R\}$$ and $$V=\{(a,0,c):a,c\
 
 <p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Dimension of the space of linear maps)</p>
 
-Let $$\operatorname{Hom}_K(E,F)$$ be the set of linear maps $$E\to F$$, with pointwise addition and scalar multiplication. If $$\dim_K E=n$$ and $$\dim_K F=m$$, then
+Let $$\operatorname{Hom}_K(E,F)$$ be the set of linear maps $$E\to F$$, with pointwise addition and scalar multiplication. If $$\dim_K(E)=n$$ and $$\dim_K(F)=m$$, then
 
 $$
-\dim_K\operatorname{Hom}_K(E,F)=mn.
+\dim_K(\operatorname{Hom}_K(E,F))=mn.
 $$
 
 </div>

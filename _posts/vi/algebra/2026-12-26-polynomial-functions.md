@@ -607,7 +607,7 @@ $$
 1,\alpha,\ldots,\alpha^{d-1}
 $$
 
-là một cơ sở trên $$K$$ của vành thương, nên $$\dim_K K[X]/(P)=d$$. Ta có $$P(\alpha)=0$$.
+là một cơ sở trên $$K$$ của vành thương, nên $$\dim_K(K[X]/(P))=d$$. Ta có $$P(\alpha)=0$$.
 
 </div>
 

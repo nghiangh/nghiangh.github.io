@@ -1,5 +1,5 @@
 ---
-title: "Không gian thương, tích và tổng trực tiếp"
+title: "Không gian thương"
 slug: quotient-vector-spaces
 topics: [linear-algebra]
 order: 60
@@ -11,9 +11,7 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Khi ta chỉ quan sát hiệu $$x-y$$ của hai tọa độ trong $$K^2$$, các điểm $$(x,y)$$ và $$(x+t,y+t)$$ cho cùng một kết quả. Có thể gom tất cả những vector sai khác nhau bởi một bội của $$(1,1)$$ thành một lớp. Mỗi lớp giữ lại đúng thông tin mà hiệu hai tọa độ đo được. Đây là ý tưởng của **không gian thương**.
-
-Ta sẽ dựng các lớp và hai phép toán trên chúng, rồi xem khi nào một ánh xạ tuyến tính có thể được xác định chỉ từ lớp của vector đầu vào. Từ đó, ta chứng minh công thức lấy thương của tích và tổng trực tiếp, và liên hệ không gian thương với các dạng tuyến tính triệt tiêu trên một không gian con. Các không gian vector đều xét trên cùng trường $$K$$.
+Khi ta chỉ quan sát hiệu $$x-y$$ của hai tọa độ trong $$K^2$$, các điểm $$(x,y)$$ và $$(x+t,y+t)$$ cho cùng một kết quả. Có thể gom tất cả những vector sai khác nhau bởi một bội của $$(1,1)$$ thành một lớp. Mỗi lớp giữ lại đúng thông tin mà hiệu hai tọa độ đo được. Đây là ý tưởng của **không gian thương**. Ta sẽ dựng các lớp và hai phép toán trên chúng, rồi xem khi nào một ánh xạ tuyến tính có thể được xác định chỉ từ lớp của vector đầu vào. Từ đó, ta chứng minh công thức lấy thương của tích và tổng trực tiếp, và liên hệ không gian thương với các dạng tuyến tính triệt tiêu trên một không gian con. Các không gian vector đều xét trên cùng trường $$K$$. Đây là bài viết chuyên sâu, sinh viên có thể bỏ qua bài viết này và đọc lại sau khi cần thiết.
 
 ## 2. Không gian vector thương {#quotient-spaces}
 
@@ -23,13 +21,27 @@ Ta sẽ dựng các lớp và hai phép toán trên chúng, rồi xem khi nào m
 
 Cho $$F$$ là một không gian con của $$E$$. Trên $$E$$, đặt $$x\sim_F y$$ khi và chỉ khi $$x-y\in F$$. Đây là quan hệ tương đương, vì $$0_E\in F$$, $$y-x=-(x-y)$$, và $$x-z=(x-y)+(y-z)$$.
 
-**Lớp của** $$x$$ **theo** $$F$$ (coset) là $$[x]_F=x+F=\{x+f:f\in F\}$$. Tập các lớp được ký hiệu $$E/F$$. Ta có tiêu chuẩn
+**Lớp của** $$x$$ **theo** $$F$$ (coset) là $$[x]_F=x+F=\{x+f:f\in F\}$$. Ta có tiêu chuẩn
 
 $$
 [x]_F=[y]_F\quad\Longleftrightarrow\quad x-y\in F.
 $$
 
 Thật vậy, nếu $$x-y\in F$$ thì mỗi $$x+f$$ bằng $$y+(x-y+f)$$, với $$x-y+f\in F$$. Đổi vai trò $$x,y$$ cho bao hàm còn lại. Ngược lại, nếu hai lớp bằng nhau thì $$x\in y+F$$, nên $$x-y\in F$$.
+
+</div>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tập thương)</p>
+
+Cho $$F$$ là một không gian con của $$E$$. **Tập thương** (quotient set) của $$E$$ theo quan hệ $$\sim_F$$ là
+
+$$
+E/F=\{[x]_F:x\in E\}=\{x+F:x\in E\}.
+$$
+
+Mỗi phần tử của $$E/F$$ là một lớp tương đương, tức một tập con của $$E$$. Chẳng hạn, lớp chứa vector không là $$[0_E]_F=F$$.
 
 </div>
 
@@ -258,10 +270,10 @@ Vậy $$E=F+G$$. Nếu $$g=\sum_i b_i v_i\in F\cap G$$ thì $$\pi_F(g)=\sum_i b_
 **Đối chiều** (codimension) của $$F$$ trong $$E$$ là số chiều của không gian thương, ký hiệu $$\operatorname{codim}_E F=\dim_K(E/F)$$. Khi $$E/F$$ vô hạn chiều, ta nói $$F$$ có đối chiều vô hạn. Nếu $$E$$ hữu hạn chiều thì
 
 $$
-\operatorname{codim}_E F=\dim_K E-\dim_K F.
+\operatorname{codim}_E F=\dim_K(E)-\dim_K(F).
 $$
 
-Thật vậy, bổ sung một cơ sở của $$F$$ thành cơ sở của $$E$$. Các vector thêm vào sinh một không gian con bù $$G$$ có số chiều $$\dim_K E-\dim_K F$$. Vì $$G\cong E/F$$ nên công thức được suy ra.
+Thật vậy, bổ sung một cơ sở của $$F$$ thành cơ sở của $$E$$. Các vector thêm vào sinh một không gian con bù $$G$$ có số chiều $$\dim_K(E)-\dim_K(F)$$. Vì $$G\cong E/F$$ nên công thức được suy ra.
 
 </div>
 
@@ -402,7 +414,7 @@ $$
 F={}^{\circ}H=\{x\in E:\forall\varphi\in H,\ \varphi(x)=0\}.
 $$
 
-Khi đó $$\operatorname{codim}_E F=\dim H$$ và $$F^\circ=H$$. Nói riêng, nếu một dạng tuyến tính $$\psi$$ triệt tiêu tại mọi nghiệm chung của các phương trình $$\varphi_1(x)=\cdots=\varphi_m(x)=0$$, thì $$\psi\in\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$.
+Khi đó $$\operatorname{codim}_E F=\dim_K(H)$$ và $$F^\circ=H$$. Nói riêng, nếu một dạng tuyến tính $$\psi$$ triệt tiêu tại mọi nghiệm chung của các phương trình $$\varphi_1(x)=\cdots=\varphi_m(x)=0$$, thì $$\psi\in\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$.
 
 </div>
 
@@ -410,7 +422,7 @@ Khi đó $$\operatorname{codim}_E F=\dim H$$ và $$F^\circ=H$$. Nói riêng, n�
 
 <summary>Chứng minh</summary>
 
-Đặt $$p=\dim H$$ và lấy một cơ sở $$(\eta_1,\ldots,\eta_p)$$ của $$H$$. Xét ánh xạ tuyến tính
+Đặt $$p=\dim_K(H)$$ và lấy một cơ sở $$(\eta_1,\ldots,\eta_p)$$ của $$H$$. Xét ánh xạ tuyến tính
 
 $$
 T\colon E\longrightarrow K^p,\qquad x\longmapsto(\eta_1(x),\ldots,\eta_p(x)).
@@ -420,7 +432,7 @@ Do mọi phần tử của $$H$$ là tổ hợp tuyến tính của các $$\eta_
 
 Nếu $$\operatorname{im}T\subsetneq K^p$$, mở rộng một cơ sở của $$\operatorname{im}T$$ thành một cơ sở của $$K^p$$. Gán giá trị $$1_K$$ cho một vector được bổ sung và $$0_K$$ cho các vector còn lại của cơ sở. Bằng cách mở rộng tuyến tính, ta được một dạng tuyến tính $$\ell\colon K^p\to K$$ khác không, triệt tiêu trên $$\operatorname{im}T$$. Trong cơ sở chuẩn của $$K^p$$, viết $$\ell(y)=\sum_{i=1}^p a_i y_i$$ với ít nhất một $$a_i\ne 0$$. Do $$\ell(T(x))=0$$ với mọi $$x\in E$$, ta có $$\sum_{i=1}^p a_i\eta_i=0$$, trái với tính độc lập tuyến tính. Vậy $$T$$ toàn ánh.
 
-Định lý phân tích qua hạt nhân cho $$E/F\simeq K^p$$, nên $$\operatorname{codim}_E F=p$$. Theo định lý về đối ngẫu của không gian thương, $$F^\circ\simeq(E/F)^*$$. Do $$E/F$$ hữu hạn chiều, suy ra $$\dim F^\circ=p$$. Theo định nghĩa của $$F$$, ta có $$H\subseteq F^\circ$$. Hai không gian con có cùng số chiều hữu hạn, nên $$H=F^\circ$$.
+Định lý phân tích qua hạt nhân cho $$E/F\simeq K^p$$, nên $$\operatorname{codim}_E F=p$$. Theo định lý về đối ngẫu của không gian thương, $$F^\circ\simeq(E/F)^*$$. Do $$E/F$$ hữu hạn chiều, suy ra $$\dim_K(F^\circ)=p$$. Theo định nghĩa của $$F$$, ta có $$H\subseteq F^\circ$$. Hai không gian con có cùng số chiều hữu hạn, nên $$H=F^\circ$$.
 
 Với hệ phương trình ở cuối phát biểu, lấy $$H=\operatorname{span}\{\varphi_1,\ldots,\varphi_m\}$$. Tập nghiệm chung chính là $$F$$, nên điều kiện $$\psi\vert_F=0$$ cho $$\psi\in F^\circ=H$$.
 

@@ -11,9 +11,19 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Trong mặt phẳng thực, hai vector $$u=(a,c)$$ và $$v=(b,d)$$ xác định một hình bình hành. Biểu thức $$ad-bc$$ cho diện tích có hướng (signed area). Giá trị tuyệt đối cho diện tích, dấu đổi khi đổi thứ tự hai vector, và biểu thức bằng không đúng khi hai vector phụ thuộc tuyến tính.
+Trong không gian $$\mathbb R^2$$ thông thường diện tích được mô tả là tích của hai chiều không gian rộng với dài. Chẳng hạn hình chữ nhật có diện tích là $$a \times b$$ nếu $a$ là chiều dài và $b$ là chiều rộng. Giả sử định nghĩa cách tính diện tích này dưới dạng một ánh xạ có dạng
 
-Ví dụ này dẫn đến ba điều kiện. Định thức tuyến tính theo từng vector, triệt tiêu khi hai vector trùng nhau, và lấy giá trị $$1$$ trên cơ sở đã chọn. Từ đó ta dựng định thức của một họ vector, của tự đồng cấu và của ma trận vuông. Trong bài, $$K$$ là một trường.
+$$
+  \mathbb R \times \mathbb R \mapsto \mathbb R, (a, b) \mapsto a \times b
+$$
+
+Như vậy nếu $a = a_1 + a_2$ thì ta có
+
+$$
+  f(a, b) = f(a_1 + a_2, b) = f(a_1, b) + f(a_2, b)
+$$
+
+Chúng ta có thể khai triển tương tự nếu $b = b_1 + b_2$. Lúc này $f$ tuyến tính với từng vị trí, ta có thể gọi ánh xạ này là một **ánh xạ đa tuyến tính**. Thế thì giả sử chúng ta muốn tính diện tích của hình bình hành thay vì chữ nhật thì sao? Ánh xạ đa tuyến tính được xây dựng để mô tả cách tính một cách kỹ thuật diện tích/thể tích hoặc lượng (volume) của các hình tạo bởi các vector trong không gian nhiều chiều hơn.
 
 ## 2. Ánh xạ đa tuyến tính {#multilinear-maps}
 
@@ -294,7 +304,7 @@ $$
 1_K=D_{\mathcal B}(f_1,\ldots,f_n)D_{\mathcal C}(e_1,\ldots,e_n).
 $$
 
-Suy ra $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ và $$D_{\mathcal C}(e_1,\ldots,e_n)=D_{\mathcal B}(f_1,\ldots,f_n)^{-1}$$. Bây giờ nếu $$(x_1,\ldots,x_n)$$ là một cơ sở, lấy chính họ này làm $$\mathcal C$$ để suy ra định thức của nó trong $$\mathcal B$$ khác không. Nếu $$D_{\mathcal B}(x_1,\ldots,x_n)\ne0_K$$, mệnh đề về dạng luân phiên buộc họ đó độc lập tuyến tính. Vì họ có đúng $$n=\dim_K E$$ phần tử, nó là một cơ sở.
+Suy ra $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ và $$D_{\mathcal C}(e_1,\ldots,e_n)=D_{\mathcal B}(f_1,\ldots,f_n)^{-1}$$. Bây giờ nếu $$(x_1,\ldots,x_n)$$ là một cơ sở, lấy chính họ này làm $$\mathcal C$$ để suy ra định thức của nó trong $$\mathcal B$$ khác không. Nếu $$D_{\mathcal B}(x_1,\ldots,x_n)\ne0_K$$, mệnh đề về dạng luân phiên buộc họ đó độc lập tuyến tính. Vì họ có đúng $$n=\dim_K(E)$$ phần tử, nó là một cơ sở.
 
 </details>
 
@@ -306,20 +316,22 @@ Suy ra $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ và $$D_{\mathcal C}(e_1,\ldots,
 
 Cho $$E$$ hữu hạn chiều và $$T:E\to E$$ tuyến tính. **Định thức** $$\det(T)$$ là vô hướng duy nhất thỏa
 $$
-D(Tx_1,\ldots,Tx_n)=\det(T)D(x_1,\ldots,x_n).
+D(T(x_1),\ldots,T(x_n))=\det(T)D(x_1,\ldots,x_n).
 $$
 
-với mọi dạng $$n$$-tuyến tính luân phiên $$D$$ trên $$E$$, trong đó $$n=\dim_K E\ge1$$. Nếu $$E=\{0\}$$, đặt $$\det(T)=1_K$$.
+với mọi dạng $$n$$-tuyến tính luân phiên $$D$$ trên $$E$$, trong đó $$n=\dim_K(E)\ge1$$. Nếu $$E=\{0\}$$, đặt $$\det(T)=1_K$$.
 
 </div>
 
-Để thấy vô hướng này được xác định duy nhất, cố định một dạng luân phiên $$D\ne0$$. Ánh xạ $$(x_1,\ldots,x_n)\mapsto D(Tx_1,\ldots,Tx_n)$$ đa tuyến tính vì $$T(ax+by)=aTx+bTy$$ và $$D$$ tuyến tính ở từng vị trí. Nếu $$x_i=x_j$$ thì $$Tx_i=Tx_j$$, nên dạng mới cũng luân phiên. Không gian các dạng luân phiên $$n$$-tuyến tính có số chiều $$1$$, vì thế dạng mới bằng $$cD$$ với đúng một $$c\in K$$. Với mọi dạng khác $$D'=\lambda D$$, ta có
+Để thấy vô hướng này được xác định duy nhất, cố định một dạng luân phiên $$D\ne0$$. Ánh xạ $$(x_1,\ldots,x_n)\mapsto D(T(x_1),\ldots,T(x_n))$$ đa tuyến tính vì $$T(ax+by)=aT(x)+bT(y)$$ và $$D$$ tuyến tính ở từng vị trí. Nếu $$x_i=x_j$$ thì $$T(x_i)=T(x_j)$$, nên dạng mới cũng luân phiên. Không gian các dạng luân phiên $$n$$-tuyến tính có số chiều $$1$$, vì thế dạng mới bằng $$cD$$ với đúng một $$c\in K$$. Với mọi dạng khác $$D'=\lambda D$$, ta có
 
 $$
-D'(Tx_1,\ldots,Tx_n)
-=\lambda D(Tx_1,\ldots,Tx_n)
-=\lambda c D(x_1,\ldots,x_n)
-=cD'(x_1,\ldots,x_n).
+\begin{aligned}
+D'(T(x_1),\ldots,T(x_n))
+&=\lambda D(T(x_1),\ldots,T(x_n))\\
+&=\lambda c D(x_1,\ldots,x_n)\\
+&=cD'(x_1,\ldots,x_n).
+\end{aligned}
 $$
 
 Vì vậy hệ số $$c$$ dùng được cho mọi $$D'$$ và chính là $$\det(T)$$.
@@ -338,7 +350,7 @@ $$
 Ánh xạ $$T$$ khả nghịch khi và chỉ khi $$\det(T)\ne0_K$$. Nếu $$T$$ khả nghịch, $$\det(T^{-1})=\det(T)^{-1}$$. Với cơ sở $$\mathcal B=(e_1,\ldots,e_n)$$,
 
 $$
-\det(T)=D_{\mathcal B}(Te_1,\ldots,Te_n).
+\det(T)=D_{\mathcal B}(T(e_1),\ldots,T(e_n)).
 $$
 
 </div>
@@ -350,21 +362,21 @@ $$
 Giả sử $$n\ge1$$ và đặt $$D=D_{\mathcal B}$$. Thay $$x_j=e_j$$ vào đẳng thức đặc trưng của $$\det(T)$$, ta được
 
 $$
-D(Te_1,\ldots,Te_n)=\det(T)D(e_1,\ldots,e_n)=\det(T).
+D(T(e_1),\ldots,T(e_n))=\det(T)D(e_1,\ldots,e_n)=\det(T).
 $$
 
-Khi $$T=\operatorname{id}_E$$, vế trái bằng $$1_K$$. Với hai tự đồng cấu $$S,T$$, áp dụng đẳng thức đặc trưng của $$S$$ tại bộ $$(Te_1,\ldots,Te_n)$$, rồi dùng công thức vừa thu được cho $$T$$.
+Khi $$T=\operatorname{id}_E$$, vế trái bằng $$1_K$$. Với hai tự đồng cấu $$S,T$$, áp dụng đẳng thức đặc trưng của $$S$$ tại bộ $$(T(e_1),\ldots,T(e_n))$$, rồi dùng công thức vừa thu được cho $$T$$.
 
 $$
 \begin{aligned}
 \det(S\circ T)
-&=D(S(Te_1),\ldots,S(Te_n))\\
-&=\det(S)D(Te_1,\ldots,Te_n)\\
+&=D(S(T(e_1)),\ldots,S(T(e_n)))\\
+&=\det(S)D(T(e_1),\ldots,T(e_n))\\
 &=\det(S)\det(T).
 \end{aligned}
 $$
 
-Theo tiêu chuẩn cơ sở, $$\det(T)\ne0_K$$ đúng khi $$(Te_1,\ldots,Te_n)$$ là cơ sở của $$E$$. Nếu họ này là cơ sở, định nghĩa tuyến tính $$U:E\to E$$ bằng $$U(Te_j)=e_j$$ với mọi $$j$$. Hợp thành $$U\circ T$$ giữ nguyên từng $$e_j$$, còn $$T\circ U$$ giữ nguyên từng $$Te_j$$. Mỗi hợp thành là ánh xạ đồng nhất vì nó giữ nguyên mọi vector của một cơ sở. Vậy $$U=T^{-1}$$. Theo chiều ngược lại, nếu $$T$$ khả nghịch, áp dụng tính nhân cho $$T^{-1}\circ T$$ cho
+Theo tiêu chuẩn cơ sở, $$\det(T)\ne0_K$$ đúng khi $$(T(e_1),\ldots,T(e_n))$$ là cơ sở của $$E$$. Nếu họ này là cơ sở, định nghĩa tuyến tính $$U:E\to E$$ bằng $$U(T(e_j))=e_j$$ với mọi $$j$$. Hợp thành $$U\circ T$$ giữ nguyên từng $$e_j$$, còn $$T\circ U$$ giữ nguyên từng $$T(e_j)$$. Mỗi hợp thành là ánh xạ đồng nhất vì nó giữ nguyên mọi vector của một cơ sở. Vậy $$U=T^{-1}$$. Theo chiều ngược lại, nếu $$T$$ khả nghịch, áp dụng tính nhân cho $$T^{-1}\circ T$$ cho
 
 $$
 1_K=\det(T^{-1}\circ T)=\det(T^{-1})\det(T).
@@ -378,7 +390,9 @@ Với $$n\ge1$$, định thức là đồng cấu nhóm toàn ánh từ $$\opera
 
 Với mỗi $$\sigma\in S_n$$, tự đồng cấu hoán vị cơ sở $$P_\sigma(e_j)=e_{\sigma(j)}$$ thỏa $$\det(P_\sigma)=\operatorname{sgn}(\sigma)$$ trong $$K$$. Trên $$\mathbb R$$, giá trị dương ứng với hoán vị chẵn, còn giá trị âm ứng với hoán vị lẻ. Trên một trường bất kỳ, dấu ở đây là hệ số $$1_K$$ hoặc $$-1_K$$, và hai hệ số trùng nhau trong đặc số $$2$$.
 
-## 6. Định thức ma trận vuông và phép biến đổi sơ cấp {#matrix-determinant}
+## 6. Định thức {#matrix-determinant}
+
+### 6.1. Định thức của ma trận vuông và phép biến đổi sơ cấp
 
 <div class="math-statement" markdown="block">
 
@@ -511,6 +525,103 @@ $$
 Nếu làm việc trên $$\mathbb R$$, ma trận này khả nghịch. Nếu các hệ số được hiểu trên một trường đặc số $$2$$, kết quả bằng $$0_K$$.
 
 Trên $$\mathbb R$$ có thể đọc dấu của $$\det A$$ ngay trong quá trình khử. Nếu khử bằng phép cộng bội của hàng khác và $$q$$ lần đổi hàng, thu được ma trận tam giác $$U=(u_{ij})$$ thì $$\det A=(-1)^q\prod_i u_{ii}$$. Khi mọi $$u_{ii}$$ khác không, dấu cuối cùng là tích giữa dấu của hoán vị hàng và dấu của các phần tử chéo. Nếu có phần tử chéo bằng không thì định thức bằng không.
+
+### 6.2. Định hướng và thể tích {#geometric-meaning}
+
+Xét $$\mathbb R^n$$ với cơ sở trực chuẩn chính tắc $$\mathcal E=(e_1,\ldots,e_n)$$. Họ vector có thứ tự $$(x_1,\ldots,x_n)$$ sinh ra hình hộp song song (parallelotope)
+
+$$
+P(x_1,\ldots,x_n)
+=\left\{\sum_{i=1}^n t_i x_i:\ 0\le t_i\le1\text{ với mọi }i\right\}.
+$$
+
+Trong mặt phẳng, đây là hình bình hành. Trong không gian ba chiều, đây là hình hộp có các mặt là hình bình hành. Khi họ cạnh độc lập, dấu của $$D_{\mathcal E}(x_1,\ldots,x_n)$$ so sánh định hướng của họ cạnh với định hướng của cơ sở $$\mathcal E$$. Đổi chỗ hai cạnh giữ nguyên hình hộp nhưng đảo định hướng, nên thể tích có hướng đổi dấu.
+
+Để thấy vì sao thể tích có hướng tuyến tính theo từng cạnh, giữ cố định các cạnh còn lại làm đáy. Nếu chúng độc lập, chúng sinh một siêu phẳng. Sau khi chọn chiều dương của pháp tuyến tương ứng với thứ tự các cạnh, chiều cao có dấu của cạnh đang xét là thành phần của cạnh đó theo pháp tuyến. Đó là một hàm tuyến tính của cạnh. Nhân với thể tích cố định của đáy cho tính tuyến tính ở vị trí này. Cộng vào cạnh một tổ hợp của các cạnh đáy cũng giữ nguyên thể tích, vì tổ hợp đó có thành phần pháp tuyến bằng không. Nếu các cạnh đáy phụ thuộc, mọi hình hộp thu được có thể tích $$n$$ chiều bằng không. Tính luân phiên phản ánh trường hợp hai cạnh trùng nhau, còn điều kiện chuẩn hóa xác định thể tích của hình lập phương đơn vị bằng $$1$$.
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Thể tích có hướng và hệ số thay đổi thể tích)</p>
+
+Cho $$P=P(x_1,\ldots,x_n)$$ và $$T:\mathbb R^n\to\mathbb R^n$$ tuyến tính. Ký hiệu $$\operatorname{vol}_n$$ là thể tích Euclid $$n$$ chiều. Khi đó
+
+$$
+\begin{aligned}
+\operatorname{vol}_n(P(x_1,\ldots,x_n))
+&=\bigl\lvert D_{\mathcal E}(x_1,\ldots,x_n)\bigr\rvert,\\
+D_{\mathcal E}(T(x_1),\ldots,T(x_n))
+&=\det(T)D_{\mathcal E}(x_1,\ldots,x_n),\\
+\operatorname{vol}_n(T(P))
+&=\lvert\det(T)\rvert\,\operatorname{vol}_n(P).
+\end{aligned}
+$$
+
+Khi $$\operatorname{vol}_n(P)>0$$, các đẳng thức trên cho hai tỉ số.
+
+$$
+\det(T)=\frac{D_{\mathcal E}(T(x_1),\ldots,T(x_n))}
+                   {D_{\mathcal E}(x_1,\ldots,x_n)},\qquad
+\lvert\det(T)\rvert
+=\frac{\operatorname{vol}_n(T(P))}{\operatorname{vol}_n(P)}.
+$$
+
+Nếu $$\det(T)>0$$, định hướng được bảo toàn. Nếu $$\det(T)<0$$, định hướng bị đảo. Nếu $$\det(T)=0$$, ảnh nằm trong một không gian con có số chiều nhỏ hơn $$n$$ và có thể tích $$n$$ chiều bằng không.
+
+</div>
+
+<details class="math-proof" markdown="block">
+
+<summary>Chứng minh</summary>
+
+Nếu họ $$(x_1,\ldots,x_n)$$ phụ thuộc tuyến tính, hình hộp nằm trong một không gian con có số chiều nhỏ hơn $$n$$, nên thể tích $$n$$ chiều bằng không. Định thức cũng triệt tiêu theo tính luân phiên. Giả sử từ đây họ cạnh độc lập. Đặt $$W_0=\{0\}$$ và với mỗi $$1\le i\le n$$, lấy
+
+$$
+W_{i-1}=\operatorname{span}\{x_1,\ldots,x_{i-1}\},\qquad
+u_i=x_i-\operatorname{proj}_{W_{i-1}}(x_i).
+$$
+
+Khi xem hình hộp sinh bởi $$x_1,\ldots,x_i$$ trong không gian con $$i$$ chiều của nó, đáy sinh bởi $$x_1,\ldots,x_{i-1}$$. Các thiết diện song song với đáy là những bản tịnh tiến của đáy, cách nhau theo phương vuông góc trên đoạn dài $$\lVert u_i\rVert$$. Vì vậy thể tích $$i$$ chiều bằng thể tích đáy nhân với chiều cao $$\lVert u_i\rVert$$. Áp dụng lần lượt công thức đáy nhân chiều cao, bắt đầu từ độ dài $$\lVert u_1\rVert=\lVert x_1\rVert$$, ta được
+
+$$
+\operatorname{vol}_n(P(x_1,\ldots,x_n))
+=\prod_{i=1}^n\lVert u_i\rVert.
+$$
+
+Mỗi phép thay $$x_i$$ bằng $$u_i$$ chỉ trừ một tổ hợp tuyến tính của các cạnh đứng trước. Các cạnh đã thay $$(u_1,\ldots,u_{i-1})$$ vẫn sinh $$W_{i-1}$$, vì $$x_j-u_j$$ thuộc không gian sinh bởi các cạnh trước vị trí $$j$$. Do đó phép thay này giữ nguyên định thức. Các vector $$q_i=u_i/\lVert u_i\rVert$$ tạo thành một cơ sở trực chuẩn. Ma trận $$Q$$ có các cột $$q_i$$ thỏa $$Q^\top Q=I_n$$, nên $$1=\det(Q^\top Q)=(\det Q)^2$$. Dùng tính đa tuyến tính để đưa độ dài các cạnh ra ngoài, ta có
+
+$$
+D_{\mathcal E}(x_1,\ldots,x_n)
+=D_{\mathcal E}(u_1,\ldots,u_n)
+=\left(\prod_{i=1}^n\lVert u_i\rVert\right)\det Q.
+$$
+
+Vì $$\lvert\det Q\rvert=1$$, lấy giá trị tuyệt đối cho đẳng thức thể tích đầu tiên.
+
+Do $$T$$ tuyến tính, nó gửi $$\sum_i t_i x_i$$ thành $$\sum_i t_i T(x_i)$$ với cùng các hệ số $$t_i$$. Khi các hệ số chạy trong đoạn $$[0,1]$$, điều này cho đẳng thức tập hợp
+
+$$
+T(P(x_1,\ldots,x_n))=P(T(x_1),\ldots,T(x_n)).
+$$
+
+Đẳng thức về thể tích có hướng chính là công thức định nghĩa $$\det(T)$$ áp dụng cho dạng chuẩn hóa $$D_{\mathcal E}$$. Lấy giá trị tuyệt đối và dùng công thức thể tích cho họ cạnh ban đầu và họ cạnh ảnh cho hệ số $$\lvert\det(T)\rvert$$. Nếu $$\det(T)=0$$, $$T$$ suy biến, nên ảnh của hình hộp nằm trong không gian con thực sự $$\operatorname{im}T$$.
+
+</details>
+
+Trong mặt phẳng, lấy $$x_1=(1,0)$$, $$x_2=(1,2)$$ và $$T(a,b)=(-2a+b,3b)$$. Khi đó $$T(x_1)=(-2,0)$$ và $$T(x_2)=(0,6)$$. Ma trận chính tắc của $$T$$ có hai phần tử chéo là $$-2$$ và $$3$$, với phần tử dưới đường chéo bằng không, nên $$\det(T)=-6$$. Tính ở hai họ cạnh cho
+
+$$
+D_{\mathcal E}(x_1,x_2)
+=\det\begin{pmatrix}1&1\\0&2\end{pmatrix}=2,\qquad
+D_{\mathcal E}(T(x_1),T(x_2))
+=\det\begin{pmatrix}-2&0\\0&6\end{pmatrix}=-12.
+$$
+
+Diện tích tăng từ $$2$$ lên $$12$$, tức gấp $$6$$ lần. Mũi tên cong trong hình đi từ cạnh thứ nhất đến cạnh thứ hai, cho thấy cặp cạnh ban đầu ngược chiều kim đồng hồ còn cặp cạnh ảnh cùng chiều kim đồng hồ.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/determinant-volume-scaling.png' | relative_url }}" alt="Hai hệ trục cùng tỉ lệ. Bên trái, hai cạnh từ gốc đến (1, 0) và (1, 2) tạo hình bình hành có diện tích 2, định hướng ngược chiều kim đồng hồ. Bên phải, hai cạnh ảnh đến (−2, 0) và (0, 6) tạo hình chữ nhật có diện tích 12, định hướng cùng chiều kim đồng hồ." width="2064" height="1284" loading="lazy">
+  <figcaption>Phép biến đổi nhân diện tích với 6 và đảo định hướng. Diện tích có hướng từ 2 thành −12.</figcaption>
+</figure>
 
 ## 7. Định thức con, khai triển Laplace và ma trận phụ hợp {#minors-and-laplace}
 

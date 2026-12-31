@@ -11,7 +11,7 @@ published: true
 
 ## 1. Dẫn nhập {#introduction}
 
-Một vector trong mặt phẳng có thể được mô tả bằng hai tọa độ. Ta có thể đổi hai hướng dùng để đo tọa độ, nhưng vẫn cần đúng hai số để xác định mỗi vector. Bài này giải thích vì sao số ấy chỉ phụ thuộc vào không gian. Ta bắt đầu từ họ sinh và cơ sở, rồi dùng số chiều để nghiên cứu không gian con, tổng trực tiếp, siêu phẳng và sự thay đổi số chiều khi hạn chế trường vô hướng.
+Bài viết này khảo sát cấu trúc không gian vector có số chiều hữu hạn. Đây là cấu trúc làm nền tảng cho rất nhiều lĩnh vực khoa học khác, bao gồm cả lĩnh vực Khoa học Dữ liệu.
 
 ## 2. Họ sinh, cơ sở và tọa độ {#bases-and-coordinates}
 
@@ -262,10 +262,10 @@ Lấy hai cơ sở $$B,B'$$ với $$\lvert B\rvert=p$$ và $$\lvert B'\rvert=q$$
 **Số chiều** (dimension) của không gian vector hữu hạn chiều $$E$$ trên $$K$$ là lực lượng chung của các cơ sở của $$E$$. Với bất kỳ cơ sở $$B$$ nào,
 
 $$
-\dim_K E=\lvert B\rvert.
+\dim_K(E)=\lvert B\rvert.
 $$
 
-Cơ sở của không gian không là tập rỗng, nên $$\dim_K\{0_E\}=0$$.
+Cơ sở của không gian không là tập rỗng, nên $$\dim_K(\{0_E\})=0$$.
 
 </div>
 
@@ -281,7 +281,7 @@ Cho $$E$$ hữu hạn chiều, $$L\subseteq E$$ độc lập tuyến tính và $
 
 <summary>Chứng minh</summary>
 
-Đặt $$n=\dim_K E$$. Theo chặn ở bước 2 của chứng minh trên, mọi tập độc lập tuyến tính trong $$E$$ có nhiều nhất $$n$$ phần tử. Do đó $$L$$ hữu hạn. Đặt $$L_0=L$$ và $$r=\lvert L_0\rvert$$.
+Đặt $$n=\dim_K(E)$$. Theo chặn ở bước 2 của chứng minh trên, mọi tập độc lập tuyến tính trong $$E$$ có nhiều nhất $$n$$ phần tử. Do đó $$L$$ hữu hạn. Đặt $$L_0=L$$ và $$r=\lvert L_0\rvert$$.
 
 Nếu $$L_k$$ đã sinh $$E$$, ta dừng. Nếu $$\operatorname{span}_K L_k\ne E$$ thì tồn tại $$s_{k+1}\in S\setminus\operatorname{span}_K L_k$$. Thật vậy, nếu $$\operatorname{span}_K L_k$$ chứa $$S$$ thì nó phải chứa cả $$\operatorname{span}_K S=E$$. Đặt $$L_{k+1}=L_k\cup\{s_{k+1}\}$$.
 
@@ -303,7 +303,7 @@ Mọi tập sinh $$S$$ của một không gian hữu hạn chiều $$E$$ đều 
 
 <summary>Chứng minh</summary>
 
-Áp dụng định lý bổ sung với $$L=\varnothing$$. Ta được một cơ sở $$B$$ thỏa $$B\subseteq S$$. Theo định lý về lực lượng của các cơ sở, $$B$$ có đúng $$\dim_K E$$ phần tử.
+Áp dụng định lý bổ sung với $$L=\varnothing$$. Ta được một cơ sở $$B$$ thỏa $$B\subseteq S$$. Theo định lý về lực lượng của các cơ sở, $$B$$ có đúng $$\dim_K(E)$$ phần tử.
 
 </details>
 
@@ -325,11 +325,11 @@ Bước 2 trong chứng minh định lý về lực lượng của các cơ sở
 
 **Nhận xét 1 (Nhận biết cơ sở khi đã biết số chiều)**
 
-Nếu $$\dim_K E=n$$ thì mỗi họ độc lập có nhiều nhất $$n$$ phần tử, và mỗi họ sinh hữu hạn có ít nhất $$n$$ phần tử, theo bổ đề trao đổi. Một họ độc lập có đúng $$n$$ phần tử là cơ sở vì có thể bổ sung nó thành cơ sở và cơ sở cuối cũng có $$n$$ phần tử. Một họ sinh có đúng $$n$$ phần tử cũng là cơ sở vì nó chứa một cơ sở có $$n$$ phần tử.
+Nếu $$\dim_K(E)=n$$ thì mỗi họ độc lập có nhiều nhất $$n$$ phần tử, và mỗi họ sinh hữu hạn có ít nhất $$n$$ phần tử, theo bổ đề trao đổi. Một họ độc lập có đúng $$n$$ phần tử là cơ sở vì có thể bổ sung nó thành cơ sở và cơ sở cuối cũng có $$n$$ phần tử. Một họ sinh có đúng $$n$$ phần tử cũng là cơ sở vì nó chứa một cơ sở có $$n$$ phần tử.
 
 **Ví dụ 2 (Số chiều của không gian đa thức bậc bị chặn)**
 
-Tập $$K[X]_{\le d}$$ gồm đa thức không và các đa thức có bậc không quá $$d$$. Họ $$(1,X,\ldots,X^d)$$ sinh không gian này vì mỗi đa thức là tổng các đơn thức có bậc trong khoảng ấy. Nó độc lập vì một đa thức bằng không có mọi hệ số bằng không. Do đó $$\dim_K K[X]_{\le d}=d+1$$. Trong khi đó, toàn bộ $$K[X]$$ có các họ độc lập $$(1,X,\ldots,X^d)$$ dài tùy ý, nên không thể có một họ sinh hữu hạn.
+Tập $$K[X]_{\le d}$$ gồm đa thức không và các đa thức có bậc không quá $$d$$. Họ $$(1,X,\ldots,X^d)$$ sinh không gian này vì mỗi đa thức là tổng các đơn thức có bậc trong khoảng ấy. Nó độc lập vì một đa thức bằng không có mọi hệ số bằng không. Do đó $$\dim_K(K[X]_{\le d})=d+1$$. Trong khi đó, toàn bộ $$K[X]$$ có các họ độc lập $$(1,X,\ldots,X^d)$$ dài tùy ý, nên không thể có một họ sinh hữu hạn.
 
 ## 4. Số chiều của không gian con và tổng trực tiếp {#subspaces-and-direct-sums}
 
@@ -337,11 +337,11 @@ Tập $$K[X]_{\le d}$$ gồm đa thức không và các đa thức có bậc kh�
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Số chiều của một không gian con)</p>
 
-Cho $$F\subseteq E$$ là không gian con và $$\dim_K E=n<\infty$$. Khi đó $$F$$ hữu hạn chiều và
+Cho $$F\subseteq E$$ là không gian con và $$\dim_K(E)=n<\infty$$. Khi đó $$F$$ hữu hạn chiều và
 
 $$
-\dim_K F\le\dim_K E,\qquad
-\dim_K F=\dim_K E\quad\Longleftrightarrow\quad F=E.
+\dim_K(F)\le\dim_K(E),\qquad
+\dim_K(F)=\dim_K(E)\quad\Longleftrightarrow\quad F=E.
 $$
 
 </div>
@@ -352,7 +352,7 @@ $$
 
 Mọi họ độc lập trong $$F$$ cũng độc lập trong $$E$$ vì hai phép toán của $$F$$ lấy từ $$E$$. Độ dài của các họ này vì vậy bị chặn bởi $$n$$. Chọn một họ độc lập trong $$F$$ có độ dài lớn nhất và gọi nó là $$B_F$$. Họ rỗng bảo đảm có ít nhất một độ dài để xét, kể cả khi $$F=\{0_E\}$$.
 
-Nếu có $$x\in F$$ nằm ngoài không gian sinh bởi $$B_F$$, thêm $$x$$ vẫn cho một họ độc lập, trái với độ dài lớn nhất. Vậy $$B_F$$ sinh $$F$$ và là một cơ sở. Do đó $$\dim_K F\le n$$. Nếu $$\dim_K F=n$$, họ $$B_F$$ là một họ độc lập gồm $$n$$ vector trong $$E$$, nên là cơ sở của $$E$$. Khi đó $$F=\operatorname{span}_K B_F=E$$. Chiều ngược lại suy ra ngay từ $$F=E$$.
+Nếu có $$x\in F$$ nằm ngoài không gian sinh bởi $$B_F$$, thêm $$x$$ vẫn cho một họ độc lập, trái với độ dài lớn nhất. Vậy $$B_F$$ sinh $$F$$ và là một cơ sở. Do đó $$\dim_K(F)\le n$$. Nếu $$\dim_K(F)=n$$, họ $$B_F$$ là một họ độc lập gồm $$n$$ vector trong $$E$$, nên là cơ sở của $$E$$. Khi đó $$F=\operatorname{span}_K B_F=E$$. Chiều ngược lại suy ra ngay từ $$F=E$$.
 
 </details>
 
@@ -360,10 +360,10 @@ Nếu có $$x\in F$$ nằm ngoài không gian sinh bởi $$B_F$$, thêm $$x$$ v�
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Định lý bổ sung cơ sở và không gian con bù)</p>
 
-Nếu $$\dim_K E=n$$, mỗi họ độc lập $$u_1,\ldots,u_r$$ bổ sung được thành một cơ sở bằng đúng $$n-r$$ vector. Đặc biệt, với mỗi không gian con $$F\subseteq E$$, tồn tại $$G\subseteq E$$ sao cho
+Nếu $$\dim_K(E)=n$$, mỗi họ độc lập $$u_1,\ldots,u_r$$ bổ sung được thành một cơ sở bằng đúng $$n-r$$ vector. Đặc biệt, với mỗi không gian con $$F\subseteq E$$, tồn tại $$G\subseteq E$$ sao cho
 
 $$
-E=F\oplus G,\qquad \dim_K G=n-\dim_K F.
+E=F\oplus G,\qquad \dim_K(G)=n-\dim_K(F).
 $$
 
 </div>
@@ -388,7 +388,7 @@ $$
 (a,b,c)=(a,b,a+2b)+(0,0,c-a-2b).
 $$
 
-Thành phần thứ nhất thuộc $$F$$ và thành phần thứ hai thuộc $$G$$. Ta đọc được $$\dim_{\mathbb R}F=2$$ và $$\dim_{\mathbb R}G=1$$ từ các cơ sở vừa dựng.
+Thành phần thứ nhất thuộc $$F$$ và thành phần thứ hai thuộc $$G$$. Ta đọc được $$\dim_{\mathbb R}(F)=2$$ và $$\dim_{\mathbb R}(G)=1$$ từ các cơ sở vừa dựng.
 
 <div class="math-statement" markdown="block">
 
@@ -397,10 +397,10 @@ Thành phần thứ nhất thuộc $$F$$ và thành phần thứ hai thuộc $$G
 Nếu $$E_1,\ldots,E_k$$ hữu hạn chiều trên cùng trường $$K$$ thì
 
 $$
-\dim_K(E_1\times\cdots\times E_k)=\sum_{i=1}^k\dim_K E_i.
+\dim_K(E_1\times\cdots\times E_k)=\sum_{i=1}^k\dim_K(E_i).
 $$
 
-Nếu $$E=E_1\oplus\cdots\oplus E_k$$ là một tổng trực tiếp trong thì $$\dim_K E=\sum_i\dim_K E_i$$.
+Nếu $$E=E_1\oplus\cdots\oplus E_k$$ là một tổng trực tiếp trong thì $$\dim_K(E)=\sum_i\dim_K(E_i)$$.
 
 </div>
 
@@ -470,13 +470,13 @@ Nếu $$D$$ là một không gian con bù của siêu phẳng $$H$$, chọn $$a\
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Siêu phẳng trong không gian hữu hạn chiều)</p>
 
-Giả sử $$\dim_K E=n\ge1$$. Một không gian con $$H$$ của $$E$$ là siêu phẳng khi và chỉ khi
+Giả sử $$\dim_K(E)=n\ge1$$. Một không gian con $$H$$ của $$E$$ là siêu phẳng khi và chỉ khi
 
 $$
-\dim_K H=n-1.
+\dim_K(H)=n-1.
 $$
 
-Trong không gian hữu hạn chiều, số $$\dim_K E-\dim_K H$$ gọi là **đối chiều** (codimension) của $$H$$ trong $$E$$. Vì vậy các siêu phẳng là các không gian con có đối chiều $$1$$.
+Trong không gian hữu hạn chiều, số $$\dim_K(E)-\dim_K(H)$$ gọi là **đối chiều** (codimension) của $$H$$ trong $$E$$. Vì vậy các siêu phẳng là các không gian con có đối chiều $$1$$.
 
 </div>
 
@@ -484,9 +484,9 @@ Trong không gian hữu hạn chiều, số $$\dim_K E-\dim_K H$$ gọi là **đ
 
 <summary>Chứng minh</summary>
 
-Nếu $$H$$ là siêu phẳng, chọn $$a\notin H$$. Theo định lý trên, $$E=H\oplus Ka$$. Vì $$a\ne0_E$$, họ gồm một vector $$a$$ là cơ sở của $$Ka$$. Công thức số chiều của tổng trực tiếp cho $$n=\dim_K H+1$$.
+Nếu $$H$$ là siêu phẳng, chọn $$a\notin H$$. Theo định lý trên, $$E=H\oplus Ka$$. Vì $$a\ne0_E$$, họ gồm một vector $$a$$ là cơ sở của $$Ka$$. Công thức số chiều của tổng trực tiếp cho $$n=\dim_K(H)+1$$.
 
-Nếu $$\dim_K H=n-1$$, chọn một cơ sở $$(h_1,\ldots,h_{n-1})$$ của $$H$$. Theo định lý bổ sung cơ sở, có thể thêm đúng một vector $$a$$ để được cơ sở $$(h_1,\ldots,h_{n-1},a)$$ của $$E$$. Vector $$a$$ nằm ngoài $$H$$, vì nếu $$a\in H$$ thì cơ sở vừa dựng phụ thuộc tuyến tính. Mỗi vector của $$E$$ là tổng một phần tử của $$H$$ và một bội của $$a$$. Tính độc lập của cơ sở cho $$H\cap Ka=\{0_E\}$$. Do đó $$E=H\oplus Ka$$, nên $$H$$ là siêu phẳng.
+Nếu $$\dim_K(H)=n-1$$, chọn một cơ sở $$(h_1,\ldots,h_{n-1})$$ của $$H$$. Theo định lý bổ sung cơ sở, có thể thêm đúng một vector $$a$$ để được cơ sở $$(h_1,\ldots,h_{n-1},a)$$ của $$E$$. Vector $$a$$ nằm ngoài $$H$$, vì nếu $$a\in H$$ thì cơ sở vừa dựng phụ thuộc tuyến tính. Mỗi vector của $$E$$ là tổng một phần tử của $$H$$ và một bội của $$a$$. Tính độc lập của cơ sở cho $$H\cap Ka=\{0_E\}$$. Do đó $$E=H\oplus Ka$$, nên $$H$$ là siêu phẳng.
 
 </details>
 
@@ -506,7 +506,7 @@ $$
 
 <summary>Chứng minh</summary>
 
-Đặt $$r=\dim_K F$$ và $$n=\dim_K E$$. Chọn cơ sở $$(f_1,\ldots,f_r)$$ của $$F$$ và lấy $$x\in E\setminus F$$. Trong một quan hệ
+Đặt $$r=\dim_K(F)$$ và $$n=\dim_K(E)$$. Chọn cơ sở $$(f_1,\ldots,f_r)$$ của $$F$$ và lấy $$x\in E\setminus F$$. Trong một quan hệ
 
 $$
 \lambda x+\sum_{i=1}^r b_i f_i=0_E,
@@ -514,7 +514,7 @@ $$
 
 nếu $$\lambda\ne0_K$$ thì $$x=-\lambda^{-1}\sum_i b_i f_i\in F$$, mâu thuẫn. Vậy $$\lambda=0_K$$, và tính độc lập của $$(f_i)$$ buộc mọi $$b_i=0_K$$. Họ $$(f_1,\ldots,f_r,x)$$ độc lập tuyến tính, nên có thể bổ sung thành một cơ sở $$(f_1,\ldots,f_r,v_{r+1},\ldots,v_{n-1},x)$$ của $$E$$.
 
-Lấy $$H$$ là không gian sinh bởi $$n-1$$ vector đứng trước $$x$$ trong cơ sở đó. Các vector này độc lập, nên $$\dim_K H=n-1$$ và $$H$$ là một siêu phẳng. Ta có $$F\subseteq H$$ vì $$H$$ chứa các $$f_i$$. Tính độc lập của toàn bộ cơ sở cho $$x\notin H$$.
+Lấy $$H$$ là không gian sinh bởi $$n-1$$ vector đứng trước $$x$$ trong cơ sở đó. Các vector này độc lập, nên $$\dim_K(H)=n-1$$ và $$H$$ là một siêu phẳng. Ta có $$F\subseteq H$$ vì $$H$$ chứa các $$f_i$$. Tính độc lập của toàn bộ cơ sở cho $$x\notin H$$.
 
 Mọi siêu phẳng trong $$\mathcal H_F$$ đều chứa $$F$$. Ngược lại, mỗi $$x\notin F$$ bị loại khỏi giao vì siêu phẳng vừa dựng thuộc $$\mathcal H_F$$ mà không chứa $$x$$. Vậy giao bằng $$F$$.
 
@@ -591,7 +591,7 @@ Số hạng thứ nhất thuộc siêu phẳng $$x+2y-z=0$$. Số hạng thứ h
 Cho $$K\subseteq L$$ là hai trường và $$E$$ là không gian vector trên $$L$$. Ký hiệu $$E_K$$ chỉ không gian thu được khi giữ nguyên phép cộng của $$E$$ và chỉ dùng các vô hướng trong $$K$$. Nếu $$E$$ hữu hạn chiều trên $$L$$ và $$L$$ hữu hạn chiều trên $$K$$, thì
 
 $$
-\dim_K E_K=\dim_L E\cdot\dim_K L.
+\dim_K(E_K)=\dim_L(E)\cdot\dim_K(L).
 $$
 
 Nếu $$E\ne\{0_E\}$$ và $$E_K$$ hữu hạn chiều thì cả $$E$$ trên $$L$$ lẫn $$L$$ trên $$K$$ đều hữu hạn chiều.

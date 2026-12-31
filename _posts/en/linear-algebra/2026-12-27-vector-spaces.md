@@ -573,7 +573,37 @@ $$
 =\left\{x\in\prod_{i\in I}V_i:\#\operatorname{supp}(x)<\infty\right\}.
 $$
 
-In fact, the support of $$\lambda x+\mu y$$ is contained in $$\operatorname{supp}(x)\cup\operatorname{supp}(y)$$. Each $$V_i$$ has a **canonical inclusion** $$\iota_i$$ into the external direct sum, sending $$v$$ to the tuple with $$v$$ in coordinate $$i$$ and zeros elsewhere. We have $$\pi_i\circ\iota_i=\operatorname{id}_{V_i}$$ and $$\pi_j\circ\iota_i=0$$ for $$j\ne i$$.
+In fact, the support of $$\lambda x+\mu y$$ is contained in $$\operatorname{supp}(x)\cup\operatorname{supp}(y)$$.
+
+</div>
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Definition</span> (Canonical inclusion into the external direct sum)</p>
+
+Fix $$i\in I$$. The **canonical inclusion** of $$V_i$$ into the external direct sum is the map
+
+$$
+\iota_i\colon V_i\longrightarrow\bigoplus_{j\in I}V_j,\qquad
+v\longmapsto (y_j)_{j\in I},
+\qquad
+y_j=
+\begin{cases}
+v,&j=i,\\
+0_{V_j},&j\ne i.
+\end{cases}
+$$
+
+Since $$\operatorname{supp}(\iota_i(v))\subseteq\{i\}$$, the family $$\iota_i(v)$$ always belongs to the external direct sum. For example, in $$V_1\oplus V_2\oplus V_3$$, a vector $$v\in V_2$$ gives $$\iota_2(v)=(0_{V_1},v,0_{V_3})$$.
+
+In coordinate $$i$$, the map $$\iota_i$$ keeps the input vector. In every other coordinate, it gives the zero vector of the corresponding space. Since direct-sum operations are coordinatewise, $$\iota_i$$ is linear. Write $$\pi_j$$ for the $$j$$th coordinate projection restricted to the direct sum. Then
+
+$$
+\pi_i\circ\iota_i=\operatorname{id}_{V_i},\qquad
+\pi_j\circ\iota_i=0_{V_i\to V_j}\quad(j\ne i),
+$$
+
+where $$0_{V_i\to V_j}$$ is the zero map. The first identity recovers $$v$$ by projecting $$\iota_i(v)$$ onto coordinate $$i$$, so $$\iota_i$$ is injective.
 
 </div>
 

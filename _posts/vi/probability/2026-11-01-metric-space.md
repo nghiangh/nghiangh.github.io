@@ -1066,7 +1066,7 @@ Quy ước $$\inf\varnothing=+\infty$$. Khi $$s=0$$, mỗi tập khác rỗng tr
 
 $$
 \mathcal H^s(A)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(A),\qquad
-\dim_H A=\inf\{s\ge0:\mathcal H^s(A)=0\}.
+\dim_H(A)=\inf\{s\ge0:\mathcal H^s(A)=0\}.
 $$
 
 Một số quy ước nhân $$\mathcal H^s$$ với một hằng số dương phụ thuộc vào $$s$$. Hệ số này làm thay đổi giá trị độ đo và giữ nguyên số chiều.
@@ -1092,7 +1092,7 @@ $$
 \le \delta^{t-s}\sum_i(\operatorname{diam}U_i)^s.
 $$
 
-Bất đẳng thức đúng theo từng số hạng vì $$\operatorname{diam}U_i<\delta$$, kể cả trường hợp đường kính bằng 0 theo quy ước đã nêu. Lấy cận dưới đúng, ta được $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. Nếu $$\mathcal H^s(A)<\infty$$ thì vế phải bị chặn trên bởi $$\delta^{t-s}\mathcal H^s(A)\to0$$. Vậy $$\mathcal H^t(A)=0$$. Nếu $$t>\dim_H A$$ thì theo định nghĩa cận dưới đúng, có một $$s<t$$ sao cho $$\mathcal H^s(A)=0$$, suy ra $$\mathcal H^t(A)=0$$. Nếu $$s<\dim_H A$$ và $$\mathcal H^s(A)<\infty$$, chọn $$t$$ nằm hẳn giữa $$s$$ và $$\dim_H A$$. Theo ước lượng trên, $$\mathcal H^t(A)=0$$, mâu thuẫn với $$t<\dim_H A$$. Vậy $$\mathcal H^s(A)=+\infty$$ khi số mũ nằm dưới số chiều Hausdorff.
+Bất đẳng thức đúng theo từng số hạng vì $$\operatorname{diam}U_i<\delta$$, kể cả trường hợp đường kính bằng 0 theo quy ước đã nêu. Lấy cận dưới đúng, ta được $$\mathcal H_\delta^t(A)\le\delta^{t-s}\mathcal H_\delta^s(A)$$. Nếu $$\mathcal H^s(A)<\infty$$ thì vế phải bị chặn trên bởi $$\delta^{t-s}\mathcal H^s(A)\to0$$. Vậy $$\mathcal H^t(A)=0$$. Nếu $$t>\dim_H(A)$$ thì theo định nghĩa cận dưới đúng, có một $$s<t$$ sao cho $$\mathcal H^s(A)=0$$, suy ra $$\mathcal H^t(A)=0$$. Nếu $$s<\dim_H(A)$$ và $$\mathcal H^s(A)<\infty$$, chọn $$t$$ nằm hẳn giữa $$s$$ và $$\dim_H(A)$$. Theo ước lượng trên, $$\mathcal H^t(A)=0$$, mâu thuẫn với $$t<\dim_H(A)$$. Vậy $$\mathcal H^s(A)=+\infty$$ khi số mũ nằm dưới số chiều Hausdorff.
 
 Với $$s=0$$, chọn $$m$$ điểm phân biệt trong $$A$$. Lấy $$\delta>0$$ không lớn hơn khoảng cách nhỏ nhất giữa hai điểm đã chọn, hoặc lấy $$\delta>0$$ tùy ý nếu $$m=1$$. Mỗi tập trong phủ chứa tối đa một điểm đã chọn, nên phủ có ít nhất $$m$$ tập và tổng chi phí ít nhất là $$m$$. Nếu $$A$$ hữu hạn, phủ bằng các tập một phần tử cho tổng chi phí đúng bằng $$\lvert A\rvert$$. Kết hợp với cận dưới, ta được $$\mathcal H^0(A)=\lvert A\rvert$$. Nếu $$A$$ vô hạn, cận dưới đúng với mọi $$m$$ hữu hạn, nên độ đo bằng $$+\infty$$. Đặc biệt, tập một điểm có số chiều bằng 0 vì phủ bằng chính nó có chi phí 0 với mọi $$s>0$$.
 

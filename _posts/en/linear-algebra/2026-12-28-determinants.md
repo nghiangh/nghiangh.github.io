@@ -294,7 +294,7 @@ $$
 1_K=D_{\mathcal B}(f_1,\ldots,f_n)D_{\mathcal C}(e_1,\ldots,e_n).
 $$
 
-Thus $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ and $$D_{\mathcal C}(e_1,\ldots,e_n)=D_{\mathcal B}(f_1,\ldots,f_n)^{-1}$$. If $$(x_1,\ldots,x_n)$$ is a basis, take it for $$\mathcal C$$ to see that its determinant in $$\mathcal B$$ is nonzero. If $$D_{\mathcal B}(x_1,\ldots,x_n)\ne0_K$$, the proposition on alternating forms forces the tuple to be independent. It has exactly $$n=\dim_K E$$ elements, so it is a basis.
+Thus $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ and $$D_{\mathcal C}(e_1,\ldots,e_n)=D_{\mathcal B}(f_1,\ldots,f_n)^{-1}$$. If $$(x_1,\ldots,x_n)$$ is a basis, take it for $$\mathcal C$$ to see that its determinant in $$\mathcal B$$ is nonzero. If $$D_{\mathcal B}(x_1,\ldots,x_n)\ne0_K$$, the proposition on alternating forms forces the tuple to be independent. It has exactly $$n=\dim_K(E)$$ elements, so it is a basis.
 
 </details>
 
@@ -306,20 +306,22 @@ Thus $$D_{\mathcal B}(f_1,\ldots,f_n)\ne0_K$$ and $$D_{\mathcal C}(e_1,\ldots,e_
 
 Let $$E$$ be finite-dimensional and $$T:E\to E$$ linear. The **determinant** $$\det(T)$$ is the unique scalar satisfying
 $$
-D(Tx_1,\ldots,Tx_n)=\det(T)D(x_1,\ldots,x_n).
+D(T(x_1),\ldots,T(x_n))=\det(T)D(x_1,\ldots,x_n).
 $$
 
-for every alternating $$n$$-linear form $$D$$ on $$E$$, where $$n=\dim_K E\ge1$$. If $$E=\{0\}$$, set $$\det(T)=1_K$$.
+for every alternating $$n$$-linear form $$D$$ on $$E$$, where $$n=\dim_K(E)\ge1$$. If $$E=\{0\}$$, set $$\det(T)=1_K$$.
 
 </div>
 
-To see that the scalar is uniquely determined, fix a nonzero alternating form $$D$$. The map $$(x_1,\ldots,x_n)\mapsto D(Tx_1,\ldots,Tx_n)$$ is multilinear because $$T(ax+by)=aTx+bTy$$ and $$D$$ is linear in each slot. If $$x_i=x_j$$, then $$Tx_i=Tx_j$$, so the new form is alternating. Since the space of alternating $$n$$-linear forms has dimension $$1$$, the new form equals $$cD$$ for a unique $$c\in K$$. For any other alternating form $$D'=\lambda D$$,
+To see that the scalar is uniquely determined, fix a nonzero alternating form $$D$$. The map $$(x_1,\ldots,x_n)\mapsto D(T(x_1),\ldots,T(x_n))$$ is multilinear because $$T(ax+by)=aT(x)+bT(y)$$ and $$D$$ is linear in each slot. If $$x_i=x_j$$, then $$T(x_i)=T(x_j)$$, so the new form is alternating. Since the space of alternating $$n$$-linear forms has dimension $$1$$, the new form equals $$cD$$ for a unique $$c\in K$$. For any other alternating form $$D'=\lambda D$$,
 
 $$
-D'(Tx_1,\ldots,Tx_n)
-=\lambda D(Tx_1,\ldots,Tx_n)
-=\lambda c D(x_1,\ldots,x_n)
-=cD'(x_1,\ldots,x_n).
+\begin{aligned}
+D'(T(x_1),\ldots,T(x_n))
+&=\lambda D(T(x_1),\ldots,T(x_n))\\
+&=\lambda c D(x_1,\ldots,x_n)\\
+&=cD'(x_1,\ldots,x_n).
+\end{aligned}
 $$
 
 Thus the same scalar $$c$$ works for every $$D'$$ and equals $$\det(T)$$.
@@ -338,7 +340,7 @@ $$
 The map $$T$$ is invertible exactly when $$\det(T)\ne0_K$$. If $$T$$ is invertible, then $$\det(T^{-1})=\det(T)^{-1}$$. In the basis $$\mathcal B=(e_1,\ldots,e_n)$$,
 
 $$
-\det(T)=D_{\mathcal B}(Te_1,\ldots,Te_n).
+\det(T)=D_{\mathcal B}(T(e_1),\ldots,T(e_n)).
 $$
 
 </div>
@@ -350,21 +352,21 @@ $$
 Suppose $$n\ge1$$ and put $$D=D_{\mathcal B}$$. Taking $$x_j=e_j$$ in the defining identity for $$\det(T)$$ gives
 
 $$
-D(Te_1,\ldots,Te_n)=\det(T)D(e_1,\ldots,e_n)=\det(T).
+D(T(e_1),\ldots,T(e_n))=\det(T)D(e_1,\ldots,e_n)=\det(T).
 $$
 
-When $$T=\operatorname{id}_E$$, the left-hand side is $$1_K$$. For endomorphisms $$S,T$$, use the defining identity for $$S$$ on the tuple $$(Te_1,\ldots,Te_n)$$, then use the formula just obtained for $$T$$.
+When $$T=\operatorname{id}_E$$, the left-hand side is $$1_K$$. For endomorphisms $$S,T$$, use the defining identity for $$S$$ on the tuple $$(T(e_1),\ldots,T(e_n))$$, then use the formula just obtained for $$T$$.
 
 $$
 \begin{aligned}
 \det(S\circ T)
-&=D(S(Te_1),\ldots,S(Te_n))\\
-&=\det(S)D(Te_1,\ldots,Te_n)\\
+&=D(S(T(e_1)),\ldots,S(T(e_n)))\\
+&=\det(S)D(T(e_1),\ldots,T(e_n))\\
 &=\det(S)\det(T).
 \end{aligned}
 $$
 
-By the basis criterion, $$\det(T)\ne0_K$$ exactly when $$(Te_1,\ldots,Te_n)$$ is a basis of $$E$$. If it is a basis, define $$U:E\to E$$ linearly by $$U(Te_j)=e_j$$ for every $$j$$. The composition $$U\circ T$$ fixes each $$e_j$$, and $$T\circ U$$ fixes each $$Te_j$$. Each composition is the identity because it fixes every vector of a basis. Hence $$U=T^{-1}$$. Conversely, if $$T$$ is invertible, multiplicativity for $$T^{-1}\circ T$$ gives
+By the basis criterion, $$\det(T)\ne0_K$$ exactly when $$(T(e_1),\ldots,T(e_n))$$ is a basis of $$E$$. If it is a basis, define $$U:E\to E$$ linearly by $$U(T(e_j))=e_j$$ for every $$j$$. The composition $$U\circ T$$ fixes each $$e_j$$, and $$T\circ U$$ fixes each $$T(e_j)$$. Each composition is the identity because it fixes every vector of a basis. Hence $$U=T^{-1}$$. Conversely, if $$T$$ is invertible, multiplicativity for $$T^{-1}\circ T$$ gives
 
 $$
 1_K=\det(T^{-1}\circ T)=\det(T^{-1})\det(T).
@@ -511,6 +513,103 @@ $$
 Over $$\mathbb R$$ this matrix is invertible. If the entries are interpreted in a field of characteristic $$2$$, the result is $$0_K$$.
 
 Over $$\mathbb R$$ the sign of $$\det A$$ can be read during elimination. If row additions and $$q$$ row swaps reduce $$A$$ to an upper triangular matrix $$U=(u_{ij})$$, then $$\det A=(-1)^q\prod_i u_{ii}$$. When every $$u_{ii}$$ is nonzero, the sign is the product of the row permutation sign and the signs of the diagonal entries. If any diagonal entry is zero, the determinant is zero.
+
+### 6.1. Determinant, orientation, and volume {#geometric-meaning}
+
+Work in $$\mathbb R^n$$ with its standard orthonormal basis $$\mathcal E=(e_1,\ldots,e_n)$$. The ordered vectors $$(x_1,\ldots,x_n)$$ generate the parallelotope
+
+$$
+P(x_1,\ldots,x_n)
+=\left\{\sum_{i=1}^n t_i x_i:\ 0\le t_i\le1\text{ for every }i\right\}.
+$$
+
+In the plane this is a parallelogram. In three dimensions it is a solid with parallelogram faces. When the edges are independent, the sign of $$D_{\mathcal E}(x_1,\ldots,x_n)$$ compares the orientation of the ordered edges with the orientation of $$\mathcal E$$. Exchanging two edges leaves the solid unchanged and reverses its orientation, so the signed volume changes sign.
+
+To see why signed volume is linear in each edge, fix the other edges as a base. If they are independent, they span a hyperplane. Once the positive normal direction is chosen in accordance with the ordering, the signed height of the varying edge is its component along that normal. This component is linear in the edge. Multiplying by the fixed volume of the base gives linearity in that slot. Adding a linear combination of the base edges also leaves the volume unchanged because that combination has zero normal component. If the base edges are dependent, every resulting parallelotope has zero $$n$$-dimensional volume. Alternation captures the case of two coincident edges, while normalization sets the volume of the unit cube to $$1$$.
+
+<div class="math-statement" markdown="block">
+
+<p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Signed volume and the volume scale factor)</p>
+
+Let $$P=P(x_1,\ldots,x_n)$$ and let $$T:\mathbb R^n\to\mathbb R^n$$ be linear. Write $$\operatorname{vol}_n$$ for $$n$$-dimensional Euclidean volume. Then
+
+$$
+\begin{aligned}
+\operatorname{vol}_n(P(x_1,\ldots,x_n))
+&=\bigl\lvert D_{\mathcal E}(x_1,\ldots,x_n)\bigr\rvert,\\
+D_{\mathcal E}(T(x_1),\ldots,T(x_n))
+&=\det(T)D_{\mathcal E}(x_1,\ldots,x_n),\\
+\operatorname{vol}_n(T(P))
+&=\lvert\det(T)\rvert\,\operatorname{vol}_n(P).
+\end{aligned}
+$$
+
+When $$\operatorname{vol}_n(P)>0$$, these identities give two ratios.
+
+$$
+\det(T)=\frac{D_{\mathcal E}(T(x_1),\ldots,T(x_n))}
+                   {D_{\mathcal E}(x_1,\ldots,x_n)},\qquad
+\lvert\det(T)\rvert
+=\frac{\operatorname{vol}_n(T(P))}{\operatorname{vol}_n(P)}.
+$$
+
+If $$\det(T)>0$$, orientation is preserved. If $$\det(T)<0$$, orientation is reversed. If $$\det(T)=0$$, the image lies in a subspace of dimension less than $$n$$ and has zero $$n$$-dimensional volume.
+
+</div>
+
+<details class="math-proof" markdown="block">
+
+<summary>Proof</summary>
+
+If $$(x_1,\ldots,x_n)$$ is dependent, the parallelotope lies in a subspace of dimension less than $$n$$, so its $$n$$-dimensional volume is zero. Its determinant also vanishes by alternation. Now assume that the edges are independent. Set $$W_0=\{0\}$$ and, for each $$1\le i\le n$$, take
+
+$$
+W_{i-1}=\operatorname{span}\{x_1,\ldots,x_{i-1}\},\qquad
+u_i=x_i-\operatorname{proj}_{W_{i-1}}(x_i).
+$$
+
+Consider the parallelotope generated by $$x_1,\ldots,x_i$$ in its $$i$$-dimensional span. Its base is generated by $$x_1,\ldots,x_{i-1}$$. The cross-sections parallel to the base are translates of the base at perpendicular distances spanning an interval of length $$\lVert u_i\rVert$$. Thus the $$i$$-dimensional volume is the base volume times the height $$\lVert u_i\rVert$$. Successive applications of the base-times-height formula, starting with the length $$\lVert u_1\rVert=\lVert x_1\rVert$$, give
+
+$$
+\operatorname{vol}_n(P(x_1,\ldots,x_n))
+=\prod_{i=1}^n\lVert u_i\rVert.
+$$
+
+Each replacement of $$x_i$$ by $$u_i$$ subtracts a linear combination of the preceding edges. The already replaced edges $$(u_1,\ldots,u_{i-1})$$ still span $$W_{i-1}$$, because each difference $$x_j-u_j$$ belongs to the span of the edges preceding slot $$j$$. The replacement therefore preserves the determinant. The vectors $$q_i=u_i/\lVert u_i\rVert$$ form an orthonormal basis. The matrix $$Q$$ with columns $$q_i$$ satisfies $$Q^\top Q=I_n$$, so $$1=\det(Q^\top Q)=(\det Q)^2$$. Multilinearity lets us factor out the edge lengths, giving
+
+$$
+D_{\mathcal E}(x_1,\ldots,x_n)
+=D_{\mathcal E}(u_1,\ldots,u_n)
+=\left(\prod_{i=1}^n\lVert u_i\rVert\right)\det Q.
+$$
+
+Since $$\lvert\det Q\rvert=1$$, taking absolute values proves the first volume identity.
+
+Linearity sends $$\sum_i t_i x_i$$ to $$\sum_i t_i T(x_i)$$ with the same coefficients $$t_i$$. As the coefficients range over $$[0,1]$$, this gives the set equality
+
+$$
+T(P(x_1,\ldots,x_n))=P(T(x_1),\ldots,T(x_n)).
+$$
+
+The signed volume identity is the defining formula for $$\det(T)$$ applied to the normalized form $$D_{\mathcal E}$$. Take absolute values and apply the volume formula to both sets of edges to obtain the scale factor $$\lvert\det(T)\rvert$$. If $$\det(T)=0$$, $$T$$ is singular, so the image of the parallelotope lies in the proper subspace $$\operatorname{im}T$$.
+
+</details>
+
+In the plane, take $$x_1=(1,0)$$, $$x_2=(1,2)$$, and $$T(a,b)=(-2a+b,3b)$$. Then $$T(x_1)=(-2,0)$$ and $$T(x_2)=(0,6)$$. The standard matrix of $$T$$ is upper triangular with diagonal entries $$-2$$ and $$3$$, so $$\det(T)=-6$$. Computing on the two edge tuples gives
+
+$$
+D_{\mathcal E}(x_1,x_2)
+=\det\begin{pmatrix}1&1\\0&2\end{pmatrix}=2,\qquad
+D_{\mathcal E}(T(x_1),T(x_2))
+=\det\begin{pmatrix}-2&0\\0&6\end{pmatrix}=-12.
+$$
+
+The area goes from $$2$$ to $$12$$, a factor of $$6$$. The curved arrows run from the first edge to the second. The original pair turns counterclockwise and its image turns clockwise.
+
+<figure class="article-figure">
+  <img src="{{ '/assets/determinant-volume-scaling.png' | relative_url }}" alt="Two coordinate plots at the same scale. On the left, edges from the origin to (1, 0) and (1, 2) form a counterclockwise parallelogram of area 2. On the right, their images end at (−2, 0) and (0, 6), forming a clockwise rectangle of area 12." width="2064" height="1284" loading="lazy">
+  <figcaption>The transformation multiplies area by 6 and reverses orientation. The signed area changes from 2 to −12.</figcaption>
+</figure>
 
 ## 7. Minors, Laplace expansion, and the adjugate {#minors-and-laplace}
 

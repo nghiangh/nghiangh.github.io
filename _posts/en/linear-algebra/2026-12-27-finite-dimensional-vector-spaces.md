@@ -264,10 +264,10 @@ Take two bases $$B,B'$$ with $$\lvert B\rvert=p$$ and $$\lvert B'\rvert=q$$. App
 The **dimension** of a finite-dimensional vector space $$E$$ over $$K$$ is the common cardinality of its bases. For any basis $$B$$,
 
 $$
-\dim_K E=\lvert B\rvert.
+\dim_K(E)=\lvert B\rvert.
 $$
 
-The basis of the zero space is the empty set, so $$\dim_K\{0_E\}=0$$.
+The basis of the zero space is the empty set, so $$\dim_K(\{0_E\})=0$$.
 
 </div>
 
@@ -283,7 +283,7 @@ Let $$E$$ be finite-dimensional, let $$L\subseteq E$$ be linearly independent, a
 
 <summary>Proof</summary>
 
-Set $$n=\dim_K E$$. By the bound in step 2 of the preceding proof, every linearly independent subset of $$E$$ has at most $$n$$ elements. Thus $$L$$ is finite. Set $$L_0=L$$ and $$r=\lvert L_0\rvert$$.
+Set $$n=\dim_K(E)$$. By the bound in step 2 of the preceding proof, every linearly independent subset of $$E$$ has at most $$n$$ elements. Thus $$L$$ is finite. Set $$L_0=L$$ and $$r=\lvert L_0\rvert$$.
 
 If $$L_k$$ spans $$E$$, stop. If $$\operatorname{span}_K L_k\ne E$$, there is some $$s_{k+1}\in S\setminus\operatorname{span}_K L_k$$. Indeed, if $$\operatorname{span}_K L_k$$ contained $$S$$, it would also contain $$\operatorname{span}_K S=E$$. Set $$L_{k+1}=L_k\cup\{s_{k+1}\}$$.
 
@@ -305,7 +305,7 @@ Every spanning set $$S$$ of a finite-dimensional space $$E$$ contains a basis of
 
 <summary>Proof</summary>
 
-Apply the extension theorem with $$L=\varnothing$$ to obtain a basis $$B\subseteq S$$. By the theorem on the cardinality of bases, $$B$$ has exactly $$\dim_K E$$ elements.
+Apply the extension theorem with $$L=\varnothing$$ to obtain a basis $$B\subseteq S$$. By the theorem on the cardinality of bases, $$B$$ has exactly $$\dim_K(E)$$ elements.
 
 </details>
 
@@ -327,11 +327,11 @@ Step 2 in the proof of the theorem on the cardinality of bases gives the require
 
 **Remark 1 (Recognizing a basis once the dimension is known)**
 
-If $$\dim_K E=n$$, the exchange lemma gives at most $$n$$ entries for an independent family and at least $$n$$ for a finite spanning family. An independent family of exactly $$n$$ vectors is a basis because it can be extended to a basis, and the final basis also has $$n$$ vectors. A spanning family of exactly $$n$$ vectors is a basis because it contains a basis of size $$n$$.
+If $$\dim_K(E)=n$$, the exchange lemma gives at most $$n$$ entries for an independent family and at least $$n$$ for a finite spanning family. An independent family of exactly $$n$$ vectors is a basis because it can be extended to a basis, and the final basis also has $$n$$ vectors. A spanning family of exactly $$n$$ vectors is a basis because it contains a basis of size $$n$$.
 
 **Example 2 (Dimension of a bounded-degree polynomial space)**
 
-The set $$K[X]_{\le d}$$ consists of the zero polynomial and polynomials of degree at most $$d$$. The family $$(1,X,\ldots,X^d)$$ spans it because each polynomial is a sum of monomials of those degrees. It is independent because the zero polynomial has every coefficient zero. Thus $$\dim_K K[X]_{\le d}=d+1$$. The full space $$K[X]$$ has independent families $$(1,X,\ldots,X^d)$$ of arbitrary length, so it cannot have a finite spanning family.
+The set $$K[X]_{\le d}$$ consists of the zero polynomial and polynomials of degree at most $$d$$. The family $$(1,X,\ldots,X^d)$$ spans it because each polynomial is a sum of monomials of those degrees. It is independent because the zero polynomial has every coefficient zero. Thus $$\dim_K(K[X]_{\le d})=d+1$$. The full space $$K[X]$$ has independent families $$(1,X,\ldots,X^d)$$ of arbitrary length, so it cannot have a finite spanning family.
 
 ## 4. Dimension of subspaces and direct sums {#subspaces-and-direct-sums}
 
@@ -339,11 +339,11 @@ The set $$K[X]_{\le d}$$ consists of the zero polynomial and polynomials of degr
 
 <p class="math-statement-title"><span class="math-statement-kind">Theorem</span> (Dimension of a subspace)</p>
 
-Let $$F\subseteq E$$ be a subspace with $$\dim_K E=n<\infty$$. Then $$F$$ is finite-dimensional and
+Let $$F\subseteq E$$ be a subspace with $$\dim_K(E)=n<\infty$$. Then $$F$$ is finite-dimensional and
 
 $$
-\dim_K F\le\dim_K E,\qquad
-\dim_K F=\dim_K E\quad\Longleftrightarrow\quad F=E.
+\dim_K(F)\le\dim_K(E),\qquad
+\dim_K(F)=\dim_K(E)\quad\Longleftrightarrow\quad F=E.
 $$
 
 </div>
@@ -354,7 +354,7 @@ $$
 
 Every independent family in $$F$$ is independent in $$E$$ because the operations on $$F$$ are inherited from $$E$$. Its length is therefore bounded by $$n$$. Choose an independent family of greatest length in $$F$$ and call it $$B_F$$. The empty family supplies a length to consider even if $$F=\{0_E\}$$.
 
-If some $$x\in F$$ lay outside the span of $$B_F$$, adjoining $$x$$ would still give an independent family, contradicting maximal length. Thus $$B_F$$ spans $$F$$ and is a basis, so $$\dim_K F\le n$$. If $$\dim_K F=n$$, the family $$B_F$$ is independent with $$n$$ entries in $$E$$, so it is also a basis of $$E$$. Then $$F=\operatorname{span}_K B_F=E$$. The converse follows from $$F=E$$.
+If some $$x\in F$$ lay outside the span of $$B_F$$, adjoining $$x$$ would still give an independent family, contradicting maximal length. Thus $$B_F$$ spans $$F$$ and is a basis, so $$\dim_K(F)\le n$$. If $$\dim_K(F)=n$$, the family $$B_F$$ is independent with $$n$$ entries in $$E$$, so it is also a basis of $$E$$. Then $$F=\operatorname{span}_K B_F=E$$. The converse follows from $$F=E$$.
 
 </details>
 
@@ -362,10 +362,10 @@ If some $$x\in F$$ lay outside the span of $$B_F$$, adjoining $$x$$ would still 
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Corollary</span> (Basis extension and complementary subspaces)</p>
 
-If $$\dim_K E=n$$, every independent family $$u_1,\ldots,u_r$$ can be extended to a basis by adjoining exactly $$n-r$$ vectors. In particular, each subspace $$F\subseteq E$$ has a complement $$G\subseteq E$$ such that
+If $$\dim_K(E)=n$$, every independent family $$u_1,\ldots,u_r$$ can be extended to a basis by adjoining exactly $$n-r$$ vectors. In particular, each subspace $$F\subseteq E$$ has a complement $$G\subseteq E$$ such that
 
 $$
-E=F\oplus G,\qquad \dim_K G=n-\dim_K F.
+E=F\oplus G,\qquad \dim_K(G)=n-\dim_K(F).
 $$
 
 </div>
@@ -390,7 +390,7 @@ $$
 (a,b,c)=(a,b,a+2b)+(0,0,c-a-2b).
 $$
 
-The first component belongs to $$F$$ and the second to $$G$$. The bases give $$\dim_{\mathbb R}F=2$$ and $$\dim_{\mathbb R}G=1$$.
+The first component belongs to $$F$$ and the second to $$G$$. The bases give $$\dim_{\mathbb R}(F)=2$$ and $$\dim_{\mathbb R}(G)=1$$.
 
 <div class="math-statement" markdown="block">
 
@@ -399,10 +399,10 @@ The first component belongs to $$F$$ and the second to $$G$$. The bases give $$\
 If $$E_1,\ldots,E_k$$ are finite-dimensional over the same field $$K$$, then
 
 $$
-\dim_K(E_1\times\cdots\times E_k)=\sum_{i=1}^k\dim_K E_i.
+\dim_K(E_1\times\cdots\times E_k)=\sum_{i=1}^k\dim_K(E_i).
 $$
 
-If $$E=E_1\oplus\cdots\oplus E_k$$ is an internal direct sum, then $$\dim_K E=\sum_i\dim_K E_i$$.
+If $$E=E_1\oplus\cdots\oplus E_k$$ is an internal direct sum, then $$\dim_K(E)=\sum_i\dim_K(E_i)$$.
 
 </div>
 
@@ -472,13 +472,13 @@ If $$D$$ is any complement of the hyperplane $$H$$, choose $$a\in D\setminus\{0_
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Corollary</span> (Hyperplanes in finite-dimensional spaces)</p>
 
-Suppose $$\dim_K E=n\ge1$$. A subspace $$H$$ of $$E$$ is a hyperplane if and only if
+Suppose $$\dim_K(E)=n\ge1$$. A subspace $$H$$ of $$E$$ is a hyperplane if and only if
 
 $$
-\dim_K H=n-1.
+\dim_K(H)=n-1.
 $$
 
-In finite dimensions, $$\dim_K E-\dim_K H$$ is the **codimension** of $$H$$ in $$E$$. Thus hyperplanes are the subspaces of codimension $$1$$.
+In finite dimensions, $$\dim_K(E)-\dim_K(H)$$ is the **codimension** of $$H$$ in $$E$$. Thus hyperplanes are the subspaces of codimension $$1$$.
 
 </div>
 
@@ -486,9 +486,9 @@ In finite dimensions, $$\dim_K E-\dim_K H$$ is the **codimension** of $$H$$ in $
 
 <summary>Proof</summary>
 
-If $$H$$ is a hyperplane, choose $$a\notin H$$. By the preceding theorem, $$E=H\oplus Ka$$. Since $$a\ne0_E$$, the single vector $$a$$ is a basis of $$Ka$$. The dimension formula for direct sums gives $$n=\dim_K H+1$$.
+If $$H$$ is a hyperplane, choose $$a\notin H$$. By the preceding theorem, $$E=H\oplus Ka$$. Since $$a\ne0_E$$, the single vector $$a$$ is a basis of $$Ka$$. The dimension formula for direct sums gives $$n=\dim_K(H)+1$$.
 
-If $$\dim_K H=n-1$$, choose a basis $$(h_1,\ldots,h_{n-1})$$ of $$H$$. The basis extension theorem lets us adjoin exactly one vector $$a$$ to obtain a basis $$(h_1,\ldots,h_{n-1},a)$$ of $$E$$. The vector $$a$$ lies outside $$H$$, since $$a\in H$$ would make the extended family linearly dependent. Every vector in $$E$$ is the sum of a vector in $$H$$ and a multiple of $$a$$. Independence of the basis gives $$H\cap Ka=\{0_E\}$$. Hence $$E=H\oplus Ka$$ and $$H$$ is a hyperplane.
+If $$\dim_K(H)=n-1$$, choose a basis $$(h_1,\ldots,h_{n-1})$$ of $$H$$. The basis extension theorem lets us adjoin exactly one vector $$a$$ to obtain a basis $$(h_1,\ldots,h_{n-1},a)$$ of $$E$$. The vector $$a$$ lies outside $$H$$, since $$a\in H$$ would make the extended family linearly dependent. Every vector in $$E$$ is the sum of a vector in $$H$$ and a multiple of $$a$$. Independence of the basis gives $$H\cap Ka=\{0_E\}$$. Hence $$E=H\oplus Ka$$ and $$H$$ is a hyperplane.
 
 </details>
 
@@ -508,7 +508,7 @@ $$
 
 <summary>Proof</summary>
 
-Let $$r=\dim_K F$$ and $$n=\dim_K E$$. Choose a basis $$(f_1,\ldots,f_r)$$ of $$F$$ and take $$x\in E\setminus F$$. In a relation
+Let $$r=\dim_K(F)$$ and $$n=\dim_K(E)$$. Choose a basis $$(f_1,\ldots,f_r)$$ of $$F$$ and take $$x\in E\setminus F$$. In a relation
 
 $$
 \lambda x+\sum_{i=1}^r b_i f_i=0_E,
@@ -516,7 +516,7 @@ $$
 
 if $$\lambda\ne0_K$$, then $$x=-\lambda^{-1}\sum_i b_i f_i\in F$$, a contradiction. Thus $$\lambda=0_K$$, and independence of $$(f_i)$$ forces every $$b_i=0_K$$. The family $$(f_1,\ldots,f_r,x)$$ is independent, so we can extend and reorder it to obtain a basis $$(f_1,\ldots,f_r,v_{r+1},\ldots,v_{n-1},x)$$ of $$E$$.
 
-Let $$H$$ be the span of the $$n-1$$ basis vectors preceding $$x$$. These vectors are independent, so $$\dim_K H=n-1$$ and $$H$$ is a hyperplane. Since $$H$$ contains the $$f_i$$, it contains $$F$$. Independence of the entire basis gives $$x\notin H$$.
+Let $$H$$ be the span of the $$n-1$$ basis vectors preceding $$x$$. These vectors are independent, so $$\dim_K(H)=n-1$$ and $$H$$ is a hyperplane. Since $$H$$ contains the $$f_i$$, it contains $$F$$. Independence of the entire basis gives $$x\notin H$$.
 
 Every hyperplane in $$\mathcal H_F$$ contains $$F$$. Conversely, each $$x\notin F$$ lies outside the intersection because the constructed hyperplane belongs to $$\mathcal H_F$$ and excludes $$x$$. Therefore the intersection equals $$F$$.
 
@@ -593,7 +593,7 @@ The first summand lies in the hyperplane $$x+2y-z=0$$. The second lies on the co
 Let $$K\subseteq L$$ be fields and let $$E$$ be a vector space over $$L$$. Write $$E_K$$ for the space obtained by keeping addition on $$E$$ and restricting scalars to $$K$$. If $$E$$ is finite-dimensional over $$L$$ and $$L$$ is finite-dimensional over $$K$$, then
 
 $$
-\dim_K E_K=\dim_L E\cdot\dim_K L.
+\dim_K(E_K)=\dim_L(E)\cdot\dim_K(L).
 $$
 
 If $$E\ne\{0_E\}$$ and $$E_K$$ is finite-dimensional, then both $$E$$ over $$L$$ and $$L$$ over $$K$$ are finite-dimensional.

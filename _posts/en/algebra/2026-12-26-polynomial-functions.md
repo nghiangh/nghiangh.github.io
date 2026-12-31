@@ -607,7 +607,7 @@ $$
 1,\alpha,\ldots,\alpha^{d-1}
 $$
 
-is a basis of the quotient over $$K$$, so $$\dim_K K[X]/(P)=d$$. We have $$P(\alpha)=0$$.
+is a basis of the quotient over $$K$$, so $$\dim_K(K[X]/(P))=d$$. We have $$P(\alpha)=0$$.
 
 </div>
 
