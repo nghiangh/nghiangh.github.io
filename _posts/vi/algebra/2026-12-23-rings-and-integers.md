@@ -257,4 +257,4 @@ Trong $$\mathbb Z\times\mathbb Z$$, tập $$D=\{(n,n)\mid n\in\mathbb Z\}$$ ch�
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.5 *L’anneau des entiers relatifs, la structure d’anneau*, tr. 73–76. ISBN 978-2-04-016450-8.

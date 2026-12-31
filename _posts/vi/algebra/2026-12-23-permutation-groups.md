@@ -339,4 +339,4 @@ Số nhóm con theo các cấp $$1,2,3,4,6,8,12,24$$ lần lượt là $$1,9,4,7
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương V, §§ V.4–V.7, tr. 168–201.

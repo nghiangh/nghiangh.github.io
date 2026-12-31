@@ -648,4 +648,4 @@ Nếu hàm Euclid $$\delta$$ còn thỏa $$\delta(d)<\delta(a)$$ mỗi khi $$d\m
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương VII, §§ VII.1–VII.3, tr. 256–277.

@@ -9,11 +9,11 @@ math: true
 authors: [nghia-hieu-nguyen]
 ---
 
-[Luật số lớn]({{ '/vi/writing/probability/law-of-large-numbers/' | relative_url }}) cho biết trung bình mẫu tiến về kỳ vọng khi cỡ mẫu tăng. Định lý giới hạn trung tâm mô tả phân phối của sai lệch sau khi nhân với $$\sqrt n$$. Sau khi chia tiếp cho độ lệch chuẩn của mỗi quan sát, phân phối giới hạn là phân phối chuẩn tắc. Kết quả này là cơ sở để xấp xỉ xác suất liên quan đến tổng và trung bình mẫu.
+[Luật số lớn]({{ '/vi/writing/probability/law-of-large-numbers/' | relative_url }}) cho biết trung bình mẫu (sample mean) tiến về kỳ vọng (expectation) khi cỡ mẫu tăng. Định lý giới hạn trung tâm mô tả phân phối của sai lệch sau khi nhân với $$\sqrt n$$. Sau khi chia tiếp cho độ lệch chuẩn (standard deviation) của mỗi quan sát, phân phối giới hạn là phân phối chuẩn (normal distribution) tắc. Kết quả này là cơ sở để xấp xỉ xác suất liên quan đến tổng và trung bình mẫu.
 
-## Tổng riêng và thang dao động {#partial-sums-and-the-fluctuation-scale}
+## Tổng riêng (partial sum) và thang dao động {#partial-sums-and-the-fluctuation-scale}
 
-Cho $$X_1,X_2,\ldots$$ là các biến ngẫu nhiên thực độc lập và cùng phân phối (IID), có kỳ vọng $$\mu$$ và phương sai $$0<\sigma^2<\infty$$. Ký hiệu tổng riêng và trung bình mẫu lần lượt là
+Cho $$X_1,X_2,\ldots$$ là các biến ngẫu nhiên thực (real-valued random variables) độc lập và cùng phân phối (independent and identically distributed, IID), có kỳ vọng $$\mu$$ và phương sai (variance) $$0<\sigma^2<\infty$$. Ký hiệu tổng riêng và trung bình mẫu lần lượt là
 
 $$
 S_n=\sum_{j=1}^n X_j,\qquad \bar X_n=\frac{S_n}{n}.
@@ -34,9 +34,9 @@ Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}
 =\frac{\bar X_n-\mu}{\sigma/\sqrt n}.
 $$
 
-Mỗi $$Z_n$$ có kỳ vọng $$0$$ và phương sai $$1$$. Luật số lớn yếu cho $$\bar X_n\xrightarrow{\mathbb P}\mu$$. Định lý giới hạn trung tâm xác định phân phối giới hạn của $$Z_n$$, tức sai lệch của trung bình mẫu khi đo theo đơn vị $$\sigma/\sqrt n$$.
+Mỗi $$Z_n$$ có kỳ vọng $$0$$ và phương sai $$1$$. Luật số lớn yếu (weak law of large numbers) cho $$\bar X_n\xrightarrow{\mathbb P}\mu$$. Định lý giới hạn trung tâm xác định phân phối giới hạn của $$Z_n$$, tức sai lệch của trung bình mẫu khi đo theo đơn vị $$\sigma/\sqrt n$$.
 
-## Định lý giới hạn trung tâm {#the-classical-central-limit-theorem}
+## Định lý giới hạn trung tâm (central limit theorem) {#the-classical-central-limit-theorem}
 
 <div class="math-statement" markdown="block">
 
@@ -60,14 +60,14 @@ $$
 
 </div>
 
-Theo định nghĩa, [hội tụ theo phân phối]({{ '/vi/writing/probability/convergence-of-random-variables/#convergence-in-distribution' | relative_url }}) đòi hỏi hàm phân phối của $$Z_n$$ hội tụ tại mọi điểm liên tục của hàm phân phối giới hạn. Vì $$\Phi$$ liên tục trên $$\mathbb R$$, công thức trên đúng với mọi $$z\in\mathbb R$$. Các quan sát ban đầu có thể có phân phối rời rạc, liên tục tuyệt đối hoặc hỗn hợp.
+Theo định nghĩa, [hội tụ theo phân phối]({{ '/vi/writing/probability/convergence-of-random-variables/#convergence-in-distribution' | relative_url }}) đòi hỏi hàm phân phối của $$Z_n$$ hội tụ tại mọi điểm liên tục của hàm phân phối giới hạn. Vì $$\Phi$$ liên tục trên $$\mathbb R$$, công thức trên đúng với mọi $$z\in\mathbb R$$. Các quan sát ban đầu có thể có phân phối rời rạc (discrete distribution), liên tục tuyệt đối (absolutely continuous) hoặc hỗn hợp.
 
 Giả thiết $$\sigma>0$$ bảo đảm phép chuẩn hóa xác định. Nếu $$\sigma^2=0$$, ta có $$X_j=\mu$$ a.s. với mọi $$j$$, nên $$S_n-n\mu=0$$ a.s. với mọi $$n$$.
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Đặt $$Y_j=(X_j-\mu)/\sigma$$ và gọi $$\varphi(t)=\mathbb E[e^{itY_1}]$$ là hàm đặc trưng chung của các $$Y_j$$. Khi đó $$\mathbb E[Y_1]=0$$, $$\mathbb E[Y_1^2]=1$$ và $$Z_n=(Y_1+\cdots+Y_n)/\sqrt n$$. Tính độc lập cho phép tách kỳ vọng của tích thành tích các kỳ vọng.
+Đặt $$Y_j=(X_j-\mu)/\sigma$$ và gọi $$\varphi(t)=\mathbb E[e^{itY_1}]$$ là hàm đặc trưng (characteristic function) chung của các $$Y_j$$. Khi đó $$\mathbb E[Y_1]=0$$, $$\mathbb E[Y_1^2]=1$$ và $$Z_n=(Y_1+\cdots+Y_n)/\sqrt n$$. Tính độc lập (independence) cho phép tách kỳ vọng của tích thành tích các kỳ vọng.
 
 $$
 \begin{aligned}
@@ -109,7 +109,7 @@ Vì $$b_n^n=(1-t^2/(2n))^n\to e^{-t^2/2}$$, ta có $$\varphi_{Z_n}(t)\to e^{-t^2
 
 Phép trừ kỳ vọng làm số hạng bậc nhất trong khai triển Taylor triệt tiêu. Phương sai quyết định số hạng bậc hai. Khi thay $$u=t/\sqrt n$$, số hạng bậc hai trở thành $$-t^2/(2n)$$ và tạo ra giới hạn $$e^{-t^2/2}$$ sau khi nâng lên lũy thừa $$n$$.
 
-## Xấp xỉ chuẩn cho tổng và trung bình {#normal-approximations-for-sums-and-means}
+## Xấp xỉ chuẩn (normal approximation) cho tổng và trung bình {#normal-approximations-for-sums-and-means}
 
 Với cỡ mẫu đủ lớn, ta dùng $$\mathcal N(n\mu,n\sigma^2)$$ để xấp xỉ phân phối của $$S_n$$ và $$\mathcal N(\mu,\sigma^2/n)$$ để xấp xỉ phân phối của $$\bar X_n$$. Để tính xác suất tổng nằm trong một khoảng, ta chuẩn hóa hai đầu mút rồi lấy hiệu hai giá trị của hàm phân phối chuẩn tắc.
 
@@ -139,7 +139,7 @@ Chia hai đầu mút của khoảng ban đầu cho $$48$$, ta thu được cùng
 
 </details>
 
-### Xấp xỉ phân phối nhị thức và hiệu chỉnh liên tục {#binomial-approximation-and-continuity-correction}
+### Xấp xỉ phân phối nhị thức (binomial distribution) và hiệu chỉnh liên tục (continuity correction) {#binomial-approximation-and-continuity-correction}
 
 Nếu các $$X_j$$ là biến Bernoulli IID với xác suất thành công $$p\in(0,1)$$, tổng $$S_n$$ đếm số lần thành công và có phân phối $$\operatorname{Bin}(n,p)$$. Vì $$\mathbb E[X_j]=p$$ và $$\operatorname{Var}(X_j)=p(1-p)$$, định lý giới hạn trung tâm cho
 
@@ -147,7 +147,7 @@ $$
 \frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}\mathcal N(0,1).
 $$
 
-Để xấp xỉ $$\mathbb P(j\le S_n\le k)$$ với hai số nguyên $$j\le k$$, ta gắn mỗi giá trị nguyên $$r$$ với một khoảng rộng một đơn vị, có tâm tại $$r$$. Các khoảng ứng với $$j,\ldots,k$$ trải từ $$j-\tfrac12$$ đến $$k+\tfrac12$$. Vì $$S_n$$ chỉ nhận giá trị nguyên, biến cố $$\{j\le S_n\le k\}$$ bằng $$\{j-\tfrac12<S_n<k+\tfrac12\}$$. Dùng hai đầu mút đã dịch khi tính xác suất chuẩn là bước **hiệu chỉnh liên tục**.
+Để xấp xỉ $$\mathbb P(j\le S_n\le k)$$ với hai số nguyên $$j\le k$$, ta gắn mỗi giá trị nguyên $$r$$ với một khoảng rộng một đơn vị, có tâm tại $$r$$. Các khoảng ứng với $$j,\ldots,k$$ trải từ $$j-\tfrac12$$ đến $$k+\tfrac12$$. Vì $$S_n$$ chỉ nhận giá trị nguyên, biến cố (event) $$\{j\le S_n\le k\}$$ bằng $$\{j-\tfrac12<S_n<k+\tfrac12\}$$. Dùng hai đầu mút đã dịch khi tính xác suất chuẩn là bước **hiệu chỉnh liên tục** (continuity correction).
 
 $$
 \mathbb P(j\le S_n\le k)
@@ -168,7 +168,7 @@ $$
 \approx0.7699.
 $$
 
-Tính trực tiếp theo hàm khối xác suất nhị thức cho kết quả
+Tính trực tiếp theo hàm khối xác suất (probability mass function, PMF) nhị thức cho kết quả
 
 $$
 \mathbb P(25\le S_{100}\le35)
@@ -178,15 +178,15 @@ $$
 
 </details>
 
-## Thay thế độ lệch chuẩn tổng thể {#replacing-the-population-standard-deviation}
+## Thay thế độ lệch chuẩn tổng thể (population standard deviation) {#replacing-the-population-standard-deviation}
 
-Khi chưa biết độ lệch chuẩn tổng thể $$\sigma$$, ta dùng độ lệch chuẩn mẫu $$s_n$$ để chuẩn hóa. Hệ quả sau cho thấy $$s_n$$ hội tụ theo xác suất về $$\sigma$$ và phép thay này vẫn cho cùng phân phối giới hạn.
+Khi chưa biết độ lệch chuẩn tổng thể $$\sigma$$, ta dùng độ lệch chuẩn mẫu (sample standard deviation) $$s_n$$ để chuẩn hóa. Hệ quả sau cho thấy $$s_n$$ hội tụ theo xác suất (convergence in probability) về $$\sigma$$ và phép thay này vẫn cho cùng phân phối giới hạn.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="corollary">Hệ quả</span> (Chuẩn hóa trung bình bằng độ lệch chuẩn mẫu)</p>
 
-Giữ các giả thiết của định lý giới hạn trung tâm cổ điển. Với $$n\ge2$$, đặt $$s_n^2$$ là phương sai mẫu và $$s_n=\sqrt{s_n^2}$$.
+Giữ các giả thiết của định lý giới hạn trung tâm cổ điển. Với $$n\ge2$$, đặt $$s_n^2$$ là phương sai mẫu (sample variance) và $$s_n=\sqrt{s_n^2}$$.
 
 $$
 s_n^2=\frac1{n-1}\sum_{j=1}^n(X_j-\bar X_n)^2.

@@ -607,7 +607,7 @@ $$
 1,\alpha,\ldots,\alpha^{d-1}
 $$
 
-is a basis of the quotient over $$K$$, so $$\dim_K(K[X]/(P))=d$$. We have $$P(\alpha)=0$$.
+is a basis of the quotient over $$K$$, so $$\dim_K K[X]/(P)=d$$. We have $$P(\alpha)=0$$.
 
 </div>
 
@@ -706,4 +706,4 @@ If $$F\equiv G\pmod P$$ and $$x$$ is a root of $$P$$ in an extension field, then
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter VII, §§ VII.4–VII.7, pp. 278–314.

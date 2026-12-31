@@ -9,23 +9,23 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Trong bài [Không gian metric]({{ '/vi/writing/probability/metric-space/' | relative_url }}), metric đo khoảng cách giữa hai điểm. Khi cần đo độ lớn của một vectơ, ta dùng **chuẩn**. Với không gian hàm, tích phân Lebesgue cung cấp cách đo độ lớn của hàm; từ đó, ta có thể định nghĩa **kỳ vọng** và **mômen** của biến ngẫu nhiên.
+Trong bài [Không gian metric]({{ '/vi/writing/probability/metric-space/' | relative_url }}), metric đo khoảng cách giữa hai điểm. Khi cần đo độ lớn của một vectơ, ta dùng **chuẩn**. Với không gian hàm, tích phân Lebesgue (Lebesgue integral) cung cấp cách đo độ lớn của hàm; từ đó, ta có thể định nghĩa **kỳ vọng** (expectation) và **moment** của biến ngẫu nhiên (random variable).
 
 ## Chuẩn {#norms}
 
-### Không gian vectơ định chuẩn {#normed-vector-spaces}
+### Không gian vectơ định chuẩn (normed vector space) {#normed-vector-spaces}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Chuẩn và không gian định chuẩn)</p>
 
-Cho $$V$$ là không gian vectơ trên $$\mathbb K=\mathbb R$$ hoặc $$\mathbb C$$. Một **chuẩn** là một ánh xạ $$\lVert\cdot\rVert:V\to[0,\infty)$$ thỏa mãn, với mọi $$x,y\in V$$ và $$a\in\mathbb K$$,
+Cho $$V$$ là không gian vectơ trên $$\mathbb K=\mathbb R$$ hoặc $$\mathbb C$$. Một **chuẩn** (norm) là một ánh xạ $$\lVert\cdot\rVert:V\to[0,\infty)$$ thỏa mãn, với mọi $$x,y\in V$$ và $$a\in\mathbb K$$,
 
 1. **Tính xác định dương.** $$\lVert x\rVert=0\iff x=0$$.
-2. **Tính thuần nhất tuyệt đối.** $$\lVert ax\rVert=\lvert a\rvert\,\lVert x\rVert$$.
-3. **Bất đẳng thức tam giác.** $$\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$$.
+2. **Tính thuần nhất tuyệt đối (absolute homogeneity).** $$\lVert ax\rVert=\lvert a\rvert\,\lVert x\rVert$$.
+3. **Bất đẳng thức tam giác (triangle inequality).** $$\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$$.
 
-Cặp $$(V,\lVert\cdot\rVert)$$ là một **không gian định chuẩn**.
+Cặp $$(V,\lVert\cdot\rVert)$$ là một **không gian định chuẩn** (normed space).
 
 </div>
 
@@ -101,15 +101,15 @@ $$
 
 Cả hai tổng hợp đều không âm, đối xứng và thỏa mãn bất đẳng thức tam giác bằng bất đẳng thức giá trị tuyệt đối thực. Số đầu tiên biến mất chỉ cho $$x=y$$, vì vậy tổng số là một metric. Cả hai tổng hợp đều được nhân với $$\lvert a\rvert$$ đến $$(x,y)\mapsto(ax,ay)$$. Tuy nhiên $$d(-1,1)=2$$ và $$d(0,2)=4$$, do đó phép tịnh tiến bằng $$1$$ thay đổi khoảng cách. Ở đây $$N(x)=d(x,0)=2\lvert x\rvert$$ là một chuẩn, nhưng $$N((-1)-1)=4$$ trong khi $$d(-1,1)=2$$. Việc phục hồi tất cả các khoảng cách theo cách này cũng đòi hỏi sự không thay đổi của dịch. -->
 
-### Phép nhúng đẳng cự vào không gian định chuẩn {#isometric-embeddings-into-normed-spaces}
+### Phép nhúng đẳng cự (isometric embedding) vào không gian định chuẩn {#isometric-embeddings-into-normed-spaces}
 
-Mọi không gian metric đều có thể được nhúng đẳng cự vào một không gian định chuẩn. Chẳng hạn, không gian gồm hai điểm cách nhau khoảng $$1$$ đẳng cự với tập $$\{0,1\}\subset\mathbb R$$. Tập này là một không gian con metric của $$\mathbb R$$, dù không phải là không gian vectơ. Thật vậy, mọi không gian vectơ thực hoặc phức khác không đều là tập vô hạn, vì mọi bội vô hướng của một vectơ khác không đều thuộc không gian.
+Mọi không gian metric (metric space) đều có thể được nhúng đẳng cự vào một không gian định chuẩn. Chẳng hạn, không gian gồm hai điểm cách nhau khoảng $$1$$ đẳng cự với tập $$\{0,1\}\subset\mathbb R$$. Tập này là một không gian con metric của $$\mathbb R$$, dù không phải là không gian vectơ. Thật vậy, mọi không gian vectơ thực hoặc phức khác không đều là tập vô hạn, vì mọi bội vô hướng của một vectơ khác không đều thuộc không gian.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Phép nhúng Kuratowski)</p>
 
-Mỗi không gian metric khác rỗng $$(X,d)$$ cho phép một phép nhúng đẳng cự $$J:X\to\ell^\infty(X)$$, nơi $$\ell^\infty(X)$$ là không gian vectơ thực gồm các hàm bị chặn trên $$X$$ với $$\lVert f\rVert_\infty=\sup_{z\in X}\lvert f(z)\rvert$$.
+Mỗi không gian metric khác rỗng $$(X,d)$$ cho phép một phép nhúng đẳng cự $$J:X\to\ell^\infty(X)$$, nơi $$\ell^\infty(X)$$ là không gian vectơ thực gồm các hàm bị chặn (bounded function) trên $$X$$ với $$\lVert f\rVert_\infty=\sup_{z\in X}\lvert f(z)\rvert$$.
 
 </div>
 
@@ -124,7 +124,7 @@ Với $$x,y,z\in X$$, ta có $$J(x)(z)-J(y)(z)=d(x,z)-d(y,z)$$. Bất đẳng th
 
 </details>
 
-### Bất đẳng thức tam giác đảo {#reverse-triangle-inequality}
+### Bất đẳng thức tam giác đảo (reverse triangle inequality) {#reverse-triangle-inequality}
 
 <div class="math-statement" markdown="block">
 
@@ -154,11 +154,11 @@ Viết $$x=(x-y)+y$$ và áp dụng bất đẳng thức tam giác để đượ
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Không gian Banach)</p>
 
-**Không gian Banach** là không gian định chuẩn mà mọi dãy Cauchy đều hội tụ theo chuẩn đến một phần tử thuộc không gian.
+**Không gian Banach** (Banach space) là không gian định chuẩn mà mọi dãy Cauchy (Cauchy sequence) đều hội tụ theo chuẩn đến một phần tử thuộc không gian.
 
 </div>
 
-## Tính tương đương của các chuẩn {#equivalence-of-norms}
+## Tính tương đương của các chuẩn (equivalence of norms) {#equivalence-of-norms}
 
 <div class="math-statement" markdown="block">
 
@@ -177,16 +177,16 @@ Các hằng số này không phụ thuộc vào $$x$$.
 
 <div class="math-statement" markdown="block">
 
-<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính tương đương và tôpô cảm sinh)</p>
+<p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính tương đương và tôpô cảm sinh (induced topology))</p>
 
-Hai chuẩn tương đương nếu và chỉ khi chúng tạo ra cùng một tôpô. Các chuẩn tương đương có cùng các dãy hội tụ với cùng một giới hạn, cùng các dãy Cauchy và cùng các tập bị chặn. Đặc biệt, tính đầy đủ được bảo tồn.
+Hai chuẩn tương đương (equivalent norms) nếu và chỉ khi chúng tạo ra cùng một tôpô. Các chuẩn tương đương có cùng các dãy hội tụ với cùng một giới hạn, cùng các dãy Cauchy và cùng các tập bị chặn (bounded set). Đặc biệt, tính đầy đủ (completeness) được bảo tồn.
 
 </div>
 
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Nếu $$cN_1\le N_2\le CN_1$$, áp dụng cả hai giới hạn cho $$x-y$$. Đối với bất kỳ trung tâm nào $$x$$ và bán kính $$r>0$$, $$B_1(x,r/C)\subseteq B_2(x,r)$$ và $$B_2(x,cr)\subseteq B_1(x,r)$$. Do đó, một hình cầu cho cả hai chuẩn chứa một quả cầu theo chuẩn này về cùng trung tâm, do đó hai tôpô có cùng các tập mở.
+Nếu $$cN_1\le N_2\le CN_1$$, áp dụng cả hai giới hạn cho $$x-y$$. Đối với bất kỳ trung tâm nào $$x$$ và bán kính $$r>0$$, $$B_1(x,r/C)\subseteq B_2(x,r)$$ và $$B_2(x,cr)\subseteq B_1(x,r)$$. Do đó, một hình cầu cho cả hai chuẩn chứa một quả cầu theo chuẩn này về cùng trung tâm, do đó hai tôpô có cùng các tập mở (open set).
 
 Áp dụng các bất đẳng thức trên cho $$x_n-x$$ đối với hội tụ và cho $$x_n-x_m$$ đối với điều kiện Cauchy. Việc áp dụng chúng cho khoảng cách từ nguồn gốc cũng cho thấy rằng các tập bị chặn trùng nhau. Những tuyên bố này có nghĩa là cả hai tiêu chuẩn đều hoàn chỉnh hoặc không.
 
@@ -242,9 +242,9 @@ Nếu $$V=\{0\}$$ chỉ có chuỗi số không liên tục. Nếu không, hãy 
 
 </details>
 
-## Không gian hàm {#function-space}
+## Không gian hàm (function space) {#function-space}
 
-Một vectơ có thể được xem như một hàm trên bộ kết thúc $$\{1,\ldots,n\}$$. Kết hợp các phối hợp của nó là tích hợp so với độ đo đếm. Thay thế độ đo đếm bằng một độ đo tích cực tùy tiện dẫn đến các chuẩn mực chức năng, và thay thế bình đẳng điểm bằng bình đẳng hầu như ở mọi nơi có tính toán cho các tập hợp mà tích hợp bỏ qua.
+Một vectơ có thể được xem như một hàm trên bộ kết thúc $$\{1,\ldots,n\}$$. Kết hợp các phối hợp của nó là tích hợp so với độ đo đếm (counting measure). Thay thế độ đo đếm bằng một độ đo tích (product measure) cực tùy tiện dẫn đến các chuẩn mực chức năng, và thay thế bình đẳng điểm bằng bình đẳng hầu như ở mọi nơi có tính toán cho các tập hợp mà tích hợp bỏ qua.
 
 ### Hội tụ điểm và hội tụ đều {#pointwise-and-uniform-convergence}
 
@@ -254,7 +254,7 @@ Cho $$E$$ là tập khác rỗng, $$f_n:E\to\mathbb R$$ với mỗi $$n\ge1$$, v
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hội tụ điểm)</p>
 
-Dãy hàm $$(f_n)$$ **hội tụ điểm** đến $$f$$ trên $$E$$ nếu dãy số $$(f_n(x))$$ hội tụ đến $$f(x)$$ với mỗi $$x\in E$$. Cụ thể,
+Dãy hàm $$(f_n)$$ **hội tụ điểm** (pointwise convergence) đến $$f$$ trên $$E$$ nếu dãy số $$(f_n(x))$$ hội tụ đến $$f(x)$$ với mỗi $$x\in E$$. Cụ thể,
 
 $$
 \forall x\in E,\quad \forall\varepsilon>0,\quad
@@ -269,7 +269,7 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hội tụ đều)</p>
 
-Dãy hàm $$(f_n)$$ **hội tụ đều** đến $$f$$ trên $$E$$ nếu với mỗi $$\varepsilon>0$$, có thể chọn cùng một chỉ số $$N$$ để sai số nhỏ hơn $$\varepsilon$$ tại mọi $$x\in E$$. Cụ thể,
+Dãy hàm $$(f_n)$$ **hội tụ đều** (uniform convergence) đến $$f$$ trên $$E$$ nếu với mỗi $$\varepsilon>0$$, có thể chọn cùng một chỉ số $$N$$ để sai số nhỏ hơn $$\varepsilon$$ tại mọi $$x\in E$$. Cụ thể,
 
 $$
 \forall\varepsilon>0,\quad
@@ -280,7 +280,7 @@ $$
 
 </div>
 
-Hội tụ đều kéo theo hội tụ điểm, vì chỉ số $$N$$ dùng chung cho mọi điểm cũng áp dụng tại từng $$x$$ cố định. Trên không gian các hàm bị chặn trên $$E$$, hội tụ đều tương đương với hội tụ theo **chuẩn supremum** $$\lVert g\rVert_{\mathrm{sup}}=\sup_{x\in E}\lvert g(x)\rvert$$.
+Hội tụ đều kéo theo hội tụ điểm, vì chỉ số $$N$$ dùng chung cho mọi điểm cũng áp dụng tại từng $$x$$ cố định. Trên không gian các hàm bị chặn trên $$E$$, hội tụ đều tương đương với hội tụ theo **chuẩn supremum** (supremum norm) $$\lVert g\rVert_{\mathrm{sup}}=\sup_{x\in E}\lvert g(x)\rvert$$.
 
 $$
 f_n\to f\ \text{đều trên }E

@@ -9,9 +9,9 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Một dãy biến ngẫu nhiên có thể hội tụ theo nhiều nghĩa. Ký hiệu a.s. (almost surely) chỉ một tính chất đúng với xác suất bằng một. Hội tụ hầu chắc xét dãy giá trị tại từng kết quả của phép thử. Hội tụ theo xác suất xét khả năng sai số tại bước $$n$$ vượt quá một ngưỡng cho trước. Hội tụ theo trung bình xét độ lớn của sai số qua kỳ vọng, còn hội tụ theo phân phối so sánh các phân phối của dãy. Xem lại cách xác định phân phối trong bài [Biến ngẫu nhiên]({{ '/vi/writing/probability/random-variable/' | relative_url }}).
+Một dãy biến ngẫu nhiên có thể hội tụ theo nhiều nghĩa. Ký hiệu a.s. (almost surely) chỉ một tính chất đúng với xác suất bằng một. Hội tụ hầu chắc xét dãy giá trị tại từng kết quả của phép thử. Hội tụ theo xác suất xét khả năng sai số tại bước $$n$$ vượt quá một ngưỡng cho trước. Hội tụ theo trung bình xét độ lớn của sai số qua kỳ vọng (expectation), còn hội tụ theo phân phối so sánh các phân phối của dãy. Xem lại cách xác định phân phối trong bài [Biến ngẫu nhiên]({{ '/vi/writing/probability/random-variable/' | relative_url }}).
 
-Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất và $$X_1,X_2,\ldots,X$$ là các biến ngẫu nhiên nhận giá trị thực trên không gian đó, trừ khi ta chỉ xét phân phối của chúng. Ta viết $$\mathbb E[Y]=\int_\Omega Y\,d\mathbb P$$ khi kỳ vọng xác định. Hội tụ theo phân phối vẫn có nghĩa khi các biến được định nghĩa trên những không gian xác suất khác nhau.
+Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất (probability space) và $$X_1,X_2,\ldots,X$$ là các biến ngẫu nhiên nhận giá trị thực (real-valued random variable) trên không gian đó, trừ khi ta chỉ xét phân phối của chúng. Ta viết $$\mathbb E[Y]=\int_\Omega Y\,d\mathbb P$$ khi kỳ vọng xác định. Hội tụ theo phân phối vẫn có nghĩa khi các biến được định nghĩa trên những không gian xác suất khác nhau.
 
 ## Hội tụ hầu chắc (almost sure convergence) {#almost-sure-convergence}
 
@@ -21,7 +21,7 @@ Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác su
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hội tụ hầu chắc)</p>
 
-Ta viết $$X_n\xrightarrow{\mathrm{a.s.}}X$$ nếu tồn tại một biến cố $$G\in\mathcal F$$ có $$\mathbb P(G)=1$$ sao cho
+Ta viết $$X_n\xrightarrow{\mathrm{a.s.}}X$$ nếu tồn tại một biến cố (event) $$G\in\mathcal F$$ có $$\mathbb P(G)=1$$ sao cho
 
 $$
 \forall\omega\in G,\quad \forall\varepsilon>0,\quad
@@ -33,7 +33,7 @@ Tương đương, $$\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1$$.
 
 </div>
 
-Đây là hội tụ điểm trên một biến cố có xác suất bằng một. Ta dùng cùng một tập $$G$$ cho mọi ngưỡng sai số, còn chỉ số $$N$$ có thể phụ thuộc vào cả kết quả $$\omega$$ và ngưỡng $$\varepsilon$$. Xem [Hội tụ điểm và hội tụ đều]({{ '/vi/writing/probability/normed-space/#pointwise-and-uniform-convergence' | relative_url }}).
+Đây là hội tụ điểm (pointwise convergence) trên một biến cố có xác suất bằng một. Ta dùng cùng một tập $$G$$ cho mọi ngưỡng sai số, còn chỉ số $$N$$ có thể phụ thuộc vào cả kết quả $$\omega$$ và ngưỡng $$\varepsilon$$. Xem [Hội tụ điểm và hội tụ đều]({{ '/vi/writing/probability/normed-space/#pointwise-and-uniform-convergence' | relative_url }}).
 
 <div class="math-statement" markdown="block">
 
@@ -60,7 +60,7 @@ Do đó, mỗi $$D_N^*$$ đều đo được. Dãy $$D_N^*(\omega)$$ không tăn
 
 Cố định $$\omega$$. Nếu $$D_n(\omega)\to0$$ thì với mỗi $$\varepsilon>0$$, từ một chỉ số nào đó trở đi, mọi sai số đều không vượt quá $$\varepsilon/2$$. Vì vậy, $$D_N^*(\omega)\le\varepsilon/2$$ khi $$N$$ đủ lớn. Ngược lại, từ $$0\le D_N(\omega)\le D_N^*(\omega)$$, nếu $$D_N^*(\omega)\to0$$ thì $$D_N(\omega)\to0$$. Do đó, tập hội tụ điểm chính là $$\{D^*=0\}$$.
 
-Nếu $$D^*=0$$ a.s. thì với mọi $$\varepsilon>0$$, dãy biến cố $$\{D_N^*>\varepsilon\}$$ giảm dần và giao của chúng có xác suất bằng không. Thật vậy, trên $$\{D^*=0\}$$, sai số phần đuôi cuối cùng nhỏ hơn $$\varepsilon$$. Tính liên tục từ trên của xác suất cho $$\mathbb P(D_N^*>\varepsilon)\to0$$.
+Nếu $$D^*=0$$ a.s. thì với mọi $$\varepsilon>0$$, dãy biến cố $$\{D_N^*>\varepsilon\}$$ giảm dần và giao của chúng có xác suất bằng không. Thật vậy, trên $$\{D^*=0\}$$, sai số phần đuôi cuối cùng nhỏ hơn $$\varepsilon$$. Tính liên tục từ trên (continuity from above) của xác suất cho $$\mathbb P(D_N^*>\varepsilon)\to0$$.
 
 Ngược lại, với mọi số nguyên dương $$j$$ và mọi $$N$$, ta có $$\{D^*>1/j\}\subseteq\{D_N^*>1/j\}$$. Nếu xác suất của biến cố ở vế phải tiến về không thì $$\mathbb P(D^*>1/j)=0$$ với mọi $$j$$. Vì $$\{D^*>0\}=\bigcup_{j\ge1}\{D^*>1/j\}$$, suy ra $$D^*=0$$ a.s.
 
@@ -73,7 +73,7 @@ $$
 \le\sum_{n\ge N}\mathbb P(D_n>\varepsilon)\longrightarrow0,
 $$
 
-nên ta áp dụng được tiêu chuẩn sai số phần đuôi. Đặc biệt, nếu $$\sum_n\mathbb E[D_n^p]<\infty$$ với một $$p\ge1$$ thì bất đẳng thức Markov $$\mathbb P(D_n>\varepsilon)\le\varepsilon^{-p}\mathbb E[D_n^p]$$ cho thấy mỗi chuỗi xác suất trên đều hữu hạn.
+nên ta áp dụng được tiêu chuẩn sai số phần đuôi. Đặc biệt, nếu $$\sum_n\mathbb E[D_n^p]<\infty$$ với một $$p\ge1$$ thì bất đẳng thức Markov (Markov's inequality) $$\mathbb P(D_n>\varepsilon)\le\varepsilon^{-p}\mathbb E[D_n^p]$$ cho thấy mỗi chuỗi xác suất trên đều hữu hạn.
 
 ## Hội tụ theo xác suất (Convergence in Probability) {#convergence-in-probability}
 
@@ -118,7 +118,7 @@ $$
 \mathbb E[\min\{1,D_n\}]\le\delta+\mathbb P(D_n>\delta).
 $$
 
-Nếu dãy hội tụ theo xác suất, giới hạn trên của kỳ vọng sai số cắt ngọn không vượt quá $$\delta$$ với mọi $$\delta$$ như trên. Cho $$\delta\downarrow0$$, ta được một chiều. Ngược lại, với mỗi $$\varepsilon>0$$, sai số cắt ngọn ít nhất bằng $$\min\{1,\varepsilon\}$$ mỗi khi $$D_n>\varepsilon$$. Vì vậy,
+Nếu dãy hội tụ theo xác suất, giới hạn trên (limit superior) của kỳ vọng sai số cắt ngọn không vượt quá $$\delta$$ với mọi $$\delta$$ như trên. Cho $$\delta\downarrow0$$, ta được một chiều. Ngược lại, với mỗi $$\varepsilon>0$$, sai số cắt ngọn ít nhất bằng $$\min\{1,\varepsilon\}$$ mỗi khi $$D_n>\varepsilon$$. Vì vậy,
 
 $$
 \mathbb P(D_n>\varepsilon)
@@ -153,7 +153,7 @@ Nếu dãy không hội tụ theo xác suất đến $$X$$ thì tồn tại $$\v
 
 </details>
 
-Giới hạn theo xác suất là duy nhất theo nghĩa a.s. Nếu $$X_n\xrightarrow{\mathbb P}X$$ và $$X_n\xrightarrow{\mathbb P}Y$$ thì bất đẳng thức tam giác cho
+Giới hạn theo xác suất là duy nhất theo nghĩa a.s. Nếu $$X_n\xrightarrow{\mathbb P}X$$ và $$X_n\xrightarrow{\mathbb P}Y$$ thì bất đẳng thức tam giác (triangle inequality) cho
 
 $$
 \mathbb P(\lvert X-Y\rvert>\varepsilon)
@@ -176,7 +176,7 @@ Cho $$g:\mathbb R^m\to\mathbb R$$ đo được Borel và liên tục tại $$\bo
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Với hội tụ a.s., lấy giao hữu hạn của các biến cố hội tụ ở từng tọa độ với biến cố hàm liên tục tại $$\boldsymbol X$$. Giao này có xác suất bằng một. Tại mỗi kết quả trong giao, kết luận suy ra từ tính liên tục thông thường của hàm.
+Với hội tụ a.s., lấy giao hữu hạn của các biến cố hội tụ ở từng tọa độ với biến cố hàm liên tục (continuous function) tại $$\boldsymbol X$$. Giao này có xác suất bằng một. Tại mỗi kết quả trong giao, kết luận suy ra từ tính liên tục thông thường của hàm.
 
 Với hội tụ theo xác suất, đặt $$D_n=\max_{1\le i\le m}\lvert X_n^{(i)}-X^{(i)}\rvert$$. Bất đẳng thức hợp cho
 
@@ -192,7 +192,7 @@ Chọn $$g(x,y)=ax+by$$ hoặc $$g(x,y)=xy$$ để thấy tổ hợp tuyến tí
 
 ### Biến nhận giá trị rời rạc {#discrete-valued-variables}
 
-Nếu các biến cùng nhận giá trị trong một tập đếm được trang bị metric rời rạc $$d(x,y)=\mathbf 1_{\{x\ne y\}}$$, thì biến cố $$\{d(X_n,X)>\varepsilon\}$$ trùng với $$\{X_n\ne X\}$$ khi $$0<\varepsilon<1$$. Do đó,
+Nếu các biến cùng nhận giá trị trong một tập đếm được trang bị metric rời rạc (discrete metric) $$d(x,y)=\mathbf 1_{\{x\ne y\}}$$, thì biến cố $$\{d(X_n,X)>\varepsilon\}$$ trùng với $$\{X_n\ne X\}$$ khi $$0<\varepsilon<1$$. Do đó,
 
 $$
 \begin{aligned}
@@ -205,9 +205,9 @@ $$
 
 Trong công thức thứ hai, biến cố ở vế phải gồm những kết quả mà từ một chỉ số nào đó trở đi, mọi giá trị của dãy đều bằng giá trị giới hạn. Điều này tương đương với khoảng cách rời rạc tiến về không, vì khoảng cách chỉ nhận giá trị không hoặc một. Cả hai tiêu chuẩn cũng áp dụng cho biến nhận giá trị nguyên với khoảng cách thông thường, vì hai số nguyên khác nhau cách nhau ít nhất một đơn vị.
 
-### Biến ngẫu nhiên trong không gian metric {#random-variables-in-metric-spaces}
+### Biến ngẫu nhiên (random variable) trong không gian metric (metric space) {#random-variables-in-metric-spaces}
 
-Với biến ngẫu nhiên nhận giá trị trong không gian metric khả ly $$(S,d)$$, ta dùng $$D_n=d(X_n,X)$$ thay cho trị tuyệt đối của sai số. Tiêu chuẩn sai số phần đuôi cho hội tụ a.s. và tiêu chuẩn dãy con cho hội tụ theo xác suất vẫn đúng vì các chứng minh chỉ dùng các sai số không âm $$D_n$$. Nếu hai metric trên $$S$$ sinh cùng một tôpô khả ly thì hội tụ a.s. theo hai metric là tương đương, vì chúng xác định cùng các dãy hội tụ tại từng kết quả. Hội tụ theo xác suất cũng tương đương theo hai metric, theo tiêu chuẩn dãy con áp dụng theo từng chiều.
+Với biến ngẫu nhiên nhận giá trị trong không gian metric khả ly (separable) $$(S,d)$$, ta dùng $$D_n=d(X_n,X)$$ thay cho trị tuyệt đối của sai số. Tiêu chuẩn sai số phần đuôi cho hội tụ a.s. và tiêu chuẩn dãy con cho hội tụ theo xác suất vẫn đúng vì các chứng minh chỉ dùng các sai số không âm $$D_n$$. Nếu hai metric trên $$S$$ sinh cùng một tôpô khả ly thì hội tụ a.s. theo hai metric là tương đương, vì chúng xác định cùng các dãy hội tụ tại từng kết quả. Hội tụ theo xác suất cũng tương đương theo hai metric, theo tiêu chuẩn dãy con áp dụng theo từng chiều.
 
 ## Hội tụ theo trung bình (Convergence in Mean) {#convergence-in-mean}
 
@@ -223,7 +223,7 @@ $$
 \longrightarrow0.
 $$
 
-Trường hợp $$p=1$$ gọi là **hội tụ theo trung bình**, hay **hội tụ theo sai số tuyệt đối trung bình**. Trường hợp $$p=2$$ gọi là **hội tụ theo trung bình bình phương**.
+Trường hợp $$p=1$$ gọi là **hội tụ theo trung bình**, hay **hội tụ theo sai số tuyệt đối trung bình** (mean absolute convergence). Trường hợp $$p=2$$ gọi là **hội tụ theo trung bình bình phương** (mean square convergence).
 
 </div>
 
@@ -246,7 +246,7 @@ Với $$1\le q\le p<\infty$$, hội tụ trong $$L^p$$ kéo theo hội tụ tron
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Với $$q<p$$, áp dụng bất đẳng thức Jensen cho hàm lõm $$t\mapsto t^{q/p}$$ đối với độ đo xác suất $$\mathbb P$$.
+Với $$q<p$$, áp dụng bất đẳng thức Jensen (Jensen's inequality) cho hàm lõm $$t\mapsto t^{q/p}$$ đối với độ đo xác suất (probability measure) $$\mathbb P$$.
 
 $$
 \mathbb E[\lvert X_n-X\rvert^q]
@@ -254,7 +254,7 @@ $$
 \le \bigl(\mathbb E[\lvert X_n-X\rvert^p]\bigr)^{q/p}.
 $$
 
-Lấy căn bậc $$q$$, ta được $$\lVert X_n-X\rVert_q\le\lVert X_n-X\rVert_p$$. Khi $$q=p$$, hai vế bằng nhau. Để chứng minh hội tụ theo xác suất, dùng cận trên $$\lvert X_n-X\rvert^p/\varepsilon^p$$ cho hàm chỉ thị của biến cố $$\{\lvert X_n-X\rvert>\varepsilon\}$$. Lấy kỳ vọng, ta được bất đẳng thức Markov dưới dạng
+Lấy căn bậc $$q$$, ta được $$\lVert X_n-X\rVert_q\le\lVert X_n-X\rVert_p$$. Khi $$q=p$$, hai vế bằng nhau. Để chứng minh hội tụ theo xác suất, dùng cận trên $$\lvert X_n-X\rvert^p/\varepsilon^p$$ cho hàm chỉ thị (indicator function) của biến cố $$\{\lvert X_n-X\rvert>\varepsilon\}$$. Lấy kỳ vọng, ta được bất đẳng thức Markov dưới dạng
 
 $$
 \mathbb P(\lvert X_n-X\rvert>\varepsilon)
@@ -264,15 +264,15 @@ $$
 
 </details>
 
-Giả thiết khống chế bởi một biến khả tích theo lũy thừa cho phép suy ra hội tụ theo chuẩn. Cụ thể, nếu $$X_n\to X$$ a.s. và $$\lvert X_n\rvert\le G$$ a.s. với mọi $$n$$, trong đó $$G\in L^p$$, thì $$\lvert X\rvert\le G$$ a.s. và $$\lvert X_n-X\rvert^p\le 2^pG^p$$. Định lý hội tụ bị chặn trội cho $$X_n\xrightarrow{L^p}X$$. Xem [Tích phân Lebesgue]({{ '/vi/writing/probability/lebesgue-integral/' | relative_url }}).
+Giả thiết khống chế bởi một biến khả tích theo lũy thừa cho phép suy ra hội tụ theo chuẩn. Cụ thể, nếu $$X_n\to X$$ a.s. và $$\lvert X_n\rvert\le G$$ a.s. với mọi $$n$$, trong đó $$G\in L^p$$, thì $$\lvert X\rvert\le G$$ a.s. và $$\lvert X_n-X\rvert^p\le 2^pG^p$$. Định lý hội tụ bị chặn trội (dominated convergence theorem) cho $$X_n\xrightarrow{L^p}X$$. Xem [Tích phân Lebesgue]({{ '/vi/writing/probability/lebesgue-integral/' | relative_url }}).
 
 Nếu chỉ biết hội tụ theo xác suất, trước hết trích một dãy con hội tụ a.s. để suy ra $$\lvert X\rvert\le G$$ a.s. Nếu sai số theo chuẩn $$L^p$$ không tiến về không thì tồn tại một dãy con trên đó sai số bị chặn dưới bởi một hằng số dương. Tiêu chuẩn dãy con cho phép trích tiếp một dãy con hội tụ a.s. Áp dụng định lý hội tụ bị chặn trội, sai số $$L^p$$ trên dãy con sau cùng tiến về không, mâu thuẫn với cận dưới.
 
 ### Các phép toán và moment bậc hai {#operations-and-second-moments}
 
-Bất đẳng thức Minkowski cho $$af_n+bg_n\xrightarrow{L^p}af+bg$$ nếu $$f_n\xrightarrow{L^p}f$$ và $$g_n\xrightarrow{L^p}g$$. Ánh xạ $$g$$ Lipschitz trên toàn miền xác định, với hằng số $$L$$, cũng bảo toàn hội tụ trong $$L^p$$ vì $$\lVert g(X_n)-g(X)\rVert_p\le L\lVert X_n-X\rVert_p$$. Cả các biến sau khi áp dụng hàm và biến giới hạn đều thuộc $$L^p$$ nhờ cận $$\lvert g(x)\rvert\le\lvert g(0)\rvert+L\lvert x\rvert$$ và vì độ đo của toàn bộ không gian xác suất bằng một.
+Bất đẳng thức Minkowski (Minkowski's inequality) cho $$af_n+bg_n\xrightarrow{L^p}af+bg$$ nếu $$f_n\xrightarrow{L^p}f$$ và $$g_n\xrightarrow{L^p}g$$. Ánh xạ $$g$$ Lipschitz trên toàn miền xác định, với hằng số $$L$$, cũng bảo toàn hội tụ trong $$L^p$$ vì $$\lVert g(X_n)-g(X)\rVert_p\le L\lVert X_n-X\rVert_p$$. Cả các biến sau khi áp dụng hàm và biến giới hạn đều thuộc $$L^p$$ nhờ cận $$\lvert g(x)\rvert\le\lvert g(0)\rvert+L\lvert x\rvert$$ và vì độ đo của toàn bộ không gian xác suất bằng một.
 
-Nếu $$X_n\xrightarrow{L^2}X$$ và $$Y_n\xrightarrow{L^2}Y$$ thì tích hội tụ trong $$L^1$$. Thật vậy, phân rã hiệu thành $$X_nY_n-XY=(X_n-X)Y_n+X(Y_n-Y)$$ rồi áp dụng bất đẳng thức Cauchy–Schwarz cho từng số hạng.
+Nếu $$X_n\xrightarrow{L^2}X$$ và $$Y_n\xrightarrow{L^2}Y$$ thì tích hội tụ trong $$L^1$$. Thật vậy, phân rã hiệu thành $$X_nY_n-XY=(X_n-X)Y_n+X(Y_n-Y)$$ rồi áp dụng bất đẳng thức Cauchy–Schwarz (Cauchy–Schwarz inequality) cho từng số hạng.
 
 $$
 \mathbb E[\lvert X_nY_n-XY\rvert]
@@ -281,15 +281,15 @@ $$
 \longrightarrow0.
 $$
 
-Ở đây, $$\lVert Y_n\rVert_2$$ bị chặn vì hội tụ đến $$\lVert Y\rVert_2$$. Lấy kỳ vọng cho thấy moment hỗn hợp bậc hai hội tụ. Các kỳ vọng cũng hội tụ, vì hội tụ trong $$L^2$$ kéo theo hội tụ trong $$L^1$$. Do đó, $$\operatorname{Cov}(X_n,Y_n)\to\operatorname{Cov}(X,Y)$$. Chọn $$Y_n=X_n$$ cho kết quả hội tụ của phương sai.
+Ở đây, $$\lVert Y_n\rVert_2$$ bị chặn vì hội tụ đến $$\lVert Y\rVert_2$$. Lấy kỳ vọng cho thấy moment hỗn hợp bậc hai hội tụ. Các kỳ vọng cũng hội tụ, vì hội tụ trong $$L^2$$ kéo theo hội tụ trong $$L^1$$. Do đó, $$\operatorname{Cov}(X_n,Y_n)\to\operatorname{Cov}(X,Y)$$. Chọn $$Y_n=X_n$$ cho kết quả hội tụ của phương sai (variance).
 
-### Tính khả tích đều và hội tụ theo trung bình {#uniform-integrability-and-convergence-in-mean}
+### Tính khả tích đều (uniform integrability) và hội tụ theo trung bình {#uniform-integrability-and-convergence-in-mean}
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính khả tích đều)</p>
 
-Một họ $$(Z_n)$$ gồm các biến ngẫu nhiên khả tích gọi là **khả tích đều** nếu
+Một họ $$(Z_n)$$ gồm các biến ngẫu nhiên khả tích gọi là **khả tích đều** (uniformly integrable) nếu
 
 $$
 \lim_{K\to\infty}\sup_n\mathbb E[\lvert Z_n\rvert\,\mathbf 1_{\{\lvert Z_n\rvert>K\}}]=0.
@@ -324,7 +324,7 @@ $$
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Giả sử họ $$\bigl(\lvert X_n\rvert^p\bigr)$$ khả tích đều. Ta chặn $$\sup_n\mathbb E[\lvert X_n\rvert^p]$$ bằng cách chọn một ngưỡng sao cho phần kỳ vọng ở đuôi bị chặn đều, còn phần dưới ngưỡng không vượt quá chính ngưỡng đó. Trích một dãy con hội tụ a.s. rồi áp dụng bổ đề Fatou, ta có $$X\in L^p$$. Đặt hàm cắt ngọn $$T_K(x)=\max(-K,\min(x,K))$$. Bất đẳng thức Minkowski cho
+Giả sử họ $$\bigl(\lvert X_n\rvert^p\bigr)$$ khả tích đều. Ta chặn $$\sup_n\mathbb E[\lvert X_n\rvert^p]$$ bằng cách chọn một ngưỡng sao cho phần kỳ vọng ở đuôi bị chặn đều, còn phần dưới ngưỡng không vượt quá chính ngưỡng đó. Trích một dãy con hội tụ a.s. rồi áp dụng bổ đề Fatou (Fatou's lemma), ta có $$X\in L^p$$. Đặt hàm cắt ngọn $$T_K(x)=\max(-K,\min(x,K))$$. Bất đẳng thức Minkowski cho
 
 $$
 \lVert X_n-X\rVert_p
@@ -359,7 +359,7 @@ Số hạng thứ nhất nhỏ đều với mọi $$n$$ đủ lớn, còn số h
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hội tụ theo phân phối)</p>
 
-Gọi $$F_n(x)=\mathbb P(X_n\le x)$$ và $$F(x)=\mathbb P(X\le x)$$ là các hàm phân phối tích lũy (CDF), tính theo độ đo xác suất của từng biến. Ta viết $$X_n\xrightarrow{d}X$$ nếu điều kiện sau được thỏa mãn.
+Gọi $$F_n(x)=\mathbb P(X_n\le x)$$ và $$F(x)=\mathbb P(X\le x)$$ là các hàm phân phối tích lũy (cumulative distribution function, CDF), tính theo độ đo xác suất của từng biến. Ta viết $$X_n\xrightarrow{d}X$$ nếu điều kiện sau được thỏa mãn.
 
 $$
 F_n(x)\longrightarrow F(x)\qquad
@@ -420,7 +420,7 @@ $$
 
 </details>
 
-### Biểu diễn Skorokhod trên đường thẳng thực {#skorokhod-representation-on-the-real-line}
+### Biểu diễn Skorokhod (Skorokhod representation) trên đường thẳng thực {#skorokhod-representation-on-the-real-line}
 
 <div class="math-statement" markdown="block">
 
@@ -445,7 +445,7 @@ Hàm không giảm $$Q$$ có nhiều nhất đếm được điểm gián đoạ
 
 Phép biểu diễn bảo toàn phân phối của từng biến khi dựng dãy mới trên một không gian xác suất chung. Việc **các biến ban đầu** có hội tụ a.s. hay không vẫn phụ thuộc vào cách chúng được xác định đồng thời.
 
-### Các tiêu chuẩn tương đương cho hội tụ yếu {#equivalent-tests-for-weak-convergence}
+### Các tiêu chuẩn tương đương cho hội tụ yếu (weak convergence) {#equivalent-tests-for-weak-convergence}
 
 <div class="math-statement" markdown="block">
 
@@ -454,9 +454,9 @@ Phép biểu diễn bảo toàn phân phối của từng biến khi dựng dãy
 Gọi $$\mu_n,\mu$$ lần lượt là phân phối của $$X_n,X$$. Mỗi điều kiện sau đều tương đương với $$X_n\xrightarrow{d}X$$.
 
 1. $$\mathbb E[g(X_n)]\to\mathbb E[g(X)]$$ với mọi hàm liên tục bị chặn $$g:\mathbb R\to\mathbb R$$.
-2. $$\limsup_n\mu_n(C)\le\mu(C)$$ với mọi tập đóng $$C$$.
-3. $$\liminf_n\mu_n(G)\ge\mu(G)$$ với mọi tập mở $$G$$.
-4. $$\mu_n(A)\to\mu(A)$$ với mọi tập Borel $$A$$ thỏa $$\mu(\partial A)=0$$, trong đó $$\partial A$$ là biên của $$A$$.
+2. $$\limsup_n\mu_n(C)\le\mu(C)$$ với mọi tập đóng (closed set) $$C$$.
+3. $$\liminf_n\mu_n(G)\ge\mu(G)$$ với mọi tập mở (open set) $$G$$.
+4. $$\mu_n(A)\to\mu(A)$$ với mọi tập Borel (Borel set) $$A$$ thỏa $$\mu(\partial A)=0$$, trong đó $$\partial A$$ là biên của $$A$$.
 
 </div>
 
@@ -465,7 +465,7 @@ Gọi $$\mu_n,\mu$$ lần lượt là phân phối của $$X_n,X$$. Mỗi điề
 
 Giả sử có hội tụ theo phân phối. Dùng biểu diễn Skorokhod, chọn các biến $$Y_n,Y$$ có phân phối tương ứng với $$X_n,X$$ và thỏa $$Y_n\to Y$$ a.s. Với hàm liên tục bị chặn $$g$$, ta có $$g(Y_n)\to g(Y)$$ a.s. Định lý hội tụ bị chặn trội cho điều kiện 1, vì các biến được dựng lại có đúng các phân phối ban đầu.
 
-Với tập đóng $$C$$, nếu $$Y\notin C$$ thì $$Y_n\notin C$$ từ một chỉ số nào đó trở đi. Do đó, $$\limsup_n\mathbf 1_{\{Y_n\in C\}}\le\mathbf 1_{\{Y\in C\}}$$ a.s. Áp dụng bổ đề Fatou cho các hàm chỉ thị của biến cố bù, ta được điều kiện 2. Lấy phần bù cho điều kiện 3. Để được điều kiện 4, áp dụng hai cận cho $$A^\circ\subseteq A\subseteq\overline A$$. Khi $$\mu(\partial A)=0$$, phần trong và bao đóng của tập đều có xác suất $$\mu(A)$$.
+Với tập đóng $$C$$, nếu $$Y\notin C$$ thì $$Y_n\notin C$$ từ một chỉ số nào đó trở đi. Do đó, $$\limsup_n\mathbf 1_{\{Y_n\in C\}}\le\mathbf 1_{\{Y\in C\}}$$ a.s. Áp dụng bổ đề Fatou cho các hàm chỉ thị của biến cố bù, ta được điều kiện 2. Lấy phần bù cho điều kiện 3. Để được điều kiện 4, áp dụng hai cận cho $$A^\circ\subseteq A\subseteq\overline A$$. Khi $$\mu(\partial A)=0$$, phần trong (interior) và bao đóng (closure) của tập đều có xác suất $$\mu(A)$$.
 
 Ở chiều ngược lại, gọi $$F_n,F$$ là các CDF và cố định một điểm liên tục $$x$$ của $$F$$. Điều kiện 2 cho cận trên khi áp dụng cho $$(-\infty,x]$$. Điều kiện 3 cho cận dưới khi áp dụng cho $$(-\infty,x)$$. Hai điều kiện kéo theo nhau qua phép lấy phần bù, và hai cận đều bằng $$F(x)$$. Điều kiện 4 trực tiếp cho $$F_n(x)\to F(x)$$ vì $$\mu(\{x\})=0$$.
 
@@ -481,7 +481,7 @@ Lấy kỳ vọng theo $$\mu_n$$ rồi áp dụng điều kiện 1 cho hai hàm 
 
 Các hàm chặn vừa dùng đều bị chặn và Lipschitz, nên chỉ kiểm tra điều kiện 1 trên lớp hàm đó là đủ. Điều kiện 4 cũng cho $$\mathbb P(a<X_n\le b)\to\mathbb P(a<X\le b)$$ mỗi khi $$\mathbb P(X=a)=\mathbb P(X=b)=0$$.
 
-### Định lý ánh xạ liên tục và định lý Slutsky {#continuous-mapping-and-slutskys-theorem}
+### Định lý ánh xạ liên tục (continuous mapping theorem) và định lý Slutsky (Slutsky's theorem) {#continuous-mapping-and-slutskys-theorem}
 
 <div class="math-statement" markdown="block">
 
@@ -516,7 +516,7 @@ Nếu $$c\ne0$$ thì $$X_n/Z_n\xrightarrow{d}X/c$$, với quy ước lấy một
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Trước hết, nếu $$A_n\xrightarrow{d}A$$ và $$\lvert B_n-A_n\rvert\to0$$ theo xác suất thì $$B_n\xrightarrow{d}A$$. Thật vậy, với mỗi hàm Lipschitz bị chặn $$g$$ có hằng số Lipschitz $$L$$, xét riêng biến cố $$\lvert B_n-A_n\rvert\le\delta$$ và phần bù của nó. Ta được
+Trước hết, nếu $$A_n\xrightarrow{d}A$$ và $$\lvert B_n-A_n\rvert\to0$$ theo xác suất thì $$B_n\xrightarrow{d}A$$. Thật vậy, với mỗi hàm Lipschitz bị chặn $$g$$ có hằng số Lipschitz (Lipschitz constant) $$L$$, xét riêng biến cố $$\lvert B_n-A_n\rvert\le\delta$$ và phần bù của nó. Ta được
 
 $$
 \bigl\lvert\mathbb E[g(B_n)]-\mathbb E[g(A_n)]\bigr\rvert
@@ -538,9 +538,9 @@ Số hạng thứ hai tiến về không. Giới hạn trên của số hạng t
 
 </details>
 
-Một hệ quả là $$a_n+b_nX_n\xrightarrow{d}a+bX$$ nếu các hằng số thực thỏa $$a_n\to a$$ và $$b_n\to b$$. Nếu cả hai giới hạn đều là biến ngẫu nhiên không hằng, hội tụ của từng phân phối biên chưa xác định được phân phối đồng thời. Chẳng hạn, lấy biến Bernoulli cân đối $$B$$, đặt $$X_n=B$$ với mọi $$n$$ và cho $$Z_n$$ nhận luân phiên $$B$$ và $$1-B$$. Cả hai phân phối biên đều cố định theo chỉ số, nhưng phân phối của $$X_n+Z_n$$ luân phiên giữa phân phối của $$2B$$ và phân phối tập trung tại $$1$$.
+Một hệ quả là $$a_n+b_nX_n\xrightarrow{d}a+bX$$ nếu các hằng số thực thỏa $$a_n\to a$$ và $$b_n\to b$$. Nếu cả hai giới hạn đều là biến ngẫu nhiên không hằng, hội tụ của từng phân phối biên (marginal distribution) chưa xác định được phân phối đồng thời (joint distribution). Chẳng hạn, lấy biến Bernoulli cân đối $$B$$, đặt $$X_n=B$$ với mọi $$n$$ và cho $$Z_n$$ nhận luân phiên $$B$$ và $$1-B$$. Cả hai phân phối biên đều cố định theo chỉ số, nhưng phân phối của $$X_n+Z_n$$ luân phiên giữa phân phối của $$2B$$ và phân phối tập trung tại $$1$$.
 
-### Hội tụ đồng thời {#joint-convergence}
+### Hội tụ đồng thời (joint convergence) {#joint-convergence}
 
 Trên một không gian metric, có thể định nghĩa hội tụ yếu của các phân phối qua sự hội tụ của kỳ vọng đối với mọi hàm kiểm tra liên tục bị chặn. Cụ thể, nếu $$(X_n,Z_n)\xrightarrow{d}(X,Z)$$ thì với mọi hàm liên tục $$g:\mathbb R^2\to\mathbb R$$, ta có $$g(X_n,Z_n)\xrightarrow{d}g(X,Z)$$. Thật vậy, với mỗi hàm liên tục bị chặn $$h:\mathbb R\to\mathbb R$$, hợp thành $$h\circ g$$ là một hàm liên tục bị chặn trên $$\mathbb R^2$$, nên các kỳ vọng tương ứng hội tụ. Áp dụng tiêu chuẩn một chiều cho các biến sau phép biến đổi, ta được kết luận. Chọn các phép chiếu để thu được hội tụ của từng phân phối biên. Chọn $$(x,z)\mapsto x+z$$ hoặc $$(x,z)\mapsto xz$$ để thu được hội tụ của tổng hoặc tích.
 
@@ -558,7 +558,7 @@ $$
 \sup_A\lvert\mu_n(A)-\mu(A)\rvert\longrightarrow0,
 $$
 
-trong đó cận trên đúng lấy theo mọi tập đo được. Đặc biệt, trên $$\mathbb R$$, các phân phối hội tụ yếu.
+trong đó cận trên đúng lấy theo mọi tập đo được (measurable set). Đặc biệt, trên $$\mathbb R$$, các phân phối hội tụ yếu.
 
 </div>
 
@@ -573,7 +573,7 @@ $$
 \longrightarrow0.
 $$
 
-Vì $$\int(f_n-f)\,d\nu=0$$, phần dương và phần âm của $$f_n-f$$ có tích phân bằng nhau. Do đó, trị tuyệt đối của hiệu xác suất trên bất kỳ tập $$A$$ nào không vượt quá giá trị tích phân chung này. Chọn $$A=\{f_n>f\}$$ thì đạt dấu bằng. Vì vậy,
+Vì $$\int(f_n-f)\,d\nu=0$$, phần dương (positive part) và phần âm (negative part) của $$f_n-f$$ có tích phân bằng nhau. Do đó, trị tuyệt đối của hiệu xác suất trên bất kỳ tập $$A$$ nào không vượt quá giá trị tích phân chung này. Chọn $$A=\{f_n>f\}$$ thì đạt dấu bằng. Vì vậy,
 
 $$
 \sup_A\lvert\mu_n(A)-\mu(A)\rvert
@@ -588,7 +588,7 @@ Hội tụ yếu có thể xảy ra mà xác suất của một số tập Borel
 
 ### Phân phối nhận giá trị nguyên và giới hạn Poisson {#integer-valued-laws-and-the-poisson-limit}
 
-Nếu $$X_n$$ và $$X$$ nhận giá trị nguyên, hội tụ theo phân phối tương đương với $$\mathbb P(X_n=k)\to\mathbb P(X=k)$$ tại mỗi số nguyên $$k$$. Ở chiều thuận, áp dụng tiêu chuẩn tập liên tục cho $$(k-1/2,k+1/2]$$. Ở chiều ngược lại, xem các xác suất điểm là mật độ trên $$\mathbb Z$$ theo độ đo đếm và áp dụng định lý Scheffé. Như vậy, hội tụ tại từng xác suất điểm còn kéo theo hội tụ của xác suất trên mọi tập con của các số nguyên, đồng đều theo tập được chọn.
+Nếu $$X_n$$ và $$X$$ nhận giá trị nguyên, hội tụ theo phân phối tương đương với $$\mathbb P(X_n=k)\to\mathbb P(X=k)$$ tại mỗi số nguyên $$k$$. Ở chiều thuận, áp dụng tiêu chuẩn tập liên tục cho $$(k-1/2,k+1/2]$$. Ở chiều ngược lại, xem các xác suất điểm là mật độ trên $$\mathbb Z$$ theo độ đo đếm (counting measure) và áp dụng định lý Scheffé. Như vậy, hội tụ tại từng xác suất điểm còn kéo theo hội tụ của xác suất trên mọi tập con của các số nguyên, đồng đều theo tập được chọn.
 
 Chẳng hạn, cho $$X_n\sim\operatorname{Bin}(n,p_n)$$ với $$np_n\to\lambda>0$$. Cố định một số nguyên $$k\ge0$$. Với $$n$$ đủ lớn,
 
@@ -645,9 +645,9 @@ Trên $$[0,1)$$ với độ đo xác suất Lebesgue, đặt $$X_{2^k+j}=\mathbf
 
 Cho $$B$$ nhận hai giá trị $$0$$ và $$1$$ với cùng xác suất $$1/2$$. Đặt $$X_n=B$$ với mọi $$n$$ và $$X=1-B$$. Mọi $$X_n$$ có cùng CDF với $$X$$, nên $$X_n\xrightarrow{d}X$$. Trên không gian xác suất chung, $$\lvert X_n-X\rvert=1$$ tại mọi kết quả, do đó $$\mathbb P(\lvert X_n-X\rvert>1/2)=1$$ với mọi $$n$$. Hai kỳ vọng trong ví dụ này cũng bằng nhau.
 
-## Ví dụ về trung bình mẫu {#example--the-sample-mean}
+## Ví dụ về trung bình mẫu (sample mean) {#example--the-sample-mean}
 
-Cho $$Y_1,Y_2,\ldots$$ độc lập và cùng phân phối với kỳ vọng $$m$$ và phương sai hữu hạn $$\sigma^2$$. Đặt $$\overline Y_n=n^{-1}\sum_{i=1}^n Y_i$$. Khi đó, $$\mathbb E[\overline Y_n]=m$$. Do tính độc lập, các hiệp phương sai giữa hai số hạng khác nhau bằng không, nên
+Cho $$Y_1,Y_2,\ldots$$ độc lập và cùng phân phối (independent and identically distributed, IID) với kỳ vọng $$m$$ và phương sai hữu hạn $$\sigma^2$$. Đặt $$\overline Y_n=n^{-1}\sum_{i=1}^n Y_i$$. Khi đó, $$\mathbb E[\overline Y_n]=m$$. Do tính độc lập (independence), các hiệp phương sai (covariance) giữa hai số hạng khác nhau bằng không, nên
 
 $$
 \begin{aligned}
@@ -658,7 +658,7 @@ $$
 \end{aligned}
 $$
 
-Vậy $$\overline Y_n\xrightarrow{L^2}m$$. Điều này kéo theo $$\overline Y_n\xrightarrow{\mathbb P}m$$, là kết luận của luật số lớn yếu trong trường hợp phương sai hữu hạn. Luật số lớn mạnh cho hội tụ a.s. Khi $$\sigma>0$$, định lý giới hạn trung tâm mô tả phân phối của sai số sau khi đổi tỉ lệ. Cụ thể, $$\sqrt n(\overline Y_n-m)/\sigma$$ hội tụ theo phân phối đến phân phối chuẩn tắc.
+Vậy $$\overline Y_n\xrightarrow{L^2}m$$. Điều này kéo theo $$\overline Y_n\xrightarrow{\mathbb P}m$$, là kết luận của luật số lớn yếu (weak law of large numbers) trong trường hợp phương sai hữu hạn. Luật số lớn mạnh (strong law of large numbers) cho hội tụ a.s. Khi $$\sigma>0$$, định lý giới hạn trung tâm (central limit theorem) mô tả phân phối của sai số sau khi đổi tỉ lệ. Cụ thể, $$\sqrt n(\overline Y_n-m)/\sigma$$ hội tụ theo phân phối đến phân phối chuẩn (normal distribution) tắc.
 
 ## Tài liệu tham khảo {#references}
 

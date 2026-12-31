@@ -471,4 +471,4 @@ Tô mỗi đỉnh của một tam giác đều bằng một trong hai màu. Phé
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.4. Chương III, § III.3 và § III.6. Chương V, §§ V.1–V.3 và V.5–V.7.

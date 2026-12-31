@@ -700,4 +700,4 @@ mâu thuẫn. Vậy $$D$$ ở ngoài ảnh của $$f$$. Với $$A=\mathbb N$$, c
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương II, § II.1 *Axiomes de Peano. Récurrence*, § II.2 *Ordre naturel dans* $$\mathbb N$$ và § II.3 *Ensembles finis, ensembles infinis. Ensembles dénombrables*, tr. 41–61. ISBN 978-2-04-016450-8.

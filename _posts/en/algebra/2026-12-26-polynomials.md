@@ -648,4 +648,4 @@ If the Euclidean function $$\delta$$ also satisfies $$\delta(d)<\delta(a)$$ when
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter VII, §§ VII.1–VII.3, pp. 256–277.

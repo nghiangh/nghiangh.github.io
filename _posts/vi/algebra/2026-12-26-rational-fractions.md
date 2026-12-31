@@ -491,4 +491,4 @@ Sau khi khai triển hai chuỗi hình học, hệ số tại $$X^n$$ bằng $$2
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương VIII, §§ VIII.1–VIII.5, tr. 315–364.

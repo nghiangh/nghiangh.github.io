@@ -530,4 +530,4 @@ Consider $$x=(1,9)$$ and $$y=(2,0)$$ in $$\mathbb N^2$$. In the product order, $
 
 ## References {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chapter I, § I.4 *Familles*, § I.5 *Relations d’équivalence. Ensemble quotient*, and § I.6 *Relations d’ordre*, pp. 22–39. ISBN 978-2-04-016450-8.

@@ -619,4 +619,4 @@ Với $$\gcd(a,n)=1$$, **chu kỳ** (period), hay **cấp nhân** (multiplicativ
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương IV, §§ IV.1–IV.3, tr. 119–138.

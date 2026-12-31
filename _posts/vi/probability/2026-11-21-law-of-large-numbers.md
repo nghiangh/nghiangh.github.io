@@ -11,9 +11,9 @@ published: true
 
 <!-- Luật số lớn mô tả cách trung bình mẫu tiến về kỳ vọng khi số quan sát tăng. Luật yếu cho biết xác suất sai lệch quá một ngưỡng cố định tiến về không. Luật mạnh cho biết trung bình mẫu hội tụ trên một biến cố có xác suất bằng một. Để chứng minh luật mạnh, ta xét các biến cố sai lệch và dùng bổ đề Borel–Cantelli để xác định khi nào chúng chỉ xảy ra hữu hạn lần. -->
 
-Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là không gian xác suất và $$\mathbf 1_A$$ là hàm chỉ thị của biến cố $$A\in\mathcal F$$. Các dạng hội tụ được trình bày trong bài [Hội tụ của biến ngẫu nhiên]({{ '/vi/writing/probability/convergence-of-random-variables/' | relative_url }}).
+Trong bài này, $$(\Omega,\mathcal F,\mathbb P)$$ là không gian xác suất (probability space) và $$\mathbf 1_A$$ là hàm chỉ thị (indicator function) của biến cố $$A\in\mathcal F$$. Các dạng hội tụ được trình bày trong bài [Hội tụ của biến ngẫu nhiên]({{ '/vi/writing/probability/convergence-of-random-variables/' | relative_url }}).
 
-## Giới hạn của dãy biến cố {#limits-of-sequences-of-events}
+## Giới hạn của dãy biến cố (event) {#limits-of-sequences-of-events}
 
 ### Dãy tăng và dãy giảm {#increasing-and-decreasing-sequences}
 
@@ -47,7 +47,7 @@ Nếu $$A_n\uparrow A$$ thì $$\mathbb P(A_n)\uparrow\mathbb P(A)$$. Nếu $$A_n
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Với dãy tăng, đặt $$C_1=A_1$$ và $$C_j=A_j\setminus A_{j-1}$$ với $$j\ge2$$. Các tập $$C_j$$ đôi một rời nhau, $$A_n=\bigcup_{j=1}^n C_j$$ và $$A=\bigcup_{j\ge1}C_j$$. Theo tính cộng đếm được,
+Với dãy tăng, đặt $$C_1=A_1$$ và $$C_j=A_j\setminus A_{j-1}$$ với $$j\ge2$$. Các tập $$C_j$$ đôi một rời nhau, $$A_n=\bigcup_{j=1}^n C_j$$ và $$A=\bigcup_{j\ge1}C_j$$. Theo tính cộng đếm được (countable additivity),
 
 $$
 \mathbb P(A)=\sum_{j=1}^{\infty}\mathbb P(C_j)
@@ -55,7 +55,7 @@ $$
 =\lim_{n\to\infty}\mathbb P(A_n).
 $$
 
-Với dãy giảm, ta có $$A_n^c\uparrow A^c$$. Áp dụng tính liên tục từ dưới cho dãy phần bù, ta được $$\mathbb P(A_n^c)\uparrow\mathbb P(A^c)$$. Do $$\mathbb P(A_n)=1-\mathbb P(A_n^c)$$, suy ra $$\mathbb P(A_n)\downarrow\mathbb P(A)$$.
+Với dãy giảm, ta có $$A_n^c\uparrow A^c$$. Áp dụng tính liên tục từ dưới (continuity from below) cho dãy phần bù, ta được $$\mathbb P(A_n^c)\uparrow\mathbb P(A^c)$$. Do $$\mathbb P(A_n)=1-\mathbb P(A_n^c)$$, suy ra $$\mathbb P(A_n)\downarrow\mathbb P(A)$$.
 
 </details>
 
@@ -78,7 +78,7 @@ D_N\downarrow \bigcap_{n\ge1}A_n
 \end{aligned}
 $$
 
-### Hợp đuôi, giao đuôi và giới hạn biến cố {#tail-unions-tail-intersections-and-event-limits}
+### Hợp đuôi (tail union), giao đuôi (tail intersection) và giới hạn biến cố {#tail-unions-tail-intersections-and-event-limits}
 
 Với cùng dãy $$(A_n)_{n\ge1}$$, xét hợp và giao của các biến cố từ chỉ số $$N$$ trở đi.
 
@@ -86,7 +86,7 @@ $$
 U_N=\bigcup_{n\ge N}A_n,\qquad V_N=\bigcap_{n\ge N}A_n.
 $$
 
-Vì $$U_N=A_N\cup U_{N+1}$$ và $$V_N=A_N\cap V_{N+1}$$, ta có $$U_{N+1}\subseteq U_N$$ và $$V_N\subseteq V_{N+1}$$. Giới hạn của dãy hợp đuôi là giới hạn trên của $$(A_n)$$. Giới hạn của dãy giao đuôi là giới hạn dưới.
+Vì $$U_N=A_N\cup U_{N+1}$$ và $$V_N=A_N\cap V_{N+1}$$, ta có $$U_{N+1}\subseteq U_N$$ và $$V_N\subseteq V_{N+1}$$. Giới hạn của dãy hợp đuôi là giới hạn trên (limit superior) của $$(A_n)$$. Giới hạn của dãy giao đuôi là giới hạn dưới (limit inferior).
 
 <div class="math-statement" markdown="block">
 
@@ -137,9 +137,9 @@ Khi $$A_n\to A$$, hai đầu của chuỗi bất đẳng thức đều bằng $$
 
 Nếu $$A_n\to A$$ và $$B_n\to B$$, thì $$A_n\cup B_n\to A\cup B$$ và $$A_n\cap B_n\to A\cap B$$. Thật vậy, với mỗi $$\omega$$, tồn tại hai chỉ số mà từ đó các chỉ thị của $$A_n$$ và $$B_n$$ lần lượt bằng chỉ thị của $$A$$ và $$B$$ tại $$\omega$$. Từ chỉ số lớn hơn trở đi, cả hai đẳng thức đều đúng, nên chỉ thị của hợp và của giao cũng ổn định. Lập luận này áp dụng cho mọi họ hữu hạn các dãy hội tụ.
 
-Với họ đếm được, các chỉ số ổn định có thể lớn tùy ý. Chẳng hạn, đặt $$A_{j,n}=\Omega$$ khi $$j=n$$ và $$A_{j,n}=\varnothing$$ khi $$j\ne n$$. Với mỗi $$j$$ cố định, $$A_{j,n}\to\varnothing$$ khi $$n\to\infty$$. Tuy nhiên, $$\bigcup_{j\ge1}A_{j,n}=\Omega$$ với mọi $$n$$. Lấy phần bù cho ta phản ví dụ tương ứng đối với giao đếm được.
+Với họ đếm được, các chỉ số ổn định (stability index) có thể lớn tùy ý. Chẳng hạn, đặt $$A_{j,n}=\Omega$$ khi $$j=n$$ và $$A_{j,n}=\varnothing$$ khi $$j\ne n$$. Với mỗi $$j$$ cố định, $$A_{j,n}\to\varnothing$$ khi $$n\to\infty$$. Tuy nhiên, $$\bigcup_{j\ge1}A_{j,n}=\Omega$$ với mọi $$n$$. Lấy phần bù cho ta phản ví dụ tương ứng đối với giao đếm được.
 
-## Các bổ đề Borel–Cantelli {#the-borelcantelli-lemmas}
+## Các bổ đề Borel–Cantelli (Borel–Cantelli lemma) {#the-borelcantelli-lemmas}
 
 <div class="math-statement" markdown="block">
 
@@ -152,7 +152,7 @@ Nếu $$\sum_{n=1}^{\infty}\mathbb P(A_n)<\infty$$ thì $$\mathbb P(\limsup_n A_
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Với mỗi $$N$$, tính dưới cộng đếm được cho $$\mathbb P(U_N)\le\sum_{n\ge N}\mathbb P(A_n)$$. Vì chuỗi xác suất hội tụ, tổng đuôi tiến về $$0$$. Theo tính liên tục từ trên, $$\mathbb P(\limsup_n A_n)=\lim_N\mathbb P(U_N)=0$$.
+Với mỗi $$N$$, tính dưới cộng đếm được (countable subadditivity) cho $$\mathbb P(U_N)\le\sum_{n\ge N}\mathbb P(A_n)$$. Vì chuỗi xác suất hội tụ, tổng đuôi tiến về $$0$$. Theo tính liên tục từ trên (continuity from above), $$\mathbb P(\limsup_n A_n)=\lim_N\mathbb P(U_N)=0$$.
 
 </details>
 
@@ -167,7 +167,7 @@ Nếu các biến cố $$(A_n)_{n\ge1}$$ độc lập và $$\sum_{n=1}^{\infty}\
 <details class="math-proof" markdown="block">
 <summary>Chứng minh</summary>
 
-Cố định $$N$$. Các biến cố phần bù $$A_n^c$$ cũng độc lập. Với mỗi $$M\ge N$$, sử dụng tính độc lập và bất đẳng thức $$1-t\le e^{-t}$$ với $$t\in[0,1]$$, ta được
+Cố định $$N$$. Các biến cố phần bù $$A_n^c$$ cũng độc lập. Với mỗi $$M\ge N$$, sử dụng tính độc lập (independence) và bất đẳng thức $$1-t\le e^{-t}$$ với $$t\in[0,1]$$, ta được
 
 $$
 \begin{aligned}
@@ -183,7 +183,7 @@ Khi $$M\to\infty$$, tổng $$\sum_{n=N}^M\mathbb P(A_n)$$ tiến ra vô hạn. V
 
 Giả thiết độc lập trong bổ đề thứ hai có vai trò thiết yếu. Trên $$(0,1]$$ với xác suất Lebesgue, lấy $$A_n=(0,1/n]$$. Ta có $$\sum_n\mathbb P(A_n)=\sum_n1/n=\infty$$, nhưng $$A_n\downarrow\varnothing$$, nên $$\mathbb P(\limsup_n A_n)=0$$.
 
-Bổ đề thứ nhất cho một tiêu chuẩn hội tụ a.s. Cho $$Z_n$$ và $$Z$$ là các biến ngẫu nhiên trên cùng một không gian xác suất. Nếu $$\sum_n\mathbb P(\lvert Z_n-Z\rvert>1/j)<\infty$$ với mọi số nguyên $$j\ge1$$ thì mỗi biến cố
+Bổ đề thứ nhất cho một tiêu chuẩn hội tụ a.s. Cho $$Z_n$$ và $$Z$$ là các biến ngẫu nhiên (random variable) trên cùng một không gian xác suất. Nếu $$\sum_n\mathbb P(\lvert Z_n-Z\rvert>1/j)<\infty$$ với mọi số nguyên $$j\ge1$$ thì mỗi biến cố
 
 $$
 \limsup_{n\to\infty}\{\lvert Z_n-Z\rvert>1/j\}
@@ -191,15 +191,15 @@ $$
 
 có xác suất bằng $$0$$. Ngoài hợp đếm được của các biến cố này, với mỗi $$j$$, sai số chỉ vượt quá $$1/j$$ hữu hạn lần. Vì có thể chọn $$1/j$$ nhỏ tùy ý, suy ra $$Z_n\xrightarrow{\mathrm{a.s.}}Z$$.
 
-## Trung bình mẫu và luật số lớn yếu {#the-sample-mean-and-the-weak-law}
+## Trung bình mẫu (sample mean) và luật số lớn yếu (weak law of large numbers) {#the-sample-mean-and-the-weak-law}
 
-Cho $$(X_i)_{i\ge1}$$ là dãy biến ngẫu nhiên thực độc lập và cùng phân phối (IID). Với mỗi $$n\ge1$$, đặt $$S_n$$ là tổng riêng và $$M_n$$ là trung bình mẫu.
+Cho $$(X_i)_{i\ge1}$$ là dãy biến ngẫu nhiên thực độc lập và cùng phân phối (independent and identically distributed, IID). Với mỗi $$n\ge1$$, đặt $$S_n$$ là tổng riêng (partial sum) và $$M_n$$ là trung bình mẫu.
 
 $$
 S_n=\sum_{i=1}^n X_i,\qquad M_n=\frac{S_n}{n}.
 $$
 
-Khi $$X_1$$ khả tích, đặt $$\mu=\mathbb E[X_1]$$. Theo tính tuyến tính của kỳ vọng,
+Khi $$X_1$$ khả tích, đặt $$\mu=\mathbb E[X_1]$$. Theo tính tuyến tính của kỳ vọng (expectation),
 
 $$
 \mathbb E[M_n]=\frac1n\sum_{i=1}^n\mathbb E[X_i]=\mu.
@@ -254,7 +254,7 @@ $$
 \mathbb E[\lvert\overline R_n^{(K)}\rvert]\le r_K.
 $$
 
-Do $$\lvert R_1^{(K)}\rvert=\lvert X_1\rvert\mathbf 1_{\{\lvert X_1\rvert>K\}}$$ bị chặn bởi biến khả tích $$\lvert X_1\rvert$$ và tiến về $$0$$, định lý hội tụ bị chặn trội cho $$r_K\to0$$ khi $$K\to\infty$$. Với $$\varepsilon>0$$, chọn $$K$$ đủ lớn sao cho $$r_K\le\varepsilon/3$$. Ta có
+Do $$\lvert R_1^{(K)}\rvert=\lvert X_1\rvert\mathbf 1_{\{\lvert X_1\rvert>K\}}$$ bị chặn bởi biến khả tích $$\lvert X_1\rvert$$ và tiến về $$0$$, định lý hội tụ bị chặn trội (dominated convergence theorem) cho $$r_K\to0$$ khi $$K\to\infty$$. Với $$\varepsilon>0$$, chọn $$K$$ đủ lớn sao cho $$r_K\le\varepsilon/3$$. Ta có
 
 $$
 \lvert M_n-\mu\rvert
@@ -263,7 +263,7 @@ $$
 +\lvert\mu_K-\mu\rvert.
 $$
 
-Số hạng cuối không vượt quá $$\varepsilon/3$$. Nếu $$\lvert M_n-\mu\rvert>\varepsilon$$ thì ít nhất một trong hai số hạng đầu vượt quá $$\varepsilon/3$$. Áp dụng bất đẳng thức Markov cho số hạng thứ hai, ta được
+Số hạng cuối không vượt quá $$\varepsilon/3$$. Nếu $$\lvert M_n-\mu\rvert>\varepsilon$$ thì ít nhất một trong hai số hạng đầu vượt quá $$\varepsilon/3$$. Áp dụng bất đẳng thức Markov (Markov's inequality) cho số hạng thứ hai, ta được
 
 $$
 \mathbb P(\lvert M_n-\mu\rvert>\varepsilon)
@@ -275,7 +275,7 @@ Với mỗi $$K$$ cố định, dãy $$(X_i^{(K)})$$ là IID và bị chặn, n�
 
 </details>
 
-## Luật số lớn mạnh {#the-strong-law}
+## Luật số lớn mạnh (strong law of large numbers) {#the-strong-law}
 
 <div class="math-statement" markdown="block">
 
@@ -399,17 +399,17 @@ Cả hai số hạng đều có xu hướng đi 0 như $$n\to\infty$$ vì $$k\to
 
 ## Ứng dụng {#applications}
 
-### Tần suất tương đối và xác suất thực nghiệm {#relative-frequency-and-empirical-probability}
+### Tần suất tương đối (relative frequency) và xác suất thực nghiệm (empirical probability) {#relative-frequency-and-empirical-probability}
 
-Cố định tập Borel $$B\subseteq\mathbb R$$ và đặt $$p=\mathbb P(X_1\in B)$$. Các chỉ thị $$I_i=\mathbf 1_{\{X_i\in B\}}$$ độc lập và cùng có phân phối Bernoulli với kỳ vọng $$p$$ và phương sai $$p(1-p)$$. Trung bình mẫu của chúng là tỷ lệ quan sát rơi vào $$B$$.
+Cố định tập Borel (Borel set) $$B\subseteq\mathbb R$$ và đặt $$p=\mathbb P(X_1\in B)$$. Các chỉ thị $$I_i=\mathbf 1_{\{X_i\in B\}}$$ độc lập và cùng có phân phối Bernoulli với kỳ vọng $$p$$ và phương sai (variance) $$p(1-p)$$. Trung bình mẫu của chúng là tỷ lệ quan sát rơi vào $$B$$.
 
 $$
 \widehat p_n(B)=\frac1n\sum_{i=1}^n I_i.
 $$
 
-Ta có $$\mathbb E[\widehat p_n(B)]=p$$ và $$\operatorname{Var}(\widehat p_n(B))=p(1-p)/n$$. Vì các chỉ thị bị chặn, luật số lớn mạnh cho $$\widehat p_n(B)\xrightarrow{\mathrm{a.s.}}p$$. Chẳng hạn, với các phép thử Bernoulli và $$B=\{1\}$$, tỷ lệ thành công trong mẫu hội tụ a.s. về xác suất thành công của một phép thử.
+Ta có $$\mathbb E[\widehat p_n(B)]=p$$ và $$\operatorname{Var}(\widehat p_n(B))=p(1-p)/n$$. Vì các chỉ thị bị chặn, luật số lớn mạnh cho $$\widehat p_n(B)\xrightarrow{\mathrm{a.s.}}p$$. Chẳng hạn, với các phép thử Bernoulli (Bernoulli trial) và $$B=\{1\}$$, tỷ lệ thành công trong mẫu hội tụ a.s. về xác suất thành công của một phép thử.
 
-### Hàm phân phối tích lũy thực nghiệm {#empirical-cumulative-distribution-function}
+### Hàm phân phối tích lũy thực nghiệm (empirical cumulative distribution function) {#empirical-cumulative-distribution-function}
 
 Với mỗi $$x\in\mathbb R$$, lấy $$B=(-\infty,x]$$. Khi đó, hàm phân phối thực nghiệm $$F_n$$ và hàm phân phối $$F$$ của $$X_1$$ được viết
 
@@ -419,9 +419,9 @@ F_n(x)=\frac1n\sum_{i=1}^n\mathbf 1_{\{X_i\le x\}},
 F(x)=\mathbb P(X_1\le x).
 $$
 
-Với từng $$x$$ cố định, luật số lớn mạnh áp dụng cho các chỉ thị cho $$F_n(x)\xrightarrow{\mathrm{a.s.}}F(x)$$. Để có hội tụ đồng thời tại mọi $$x$$, lấy giao của các biến cố xác suất $$1$$ tương ứng với các điểm hữu tỉ và các điểm gián đoạn của $$F$$. Giao này vẫn có xác suất $$1$$ vì một hàm phân phối có nhiều nhất đếm được điểm gián đoạn.
+Với từng $$x$$ cố định, luật số lớn mạnh áp dụng cho các chỉ thị cho $$F_n(x)\xrightarrow{\mathrm{a.s.}}F(x)$$. Để có hội tụ đồng thời (joint convergence) tại mọi $$x$$, lấy giao của các biến cố xác suất $$1$$ tương ứng với các điểm hữu tỉ và các điểm gián đoạn của $$F$$. Giao này vẫn có xác suất $$1$$ vì một hàm phân phối có nhiều nhất đếm được điểm gián đoạn.
 
-Trên biến cố đó, với mỗi điểm liên tục $$x$$ của $$F$$, chọn hai số hữu tỉ $$a<x<b$$. Tính đơn điệu của $$F_n$$ cho $$F_n(a)\le F_n(x)\le F_n(b)$$. Cho $$n\to\infty$$, ta chặn giới hạn dưới và giới hạn trên của $$F_n(x)$$ giữa $$F(a)$$ và $$F(b)$$. Cho tiếp $$a\uparrow x$$ và $$b\downarrow x$$, cả hai cận tiến về $$F(x)$$. Tại các điểm gián đoạn, hội tụ đã được bảo đảm theo cách chọn biến cố.
+Trên biến cố đó, với mỗi điểm liên tục $$x$$ của $$F$$, chọn hai số hữu tỉ $$a<x<b$$. Tính đơn điệu (monotonicity) của $$F_n$$ cho $$F_n(a)\le F_n(x)\le F_n(b)$$. Cho $$n\to\infty$$, ta chặn giới hạn dưới và giới hạn trên của $$F_n(x)$$ giữa $$F(a)$$ và $$F(b)$$. Cho tiếp $$a\uparrow x$$ và $$b\downarrow x$$, cả hai cận tiến về $$F(x)$$. Tại các điểm gián đoạn, hội tụ đã được bảo đảm theo cách chọn biến cố.
 
 ## Tài liệu tham khảo {#references}
 

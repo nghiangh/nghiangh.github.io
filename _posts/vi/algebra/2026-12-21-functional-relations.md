@@ -529,4 +529,4 @@ Trên $$\mathcal P(\Omega)$$, ánh xạ $$A\mapsto A^c$$ là song ánh và giả
 
 ## Tài liệu tham khảo {#references}
 
-- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. ISBN 978-2-04-016450-8.
+- Arnaudiès, J.-M., & Fraysse, H. (1992). *Cours de mathématiques, tome 1. Algèbre*. Dunod. Chương I, § I.3 *Correspondances et applications* (tr. 14–21) và phần ánh xạ đơn điệu trong § I.6 *Relations d’ordre* (tr. 34–35). ISBN 978-2-04-016450-8.

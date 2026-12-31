@@ -9,9 +9,9 @@ authors: [nghia-hieu-nguyen]
 published: true
 ---
 
-Giả sử ta tung một đồng xu hai lần và chỉ ghi lại số lần xuất hiện mặt ngửa. Ký hiệu $$H$$ là mặt ngửa và $$T$$ là mặt sấp. Hai kết quả $$HT$$ và $$TH$$ đều cho giá trị $$1$$, nên xác suất để có đúng một mặt ngửa bằng tổng xác suất của hai kết quả này. **Biến ngẫu nhiên** cho biết giá trị nào được ghi nhận từ mỗi kết quả của phép thử. **Phân phối** của biến ngẫu nhiên cho biết xác suất được gán cho các giá trị đó như thế nào. Ta sẽ dùng sự phân biệt này để tìm phân phối của một biến mới khi áp dụng một hàm lên biến ban đầu.
+Giả sử ta tung một đồng xu hai lần và chỉ ghi lại số lần xuất hiện mặt ngửa. Ký hiệu $$H$$ là mặt ngửa và $$T$$ là mặt sấp. Hai kết quả $$HT$$ và $$TH$$ đều cho giá trị $$1$$, nên xác suất để có đúng một mặt ngửa bằng tổng xác suất của hai kết quả này. **Biến ngẫu nhiên** (random variable) cho biết giá trị nào được ghi nhận từ mỗi kết quả của phép thử. **Phân phối** (distribution) của biến ngẫu nhiên cho biết xác suất được gán cho các giá trị đó như thế nào. Ta sẽ dùng sự phân biệt này để tìm phân phối của một biến mới khi áp dụng một hàm lên biến ban đầu.
 
-Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất. Ký hiệu $$\mathcal B(\mathbb R)$$ chỉ $$\sigma$$-đại số Borel trên $$\mathbb R$$, còn $$\lambda$$ chỉ độ đo Lebesgue trên $$\mathbb R$$. Ký hiệu a.s. (almost surely) nghĩa là điều kiện đang xét đúng với xác suất $$1$$.
+Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác suất (probability space). Ký hiệu $$\mathcal B(\mathbb R)$$ chỉ $$\sigma-\text{algebra}$$ Borel trên $$\mathbb R$$, còn $$\lambda$$ chỉ độ đo Lebesgue (Lebesgue measure) trên $$\mathbb R$$. Ký hiệu a.s. (almost surely) nghĩa là điều kiện đang xét đúng với xác suất $$1$$.
 
 ## Biến ngẫu nhiên và phân phối {#random-variables-and-their-laws}
 
@@ -19,7 +19,7 @@ Trong toàn bài, $$(\Omega,\mathcal F,\mathbb P)$$ là một không gian xác s
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Biến ngẫu nhiên nhận giá trị thực)</p>
 
-Một **biến ngẫu nhiên nhận giá trị thực** là một ánh xạ đo được $$X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R))$$. Cụ thể, với mọi $$B\in\mathcal B(\mathbb R)$$, ta có
+Một **biến ngẫu nhiên nhận giá trị thực** (real-valued random variable) là một ánh xạ đo được (measurable map) $$X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R))$$. Cụ thể, với mọi $$B\in\mathcal B(\mathbb R)$$, ta có
 
 $$
 X^{-1}(B)=\{\omega\in\Omega:X(\omega)\in B\}\in\mathcal F.
@@ -29,13 +29,13 @@ Ta viết gọn nghịch ảnh này là $$\{X\in B\}$$.
 
 </div>
 
-Nhờ tính đo được của $$X$$, các tập như $$\{X\le x\}$$ và $$\{a<X\le b\}$$ thuộc $$\mathcal F$$, nên có thể tính xác suất của chúng. Để kiểm tra tính đo được, chỉ cần chứng minh $$\{X\le t\}\in\mathcal F$$ với mọi số hữu tỉ $$t$$. Thật vậy, họ các tập con của $$\mathbb R$$ có nghịch ảnh thuộc $$\mathcal F$$ là một $$\sigma$$-đại số vì phép lấy nghịch ảnh bảo toàn phần bù và hợp đếm được. Nếu họ này chứa các nửa đường thẳng $$(-\infty,t]$$ với $$t$$ hữu tỉ thì nó cũng chứa $$\mathcal B(\mathbb R)$$, vì các nửa đường thẳng đó sinh ra $$\sigma$$-đại số Borel. Xem thêm bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/#measurable-functions' | relative_url }}).
+Nhờ tính đo được của $$X$$, các tập như $$\{X\le x\}$$ và $$\{a<X\le b\}$$ thuộc $$\mathcal F$$, nên có thể tính xác suất của chúng. Để kiểm tra tính đo được, chỉ cần chứng minh $$\{X\le t\}\in\mathcal F$$ với mọi số hữu tỉ $$t$$. Thật vậy, họ các tập con của $$\mathbb R$$ có nghịch ảnh thuộc $$\mathcal F$$ là một $$\sigma-\text{algebra}$$ vì phép lấy nghịch ảnh bảo toàn phần bù và hợp đếm được. Nếu họ này chứa các nửa đường thẳng $$(-\infty,t]$$ với $$t$$ hữu tỉ thì nó cũng chứa $$\mathcal B(\mathbb R)$$, vì các nửa đường thẳng đó sinh ra $$\sigma-\text{algebra}$$ Borel. Xem thêm bài [Không gian đo được]({{ '/vi/writing/probability/measurable-space/#measurable-functions' | relative_url }}).
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phân phối)</p>
 
-**Phân phối** của $$X$$ là độ đo ảnh $$\mu_X=X_*\mathbb P$$ trên $$\mathcal B(\mathbb R)$$, được xác định bởi
+**Phân phối** (distribution) của $$X$$ là độ đo ảnh (pushforward measure) $$\mu_X=X_*\mathbb P$$ trên $$\mathcal B(\mathbb R)$$, được xác định bởi
 
 $$
 \mu_X(B)=\mathbb P(X\in B),\qquad B\in\mathcal B(\mathbb R).
@@ -45,9 +45,9 @@ Ta viết $$X\stackrel d=Y$$ khi $$\mu_X=\mu_Y$$ và nói rằng $$X$$ và $$Y$$
 
 </div>
 
-Nghịch ảnh của $$\mathbb R$$ là $$\Omega$$, nên $$\mu_X(\mathbb R)=1$$. Phép lấy nghịch ảnh bảo toàn các hợp rời nhau, nên tính cộng đếm được của $$\mathbb P$$ cho tính cộng đếm được của $$\mu_X$$. Do đó, $$\mu_X$$ là một độ đo xác suất.
+Nghịch ảnh của $$\mathbb R$$ là $$\Omega$$, nên $$\mu_X(\mathbb R)=1$$. Phép lấy nghịch ảnh bảo toàn các hợp rời nhau, nên tính cộng đếm được (countable additivity) của $$\mathbb P$$ cho tính cộng đếm được của $$\mu_X$$. Do đó, $$\mu_X$$ là một độ đo xác suất (probability measure).
 
-Cùng phân phối chỉ nói về xác suất của các giá trị. Chẳng hạn, trong một lần tung đồng xu cân đối, hàm chỉ thị của biến cố mặt ngửa và hàm chỉ thị của biến cố mặt sấp đều nhận $$0$$ và $$1$$ với xác suất $$1/2$$. Tại mỗi kết quả, một hàm nhận $$1$$ và hàm kia nhận $$0$$.
+Cùng phân phối chỉ nói về xác suất của các giá trị. Chẳng hạn, trong một lần tung đồng xu cân đối, hàm chỉ thị (indicator function) của biến cố (event) mặt ngửa và hàm chỉ thị của biến cố mặt sấp đều nhận $$0$$ và $$1$$ với xác suất $$1/2$$. Tại mỗi kết quả, một hàm nhận $$1$$ và hàm kia nhận $$0$$.
 
 Khi tung đồng xu cân đối hai lần độc lập, bốn kết quả có cùng xác suất. Nếu $$X$$ đếm số mặt ngửa thì
 
@@ -65,7 +65,7 @@ Chẳng hạn, $$\mathbb P(0<X\le2)=3/4$$.
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Hàm phân phối tích lũy)</p>
 
-**Hàm phân phối tích lũy** (CDF) của $$X$$ cho biết xác suất để $$X$$ không vượt quá từng ngưỡng $$x$$. Ta định nghĩa
+**Hàm phân phối tích lũy** (cumulative distribution function, CDF) của $$X$$ cho biết xác suất để $$X$$ không vượt quá từng ngưỡng $$x$$. Ta định nghĩa
 
 $$
 F_X(x)=\mathbb P(X\le x)=\mu_X((-\infty,x]),\qquad x\in\mathbb R.
@@ -93,11 +93,11 @@ Hàm $$F_X$$ xác định duy nhất phân phối $$\mu_X$$.
 
 Nếu $$a<b$$ thì $$\{X\le a\}\subseteq\{X\le b\}$$. Do đó, $$F_X$$ không giảm. Lấy hiệu hai biến cố rồi tính xác suất, ta được công thức cho $$\mathbb P(a<X\le b)$$.
 
-Nếu $$x_n\downarrow x$$ thì các biến cố $$\{X\le x_n\}$$ giảm dần về $$\{X\le x\}$$. Tính liên tục từ trên của xác suất cho thấy $$F_X$$ liên tục phải. Nếu $$t_n\uparrow x$$ với $$t_n<x$$ thì các biến cố $$\{X\le t_n\}$$ tăng dần đến $$\{X<x\}$$. Tính liên tục từ dưới cho $$F_X(x^-)=\mathbb P(X<x)$$. Lấy $$F_X(x)$$ trừ xác suất này, ta được $$\mathbb P(X=x)$$.
+Nếu $$x_n\downarrow x$$ thì các biến cố $$\{X\le x_n\}$$ giảm dần về $$\{X\le x\}$$. Tính liên tục từ trên (continuity from above) của xác suất cho thấy $$F_X$$ liên tục phải. Nếu $$t_n\uparrow x$$ với $$t_n<x$$ thì các biến cố $$\{X\le t_n\}$$ tăng dần đến $$\{X<x\}$$. Tính liên tục từ dưới (continuity from below) cho $$F_X(x^-)=\mathbb P(X<x)$$. Lấy $$F_X(x)$$ trừ xác suất này, ta được $$\mathbb P(X=x)$$.
 
-Vì $$X$$ nhận giá trị thực, các biến cố $$\{X\le n\}$$ tăng dần đến $$\Omega$$, còn các biến cố $$\{X\le -n\}$$ giảm dần về tập rỗng. Từ tính liên tục của xác suất và tính đơn điệu của $$F_X$$, ta suy ra các giới hạn tại $$+\infty$$ và $$-\infty$$.
+Vì $$X$$ nhận giá trị thực, các biến cố $$\{X\le n\}$$ tăng dần đến $$\Omega$$, còn các biến cố $$\{X\le -n\}$$ giảm dần về tập rỗng. Từ tính liên tục của xác suất và tính đơn điệu (monotonicity) của $$F_X$$, ta suy ra các giới hạn tại $$+\infty$$ và $$-\infty$$.
 
-Hai phân phối có cùng CDF thì trùng nhau trên mọi nửa đường thẳng $$(-\infty,x]$$. Họ các nửa đường thẳng này là một $$\pi$$-system sinh ra $$\mathcal B(\mathbb R)$$. Theo định lý về tính duy nhất của độ đo hữu hạn trên một $$\pi$$-system sinh, hai phân phối trùng nhau trên mọi tập Borel.
+Hai phân phối có cùng CDF thì trùng nhau trên mọi nửa đường thẳng $$(-\infty,x]$$. Họ các nửa đường thẳng này là một $$\pi$$-system sinh ra $$\mathcal B(\mathbb R)$$. Theo định lý về tính duy nhất của độ đo hữu hạn (finite measure) trên một $$\pi$$-system sinh, hai phân phối trùng nhau trên mọi tập Borel (Borel set).
 
 </details>
 
@@ -117,25 +117,25 @@ Bước nhảy tại $$x=1$$ có độ lớn $$3/4-1/4=1/2$$, đúng bằng xác
 
 ## Mật độ và độ đo tham chiếu {#densities-and-reference-measures}
 
-Để biểu diễn một phân phối bằng mật độ, ta chọn một **độ đo tham chiếu** rồi tích phân mật độ theo độ đo đó. Trên đường thẳng thực, độ đo Lebesgue đo độ dài của các khoảng. Trên một tập đếm được, độ đo đếm cho biết số phần tử của mỗi tập con.
+Để biểu diễn một phân phối bằng mật độ, ta chọn một **độ đo tham chiếu** (reference measure) rồi tích phân mật độ theo độ đo đó. Trên đường thẳng thực, độ đo Lebesgue đo độ dài của các khoảng. Trên một tập đếm được, độ đo đếm (counting measure) cho biết số phần tử của mỗi tập con.
 
 <div class="math-statement" markdown="block">
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Tính liên tục tuyệt đối và mật độ)</p>
 
-Trên không gian đo được $$(S,\mathcal S)$$, độ đo $$\nu$$ **liên tục tuyệt đối đối với** độ đo $$m$$, ký hiệu $$\nu\ll m$$, nếu với mọi $$A\in\mathcal S$$,
+Trên không gian đo được (measurable space) $$(S,\mathcal S)$$, độ đo $$\nu$$ **liên tục tuyệt đối (absolutely continuous) đối với** độ đo $$m$$, ký hiệu $$\nu\ll m$$, nếu với mọi $$A\in\mathcal S$$,
 
 $$
 m(A)=0\implies\nu(A)=0.
 $$
 
-Một **mật độ** của $$\nu$$ đối với $$m$$ là một hàm đo được không âm $$f$$ thỏa mãn
+Một **mật độ** của $$\nu$$ đối với $$m$$ là một hàm đo được không âm (nonnegative measurable function) $$f$$ thỏa mãn
 
 $$
 \nu(A)=\int_A f\,dm,\qquad A\in\mathcal S.
 $$
 
-Khi $$\nu=\mu_X$$ và $$m=\lambda$$, ta gọi mật độ $$f_X$$ là **hàm mật độ xác suất** (PDF). Nếu phân phối của $$X$$ tập trung trên một tập đếm được $$D$$, mật độ theo độ đo đếm trên $$D$$ là **hàm khối xác suất** (PMF), ký hiệu $$p_X(t)=\mathbb P(X=t)$$.
+Khi $$\nu=\mu_X$$ và $$m=\lambda$$, ta gọi mật độ $$f_X$$ là **hàm mật độ xác suất** (probability density function, PDF). Nếu phân phối của $$X$$ tập trung trên một tập đếm được $$D$$, mật độ theo độ đo đếm trên $$D$$ là **hàm khối xác suất** (probability mass function, PMF), ký hiệu $$p_X(t)=\mathbb P(X=t)$$.
 
 </div>
 
@@ -161,7 +161,7 @@ Cho $$\nu$$ là một độ đo xác suất và $$m$$ là một độ đo $$\sig
 
 Nếu $$f$$ là mật độ của $$\nu$$ đối với $$m$$ và $$m(A)=0$$ thì $$\nu(A)=\int_A f\,dm=0$$, vì tích phân của một hàm không âm trên một tập có độ đo bằng không luôn bằng $$0$$.
 
-Nếu $$\nu\ll m$$, ta áp dụng định lý Radon–Nikodym vì $$m$$ là $$\sigma$$-hữu hạn và $$\nu$$ hữu hạn. Đạo hàm Radon–Nikodym $$d\nu/dm$$ là một hàm đo được không âm và là mật độ cần tìm.
+Nếu $$\nu\ll m$$, ta áp dụng định lý Radon–Nikodym vì $$m$$ là $$\sigma$$-hữu hạn và $$\nu$$ hữu hạn. Đạo hàm Radon–Nikodym (Radon–Nikodym derivative) $$d\nu/dm$$ là một hàm đo được không âm và là mật độ cần tìm.
 
 Cho $$f$$ và $$g$$ là hai mật độ của $$\nu$$ đối với $$m$$. Cả hai đều khả tích vì mỗi hàm có tích phân bằng $$1$$. Đặt $$A=\{f>g\}$$. Khi đó
 
@@ -193,7 +193,7 @@ Hàm $$F_X$$ liên tục tuyệt đối trên mỗi khoảng bị chặn. Đẳn
 
 Áp dụng công thức mật độ cho các tập $$(-\infty,x]$$ và $$(a,b]$$, ta được hai đẳng thức tích phân. Việc thêm hay bỏ đầu mút không làm thay đổi giá trị tích phân vì mỗi điểm có độ đo Lebesgue bằng không.
 
-Trên một khoảng bị chặn, có thể viết $$F_X$$ dưới dạng tổng của một hằng số và tích phân Lebesgue của $$f_X$$ từ một mốc cố định đến $$x$$. Định lý cơ bản của giải tích đối với tích phân Lebesgue cho tính liên tục tuyệt đối và đẳng thức $$F_X'=f_X$$ ngoài một tập có độ đo Lebesgue bằng không.
+Trên một khoảng bị chặn, có thể viết $$F_X$$ dưới dạng tổng của một hằng số và tích phân Lebesgue (Lebesgue integral) của $$f_X$$ từ một mốc cố định đến $$x$$. Định lý cơ bản của giải tích đối với tích phân Lebesgue cho tính liên tục tuyệt đối (absolute continuity) và đẳng thức $$F_X'=f_X$$ ngoài một tập có độ đo Lebesgue bằng không.
 
 Nếu $$f_X$$ liên tục tại $$x$$ thì với $$h\ne0$$, thương sai phân
 
@@ -207,7 +207,7 @@ là giá trị trung bình của $$f_X$$ trên khoảng có hai đầu mút $$x$
 
 Nếu $$U\sim\operatorname{Unif}(0,1)$$ thì mật độ của $$U$$ là $$\mathbf 1_{(0,1)}$$. Tích phân mật độ cho $$F_U(x)=0$$ khi $$x\le0$$, $$F_U(x)=x$$ khi $$0<x<1$$ và $$F_U(x)=1$$ khi $$x\ge1$$. Chẳng hạn, $$\mathbb P(1/4<U\le3/4)=1/2$$ và $$\mathbb P(U=1/2)=0$$. Xác suất của một khoảng là tích phân của mật độ trên khoảng đó, nên giá trị mật độ có thể lớn hơn $$1$$. Phân phối đều trên $$(0,1/2)$$ có mật độ bằng $$2$$ trong khoảng này.
 
-Nếu CDF có bước nhảy tại một điểm thì điểm đó có xác suất dương, nên phân phối không thể có mật độ theo độ đo Lebesgue. Ngay cả khi CDF liên tục, mật độ vẫn có thể không tồn tại. Chẳng hạn, phân phối Cantor gán xác suất $$0$$ cho từng điểm nhưng gán xác suất $$1$$ cho tập Cantor, một tập có độ đo Lebesgue bằng không. Điều kiện cần và đủ để có mật độ là phân phối liên tục tuyệt đối đối với độ đo Lebesgue.
+Nếu CDF có bước nhảy tại một điểm thì điểm đó có xác suất dương, nên phân phối không thể có mật độ theo độ đo Lebesgue. Ngay cả khi CDF liên tục, mật độ vẫn có thể không tồn tại. Chẳng hạn, phân phối Cantor gán xác suất $$0$$ cho từng điểm nhưng gán xác suất $$1$$ cho tập Cantor, một tập có độ đo Lebesgue bằng không. Điều kiện cần và đủ để có mật độ là phân phối liên tục tuyệt đối (absolutely continuous distribution) đối với độ đo Lebesgue.
 
 ## Kỳ vọng, moment và phương sai {#expectation-moments-and-variance}
 
@@ -217,7 +217,7 @@ Từ phân phối của $$X$$, ta có thể tính kỳ vọng của $$X$$ hoặc
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Kỳ vọng)</p>
 
-**Kỳ vọng** của $$X$$ là tích phân Lebesgue của $$X$$ đối với độ đo xác suất $$\mathbb P$$.
+**Kỳ vọng** (expectation) của $$X$$ là tích phân Lebesgue của $$X$$ đối với độ đo xác suất $$\mathbb P$$.
 
 $$
 \mathbb E[X]=\int_\Omega X\,d\mathbb P.
@@ -245,7 +245,7 @@ Theo tính đơn điệu, nếu $$X\le Y$$ a.s. thì $$\mathbb E[X]\le\mathbb E[
 
 <p class="math-statement-title"><span class="math-statement-kind">Định lý</span> (Tính kỳ vọng theo phân phối)</p>
 
-Cho $$h:\mathbb R\to\mathbb R$$ là một hàm đo được Borel. Nếu $$h(X)\ge0$$ a.s. hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$ thì
+Cho $$h:\mathbb R\to\mathbb R$$ là một hàm đo được (measurable function) Borel. Nếu $$h(X)\ge0$$ a.s. hoặc $$\mathbb E[\lvert h(X)\rvert]<\infty$$ thì
 
 $$
 \mathbb E[h(X)]=\int_{\mathbb R}h(t)\,d\mu_X(t).
@@ -266,9 +266,9 @@ $$
 
 Theo định nghĩa, $$\mathbb E[h(X)]=\int_\Omega h\circ X\,d\mathbb P$$. Vì $$\mu_X=X_*\mathbb P$$, công thức đổi biến qua độ đo ảnh cho đẳng thức với tích phân của $$h$$ theo $$\mu_X$$. Xem [Đổi biến qua độ đo ảnh]({{ '/vi/writing/probability/lebesgue-integral/#change-of-variables-under-a-pushforward' | relative_url }}).
 
-Khi $$h$$ là hàm chỉ thị của tập Borel $$B$$, cả công thức tổng trong trường hợp rời rạc và công thức tích phân trong trường hợp có mật độ đều thu về cách tính $$\mu_X(B)$$. Tính tuyến tính mở rộng kết quả sang các hàm đơn giản không âm. Xấp xỉ một hàm đo được không âm bằng một dãy hàm đơn giản tăng dần rồi áp dụng định lý hội tụ đơn điệu, ta được kết quả cho mọi hàm đo được không âm.
+Khi $$h$$ là hàm chỉ thị của tập Borel $$B$$, cả công thức tổng trong trường hợp rời rạc và công thức tích phân trong trường hợp có mật độ đều thu về cách tính $$\mu_X(B)$$. Tính tuyến tính mở rộng kết quả sang các hàm đơn giản (simple function) không âm. Xấp xỉ một hàm đo được không âm bằng một dãy hàm đơn giản tăng dần rồi áp dụng định lý hội tụ đơn điệu (monotone convergence theorem), ta được kết quả cho mọi hàm đo được không âm.
 
-Nếu $$h(X)\ge0$$ a.s. thì phần âm có tích phân bằng không. Nếu $$h(X)$$ khả tích, áp dụng công thức cho hai phần không âm $$h^+$$ và $$h^-$$ rồi lấy hiệu hai tích phân hữu hạn. Chọn $$h(t)=t$$ thì ta được công thức tính $$\mathbb E[X]$$ khi $$X$$ khả tích.
+Nếu $$h(X)\ge0$$ a.s. thì phần âm (negative part) có tích phân bằng không. Nếu $$h(X)$$ khả tích, áp dụng công thức cho hai phần không âm $$h^+$$ và $$h^-$$ rồi lấy hiệu hai tích phân hữu hạn. Chọn $$h(t)=t$$ thì ta được công thức tính $$\mathbb E[X]$$ khi $$X$$ khả tích.
 
 </details>
 
@@ -276,7 +276,7 @@ Nếu $$h(X)\ge0$$ a.s. thì phần âm có tích phân bằng không. Nếu $$h
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Moment)</p>
 
-Cho số nguyên $$k\ge1$$. **Moment tuyệt đối bậc** $$k$$ là $$\mathbb E[\lvert X\rvert^k]\in[0,\infty]$$. Khi đại lượng này hữu hạn, đặt $$m_1=\mathbb E[X]$$. **Moment thô bậc** $$k$$ và **moment trung tâm bậc** $$k$$ lần lượt là
+Cho số nguyên $$k\ge1$$. **Moment tuyệt đối (absolute moment) bậc** $$k$$ là $$\mathbb E[\lvert X\rvert^k]\in[0,\infty]$$. Khi đại lượng này hữu hạn, đặt $$m_1=\mathbb E[X]$$. **Moment thô (raw moment) bậc** $$k$$ và **moment trung tâm (central moment) bậc** $$k$$ lần lượt là
 
 $$
 m_k=\mathbb E[X^k],\qquad c_k=\mathbb E[(X-m_1)^k].
@@ -304,13 +304,13 @@ $$
 
 <p class="math-statement-title"><span class="math-statement-kind" data-kind="definition">Định nghĩa</span> (Phương sai và độ lệch chuẩn)</p>
 
-Với biến ngẫu nhiên khả tích $$X$$ có giá trị trung bình $$m_1$$, **phương sai** là kỳ vọng của bình phương độ lệch khỏi $$m_1$$.
+Với biến ngẫu nhiên khả tích $$X$$ có giá trị trung bình $$m_1$$, **phương sai** (variance) là kỳ vọng của bình phương độ lệch khỏi $$m_1$$.
 
 $$
 \operatorname{Var}(X)=\mathbb E[(X-m_1)^2].
 $$
 
-Đây là moment trung tâm bậc hai, có thể bằng $$+\infty$$. **Độ lệch chuẩn** là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Nhờ lấy căn bậc hai, độ lệch chuẩn có cùng đơn vị đo với $$X$$.
+Đây là moment trung tâm bậc hai, có thể bằng $$+\infty$$. **Độ lệch chuẩn** (standard deviation) là $$\sigma_X=\sqrt{\operatorname{Var}(X)}$$. Nhờ lấy căn bậc hai, độ lệch chuẩn có cùng đơn vị đo với $$X$$.
 
 </div>
 
@@ -348,7 +348,7 @@ Bình phương $$(X-m_1)^2$$ không âm. Kỳ vọng của nó bằng không khi
 
 </details>
 
-Nếu $$0<\sigma_X<\infty$$, biến chuẩn hóa $$Z=(X-m_1)/\sigma_X$$ có kỳ vọng bằng $$0$$ và phương sai bằng $$1$$. Khi hữu hạn, các moment $$\mathbb E[Z^k]=c_k/\sigma_X^k$$ được gọi là **moment chuẩn hóa** của $$X$$. Moment chuẩn hóa bậc ba $$c_3/\sigma_X^3$$ là **hệ số bất đối xứng** (skewness), còn moment chuẩn hóa bậc bốn $$c_4/\sigma_X^4$$ là **độ nhọn** (kurtosis).
+Nếu $$0<\sigma_X<\infty$$, biến chuẩn hóa $$Z=(X-m_1)/\sigma_X$$ có kỳ vọng bằng $$0$$ và phương sai bằng $$1$$. Khi hữu hạn, các moment $$\mathbb E[Z^k]=c_k/\sigma_X^k$$ được gọi là **moment chuẩn hóa** (standardized moment) của $$X$$. Moment chuẩn hóa bậc ba $$c_3/\sigma_X^3$$ là **hệ số bất đối xứng** (skewness), còn moment chuẩn hóa bậc bốn $$c_4/\sigma_X^4$$ là **độ nhọn** (kurtosis).
 
 <details class="math-proof" markdown="block">
 <summary>Ví dụ về moment của phân phối đều</summary>
@@ -479,7 +479,7 @@ $$
 
 Trị tuyệt đối bảo đảm công thức đúng cho cả hàm tăng và hàm giảm.
 
-Do đó, hai độ đo trên $$J$$ xác định bởi $$A\mapsto\lambda(h(A))$$ và $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ trùng nhau trên các khoảng nửa mở dạng $$(c,d]$$. Cả hai hữu hạn trên các khoảng con compact của $$J$$. Ta có thể phủ $$J$$ bằng một dãy tăng các khoảng nửa mở có bao đóng compact nằm trong $$J$$. Áp dụng định lý về tính duy nhất của độ đo trên một $$\pi$$-system sinh, ta suy ra hai độ đo trùng nhau trên mọi tập Borel trong $$J$$.
+Do đó, hai độ đo trên $$J$$ xác định bởi $$A\mapsto\lambda(h(A))$$ và $$A\mapsto\int_A\lvert h'(y)\rvert\,dy$$ trùng nhau trên các khoảng nửa mở dạng $$(c,d]$$. Cả hai hữu hạn trên các khoảng con compact của $$J$$. Ta có thể phủ $$J$$ bằng một dãy tăng các khoảng nửa mở có bao đóng (closure) compact nằm trong $$J$$. Áp dụng định lý về tính duy nhất của độ đo trên một $$\pi$$-system sinh, ta suy ra hai độ đo trùng nhau trên mọi tập Borel trong $$J$$.
 
 Đẳng thức giữa hai độ đo cho công thức đổi biến đối với hàm chỉ thị của tập Borel. Dùng tính tuyến tính và xấp xỉ tăng bằng hàm đơn giản, ta mở rộng công thức cho các hàm đo được không âm. Áp dụng cho hàm
 
